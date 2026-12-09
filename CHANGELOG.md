@@ -8,3 +8,4 @@
   - Verified BSE (`.XBSE`) volume unit conversion (`×100`, lots → shares) against 2026-09 history.
   - Added AI-native sync guide (`使用方法.md`) and automated daily 17:00 CST update schedule.
 - `2026-12-09` | `v20261209.170047` | 75 files / 42.76 GB (2026-12-09 daily capture published)
+- `2026-12-09` | `v20261209.191826` | 75 files / 42.76 GB
