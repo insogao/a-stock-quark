@@ -7,3 +7,4 @@
   - Added `reference/suspensions.parquet` (228 full-day suspension records) and `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`.
   - Verified BSE (`.XBSE`) volume unit conversion (`×100`, lots → shares) against 2026-09 history.
   - Added AI-native sync guide (`使用方法.md`) and automated daily 17:00 CST update schedule.
+- `2026-12-09` | `v20261209.170047` | 75 files / 42.76 GB (2026-12-09 daily capture published)

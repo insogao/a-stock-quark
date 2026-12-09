@@ -1,5 +1,19 @@
 # a-stock-quark
 
+<!-- DATA_STATUS_START -->
+![数据更新](https://img.shields.io/badge/数据更新至-2026--12--09-brightgreen)
+
+### 数据状态
+| 指标 | 当前值 |
+|---|---|
+| 最新交易日 | `2026-12-09` |
+| Manifest 版本 | `v20261209.170047` |
+| 文件总数 / 总容量 | 75 个数据文件（42.76 GB） |
+| 最后更新时间（北京时间） | `2026-12-09T17:00:47+08:00` |
+<!-- DATA_STATUS_END -->
+
+> 本项目完全免费、每日更新，如果对你有帮助，请点个 ⭐ **Star** 支持和鼓励我们持续维护！
+
 > **A 股全市场（含退市）2011 至今 1 分钟 / 日线 Parquet 行情库 · 夸克网盘公开共享 · AI 原生自动增量同步**
 
 专为本地 AI 编程助手（Claude Code / Codex / Antigravity / OpenCode / WorkBuddy 等）与量化研究设计：
@@ -99,3 +113,7 @@ susp = pl.read_parquet("reference/suspensions.parquet")
 ## 维护日志
 
 完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+---
+
+> 本项目完全免费、每日更新，如果对你有帮助，请点个 ⭐ **Star** 支持和鼓励我们持续维护！
