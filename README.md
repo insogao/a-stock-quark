@@ -73,8 +73,16 @@ A股全周期数据每日更新/
       daily/YYYY.parquet                      # 2026-10 起按年追加（<48 MB，超限滚至 .part-01）
     adj_factor/
       history/all.parquet                     # 事件式后复权因子（1900-01-01 ~ 2026-10-30）
-  reference/
-    suspensions.parquet                       # 增量期停牌表（symbol, date, source）
+  reference/                                  # 10 张参考表 / 40 个文件（字段说明见 reference/README.md）
+    trade_calendar.parquet                    # 交易日历（date, is_open）
+    securities_master.parquet                 # 证券主表（上市日/退市日/板块/名称）
+    name_history.parquet                      # 名称变更历史
+    st_history.parquet                        # ST 区间（basis=rename_record/daily_list/inferred）
+    price_limits/YYYY.parquet                 # 涨跌停价（18 列，limit_basis=official/computed/none）
+    share_capital.parquet                     # 股本变动事件（PIT，basis=event）
+    share_capital_daily/YYYY.parquet          # 每日股本与市值快照（股 / 元）
+    bse_code_map.parquet                      # 老代码 → 920xxx 对照（pair_basis）
+    suspensions.parquet                       # 增量期停牌表（symbol, date, basis）
     stock_1m_gaps_*.parquet                   # 增量期缺口分类表（区分停牌/新股首日与真实缺口）
 ```
 
