@@ -1,8 +1,8 @@
 {
   "latest_date": "2026-12-10",
-  "manifest_version": "v20261210.204534",
-  "file_count": 114,
-  "total_bytes": 43110722351,
-  "updated_at": "2026-12-10T20:45:34+08:00",
-  "manifest_sha256": "203802148d54fe6a4fb3a7aecbda6ff7310a1a9d9a2aea02e94724a45ede65e1"
+  "manifest_version": "v20261211.184244",
+  "file_count": 116,
+  "total_bytes": 43110955085,
+  "updated_at": "2026-12-11T18:42:44+08:00",
+  "manifest_sha256": "10bda447c896b2f82f06728c28518ff325d71940d3bad1e209f347f9aff81053"
 }
