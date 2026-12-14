@@ -46,20 +46,28 @@
 <p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
 </aside>
 <h2>字段与单位</h2>
-<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + 交易所后缀</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>日期</td><td>因子变更日（除权除息日）</td></tr><tr><td><code>adj_factor</code></td><td><code>double</code></td><td>倍数</td><td>累计因子，上市首日 = 1.0</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code> / <code>.NQ</code>（与行情表不同）</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>日期</td><td>因子变更日（除权除息日）</td></tr><tr><td><code>adj_factor</code></td><td><code>double</code></td><td>倍数</td><td>累计因子，上市首日 = 1.0</td></tr></tbody></table></div>
 <h2>分年覆盖</h2>
 <div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">年份</th><th scope="col">文件数</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">日期范围</th></tr></thead><tbody><tr><td>2011</td><td>1</td><td>7,824</td><td>63.2 KB</td><td>1900-01-01 .. 2011-12-29</td></tr><tr><td>2012</td><td>1</td><td>1,977</td><td>26.6 KB</td><td>2012-01-05 .. 2012-12-31</td></tr><tr><td>2013</td><td>1</td><td>1,958</td><td>27.4 KB</td><td>2013-01-04 .. 2013-12-24</td></tr><tr><td>2014</td><td>1</td><td>2,186</td><td>30.0 KB</td><td>2014-01-06 .. 2014-12-31</td></tr><tr><td>2015</td><td>1</td><td>2,508</td><td>33.3 KB</td><td>2015-01-06 .. 2015-12-31</td></tr><tr><td>2016</td><td>1</td><td>2,481</td><td>33.3 KB</td><td>2016-01-06 .. 2016-12-30</td></tr><tr><td>2017</td><td>1</td><td>3,091</td><td>39.7 KB</td><td>2017-01-03 .. 2017-12-29</td></tr><tr><td>2018</td><td>1</td><td>3,146</td><td>43.1 KB</td><td>2018-01-03 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>3,060</td><td>41.5 KB</td><td>2019-01-03 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>3,393</td><td>44.5 KB</td><td>2020-01-03 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>3,837</td><td>49.7 KB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>3,974</td><td>53.0 KB</td><td>2022-01-05 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>4,036</td><td>54.7 KB</td><td>2023-01-06 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>4,925</td><td>67.5 KB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>5,074</td><td>68.9 KB</td><td>2025-01-03 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>5,007</td><td>68.4 KB</td><td>2026-01-05 .. 2026-12-14</td></tr></tbody></table></div>
 <h2>已知口径与注意事项</h2>
-<ul class="notes"><li>这是事件表：不要按交易日直接 join，也不要线性插值；必须按 <code>(symbol, date)</code> 向后 asof 前向填充。</li><li>后复权价 = 原始价 × <code>adj_factor</code>；前复权价 = 原始价 × f(t) / f(锚定日)。两种复权都只用比值。</li><li>复权只作用于价格；成交量、成交额、换手率等不乘因子。</li><li><code>stock/adj_factor/2011.parquet</code> 额外带每只股票 2010-12-31 之前的最后一行作为 carry-in，多数是 <code>1900-01-01</code> 的 1.0 占位行。</li><li>从未除权的股票没有因子行，按 1.0 处理；因子变更日即除权除息日，当日价格已是除权后价格。</li></ul>
+<ul class="notes"><li>这是事件表：不要按交易日直接 join，也不要线性插值；必须按 <code>(symbol, date)</code> 向后 asof 前向填充。</li><li>后复权价 = 原始价 × <code>adj_factor</code>；前复权价 = 原始价 × f(t) / f(锚定日)。两种复权都只用比值。</li><li>复权只作用于价格；成交量、成交额、换手率等不乘因子。</li><li><code>symbol</code> 后缀是 <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code> / <code>.NQ</code>（如 <code>600000.SH</code>），与 1m / 1d 的 <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> 不同，这是全库唯一后缀不一致的股票类表；对齐前先映射（<code>.SH-&gt;.XSHG</code>、<code>.SZ-&gt;.XSHE</code>、<code>.BJ-&gt;.XBSE</code>，<code>.NQ</code> 无 v2 对应直接丢弃），或用 6 位代码做键。</li><li><code>stock/adj_factor/2011.parquet</code> 额外带每只股票 2010-12-31 之前的最后一行作为 carry-in，多数是 <code>1900-01-01</code> 的 1.0 占位行。</li><li>从未除权的股票没有因子行，按 1.0 处理；因子变更日即除权除息日，当日价格已是除权后价格。</li></ul>
 <h2>读取示例</h2>
 <pre><code>import polars as pl
 
+# Bars use .XSHG/.XSHE/.XBSE, factors use .SH/.SZ/.BJ/.NQ: map suffixes or join on the 6-digit code.
+SUFFIX = dict(SH=&quot;XSHG&quot;, SZ=&quot;XSHE&quot;, BJ=&quot;XBSE&quot;)
+def to_v2_symbol(symbol: str):
+    code, suf = symbol.rsplit(&quot;.&quot;, 1)
+    return code + &quot;.&quot; + SUFFIX[suf] if suf in SUFFIX else None  # .NQ dropped
 px = (pl.read_parquet(&quot;stock/1d/2024.parquet&quot;)
-        .with_columns(pl.from_epoch(&quot;ts&quot;, time_unit=&quot;ms&quot;).dt.date().alias(&quot;date&quot;))
-        .sort([&quot;symbol&quot;, &quot;date&quot;]))
-fac = pl.read_parquet(&quot;stock/adj_factor/2024.parquet&quot;).sort([&quot;symbol&quot;, &quot;date&quot;])
+        .with_columns(pl.from_epoch(&quot;ts&quot;, time_unit=&quot;ms&quot;).dt.date().alias(&quot;date&quot;),
+                      pl.col(&quot;symbol&quot;).str.slice(0, 6).alias(&quot;code&quot;))
+        .sort([&quot;code&quot;, &quot;date&quot;]))
+fac = (pl.read_parquet(&quot;stock/adj_factor/2024.parquet&quot;)
+         .with_columns(pl.col(&quot;symbol&quot;).str.slice(0, 6).alias(&quot;code&quot;))
+         .sort([&quot;code&quot;, &quot;date&quot;]))
 
-px = (px.join_asof(fac, on=&quot;date&quot;, by=&quot;symbol&quot;, strategy=&quot;backward&quot;)
+px = (px.join_asof(fac, on=&quot;date&quot;, by=&quot;code&quot;, strategy=&quot;backward&quot;)
         .with_columns((pl.col(&quot;close&quot;) * pl.col(&quot;adj_factor&quot;)).alias(&quot;close_hfq&quot;)))
 print(px.select([&quot;symbol&quot;, &quot;date&quot;, &quot;close&quot;, &quot;close_hfq&quot;]).tail())</code></pre>
 <p class="small"><a href="../datasets/index.html">返回数据集总览</a></p>
@@ -71,7 +79,7 @@ print(px.select([&quot;symbol&quot;, &quot;date&quot;, &quot;close&quot;, &quot;
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.200844</code> ·
+<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.220511</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
 <a href="../quality.html">数据质量</a> ·

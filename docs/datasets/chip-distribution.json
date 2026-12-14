@@ -149,12 +149,12 @@
   "start": "2018-01-02",
   "end": "2026-12-11"
  },
- "rows": 19433382,
- "files": 18,
- "bytes": 116740254,
+ "rows": 9716691,
+ "files": 9,
+ "bytes": 58370127,
  "state": {
-  "sealed": 18,
-  "open": 0
+  "sealed": 8,
+  "open": 1
  },
  "update": {
   "zh": "随发布",

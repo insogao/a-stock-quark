@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/ -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/index.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
 
 [首页](../index.html) / 数据集
 
 # 数据集
 
-本索引包含 20 个数据集：5 个行情 / 指数数据集与 15 张参考表，全树 1,393 个文件、41.51 GB；1 分钟线与日线覆盖 2011-01-04 至 2026-12-14。下载在夸克网盘 v2 分享（提取码 b9dp），每个交易日更新。
+本索引包含 20 个数据集：5 个行情 / 指数数据集与 15 张参考表，全树 1,358 个文件、41.41 GB；1 分钟线与日线覆盖 2011-01-04 至 2026-12-14。下载在夸克网盘 v2 分享（提取码 b9dp），每个交易日更新。
 
 20 个数据集：5 个行情 / 指数数据集和 15 张参考表。逐个给出字段、单位、分年覆盖与已知口径。
 
@@ -34,9 +34,9 @@
 | [1m 缺口分类（2026-10 起）](stock-1m-gaps.html) | `reference/stock_1m_gaps_2026-10_to_2026-12.parquet` | 2026-10-08 .. 2026-12-07 | 492 | 1 | 随发布 | [详情](stock-1m-gaps.html) |
 | [申万行业归属 2014 版](sw-member-2014.html) | `reference/sw_member_2014.parquet` | 1990-12-10 .. 2021-12-13 | 6,175 | 1 | 已冻结 | [详情](sw-member-2014.html) |
 | [申万行业归属 2021 版](sw-member-2021.html) | `reference/sw_member_2021.parquet` | 1986-12-20 .. 2026-11-12 | 7,766 | 1 | 随发布 | [详情](sw-member-2021.html) |
-| [筹码分布（2018–2026）](chip-distribution.html) | `reference/chip_distribution_daily/<YYYY>.parquet` | 2018-01-02 .. 2026-12-11 | 19,433,382 | 18 | 随发布 | [详情](chip-distribution.html) |
-| [限售解禁（2010–2034）](share-unlock.html) | `reference/share_unlock_schedule/<YYYY>.parquet` | 2005-08-19 .. 2034-01-20 | 10,745,064 | 50 | 随发布 | [详情](share-unlock.html) |
-| [股东增减持](shareholder-trades.html) | `reference/shareholder_trades.parquet` | 2010-01-04 .. 2026-12-10 | 710,516 | 2 | 随发布 | [详情](shareholder-trades.html) |
+| [筹码分布（2018–2026）](chip-distribution.html) | `reference/chip_distribution_daily/<YYYY>.parquet` | 2018-01-02 .. 2026-12-11 | 9,716,691 | 9 | 随发布 | [详情](chip-distribution.html) |
+| [限售解禁（2010–2034）](share-unlock.html) | `reference/share_unlock_schedule/<YYYY>.parquet` | 2010-01-04 .. 2034-01-20 | 5,372,532 | 25 | 随发布 | [详情](share-unlock.html) |
+| [股东增减持](shareholder-trades.html) | `reference/shareholder_trades.parquet` | 2010-01-04 .. 2026-12-10 | 355,258 | 1 | 随发布 | [详情](shareholder-trades.html) |
 
 ---
 

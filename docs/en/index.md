@@ -1,21 +1,21 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/index.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
 
-2011-01-04 → 2026-12-14 · 1,393 files · 41.51 GB
+2011-01-04 → 2026-12-14 · 1,358 files · 41.41 GB
 
 # China A-share 1-minute K-line history (2011–2026)
 
-a-stock-quark is a free, public China A-share market dataset: 1,393 Parquet files, 41.51 GB and 3,590,990,132 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-14, 5,957 securities including delisted names, 15 reference tables and a Level-2 trial package. Download it from the v2 public share on Quark Drive (passcode b9dp); it is updated after each trading close with no account required.
+a-stock-quark is a free, public China A-share market dataset: 1,358 Parquet files, 41.41 GB and 3,575,545,651 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-14, 5,957 securities including delisted names, 15 reference tables and a Level-2 trial package. Download it from the v2 public share on Quark Drive (passcode b9dp); it is updated after each trading close with no account required.
 
-A completely free China A-share dataset: 1,393 Parquet files, 41.51 GB and 3,590,990,132 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-14, 5,957 securities including delisted names, and 15 reference tables. Every file is publicly downloadable without an account, and the tree is updated after each trading close.
+A completely free China A-share dataset: 1,358 Parquet files, 41.41 GB and 3,575,545,651 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-14, 5,957 securities including delisted names, and 15 reference tables. Every file is publicly downloadable without an account, and the tree is updated after each trading close.
 
 [Open the share link](https://pan.quark.cn/s/751796d2385a) [Browse all datasets](../en/datasets/index.html)
 
-- **Data files**: **1,393** — Parquet files, largest 46.1 MB
-- **Total size**: **41.51 GB** — every file under 48 MB
-- **Total rows**: **3,590,990,132** — 1-minute + daily + reference
+- **Data files**: **1,358** — Parquet files, largest 46.1 MB
+- **Total size**: **41.41 GB** — every file under 48 MB
+- **Total rows**: **3,575,545,651** — 1-minute + daily + reference
 - **Date span**: **2011-01-04 → 2026-12-14** — 1-minute and daily bars
 - **Securities**: **5,957** — including delisted names
 - **Update**: **Every trading day** — around 17:00 CST
@@ -46,7 +46,7 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 - **Internal consistency.** The first 1-minute open matches the daily bar for 98.0% of cases; aggregated 1-minute volume differs from daily volume by a 0.002% median relative gap, with 99.86% of stock-days within 2%.
 - **Event-based adjustment factors.** Factors are cumulative ratios, so past adjusted values do not change when a new ex-date arrives; tables with `available_date` are read as of the version visible at the time.
 - **Sealed holdout.** Data from 2026-10-01 onward is for holdout evaluation only and is excluded from training, tuning and feature selection; the user keeps that boundary.
-- **Incremental sync.** All 1,393 files are under 48 MB (largest 46.1 MB), so a daily sync only needs the changed files listed in the manifest.
+- **Incremental sync.** All 1,358 files are under 48 MB (largest 46.1 MB), so a daily sync only needs the changed files listed in the manifest.
 
 This page and every dataset page list checkable columns, row counts and date ranges. The numbers are regenerated from `manifest.json` on each build.
 
@@ -64,11 +64,7 @@ This page and every dataset page list checkable columns, row counts and date ran
 - The v2 tree is the only updated version from 2026-12-15. The old v1 link still works but is frozen at 2026-12-10; never merge the two trees.
 - A Level-2 trial package for 2026-09 to 2026-11 (10-level snapshots, order submissions and trades) is released separately and is not part of v2.
 
-[View the Level-2 trial package](../en/l2-trial.html)
-
-[See the verification method and cross-check results](../en/quality.html)
-
-[Read the FAQ](../en/faq.html)
+[View the Level-2 trial package](../en/l2-trial.html) [See the verification method and cross-check results](../en/quality.html) [Read the FAQ](../en/faq.html)
 
 ---
 

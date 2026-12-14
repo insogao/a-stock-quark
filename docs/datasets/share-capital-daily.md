@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
 
 [首页](../index.html) / [数据集](../datasets/index.html) / 每日股本与市值
 
@@ -17,7 +17,7 @@ reference/share_capital_daily/<YYYY>.parquet
 - **行数**: **14,173,764**
 - **容量**: **179.9 MB**
 - **时间范围**: **2011-01-04 .. 2026-12-10**
-- **文件状态**: **16 sealed / 0 open**
+- **文件状态**: **15 sealed / 1 open**
 
 **下载数据**
 

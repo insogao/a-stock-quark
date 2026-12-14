@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"股东增减持","description":"A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、方向、变动股数、比例与均价。","url":"https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股东增持 减持 数据","高管 增减持 parquet","股东 变动 比例 历史","增持 减持 公告 明细"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/shareholder_trades.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"12626746 bytes"}],"temporalCoverage":"2010-01-04/2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"股东增减持","description":"A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、方向、变动股数、比例与均价。","url":"https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股东增持 减持 数据","高管 增减持 parquet","股东 变动 比例 历史","增持 减持 公告 明细"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/shareholder_trades.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"6313373 bytes"}],"temporalCoverage":"2010-01-04/2026-12-10"}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -34,9 +34,9 @@
 <a href="../datasets/index.html">数据集</a> / <span>股东增减持</span></nav>
 <p class="kicker">reference/shareholder_trades.parquet</p>
 <h1>股东增减持</h1>
-<p class="answer">股东增减持：<code>reference/shareholder_trades.parquet</code>，覆盖 2010-01-04 至 2026-12-10，共 2 个文件、710,516 行、12.6 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。</p>
+<p class="answer">股东增减持：<code>reference/shareholder_trades.parquet</code>，覆盖 2010-01-04 至 2026-12-10，共 1 个文件、355,258 行、6.3 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。</p>
 <p class="lede"><code>reference/shareholder_trades.parquet</code> 收录 355,258 条股东增减持公告明细，覆盖 2010-01-04 至 2026-12-10。一行是一条公告明细，包含持有人名称与类型、增持或减持方向、变动股数、变动比例、变动后持股与持股比例、均价和总股本。</p>
-<div class="facts"><div><span>文件</span><b>2</b></div><div><span>行数</span><b>710,516</b></div><div><span>容量</span><b>12.6 MB</b></div><div><span>时间范围</span><b>2010-01-04 .. 2026-12-10</b></div><div><span>文件状态</span><b>2 sealed / 0 open</b></div></div>
+<div class="facts"><div><span>文件</span><b>1</b></div><div><span>行数</span><b>355,258</b></div><div><span>容量</span><b>6.3 MB</b></div><div><span>时间范围</span><b>2010-01-04 .. 2026-12-10</b></div><div><span>文件状态</span><b>1 sealed / 0 open</b></div></div>
 
 <aside class="download-box">
 <p><strong>下载数据</strong></p>
@@ -48,7 +48,7 @@
 <h2>字段与单位</h2>
 <div class="table-wrap"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + 交易所后缀</td></tr><tr><td><code>ann_date</code></td><td><code>date32</code></td><td>日期</td><td>公告日</td></tr><tr><td><code>holder_name</code></td><td><code>string</code></td><td>—</td><td>持有人名称</td></tr><tr><td><code>holder_type</code></td><td><code>string</code></td><td>—</td><td>持有人类型</td></tr><tr><td><code>direction</code></td><td><code>string</code></td><td>—</td><td><code>increase</code> / <code>decrease</code></td></tr><tr><td><code>change_shares</code></td><td><code>double</code></td><td>股</td><td>变动股数</td></tr><tr><td><code>change_ratio</code></td><td><code>double</code></td><td>%</td><td>变动比例</td></tr><tr><td><code>after_shares</code></td><td><code>double</code></td><td>股</td><td>变动后持股</td></tr><tr><td><code>after_ratio</code></td><td><code>double</code></td><td>%</td><td>变动后持股比例</td></tr><tr><td><code>avg_price</code></td><td><code>double</code></td><td>元</td><td>成交均价，可为 null</td></tr><tr><td><code>total_shares</code></td><td><code>double</code></td><td>股</td><td>总股本</td></tr></tbody></table></div>
 <h2>文件与覆盖</h2>
-<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/shareholder_trades.parquet</code></td><td>355,258</td><td>6.3 MB</td><td>sealed</td></tr><tr><td><code>reference/shareholder_trades.parquet</code></td><td>355,258</td><td>6.3 MB</td><td>sealed</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/shareholder_trades.parquet</code></td><td>355,258</td><td>6.3 MB</td><td>sealed</td></tr></tbody></table></div>
 <h2>已知口径与注意事项</h2>
 <ul class="notes"><li><code>change_ratio</code> / <code>after_ratio</code> 为百分数，<code>change_shares</code> / <code>after_shares</code> / <code>total_shares</code> 单位为股。</li><li><code>avg_price</code> 可为 null（公告未披露均价）；不要用 0 填补。</li><li>一行是一条公告明细，不是一天一只股票一行；聚合时注意同一公告可能包含多条持有人记录。</li><li>按公告日做 PIT 时应使用 <code>ann_date &lt;= t</code>，公告日之后的实际成交信息不在本表。</li></ul>
 <h2>读取示例</h2>
@@ -66,7 +66,7 @@ print(one.tail())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.200844</code> ·
+<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.220511</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
 <a href="../quality.html">数据质量</a> ·

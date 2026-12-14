@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A股 涨跌停价 历史数据 下载 parquet 涨停 跌停 价格 | a-stock-quark</title>
-<meta name="description" content="A 股逐日涨跌停价表，2011-01-04 至 2026-12-10，14,371,980 行；含官方价、规则计算价与 limit_basis，不用价格反推。">
+<meta name="description" content="A 股逐日涨跌停价表，2011-01-04 起，每个日线 bar 一行；含官方价、规则计算价与 limit_basis，不用价格反推。">
 <meta name="keywords" content="A股 涨跌停价 下载, 涨停价 跌停价 parquet, A股 涨跌停 历史数据, limit up limit down A-share">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/datasets/price-limits.html">
 <link rel="alternate" type="text/markdown" href="price-limits.md">
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A股 涨跌停价 历史数据 下载 parquet 涨停 跌停 价格 | a-stock-quark">
-<meta property="og:description" content="A 股逐日涨跌停价表，2011-01-04 至 2026-12-10，14,371,980 行；含官方价、规则计算价与 limit_basis，不用价格反推。">
+<meta property="og:description" content="A 股逐日涨跌停价表，2011-01-04 起，每个日线 bar 一行；含官方价、规则计算价与 limit_basis，不用价格反推。">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/datasets/price-limits.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"涨跌停价（2011–2026）","description":"A 股逐日涨跌停价表，2011-01-04 至 2026-12-10，14,371,980 行；含官方价、规则计算价与 limit_basis，不用价格反推。","url":"https://insogao.github.io/a-stock-quark/datasets/price-limits.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 涨跌停价 下载","涨停价 跌停价 parquet","A股 涨跌停 历史数据","limit up limit down A-share"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/price_limits/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"128280529 bytes"}],"temporalCoverage":"2011-01-04/2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"涨跌停价（2011–2026）","description":"A 股逐日涨跌停价表，2011-01-04 起，每个日线 bar 一行；含官方价、规则计算价与 limit_basis，不用价格反推。","url":"https://insogao.github.io/a-stock-quark/datasets/price-limits.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 涨跌停价 下载","涨停价 跌停价 parquet","A股 涨跌停 历史数据","limit up limit down A-share"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/price_limits/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"128280529 bytes"}],"temporalCoverage":"2011-01-04/2026-12-10"}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -35,8 +35,8 @@
 <p class="kicker">reference/price_limits/&lt;YYYY&gt;.parquet</p>
 <h1>涨跌停价（2011–2026）</h1>
 <p class="answer">涨跌停价（2011–2026）：<code>reference/price_limits/&lt;YYYY&gt;.parquet</code>，覆盖 2011-01-04 至 2026-12-10，共 16 个文件、14,371,980 行、128.3 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。</p>
-<p class="lede"><code>reference/price_limits/</code> 按年保存逐日涨跌停价，2011–2026 共 16 个文件、14,371,980 行，与日线行数一致。每行给出前收盘参考价、涨跌停比例、上限与下限，并保留规则计算值与 <code>limit_basis</code>（<code>official</code> / <code>computed</code> / <code>none</code>），可以据此区分交易所公布价和按规则推算的价格。</p>
-<div class="facts"><div><span>文件</span><b>16</b></div><div><span>行数</span><b>14,371,980</b></div><div><span>容量</span><b>128.3 MB</b></div><div><span>时间范围</span><b>2011-01-04 .. 2026-12-10</b></div><div><span>文件状态</span><b>16 sealed / 0 open</b></div></div>
+<p class="lede"><code>reference/price_limits/</code> 按年保存逐日涨跌停价，2011–2026 共 16 个文件，每个日线 bar 一行（行数与 <code>stock/1d</code> 逐行对应）。每行给出前收盘参考价、涨跌停比例、上限与下限，并保留规则计算值与 <code>limit_basis</code>（<code>official</code> / <code>computed</code> / <code>none</code>），可以据此区分交易所公布价和按规则推算的价格。</p>
+<div class="facts"><div><span>文件</span><b>16</b></div><div><span>行数</span><b>14,371,980</b></div><div><span>容量</span><b>128.3 MB</b></div><div><span>时间范围</span><b>2011-01-04 .. 2026-12-10</b></div><div><span>文件状态</span><b>15 sealed / 1 open</b></div></div>
 
 <aside class="download-box">
 <p><strong>下载数据</strong></p>
@@ -68,7 +68,7 @@ print(one.head())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.200844</code> ·
+<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.220511</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
 <a href="../quality.html">数据质量</a> ·

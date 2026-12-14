@@ -1,11 +1,11 @@
 # a-stock-quark — full reference
 
-Last updated: data through 2026-12-14; pages generated 2026-12-14; data version v2.20261214.200844.
+Last updated: data through 2026-12-14; pages generated 2026-12-14; data version v2.20261214.220511.
 
 ## Canonical facts
 
 - Free, public China A-share dataset, no account required.
-- 1,393 Parquet files, 41.51 GB, 3,590,990,132 rows.
+- 1,358 Parquet files, 41.41 GB, 3,575,545,651 rows.
 - 1-minute and daily bars cover 2011-01-04 to 2026-12-14.
 - 20 datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over 9 series, index 1-minute bars over 6 series, and 15 reference tables.
 - 5,957 securities including delisted names.
@@ -35,7 +35,7 @@ manifest.json
 
 ## Conventions
 
-- symbol_suffix: Stocks use .XSHG / .XSHE / .XBSE; index daily file names use .SH / .SZ / .CSI.
+- symbol_suffix: 1m/1d bars and reference tables use .XSHG / .XSHE / .XBSE; two exceptions: stock/adj_factor uses .SH / .SZ / .BJ / .NQ (map SH->XSHG, SZ->XSHE, BJ->XBSE, drop .NQ), and index daily/minute file names use .SH / .SZ / .CSI.
 - ts_1m: The 1-minute ts is the bar END time: 09:30 is the call-auction bar, 09:31 covers 09:30:00-09:30:59, 241 bars per day.
 - ts_1d: The daily ts is 00:00 UTC of the trading day, in milliseconds.
 - volume: volume is in shares; amount is in CNY.
@@ -129,7 +129,7 @@ print(one.head())
 
 Columns:
 
-- `symbol` (string, —): 6-digit code + exchange suffix
+- `symbol` (string, —): 6-digit code + .SH / .SZ / .BJ / .NQ (unlike the bar tables)
 - `date` (date32, date): Factor change date (ex-date)
 - `adj_factor` (double, ratio): Cumulative factor, 1.0 on listing day
 
@@ -138,6 +138,7 @@ Caveats:
 - This is an event table: never join it by date directly or interpolate. Use a backward asof join on (symbol, date) and carry the last value forward.
 - Backward-adjusted price = raw price x adj_factor; forward-adjusted price = raw price x f(t) / f(anchor date). Both are ratios only.
 - Adjustment applies to prices only; volume, amount and turnover ratios are not multiplied.
+- symbol uses .SH / .SZ / .BJ / .NQ (e.g. 600000.SH), not the .XSHG / .XSHE / .XBSE of the 1m / 1d bars: this is the only stock table with a different suffix. Map it first (.SH->.XSHG, .SZ->.XSHE, .BJ->.XBSE, drop .NQ, which has no v2 counterpart) or join on the 6-digit code.
 - stock/adj_factor/2011.parquet carries each stock's last pre-2011 row as carry-in, mostly a 1.0 placeholder dated 1900-01-01.
 - A stock that never adjusted has no factor row and should be treated as 1.0. The change date is the ex-date, and that day's price is already post-adjustment.
 
@@ -146,12 +147,20 @@ Read example:
 ```python
 import polars as pl
 
+# Bars use .XSHG/.XSHE/.XBSE, factors use .SH/.SZ/.BJ/.NQ: map suffixes or join on the 6-digit code.
+SUFFIX = dict(SH="XSHG", SZ="XSHE", BJ="XBSE")
+def to_v2_symbol(symbol: str):
+    code, suf = symbol.rsplit(".", 1)
+    return code + "." + SUFFIX[suf] if suf in SUFFIX else None  # .NQ dropped
 px = (pl.read_parquet("stock/1d/2024.parquet")
-        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
-        .sort(["symbol", "date"]))
-fac = pl.read_parquet("stock/adj_factor/2024.parquet").sort(["symbol", "date"])
+        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"),
+                      pl.col("symbol").str.slice(0, 6).alias("code"))
+        .sort(["code", "date"]))
+fac = (pl.read_parquet("stock/adj_factor/2024.parquet")
+         .with_columns(pl.col("symbol").str.slice(0, 6).alias("code"))
+         .sort(["code", "date"]))
 
-px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
+px = (px.join_asof(fac, on="date", by="code", strategy="backward")
         .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
 print(px.select(["symbol", "date", "close", "close_hfq"]).tail())
 ```
@@ -177,7 +186,7 @@ Caveats:
 
 - These are index levels: open/high/low/close are index points, not CNY prices.
 - For Shenzhen indices, volume / amount cover constituents only and are not whole-market totals.
-- File suffixes are .SH / .SZ / .CSI, unlike the .XSHG / .XSHE / .XBSE used elsewhere.
+- File suffixes are .SH / .SZ / .CSI, unlike the .XSHG / .XSHE / .XBSE of the 1m/1d bars and reference tables, and unlike the .SH / .SZ / .BJ of stock/adj_factor.
 - Start dates differ by index, so shorter-history indices have materially fewer rows.
 
 Read example:
@@ -676,7 +685,7 @@ print(one)
 
 - Path: `reference/chip_distribution_daily/<YYYY>.parquet`
 - Coverage: 2018-01-02 to 2026-12-11
-- Size: 18 files, 19,433,382 rows, 116.7 MB
+- Size: 9 files, 9,716,691 rows, 58.4 MB
 - Update: Per release
 
 Columns:
@@ -715,8 +724,8 @@ print(one.head())
 ### Share unlock schedule (2010–2034)
 
 - Path: `reference/share_unlock_schedule/<YYYY>.parquet`
-- Coverage: 2005-08-19 to 2034-01-20
-- Size: 50 files, 10,745,064 rows, 65.2 MB
+- Coverage: 2010-01-04 to 2034-01-20
+- Size: 25 files, 5,372,532 rows, 32.6 MB
 - Update: Per release
 
 Columns:
@@ -752,7 +761,7 @@ print(one.head())
 
 - Path: `reference/shareholder_trades.parquet`
 - Coverage: 2010-01-04 to 2026-12-10
-- Size: 2 files, 710,516 rows, 12.6 MB
+- Size: 1 file, 355,258 rows, 6.3 MB
 - Update: Per release
 
 Columns:

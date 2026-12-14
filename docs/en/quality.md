@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/quality.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/quality.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
 
 [Home](../en/index.html) / Data quality
 
@@ -11,10 +11,10 @@ This page reports recomputable checks: all 1,275 files are registered with a SHA
 
 The published tree does not rely on adjectives. Every file has a SHA256, conventions live in the schema and docs, and the key numbers are cross-checked against independent tick aggregation and internal consistency. Here is what you can recompute.
 
-- **Current data version**: **`v2.20261214.200844`**
-- **Files**: **1,393**
-- **Rows**: **3,590,990,132**
-- **Size**: **41.51 GB**
+- **Current data version**: **`v2.20261214.220511`**
+- **Files**: **1,358**
+- **Rows**: **3,575,545,651**
+- **Size**: **41.41 GB**
 - **Date range**: **2011-01-04 .. 2026-12-14**
 
 ## 1. Per-file verification

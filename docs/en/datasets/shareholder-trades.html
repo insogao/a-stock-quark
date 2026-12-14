@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Shareholder increases and decreases","description":"Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10, 355,258 rows with holder type, direction, shares, ratios and average price.","url":"https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share shareholder trades","insider buying selling parquet","shareholder ratio changes","increase decrease filings"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/shareholder_trades.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"12626746 bytes"}],"temporalCoverage":"2010-01-04/2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Shareholder increases and decreases","description":"Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10, 355,258 rows with holder type, direction, shares, ratios and average price.","url":"https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share shareholder trades","insider buying selling parquet","shareholder ratio changes","increase decrease filings"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/shareholder_trades.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"6313373 bytes"}],"temporalCoverage":"2010-01-04/2026-12-10"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,9 +34,9 @@
 <a href="../../en/datasets/index.html">Datasets</a> / <span>Shareholder increases and decreases</span></nav>
 <p class="kicker">reference/shareholder_trades.parquet</p>
 <h1>Shareholder increases and decreases</h1>
-<p class="answer">Shareholder increases and decreases at <code>reference/shareholder_trades.parquet</code> covers 2010-01-04 to 2026-12-10: 2 files, 710,516 rows, 12.6 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
+<p class="answer">Shareholder increases and decreases at <code>reference/shareholder_trades.parquet</code> covers 2010-01-04 to 2026-12-10: 1 files, 355,258 rows, 6.3 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
 <p class="lede"><code>reference/shareholder_trades.parquet</code> contains 355,258 shareholder increase/decrease filing details from 2010-01-04 to 2026-12-10. One row is one filing detail with the holder name and type, the direction (<code>increase</code> or <code>decrease</code>), shares and ratio changed, post-trade holdings and ratio, average price and total shares.</p>
-<div class="facts"><div><span>Files</span><b>2</b></div><div><span>Rows</span><b>710,516</b></div><div><span>Size</span><b>12.6 MB</b></div><div><span>Date range</span><b>2010-01-04 .. 2026-12-10</b></div><div><span>File state</span><b>2 sealed / 0 open</b></div></div>
+<div class="facts"><div><span>Files</span><b>1</b></div><div><span>Rows</span><b>355,258</b></div><div><span>Size</span><b>6.3 MB</b></div><div><span>Date range</span><b>2010-01-04 .. 2026-12-10</b></div><div><span>File state</span><b>1 sealed / 0 open</b></div></div>
 
 <aside class="download-box">
 <p><strong>Download the data</strong></p>
@@ -48,7 +48,7 @@
 <h2>Columns and units</h2>
 <div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>ann_date</code></td><td><code>date32</code></td><td>date</td><td>Announcement date</td></tr><tr><td><code>holder_name</code></td><td><code>string</code></td><td>—</td><td>Holder name</td></tr><tr><td><code>holder_type</code></td><td><code>string</code></td><td>—</td><td>Holder type</td></tr><tr><td><code>direction</code></td><td><code>string</code></td><td>—</td><td><code>increase</code> / <code>decrease</code></td></tr><tr><td><code>change_shares</code></td><td><code>double</code></td><td>shares</td><td>Shares changed</td></tr><tr><td><code>change_ratio</code></td><td><code>double</code></td><td>%</td><td>Ratio changed</td></tr><tr><td><code>after_shares</code></td><td><code>double</code></td><td>shares</td><td>Holding after the change</td></tr><tr><td><code>after_ratio</code></td><td><code>double</code></td><td>%</td><td>Holding ratio after</td></tr><tr><td><code>avg_price</code></td><td><code>double</code></td><td>CNY</td><td>Average price, may be null</td></tr><tr><td><code>total_shares</code></td><td><code>double</code></td><td>shares</td><td>Total shares</td></tr></tbody></table></div>
 <h2>File and coverage</h2>
-<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File state</th></tr></thead><tbody><tr><td><code>reference/shareholder_trades.parquet</code></td><td>355,258</td><td>6.3 MB</td><td>sealed</td></tr><tr><td><code>reference/shareholder_trades.parquet</code></td><td>355,258</td><td>6.3 MB</td><td>sealed</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File state</th></tr></thead><tbody><tr><td><code>reference/shareholder_trades.parquet</code></td><td>355,258</td><td>6.3 MB</td><td>sealed</td></tr></tbody></table></div>
 <h2>Known caveats</h2>
 <ul class="notes"><li><code>change_ratio</code> / <code>after_ratio</code> are percentages; <code>change_shares</code> / <code>after_shares</code> / <code>total_shares</code> are in shares.</li><li><code>avg_price</code> can be null when no average price was disclosed; do not fill it with zero.</li><li>One row is one filing detail, not one stock-day; a filing may contain several holder rows.</li><li>For point-in-time use, filter with <code>ann_date &lt;= t</code>; actual post-filing executions are not in this table.</li></ul>
 <h2>Read example</h2>
@@ -66,7 +66,7 @@ print(one.tail())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
-<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.200844</code> ·
+<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.220511</code> ·
 <a href="../../en/ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
 <a href="../../en/quality.html">Data quality</a> ·

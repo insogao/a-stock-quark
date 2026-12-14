@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
 
 [Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Adjustment factors (event table)
 
@@ -33,7 +33,7 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 
 | Column | Type | Unit | Notes |
 | --- | --- | --- | --- |
-| `symbol` | `string` | — | 6-digit code + exchange suffix |
+| `symbol` | `string` | — | 6-digit code + `.SH` / `.SZ` / `.BJ` / `.NQ` (unlike the bar tables) |
 | `date` | `date32` | date | Factor change date (ex-date) |
 | `adj_factor` | `double` | ratio | Cumulative factor, 1.0 on listing day |
 
@@ -63,6 +63,7 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 - This is an event table: never join it by date directly or interpolate. Use a backward asof join on `(symbol, date)` and carry the last value forward.
 - Backward-adjusted price = raw price x `adj_factor`; forward-adjusted price = raw price x f(t) / f(anchor date). Both are ratios only.
 - Adjustment applies to prices only; volume, amount and turnover ratios are not multiplied.
+- `symbol` uses `.SH` / `.SZ` / `.BJ` / `.NQ` (e.g. `600000.SH`), not the `.XSHG` / `.XSHE` / `.XBSE` of the 1m / 1d bars: this is the only stock table with a different suffix. Map it first (`.SH->.XSHG`, `.SZ->.XSHE`, `.BJ->.XBSE`, drop `.NQ`, which has no v2 counterpart) or join on the 6-digit code.
 - `stock/adj_factor/2011.parquet` carries each stock's last pre-2011 row as carry-in, mostly a 1.0 placeholder dated `1900-01-01`.
 - A stock that never adjusted has no factor row and should be treated as 1.0. The change date is the ex-date, and that day's price is already post-adjustment.
 
@@ -71,12 +72,20 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 ```python
 import polars as pl
 
+# Bars use .XSHG/.XSHE/.XBSE, factors use .SH/.SZ/.BJ/.NQ: map suffixes or join on the 6-digit code.
+SUFFIX = dict(SH="XSHG", SZ="XSHE", BJ="XBSE")
+def to_v2_symbol(symbol: str):
+    code, suf = symbol.rsplit(".", 1)
+    return code + "." + SUFFIX[suf] if suf in SUFFIX else None  # .NQ dropped
 px = (pl.read_parquet("stock/1d/2024.parquet")
-        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
-        .sort(["symbol", "date"]))
-fac = pl.read_parquet("stock/adj_factor/2024.parquet").sort(["symbol", "date"])
+        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"),
+                      pl.col("symbol").str.slice(0, 6).alias("code"))
+        .sort(["code", "date"]))
+fac = (pl.read_parquet("stock/adj_factor/2024.parquet")
+         .with_columns(pl.col("symbol").str.slice(0, 6).alias("code"))
+         .sort(["code", "date"]))
 
-px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
+px = (px.join_asof(fac, on="date", by="code", strategy="backward")
         .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
 print(px.select(["symbol", "date", "close", "close_hfq"]).tail())
 ```

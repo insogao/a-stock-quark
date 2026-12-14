@@ -35,7 +35,7 @@
 <p class="kicker">index/1d/&lt;code&gt;.parquet</p>
 <h1>宽基指数日线（9 个指数）</h1>
 <p class="answer">宽基指数日线（9 个指数）：<code>index/1d/&lt;code&gt;.parquet</code>，覆盖 2005-01-04 至 2026-12-11，共 9 个文件、39,356 行、2.2 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。</p>
-<p class="lede"><code>index/1d/</code> 提供 9 个宽基指数的日线，共 39,356 行：上证指数、沪深 300、科创 50、中证 1000、中证 500、深证成指、创业板指、国证 2000 与中证 2000。每个指数一个文件，文件名为指数代码加 <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code> 后缀（这是全库唯一不使用 <code>.XSHG</code> / <code>.XSHE</code> 的地方）。</p>
+<p class="lede"><code>index/1d/</code> 提供 9 个宽基指数的日线，共 39,356 行：上证指数、沪深 300、科创 50、中证 1000、中证 500、深证成指、创业板指、国证 2000 与中证 2000。每个指数一个文件，文件名为指数代码加 <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code> 后缀（与 <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> 的 1m/1d 行情和参考表不同，也与沿用 <code>.SH</code>/<code>.SZ</code>/<code>.BJ</code> 的 <code>stock/adj_factor</code> 不同，指数这里是第三种写法）。</p>
 <div class="facts"><div><span>文件</span><b>9</b></div><div><span>行数</span><b>39,356</b></div><div><span>容量</span><b>2.2 MB</b></div><div><span>时间范围</span><b>2005-01-04 .. 2026-12-11</b></div><div><span>文件状态</span><b>9 sealed / 0 open</b></div></div>
 
 <aside class="download-box">
@@ -50,7 +50,7 @@
 <h2>指数覆盖</h2>
 <div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">数据集</th><th scope="col">数据集</th><th scope="col">行数</th><th scope="col">日期范围</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>000001.SH</code></td><td>上证指数</td><td>5,329</td><td>2005-01-04 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>000300.SH</code></td><td>沪深 300</td><td>5,329</td><td>2005-01-04 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>000688.SH</code></td><td>科创 50</td><td>1,682</td><td>2020-01-02 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>000852.SH</code></td><td>中证 1000</td><td>5,329</td><td>2005-01-04 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>000905.SH</code></td><td>中证 500</td><td>5,329</td><td>2005-01-04 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>399001.SZ</code></td><td>深证成指</td><td>5,329</td><td>2005-01-04 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>399006.SZ</code></td><td>创业板指</td><td>4,015</td><td>2010-06-01 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>399303.SZ</code></td><td>国证 2000</td><td>4,113</td><td>2010-01-04 .. 2026-12-11</td><td>sealed</td></tr><tr><td><code>932000.CSI</code></td><td>中证 2000</td><td>2,901</td><td>2015-01-05 .. 2026-12-11</td><td>sealed</td></tr></tbody></table></div>
 <h2>已知口径与注意事项</h2>
-<ul class="notes"><li>指数为点位口径：<code>open/high/low/close</code> 是指数点，不是元。</li><li>深市指数的 <code>volume</code> / <code>amount</code> 是成分股口径，不等于全市场总量；不要用它统计全市场成交。</li><li>文件名后缀是 <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code>，与个股和参考表的 <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> 不同。</li><li>各指数起始日期不同，短历史指数的行数明显更少。</li></ul>
+<ul class="notes"><li>指数为点位口径：<code>open/high/low/close</code> 是指数点，不是元。</li><li>深市指数的 <code>volume</code> / <code>amount</code> 是成分股口径，不等于全市场总量；不要用它统计全市场成交。</li><li>文件名后缀是 <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code>，与 1m/1d 行情和参考表的 <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> 不同，也与 <code>stock/adj_factor</code> 的 <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code> 不同。</li><li>各指数起始日期不同，短历史指数的行数明显更少。</li></ul>
 <h2>读取示例</h2>
 <pre><code>import polars as pl
 
@@ -65,7 +65,7 @@ print(idx.tail(5))</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.200844</code> ·
+<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.220511</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
 <a href="../quality.html">数据质量</a> ·

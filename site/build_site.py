@@ -799,7 +799,7 @@ def catalog_record(ds: dict, a: dict) -> dict:
 
 
 CATALOG_CONVENTIONS = {
-    "symbol_suffix": "Stocks use .XSHG / .XSHE / .XBSE; index daily file names use .SH / .SZ / .CSI.",
+    "symbol_suffix": "1m/1d bars and reference tables use .XSHG / .XSHE / .XBSE; two exceptions: stock/adj_factor uses .SH / .SZ / .BJ / .NQ (map SH->XSHG, SZ->XSHE, BJ->XBSE, drop .NQ), and index daily/minute file names use .SH / .SZ / .CSI.",
     "ts_1m": "The 1-minute ts is the bar END time: 09:30 is the call-auction bar, 09:31 covers 09:30:00-09:30:59, 241 bars per day.",
     "ts_1d": "The daily ts is 00:00 UTC of the trading day, in milliseconds.",
     "volume": "volume is in shares; amount is in CNY.",

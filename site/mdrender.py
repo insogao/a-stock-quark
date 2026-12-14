@@ -287,8 +287,26 @@ def _render(node, out: list[str]) -> None:
             out.append(f"{text}\n\n")
         return
     if tag in BLOCK:
+        # Container blocks may mix text/inline spans with nested blocks (for example a FAQ
+        # <details> answer is a plain <div> full of text and <code> spans). Recurse into nested
+        # blocks but render each run of inline content as one paragraph, so plain text is kept.
+        buf: list = []
+
+        def flush() -> None:
+            if not buf:
+                return
+            text = "".join(_inline(c) for c in buf).strip()
+            buf.clear()
+            if text:
+                out.append(f"{text}\n\n")
+
         for c in node.children:
-            _render(c, out)
+            if isinstance(c, Node) and c.tag in BLOCK:
+                flush()
+                _render(c, out)
+            else:
+                buf.append(c)
+        flush()
         return
     text = _inline(node).strip()
     if text:

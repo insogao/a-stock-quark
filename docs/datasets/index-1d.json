@@ -116,13 +116,13 @@
   "zh": [
    "指数为点位口径：open/high/low/close 是指数点，不是元。",
    "深市指数的 volume / amount 是成分股口径，不等于全市场总量；不要用它统计全市场成交。",
-   "文件名后缀是 .SH / .SZ / .CSI，与个股和参考表的 .XSHG / .XSHE / .XBSE 不同。",
+   "文件名后缀是 .SH / .SZ / .CSI，与 1m/1d 行情和参考表的 .XSHG / .XSHE / .XBSE 不同，也与 stock/adj_factor 的 .SH / .SZ / .BJ 不同。",
    "各指数起始日期不同，短历史指数的行数明显更少。"
   ],
   "en": [
    "These are index levels: open/high/low/close are index points, not CNY prices.",
    "For Shenzhen indices, volume / amount cover constituents only and are not whole-market totals.",
-   "File suffixes are .SH / .SZ / .CSI, unlike the .XSHG / .XSHE / .XBSE used elsewhere.",
+   "File suffixes are .SH / .SZ / .CSI, unlike the .XSHG / .XSHE / .XBSE of the 1m/1d bars and reference tables, and unlike the .SH / .SZ / .BJ of stock/adj_factor.",
    "Start dates differ by index, so shorter-history indices have materially fewer rows."
   ]
  },

@@ -167,6 +167,7 @@ print(one.head())""",
                 "这是事件表：不要按交易日直接 join，也不要线性插值；必须按 `(symbol, date)` 向后 asof 前向填充。",
                 "后复权价 = 原始价 × `adj_factor`；前复权价 = 原始价 × f(t) / f(锚定日)。两种复权都只用比值。",
                 "复权只作用于价格；成交量、成交额、换手率等不乘因子。",
+                "`symbol` 后缀是 `.SH` / `.SZ` / `.BJ` / `.NQ`（如 `600000.SH`），与 1m / 1d 的 `.XSHG` / `.XSHE` / `.XBSE` 不同，这是全库唯一后缀不一致的股票类表；对齐前先映射（`.SH->.XSHG`、`.SZ->.XSHE`、`.BJ->.XBSE`，`.NQ` 无 v2 对应直接丢弃），或用 6 位代码做键。",
                 "`stock/adj_factor/2011.parquet` 额外带每只股票 2010-12-31 之前的最后一行作为 carry-in，多数是 `1900-01-01` 的 1.0 占位行。",
                 "从未除权的股票没有因子行，按 1.0 处理；因子变更日即除权除息日，当日价格已是除权后价格。",
             ],
@@ -174,23 +175,33 @@ print(one.head())""",
                 "This is an event table: never join it by date directly or interpolate. Use a backward asof join on `(symbol, date)` and carry the last value forward.",
                 "Backward-adjusted price = raw price x `adj_factor`; forward-adjusted price = raw price x f(t) / f(anchor date). Both are ratios only.",
                 "Adjustment applies to prices only; volume, amount and turnover ratios are not multiplied.",
+                "`symbol` uses `.SH` / `.SZ` / `.BJ` / `.NQ` (e.g. `600000.SH`), not the `.XSHG` / `.XSHE` / `.XBSE` of the 1m / 1d bars: this is the only stock table with a different suffix. Map it first (`.SH->.XSHG`, `.SZ->.XSHE`, `.BJ->.XBSE`, drop `.NQ`, which has no v2 counterpart) or join on the 6-digit code.",
                 "`stock/adj_factor/2011.parquet` carries each stock's last pre-2011 row as carry-in, mostly a 1.0 placeholder dated `1900-01-01`.",
                 "A stock that never adjusted has no factor row and should be treated as 1.0. The change date is the ex-date, and that day's price is already post-adjustment.",
             ],
         },
         "schema": [
-            S("symbol", "string", "—", "6 位代码 + 交易所后缀", "—", "6-digit code + exchange suffix"),
+            S("symbol", "string", "—", "6 位代码 + `.SH` / `.SZ` / `.BJ` / `.NQ`（与行情表不同）",
+              "—", "6-digit code + `.SH` / `.SZ` / `.BJ` / `.NQ` (unlike the bar tables)"),
             S("date", "date32", "日期", "因子变更日（除权除息日）", "date", "Factor change date (ex-date)"),
             S("adj_factor", "double", "倍数", "累计因子，上市首日 = 1.0", "ratio", "Cumulative factor, 1.0 on listing day"),
         ],
         "example": """import polars as pl
 
+# Bars use .XSHG/.XSHE/.XBSE, factors use .SH/.SZ/.BJ/.NQ: map suffixes or join on the 6-digit code.
+SUFFIX = dict(SH="XSHG", SZ="XSHE", BJ="XBSE")
+def to_v2_symbol(symbol: str):
+    code, suf = symbol.rsplit(".", 1)
+    return code + "." + SUFFIX[suf] if suf in SUFFIX else None  # .NQ dropped
 px = (pl.read_parquet("stock/1d/2024.parquet")
-        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
-        .sort(["symbol", "date"]))
-fac = pl.read_parquet("stock/adj_factor/2024.parquet").sort(["symbol", "date"])
+        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"),
+                      pl.col("symbol").str.slice(0, 6).alias("code"))
+        .sort(["code", "date"]))
+fac = (pl.read_parquet("stock/adj_factor/2024.parquet")
+         .with_columns(pl.col("symbol").str.slice(0, 6).alias("code"))
+         .sort(["code", "date"]))
 
-px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
+px = (px.join_asof(fac, on="date", by="code", strategy="backward")
         .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
 print(px.select(["symbol", "date", "close", "close_hfq"]).tail())""",
     },
@@ -206,7 +217,7 @@ print(px.select(["symbol", "date", "close", "close_hfq"]).tail())""",
             "name": "宽基指数日线（9 个指数）",
             "seo_title": "A股 指数 日线 历史数据 下载 上证指数 沪深300 中证1000 parquet",
             "desc": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-11，39,356 行；文件名为 .SH/.SZ/.CSI 后缀，列为 date + OHLC + volume + amount。",
-            "intro": "`index/1d/` 提供 9 个宽基指数的日线，共 39,356 行：上证指数、沪深 300、科创 50、中证 1000、中证 500、深证成指、创业板指、国证 2000 与中证 2000。每个指数一个文件，文件名为指数代码加 `.SH` / `.SZ` / `.CSI` 后缀（这是全库唯一不使用 `.XSHG` / `.XSHE` 的地方）。",
+            "intro": "`index/1d/` 提供 9 个宽基指数的日线，共 39,356 行：上证指数、沪深 300、科创 50、中证 1000、中证 500、深证成指、创业板指、国证 2000 与中证 2000。每个指数一个文件，文件名为指数代码加 `.SH` / `.SZ` / `.CSI` 后缀（与 `.XSHG` / `.XSHE` / `.XBSE` 的 1m/1d 行情和参考表不同，也与沿用 `.SH`/`.SZ`/`.BJ` 的 `stock/adj_factor` 不同，指数这里是第三种写法）。",
             "kw": ["上证指数 历史数据 下载", "沪深300 日线 parquet", "中证1000 指数数据",
                    "A股 宽基指数 日线", "指数 历史行情 数据"],
         },
@@ -214,7 +225,7 @@ print(px.select(["symbol", "date", "close", "close_hfq"]).tail())""",
             "name": "Broad-market index daily bars (9 indices)",
             "seo_title": "China A-share index daily bars download: SSE, CSI 300, CSI 1000 parquet",
             "desc": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-11, 39,356 rows; file names use .SH/.SZ/.CSI and columns are date + OHLC + volume + amount.",
-            "intro": "`index/1d/` provides daily bars for 9 broad indices, 39,356 rows in total: SSE Composite, CSI 300, STAR 50, CSI 1000, CSI 500, SZSE Component, ChiNext, CNI 2000 and CSI 2000. Each index is one file named with its code plus a `.SH` / `.SZ` / `.CSI` suffix, the only place in the dataset that does not use `.XSHG` / `.XSHE`.",
+            "intro": "`index/1d/` provides daily bars for 9 broad indices, 39,356 rows in total: SSE Composite, CSI 300, STAR 50, CSI 1000, CSI 500, SZSE Component, ChiNext, CNI 2000 and CSI 2000. Each index is one file named with its code plus a `.SH` / `.SZ` / `.CSI` suffix (different from the `.XSHG` / `.XSHE` / `.XBSE` of the 1m/1d bars and reference tables, and from the `.SH`/`.SZ`/`.BJ` of `stock/adj_factor`; indices use a third form).",
             "kw": ["SSE Composite history download", "CSI 300 daily parquet",
                    "CSI 1000 index data", "China A-share index daily bars"],
         },
@@ -226,13 +237,13 @@ print(px.select(["symbol", "date", "close", "close_hfq"]).tail())""",
             "zh": [
                 "指数为点位口径：`open/high/low/close` 是指数点，不是元。",
                 "深市指数的 `volume` / `amount` 是成分股口径，不等于全市场总量；不要用它统计全市场成交。",
-                "文件名后缀是 `.SH` / `.SZ` / `.CSI`，与个股和参考表的 `.XSHG` / `.XSHE` / `.XBSE` 不同。",
+                "文件名后缀是 `.SH` / `.SZ` / `.CSI`，与 1m/1d 行情和参考表的 `.XSHG` / `.XSHE` / `.XBSE` 不同，也与 `stock/adj_factor` 的 `.SH` / `.SZ` / `.BJ` 不同。",
                 "各指数起始日期不同，短历史指数的行数明显更少。",
             ],
             "en": [
                 "These are index levels: `open/high/low/close` are index points, not CNY prices.",
                 "For Shenzhen indices, `volume` / `amount` cover constituents only and are not whole-market totals.",
-                "File suffixes are `.SH` / `.SZ` / `.CSI`, unlike the `.XSHG` / `.XSHE` / `.XBSE` used elsewhere.",
+                "File suffixes are `.SH` / `.SZ` / `.CSI`, unlike the `.XSHG` / `.XSHE` / `.XBSE` of the 1m/1d bars and reference tables, and unlike the `.SH` / `.SZ` / `.BJ` of `stock/adj_factor`.",
                 "Start dates differ by index, so shorter-history indices have materially fewer rows.",
             ],
         },

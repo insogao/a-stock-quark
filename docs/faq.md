@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/faq.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/faq.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
 
 [首页](index.html) / 常见问题
 
@@ -13,85 +13,63 @@
 
 ### 哪里可以免费下载 A 股 1 分钟历史数据？
 
-`b9dp`
-
-`stock/1m/<YYYY>/`
+夸克网盘 v2 公开分享 https://pan.quark.cn/s/751796d2385a，提取码 `b9dp`，不需要注册。1 分钟线按月分片放在 `stock/1m/<YYYY>/`，覆盖 2011-01-04 至 2026-12-10，共 3,509,183,692 行。
 
 ### 有 A 股分钟线的 Parquet 数据吗？
 
-`stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`
-
-`ts, symbol, open, high, low, close, volume, amount`
+有。`stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet` 是 Parquet 格式，1 分钟线与日线共用同一套 8 列 schema（`ts, symbol, open, high, low, close, volume, amount`），Polars、PyArrow、DuckDB 都能直接扫描目录。
 
 ### 这份 A 股数据完全免费吗？
 
+是。数据通过公开网盘分享，不需要注册、付费或提供邮箱。网站是纯静态页面，没有分析脚本、外部字体或跟踪器。
+
 ### 可以用于商业用途吗？
 
-`LICENSE`
+数据以免费研究用途提供，仓库暂未附正式许可证（`LICENSE` 为 TBD）。商用、再分发或对外提供服务前，请自行确认授权与合规范围。
 
 ### A 股数据多久更新一次？
 
-`manifest.json`
+每个交易日收盘后（约 17:00）增量更新。非交易日不新增数据；具体版本号与日期写在根目录 `manifest.json` 与仓库状态文件中。
 
 ### 下载后怎么校验文件是否完整？
 
-`manifest.json`
-
-`files[].size`
-
-`sha256`
-
-`sealed`
-
-`open`
+先读根目录 `manifest.json`，按 `files[].size` 比较字节数，再计算 `sha256` 对比。`sealed` 文件理论上永不变化；`open` 文件当日仍可能追加。校验失败时等 1–2 分钟重试，而不是直接覆盖。
 
 ### 1 分钟 bar 的 `ts` 是开始还是结束时间？
 
-`09:30`
-
-`09:31`
-
-`15:00`
+结束时间。`09:30` 是开盘集合竞价 bar，`09:31` bar 覆盖 09:30:00–09:30:59，依此类推到 `15:00`，全天 241 根。这一约定已用独立逐笔聚合核对。
 
 ### 复权价怎么算？
 
-`(symbol, date)`
-
-`adj_factor`
+复权因子是变更事件表，不是日频表。先按 `(symbol, date)` 向后 asof 对齐并前向填充，再算：后复权价 = 原始价 × `adj_factor`；前复权价 = 原始价 × f(t) / f(锚定日)。复权只作用于价格，成交量与成交额不乘因子。
 
 ### 包含退市股票吗？
 
-`list_date`
-
-`delist_date`
+包含。证券主表有 5,957 只证券，含已退市；用 `list_date` / `delist_date` 确定存续区间，不要用行情首末行反推。
 
 ### 为什么有些停牌日没有 K 线？
 
-`reference/suspensions.parquet`
-
-`reference/stock_1m_gaps_2026-10_to_2026-12.parquet`
+2011 至 2026-09，全天停牌股票会填充 241 根零成交平盘 bar；2026-10 起不再伪造，停牌写在 `reference/suspensions.parquet`，缺口分类写在 `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`。
 
 ### 股票代码后缀 `.XSHG` / `.XSHE` / `.XBSE` 是什么？
 
-`.SH`
-
-`.SZ`
-
-`.CSI`
+分别表示上交所、深交所、北交所。有两处例外：`stock/adj_factor/` 沿用旧口径 `.SH` / `.SZ` / `.BJ` / `.NQ`（如 `600000.SH`），对齐前先映射（`.SH->.XSHG`、`.SZ->.XSHE`、`.BJ->.XBSE`，`.NQ` 无 v2 对应直接丢弃）；指数日线/分钟线文件名用 `.SH` / `.SZ` / `.CSI`。
 
 ### v1 和 v2 两份数据有什么区别？
 
+v2 自 2026-12-15 起是唯一更新树：分钟线按月分片、日线按年一份、复权因子按年一份。v1 链接仍可下载，但数据冻结在 2026-12-10；两棵树的同一交易日应逐值相等，发现不一致请报数据问题，不要合并。
+
 ### 2026-10-01 之后的留出期数据还能用吗？
 
-`ts < 2026-10-01`
+能下载，但只用于留出评估，不参与训练、调参或特征选择。建模加载时按 `ts < 2026-10-01` 切片，评估时才放开。
 
 ### A 股 Level-2 逐笔数据在哪里下载？
 
-`dZqV`
+独立试用包 https://pan.quark.cn/s/fb9b51845360，提取码 `dZqV`。覆盖 2026-09 至 2026-11 共 59 个交易日，含十档快照、逐笔委托与逐笔成交；CSV 含 ETF 与可转债，2026-11 另有仅股票的 Parquet 重构集。价格为 ×10000 整数、数量为股。
 
 ### 有没有给 AI 助手的下载说明？
 
-`ai-agents.html`
+有。`ai-agents.html` 是一份可执行步骤：安装官方网盘 Skill、扫码登录、保存分享、按清单下载并用 SHA256 校验，另附常见任务该取哪些文件与 pandas / pyarrow 读取代码。
 
 ---
 

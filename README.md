@@ -7,9 +7,9 @@
 | 指标 | 当前值 |
 |---|---|
 | 最新交易日 | `2026-12-14` |
-| Manifest 版本 | `v2.20261214.200844` |
-| 文件总数 / 总容量 | 1393 个数据文件（41.51 GB） |
-| 最后更新时间（北京时间） | `2026-12-14T20:08:44+08:00` |
+| Manifest 版本 | `v2.20261214.220511` |
+| 文件总数 / 总容量 | 1358 个数据文件（41.41 GB） |
+| 最后更新时间（北京时间） | `2026-12-14T22:05:11+08:00` |
 <!-- DATA_STATUS_END -->
 
 > 本项目完全免费、每日更新，如果对你有帮助，请点个 ⭐ **Star** 支持和鼓励我们持续维护！
@@ -107,7 +107,7 @@ quant_data_v2/
 **分片规则**
 - 分钟线按年月分片，每片 `< 48 MB`（当前最大 46.1 MB）；一个交易日的分钟线不会跨片，除非该日单独 ≥ 48 MB（此时按代码段切分）。
 - 日线、复权因子都是一年一份；参考表中带年份的表同样按年分片。
-- 月末收口的分片标 `sealed`，永不修改；当月仍在追加的分片标 `open`。当前 `open` 的只有 6 个文件：`stock/1m/2026/2026-12.part-00..03`、`stock/1d/2026.parquet`、`stock/adj_factor/2026.parquet`。
+- 月末收口的分片标 `sealed`，永不修改；当期仍在追加或重写的文件标 `open`（当月分钟线分片、当年日线、当年复权因子、当年参考表 `price_limits` / `share_capital_daily` / `chip_distribution_daily`、当年指数分钟线）。
 
 ---
 
@@ -124,7 +124,7 @@ quant_data_v2/
 | `amount` | double | **元** |
 
 - 排序为 `(symbol, ts)`；**没有** `source`、`ingested_at` 列（v1 才有）。
-- 股票代码后缀统一为 `.XSHG`（上交所）/ `.XSHE`（深交所）/ `.XBSE`（北交所），与 v1 相同；例外：`index/1d/` 指数文件名沿用 `.SH` / `.SZ` / `.CSI`。
+- 股票代码后缀统一为 `.XSHG`（上交所）/ `.XSHE`（深交所）/ `.XBSE`（北交所），与 v1 相同；两处例外：`stock/adj_factor/` 沿用 `.SH` / `.SZ` / `.BJ` / `.NQ`（对齐前映射 `.SH->.XSHG`、`.SZ->.XSHE`、`.BJ->.XBSE`，`.NQ` 丢弃），`index/1d/`、`index/1m/` 指数文件/代码用 `.SH` / `.SZ` / `.CSI`。
 - 未映射到交易所的新三板老码记 `.NQ`，不在股票池内。
 
 ### 指数：`index/1d/<code>.parquet`
@@ -134,6 +134,15 @@ quant_data_v2/
 ### 复权因子：`stock/adj_factor/<YYYY>.parquet`
 
 `symbol`(string)、`date`(date32)、`adj_factor`(double)，是**变更事件表**：只在某只股票发生除权除息的交易日新增一行，**不是**日频表。
+
+`symbol` 后缀沿用 `.SH` / `.SZ` / `.BJ` / `.NQ`（如 `600000.SH`），与行情表的 `.XSHG` / `.XSHE` / `.XBSE` 不同；对齐前先映射，`.NQ` 无 v2 对应直接丢弃：
+
+```python
+SUFFIX = {"SH": "XSHG", "SZ": "XSHE", "BJ": "XBSE"}
+def to_v2_symbol(symbol: str) -> str | None:
+    code, suf = symbol.rsplit(".", 1)
+    return f"{code}.{SUFFIX[suf]}" if suf in SUFFIX else None  # .NQ dropped
+```
 
 ---
 

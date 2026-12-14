@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ai-agents.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/ai-agents.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
 
 [Home](../en/index.html) / For AI agents
 
@@ -50,7 +50,7 @@ The full tree is 1,275 files and 41.17 GB; most tasks need a small subset. Read 
 | Daily bars only | `stock/1d/<YYYY>.parquet` (16 files) + `stock/adj_factor/<YYYY>.parquet` + `reference/trade_calendar.parquet` | Daily bars and factors are one file per year; align on the calendar first. |
 | One year of 1-minute bars | `stock/1m/<YYYY>/*.parquet` | 34–125 monthly parts for that year, depending on trading density. |
 | All 1-minute bars | `stock/1m/**` (1,157 files, 40.50 GB) | Split by month, so it can be pulled incrementally. |
-| Latest increment | the 6 files with `state == "open"` in `manifest.json` | Current-month minute parts, current-year daily and factor files. |
+| Latest increment | the files with `state == "open"` in `manifest.json` (current-month minute parts, current-year daily, factor, price-limit, share-capital and chip tables) | Every `open` file may still be appended or rewritten; `sealed` files do not change. |
 | Reference tables | `reference/**` (77 files) | Master, calendar, suspensions, limits, capital, industry, chips, unlocks, trades. |
 | Index bars | `index/1d/*.parquet` (9 files) | Index file names use `.SH` / `.SZ` / `.CSI`. |
 
@@ -117,7 +117,7 @@ df = t.to_pandas()
 - Adjustment: factors are a change-event table; align with a backward asof on `(symbol, date)`. Backward-adjusted = raw x factor; forward-adjusted = raw x f(t) / f(anchor date); prices only.
 - Sealed holdout: data from `2026-10-01` onward is evaluation-only and must not enter training, tuning or feature selection; slice with `ts < 2026-10-01` when loading.
 - `sealed` files never change; only `open` files are appended. On a `sha256` mismatch, retry rather than overwrite or mixing sources.
-- Stock symbols use `.XSHG` / `.XSHE` / `.XBSE`; index daily file names use `.SH` / `.SZ` / `.CSI`.
+- Stock symbols use `.XSHG` / `.XSHE` / `.XBSE`; two exceptions: `stock/adj_factor/` uses `.SH` / `.SZ` / `.BJ` / `.NQ` (map `.SH->.XSHG`, `.SZ->.XSHE`, `.BJ->.XBSE`, drop `.NQ`), and `index/1d` / `index/1m` use `.SH` / `.SZ` / `.CSI`.
 - Suspensions: fully suspended stocks are filled with 241 zero-volume flat bars from 2011 to 2026-09; from 2026-10 the fill stops, so read `reference/suspensions.parquet`.
 
 ## 7. Level-2 trial package (optional)

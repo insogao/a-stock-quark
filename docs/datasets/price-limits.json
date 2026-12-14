@@ -5,8 +5,8 @@
   "en": "Daily price limits (2011–2026)"
  },
  "description": {
-  "zh": "A 股逐日涨跌停价表，2011-01-04 至 2026-12-10，14,371,980 行；含官方价、规则计算价与 limit_basis，不用价格反推。",
-  "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-10, 14,371,980 rows, with official and rule-computed values plus limit_basis."
+  "zh": "A 股逐日涨跌停价表，2011-01-04 起，每个日线 bar 一行；含官方价、规则计算价与 limit_basis，不用价格反推。",
+  "en": "Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis."
  },
  "path_pattern": "reference/price_limits/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/price-limits.html",
@@ -237,8 +237,8 @@
  "files": 16,
  "bytes": 128280529,
  "state": {
-  "sealed": 16,
-  "open": 0
+  "sealed": 15,
+  "open": 1
  },
  "update": {
   "zh": "随发布",

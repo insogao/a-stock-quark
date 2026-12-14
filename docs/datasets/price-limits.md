@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/price-limits.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/price-limits.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
 
 [首页](../index.html) / [数据集](../datasets/index.html) / 涨跌停价（2011–2026）
 
@@ -11,13 +11,13 @@ reference/price_limits/<YYYY>.parquet
 
 涨跌停价（2011–2026）：`reference/price_limits/<YYYY>.parquet`，覆盖 2011-01-04 至 2026-12-10，共 16 个文件、14,371,980 行、128.3 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
 
-`reference/price_limits/` 按年保存逐日涨跌停价，2011–2026 共 16 个文件、14,371,980 行，与日线行数一致。每行给出前收盘参考价、涨跌停比例、上限与下限，并保留规则计算值与 `limit_basis`（`official` / `computed` / `none`），可以据此区分交易所公布价和按规则推算的价格。
+`reference/price_limits/` 按年保存逐日涨跌停价，2011–2026 共 16 个文件，每个日线 bar 一行（行数与 `stock/1d` 逐行对应）。每行给出前收盘参考价、涨跌停比例、上限与下限，并保留规则计算值与 `limit_basis`（`official` / `computed` / `none`），可以据此区分交易所公布价和按规则推算的价格。
 
 - **文件**: **16**
 - **行数**: **14,371,980**
 - **容量**: **128.3 MB**
 - **时间范围**: **2011-01-04 .. 2026-12-10**
-- **文件状态**: **16 sealed / 0 open**
+- **文件状态**: **15 sealed / 1 open**
 
 **下载数据**
 

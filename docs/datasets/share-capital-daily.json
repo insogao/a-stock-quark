@@ -129,8 +129,8 @@
  "files": 16,
  "bytes": 179885480,
  "state": {
-  "sealed": 16,
-  "open": 0
+  "sealed": 15,
+  "open": 1
  },
  "update": {
   "zh": "随发布",

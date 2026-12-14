@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China A-share daily price limit data download parquet limit up limit down | a-stock-quark</title>
-<meta name="description" content="Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-10, 14,371,980 rows, with official and rule-computed values plus limit_basis.">
+<meta name="description" content="Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis.">
 <meta name="keywords" content="China A-share price limits, limit up limit down parquet, daily price limit history, A-share limit bands">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html">
 <link rel="alternate" type="text/markdown" href="price-limits.md">
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="China A-share daily price limit data download parquet limit up limit down | a-stock-quark">
-<meta property="og:description" content="Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-10, 14,371,980 rows, with official and rule-computed values plus limit_basis.">
+<meta property="og:description" content="Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis.">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Daily price limits (2011–2026)","description":"Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-10, 14,371,980 rows, with official and rule-computed values plus limit_basis.","url":"https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share price limits","limit up limit down parquet","daily price limit history","A-share limit bands"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/price_limits/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"128280529 bytes"}],"temporalCoverage":"2011-01-04/2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Daily price limits (2011–2026)","description":"Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis.","url":"https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share price limits","limit up limit down parquet","daily price limit history","A-share limit bands"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/price_limits/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"128280529 bytes"}],"temporalCoverage":"2011-01-04/2026-12-10"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,8 +35,8 @@
 <p class="kicker">reference/price_limits/&lt;YYYY&gt;.parquet</p>
 <h1>Daily price limits (2011–2026)</h1>
 <p class="answer">Daily price limits (2011–2026) at <code>reference/price_limits/&lt;YYYY&gt;.parquet</code> covers 2011-01-04 to 2026-12-10: 16 files, 14,371,980 rows, 128.3 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
-<p class="lede"><code>reference/price_limits/</code> stores daily price limits by year: 16 files and 14,371,980 rows for 2011–2026, matching the daily-bar row count. Each row provides the reference previous close, the limit rate, and upper and lower limits, while retaining rule-computed values and <code>limit_basis</code> (<code>official</code> / <code>computed</code> / <code>none</code>) so official and derived prices stay distinguishable.</p>
-<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>14,371,980</b></div><div><span>Size</span><b>128.3 MB</b></div><div><span>Date range</span><b>2011-01-04 .. 2026-12-10</b></div><div><span>File state</span><b>16 sealed / 0 open</b></div></div>
+<p class="lede"><code>reference/price_limits/</code> stores daily price limits by year: 16 files for 2011–2026, one row per daily bar (its row count matches <code>stock/1d</code> row for row). Each row provides the reference previous close, the limit rate, and upper and lower limits, while retaining rule-computed values and <code>limit_basis</code> (<code>official</code> / <code>computed</code> / <code>none</code>) so official and derived prices stay distinguishable.</p>
+<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>14,371,980</b></div><div><span>Size</span><b>128.3 MB</b></div><div><span>Date range</span><b>2011-01-04 .. 2026-12-10</b></div><div><span>File state</span><b>15 sealed / 1 open</b></div></div>
 
 <aside class="download-box">
 <p><strong>Download the data</strong></p>
@@ -68,7 +68,7 @@ print(one.head())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
-<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.200844</code> ·
+<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.220511</code> ·
 <a href="../../en/ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
 <a href="../../en/quality.html">Data quality</a> ·

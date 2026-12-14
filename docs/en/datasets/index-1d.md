@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/index-1d.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/index-1d.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
 
 [Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Broad-market index daily bars (9 indices)
 
@@ -11,7 +11,7 @@ index/1d/<code>.parquet
 
 Broad-market index daily bars (9 indices) at `index/1d/<code>.parquet` covers 2005-01-04 to 2026-12-11: 9 files, 39,356 rows, 2.2 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
 
-`index/1d/` provides daily bars for 9 broad indices, 39,356 rows in total: SSE Composite, CSI 300, STAR 50, CSI 1000, CSI 500, SZSE Component, ChiNext, CNI 2000 and CSI 2000. Each index is one file named with its code plus a `.SH` / `.SZ` / `.CSI` suffix, the only place in the dataset that does not use `.XSHG` / `.XSHE`.
+`index/1d/` provides daily bars for 9 broad indices, 39,356 rows in total: SSE Composite, CSI 300, STAR 50, CSI 1000, CSI 500, SZSE Component, ChiNext, CNI 2000 and CSI 2000. Each index is one file named with its code plus a `.SH` / `.SZ` / `.CSI` suffix (different from the `.XSHG` / `.XSHE` / `.XBSE` of the 1m/1d bars and reference tables, and from the `.SH`/`.SZ`/`.BJ` of `stock/adj_factor`; indices use a third form).
 
 - **Files**: **9**
 - **Rows**: **39,356**
@@ -57,7 +57,7 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 
 - These are index levels: `open/high/low/close` are index points, not CNY prices.
 - For Shenzhen indices, `volume` / `amount` cover constituents only and are not whole-market totals.
-- File suffixes are `.SH` / `.SZ` / `.CSI`, unlike the `.XSHG` / `.XSHE` / `.XBSE` used elsewhere.
+- File suffixes are `.SH` / `.SZ` / `.CSI`, unlike the `.XSHG` / `.XSHE` / `.XBSE` of the 1m/1d bars and reference tables, and unlike the `.SH` / `.SZ` / `.BJ` of `stock/adj_factor`.
 - Start dates differ by index, so shorter-history indices have materially fewer rows.
 
 ## Read example

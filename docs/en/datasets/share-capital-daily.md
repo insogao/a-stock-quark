@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
 
 [Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Daily share capital and market value
 
@@ -17,7 +17,7 @@ Daily share capital and market value at `reference/share_capital_daily/<YYYY>.pa
 - **Rows**: **14,173,764**
 - **Size**: **179.9 MB**
 - **Date range**: **2011-01-04 .. 2026-12-10**
-- **File state**: **16 sealed / 0 open**
+- **File state**: **15 sealed / 1 open**
 
 **Download the data**
 

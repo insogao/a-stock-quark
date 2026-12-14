@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/ai-agents.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/ai-agents.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
 
 [首页](index.html) / 给 AI 助手
 
@@ -50,7 +50,7 @@ python sync_datahub.py \
 | 只要日线 | `stock/1d/<YYYY>.parquet`（16 个）+ `stock/adj_factor/<YYYY>.parquet` + `reference/trade_calendar.parquet` | 日线与复权因子都是一年一份；先拉日历再按交易日对齐。 |
 | 某一年的 1 分钟线 | `stock/1m/<YYYY>/*.parquet` | 该年 34–125 个按月分片，数量取决于成交密度。 |
 | 全量 1 分钟线 | `stock/1m/**`（1,157 个文件，40.50 GB） | 按月分片，可逐月增量下载。 |
-| 最近增量 | `manifest.json` 中 `state == "open"` 的 6 个文件 | 当月分钟线分片、当年日线与当年复权因子。 |
+| 最近增量 | `manifest.json` 中 `state == "open"` 的文件（当月分钟线分片、当年日线、当年复权因子、当年涨跌停/股本/筹码表） | 每类 `open` 文件都还会追加或重写，`sealed` 文件不再变化。 |
 | 参考表 | `reference/**`（77 个文件） | 主表、日历、停牌、涨跌停、股本、行业、筹码、解禁、增减持。 |
 | 指数日线 | `index/1d/*.parquet`（9 个文件） | 指数文件名用 `.SH` / `.SZ` / `.CSI`。 |
 
@@ -117,7 +117,7 @@ df = t.to_pandas()
 - 复权：因子是变更事件表，按 `(symbol, date)` 向后 asof 对齐；后复权 = 原始价 × 因子，前复权 = 原始价 × f(t) / f(锚定日)，只作用于价格。
 - 密封留出期：`2026-10-01` 及以后只用于评估，不得进入训练、调参或特征选择；加载时按 `ts < 2026-10-01` 切片。
 - `sealed` 文件永不修改；只有 `open` 文件会追加。发现 `sha256` 不一致时重试，不要覆盖或混用来源。
-- 股票代码用 `.XSHG` / `.XSHE` / `.XBSE`；指数日线文件名用 `.SH` / `.SZ` / `.CSI`。
+- 股票代码用 `.XSHG` / `.XSHE` / `.XBSE`；两处例外：`stock/adj_factor/` 用 `.SH` / `.SZ` / `.BJ` / `.NQ`（映射 `.SH->.XSHG`、`.SZ->.XSHE`、`.BJ->.XBSE`，丢弃 `.NQ`），`index/1d`、`index/1m` 用 `.SH` / `.SZ` / `.CSI`。
 - 停牌：2011–2026-09 的全天停牌填 241 根零成交平盘 bar；2026-10 起不伪造，查 `reference/suspensions.parquet`。
 
 ## 7. Level-2 试用包（可选）

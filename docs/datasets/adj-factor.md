@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/adj-factor.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/adj-factor.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
 
 [首页](../index.html) / [数据集](../datasets/index.html) / 复权因子（事件表）
 
@@ -33,7 +33,7 @@ stock/adj_factor/<YYYY>.parquet
 
 | 列 | 类型 | 单位 | 说明 |
 | --- | --- | --- | --- |
-| `symbol` | `string` | — | 6 位代码 + 交易所后缀 |
+| `symbol` | `string` | — | 6 位代码 + `.SH` / `.SZ` / `.BJ` / `.NQ`（与行情表不同） |
 | `date` | `date32` | 日期 | 因子变更日（除权除息日） |
 | `adj_factor` | `double` | 倍数 | 累计因子，上市首日 = 1.0 |
 
@@ -63,6 +63,7 @@ stock/adj_factor/<YYYY>.parquet
 - 这是事件表：不要按交易日直接 join，也不要线性插值；必须按 `(symbol, date)` 向后 asof 前向填充。
 - 后复权价 = 原始价 × `adj_factor`；前复权价 = 原始价 × f(t) / f(锚定日)。两种复权都只用比值。
 - 复权只作用于价格；成交量、成交额、换手率等不乘因子。
+- `symbol` 后缀是 `.SH` / `.SZ` / `.BJ` / `.NQ`（如 `600000.SH`），与 1m / 1d 的 `.XSHG` / `.XSHE` / `.XBSE` 不同，这是全库唯一后缀不一致的股票类表；对齐前先映射（`.SH->.XSHG`、`.SZ->.XSHE`、`.BJ->.XBSE`，`.NQ` 无 v2 对应直接丢弃），或用 6 位代码做键。
 - `stock/adj_factor/2011.parquet` 额外带每只股票 2010-12-31 之前的最后一行作为 carry-in，多数是 `1900-01-01` 的 1.0 占位行。
 - 从未除权的股票没有因子行，按 1.0 处理；因子变更日即除权除息日，当日价格已是除权后价格。
 
@@ -71,12 +72,20 @@ stock/adj_factor/<YYYY>.parquet
 ```python
 import polars as pl
 
+# Bars use .XSHG/.XSHE/.XBSE, factors use .SH/.SZ/.BJ/.NQ: map suffixes or join on the 6-digit code.
+SUFFIX = dict(SH="XSHG", SZ="XSHE", BJ="XBSE")
+def to_v2_symbol(symbol: str):
+    code, suf = symbol.rsplit(".", 1)
+    return code + "." + SUFFIX[suf] if suf in SUFFIX else None  # .NQ dropped
 px = (pl.read_parquet("stock/1d/2024.parquet")
-        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
-        .sort(["symbol", "date"]))
-fac = pl.read_parquet("stock/adj_factor/2024.parquet").sort(["symbol", "date"])
+        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"),
+                      pl.col("symbol").str.slice(0, 6).alias("code"))
+        .sort(["code", "date"]))
+fac = (pl.read_parquet("stock/adj_factor/2024.parquet")
+         .with_columns(pl.col("symbol").str.slice(0, 6).alias("code"))
+         .sort(["code", "date"]))
 
-px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
+px = (px.join_asof(fac, on="date", by="code", strategy="backward")
         .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
 print(px.select(["symbol", "date", "close", "close_hfq"]).tail())
 ```

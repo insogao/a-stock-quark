@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/index.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
 
 [Home](../../en/index.html) / Datasets
 
 # Datasets
 
-This index lists 20 datasets: 5 quote/index sets and 15 reference tables, 1,393 files and 41.51 GB in total, with 1-minute and daily bars from 2011-01-04 to 2026-12-14. Download from the v2 public share on Quark Drive (passcode b9dp); updated every trading day.
+This index lists 20 datasets: 5 quote/index sets and 15 reference tables, 1,358 files and 41.41 GB in total, with 1-minute and daily bars from 2011-01-04 to 2026-12-14. Download from the v2 public share on Quark Drive (passcode b9dp); updated every trading day.
 
 20 datasets: 5 quote/index sets and 15 reference tables, each with schema, units, yearly coverage and known caveats.
 
@@ -34,9 +34,9 @@ Showing 20 / 20 datasets
 | [1-minute gap classification (from 2026-10)](stock-1m-gaps.html) | `reference/stock_1m_gaps_2026-10_to_2026-12.parquet` | 2026-10-08 .. 2026-12-07 | 492 | 1 | Per release | [Detail](stock-1m-gaps.html) |
 | [SW industry membership, 2014 edition](sw-member-2014.html) | `reference/sw_member_2014.parquet` | 1990-12-10 .. 2021-12-13 | 6,175 | 1 | Frozen | [Detail](sw-member-2014.html) |
 | [SW industry membership, 2021 edition](sw-member-2021.html) | `reference/sw_member_2021.parquet` | 1986-12-20 .. 2026-11-12 | 7,766 | 1 | Per release | [Detail](sw-member-2021.html) |
-| [Chip distribution (2018–2026)](chip-distribution.html) | `reference/chip_distribution_daily/<YYYY>.parquet` | 2018-01-02 .. 2026-12-11 | 19,433,382 | 18 | Per release | [Detail](chip-distribution.html) |
-| [Share unlock schedule (2010–2034)](share-unlock.html) | `reference/share_unlock_schedule/<YYYY>.parquet` | 2005-08-19 .. 2034-01-20 | 10,745,064 | 50 | Per release | [Detail](share-unlock.html) |
-| [Shareholder increases and decreases](shareholder-trades.html) | `reference/shareholder_trades.parquet` | 2010-01-04 .. 2026-12-10 | 710,516 | 2 | Per release | [Detail](shareholder-trades.html) |
+| [Chip distribution (2018–2026)](chip-distribution.html) | `reference/chip_distribution_daily/<YYYY>.parquet` | 2018-01-02 .. 2026-12-11 | 9,716,691 | 9 | Per release | [Detail](chip-distribution.html) |
+| [Share unlock schedule (2010–2034)](share-unlock.html) | `reference/share_unlock_schedule/<YYYY>.parquet` | 2010-01-04 .. 2034-01-20 | 5,372,532 | 25 | Per release | [Detail](share-unlock.html) |
+| [Shareholder increases and decreases](shareholder-trades.html) | `reference/shareholder_trades.parquet` | 2010-01-04 .. 2026-12-10 | 355,258 | 1 | Per release | [Detail](shareholder-trades.html) |
 
 ---
 
