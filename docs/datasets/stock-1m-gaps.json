@@ -1,0 +1,110 @@
+{
+ "id": "stock-1m-gaps",
+ "name": {
+  "zh": "1m 缺口分类（2026-10 起）",
+  "en": "1-minute gap classification (from 2026-10)"
+ },
+ "description": {
+  "zh": "增量期 1 分钟线缺口分类表，2026-10-08 至 2026-12-07，492 行；标注停牌、上市前、首日短 bar 与末次出现后的可解释缺口。",
+  "en": "Gap classification for the incremental 1-minute data, 2026-10-08 to 2026-12-07, 492 rows covering suspensions, pre-IPO dates, short first days and post-last-seen dates."
+ },
+ "path_pattern": "reference/stock_1m_gaps_2026-10_to_2026-12.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "date",
+   "type": "string",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "日期，字符串 YYYY-MM-DD",
+    "en": "Date as a YYYY-MM-DD string"
+   }
+  },
+  {
+   "name": "bars",
+   "type": "int32",
+   "unit": {
+    "zh": "根",
+    "en": "bars"
+   },
+   "notes": {
+    "zh": "当日实际 bar 数",
+    "en": "Bars actually present"
+   }
+  },
+  {
+   "name": "classification",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "缺口分类",
+    "en": "Gap category"
+   }
+  },
+  {
+   "name": "basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "判断依据",
+    "en": "Basis for the classification"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2026-10-08",
+  "end": "2026-12-07"
+ },
+ "rows": 492,
+ "files": 1,
+ "bytes": 4623,
+ "state": {
+  "sealed": 1,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "date 以字符串存储，读取后需转日期。",
+   "492 条全部为可解释缺口，没有未解释的真实缺口；分类共 4 类，另用 basis 说明判断依据。",
+   "只覆盖 2026-10-08 至 2026-12-07；更早的停牌用零成交 bar 表示，不在这张表里。",
+   "这张表说明“为什么缺”，不能补出缺失的 bar。"
+  ],
+  "en": [
+   "date is stored as a string and needs an explicit cast.",
+   "All 492 rows are explainable gaps; there is no unexplained gap. Four categories are used, with basis recording how each was determined.",
+   "Covers 2026-10-08 to 2026-12-07 only; earlier suspensions are represented by zero-volume bars and are not listed here.",
+   "The table explains why a day is missing; it does not reconstruct missing bars."
+  ]
+ },
+ "read_example": "import polars as pl\n\ngaps = (pl.read_parquet(\"reference/stock_1m_gaps_2026-10_to_2026-12.parquet\")\n          .group_by(\"classification\").len().sort(\"len\", descending=True))\nprint(gaps)",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

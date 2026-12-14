@@ -1,0 +1,96 @@
+{
+ "id": "trade-calendar",
+ "name": {
+  "zh": "交易日历（1990–2027）",
+  "en": "Trading calendar (1990–2027)"
+ },
+ "description": {
+  "zh": "A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日；列为 date、is_open、prev_open、next_open，适合回测对齐与调仓日计算。",
+  "en": "China A-share trading calendar, 1990-12-19 to 2027-12-31, 9,040 open days; columns date, is_open, prev_open and next_open for backtest alignment."
+ },
+ "path_pattern": "reference/trade_calendar.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.md",
+ "columns": [
+  {
+   "name": "date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "日历日期",
+    "en": "Calendar date"
+   }
+  },
+  {
+   "name": "is_open",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否开市日",
+    "en": "Whether the market is open"
+   }
+  },
+  {
+   "name": "prev_open",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "前一个开市日",
+    "en": "Previous open day"
+   }
+  },
+  {
+   "name": "next_open",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "后一个开市日",
+    "en": "Next open day"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "1990-12-19",
+  "end": "2027-12-31"
+ },
+ "rows": 9040,
+ "files": 1,
+ "bytes": 113718,
+ "state": {
+  "sealed": 1,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "未来日期是交易所计划，不是既成事实；回测时仍应加 date <= t 保护。",
+   "表只有 4 列，不含半天交易、临时休市等特殊安排。",
+   "prev_open / next_open 在边界处可能为 null。"
+  ],
+  "en": [
+   "Future dates are the published exchange plan, not history; keep a date <= t guard in backtests.",
+   "The table has four columns only and does not encode half-days or ad-hoc closures.",
+   "prev_open / next_open may be null at the boundaries."
+  ]
+ },
+ "read_example": "import polars as pl\n\ncal = pl.read_parquet(\"reference/trade_calendar.parquet\")\nopen_days = cal.filter(pl.col(\"is_open\"))\nprint(open_days.tail(5))",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

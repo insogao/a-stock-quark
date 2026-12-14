@@ -1,0 +1,148 @@
+{
+ "id": "stock-1m",
+ "name": {
+  "zh": "A 股 1 分钟 K 线（2011–2026）",
+  "en": "A-share 1-minute bars (2011–2026)"
+ },
+ "description": {
+  "zh": "A 股全市场（含退市）1 分钟 K 线历史数据，2011-01-04 至 2026-12-10，35.09 亿行，按月分片 Parquet，每片小于 48 MB，免费下载，每个交易日更新。",
+  "en": "Free A-share 1-minute K-line history, 2011-01-04 to 2026-12-10: 3.51 billion rows in monthly Parquet parts under 48 MB each, updated every trading day."
+ },
+ "path_pattern": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/stock-1m.md",
+ "columns": [
+  {
+   "name": "ts",
+   "type": "int64",
+   "unit": {
+    "zh": "毫秒",
+    "en": "milliseconds"
+   },
+   "notes": {
+    "zh": "bar 结束时刻的 Unix 毫秒（UTC 时间轴，北京时间 = UTC+8）",
+    "en": "Bar END time in Unix milliseconds (UTC axis; Beijing = UTC+8)"
+   }
+  },
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + .XSHG / .XSHE / .XBSE",
+    "en": "6-digit code + .XSHG / .XSHE / .XBSE"
+   }
+  },
+  {
+   "name": "open",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "high",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "low",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "close",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "volume",
+   "type": "double",
+   "unit": {
+    "zh": "股",
+    "en": "shares"
+   },
+   "notes": {
+    "zh": "原始手数 ×100 已换算",
+    "en": "Converted from lots (x100)"
+   }
+  },
+  {
+   "name": "amount",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "原始千元 ×1000 已换算",
+    "en": "Converted from thousand yuan (x1000)"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2011-01-04",
+  "end": "2026-12-10"
+ },
+ "rows": 3509183692,
+ "files": 1157,
+ "bytes": 40499553237,
+ "state": {
+  "sealed": 1153,
+  "open": 4
+ },
+ "update": {
+  "zh": "每交易日",
+  "en": "Daily"
+ },
+ "caveats": {
+  "zh": [
+   "ts 是 bar 结束时刻：09:30 是开盘集合竞价 bar，09:31 bar 覆盖 09:30:00–09:30:59，全天共 241 根。",
+   "2011 至 2026-09 的全天停牌股票会填充 241 根零成交平盘 bar；2026-10 起不再伪造，停牌见 reference/suspensions.parquet，缺口分类见 reference/stock_1m_gaps_2026-10_to_2026-12.parquet。",
+   "volume 已由手换算为股（×100），amount 已由千元换算为元（×1000），北交所同样处理。",
+   "数据由撮合成交快照聚合，不含逐笔成交明细，不适合订单流或微观结构研究。",
+   "未映射到交易所的新三板老代码记 .NQ，不在股票池内。"
+  ],
+  "en": [
+   "ts is the bar END time: 09:30 is the opening call-auction bar, the 09:31 bar covers 09:30:00–09:30:59, and there are 241 bars per day.",
+   "From 2011 to 2026-09, stocks suspended all day are filled with 241 zero-volume flat bars. From 2026-10 that fill stops; suspensions are listed in reference/suspensions.parquet and gaps are classified in reference/stock_1m_gaps_2026-10_to_2026-12.parquet.",
+   "volume is already converted from lots to shares (x100) and amount from thousand yuan to yuan (x1000), including the Beijing exchange.",
+   "Bars are aggregated from matching snapshots, not tick-by-tick trades, so they are not suitable for order-flow or microstructure research.",
+   "Unmapped legacy NEEQ codes carry .NQ and are outside the stock universe."
+  ]
+ },
+ "read_example": "import polars as pl\n\nlf = pl.scan_parquet(\"stock/1m/**/*.parquet\")\nbars = (lf.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n          .head(10)\n          .collect())\nprint(bars)",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

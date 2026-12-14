@@ -1,0 +1,134 @@
+{
+ "id": "share-unlock",
+ "name": {
+  "zh": "限售解禁（2010–2034）",
+  "en": "Share unlock schedule (2010–2034)"
+ },
+ "description": {
+  "zh": "A 股限售解禁明细，2010-01-04 至 2034-01-20，5,372,532 行；按解禁日分年，一行一条持有人明细，含公告日、解禁数量与比例。",
+  "en": "Restricted-share unlock details for China A-shares, 2010-01-04 to 2034-01-20, 5,372,532 rows by unlock year, one row per holder with announcement and ratio."
+ },
+ "path_pattern": "reference/share_unlock_schedule/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "ann_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "公告日，可为 null",
+    "en": "Announcement date, may be null"
+   }
+  },
+  {
+   "name": "unlock_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "解禁日",
+    "en": "Unlock date"
+   }
+  },
+  {
+   "name": "unlock_shares",
+   "type": "double",
+   "unit": {
+    "zh": "股",
+    "en": "shares"
+   },
+   "notes": {
+    "zh": "解禁股数",
+    "en": "Shares unlocking"
+   }
+  },
+  {
+   "name": "unlock_ratio",
+   "type": "double",
+   "unit": {
+    "zh": "%",
+    "en": "%"
+   },
+   "notes": {
+    "zh": "解禁比例",
+    "en": "Unlock ratio"
+   }
+  },
+  {
+   "name": "share_type",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "股份类型",
+    "en": "Share type"
+   }
+  },
+  {
+   "name": "holder_name",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "持有人名称",
+    "en": "Holder name"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2010-01-04",
+  "end": "2034-01-20"
+ },
+ "rows": 5372532,
+ "files": 25,
+ "bytes": 32575366,
+ "state": {
+  "sealed": 25,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "462,811 行的 ann_date 为 null，保留不插补；按 ann_date <= t 做 PIT 时这些行会被自然排除。",
+   "同一解禁事件会在每条持有人记录上重复数量与比例；取事件口径请按 (symbol, unlock_date, unlock_shares, unlock_ratio, share_type) 去重。",
+   "2027 及以后是公告计划，并非既成事实；回测取当日可见版本需同时满足 unlock_date >= t 与 ann_date <= t。",
+   "unlock_ratio 是百分数，unlock_shares 单位为股。"
+  ],
+  "en": [
+   "462,811 rows have a null ann_date and are kept un-filled; a ann_date <= t point-in-time filter naturally drops them.",
+   "An unlock event repeats shares and ratio on every holder row; deduplicate by (symbol, unlock_date, unlock_shares, unlock_ratio, share_type) for event-level use.",
+   "Years from 2027 are announced plans, not facts; to use the version visible at t, require both unlock_date >= t and ann_date <= t.",
+   "unlock_ratio is a percentage and unlock_shares is in shares."
+  ]
+ },
+ "read_example": "import polars as pl\n\nunlock = pl.scan_parquet(\"reference/share_unlock_schedule/*.parquet\")\none = (unlock.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                   & (pl.col(\"unlock_date\") >= pl.date(2024, 1, 1)))\n           .collect())\nprint(one.head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

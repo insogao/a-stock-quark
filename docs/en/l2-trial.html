@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China A-share Level-2 trial data: 10-level snapshots, orders and trades | a-stock-quark</title>
+<meta name="description" content="Free Level-2 trial data for 2026-09 to 2026-11: 59 trading days with none missing, 10-level snapshots, order submissions and trades; CSV with ETFs and convertible bonds plus a stocks-only Parquet set; prices x10000, volume in shares.">
+<meta name="keywords" content="China A-share Level-2 data, 10-level order book download, tick trades and orders parquet, A-share high-frequency trial data, Level-2 snapshot CSV">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/l2-trial.html">
+<link rel="alternate" type="text/markdown" href="l2-trial.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/l2-trial.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/l2-trial.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/l2-trial.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="China A-share Level-2 trial data: 10-level snapshots, orders and trades | a-stock-quark">
+<meta property="og:description" content="Free Level-2 trial data for 2026-09 to 2026-11: 59 trading days with none missing, 10-level snapshots, order submissions and trades; CSV with ETFs and convertible bonds plus a stocks-only Parquet set; prices x10000, volume in shares.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/l2-trial.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Level-2 10-level snapshots and tick-by-tick detail (3-month trial)","description":"Free Level-2 trial data for 2026-09 to 2026-11: 59 trading days with none missing, 10-level snapshots, order submissions and trades; CSV with ETFs and convertible bonds plus a stocks-only Parquet set; prices x10000, volume in shares.","url":"https://insogao.github.io/a-stock-quark/en/l2-trial.html","isAccessibleForFree":true,"license":"Trial release, free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share Level-2 data","10-level order book download","tick trades and orders parquet","A-share high-frequency trial data","Level-2 snapshot CSV"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2026-09-01/2026-11-30","variableMeasured":["order book depth","order submissions","trades"],"distribution":[{"@type":"DataDownload","name":"Level-2 trial package (CSV and Parquet)","contentUrl":"https://pan.quark.cn/s/fb9b51845360","encodingFormat":["text/csv","application/vnd.apache.parquet"]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../en/index.html">Home</a><a href="../en/datasets/index.html">Datasets</a><a href="../en/l2-trial.html" aria-current="page">L2 trial</a><a href="../en/quality.html">Data quality</a><a href="../en/faq.html">FAQ</a><a href="../en/ai-agents.html">For AI agents</a><a class="lang" href="../l2-trial.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../en/index.html">Home</a> / <span>L2 trial</span></nav>
+<p class="kicker">Trial release · separate from the v2 tree</p>
+<h1>Level-2 10-level snapshots and tick-by-tick detail (3-month trial)</h1>
+<p class="answer">The Level-2 trial covers 2026-09 to 2026-11, 59 trading days, with 10-level snapshots, order submissions and trades; the CSV package includes ETFs and convertible bonds, and a stocks-only Parquet rebuild is available for 2026-11. Free download from Quark Drive (https://pan.quark.cn/s/fb9b51845360, passcode dZqV), released separately from the v2 tree.</p>
+<p class="lede">This is a trial attachment outside the main publish tree: 2026-09 (21 trading days), 2026-10 (17) and 2026-11 (21), 59 trading days in total with none missing. It adds the order-book depth and tick detail that the v2 minute bars do not carry, and reports recomputable match rates from the independent check on 2026-11-10.</p>
+<div class="facts"><div><span>Months covered</span><b>2026-09 to 2026-11</b></div><div><span>Trading days</span><b>59</b></div><div><span>Contents</span><b>10-level snapshots · orders · trades</b></div><div><span>Formats</span><b>CSV / Parquet</b></div><div><span>Price unit</span><b>x10000</b></div><div><span>Volume unit</span><b>shares</b></div></div>
+<aside class="download-box">
+<p><strong>Download the Level-2 trial package</strong></p>
+<p>Released separately from the v2 tree. The trial covers 2026-09 to 2026-11 with 10-level snapshots, order-by-order submissions and trades; pick a format first.</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/fb9b51845360" target="_blank" rel="noopener noreferrer">Open the trial share link</a>
+<span class="code-pill">Passcode <b>dZqV</b></span></p>
+<p class="small"><code>202609/</code> · <code>202610/</code> · <code>202611/</code> · CSV + Parquet</p>
+</aside>
+<h2>Formats and coverage</h2>
+<p>The two formats cover different ground; pick one first:</p>
+<div class="table-wrap"><table class="l2-formats"><thead><tr><th scope="col">Format</th><th scope="col">Months</th><th scope="col">Universe</th><th scope="col">Layout</th></tr></thead><tbody><tr><td>CSV raw package</td><td>2026-09 to 2026-11</td><td>Stocks, ETFs, convertible bonds</td><td>Three files per code per trading day: 10-level snapshots, orders, trades</td></tr><tr><td>Parquet rebuild</td><td>2026-11 only</td><td>Stocks only</td><td>Unified column names and types for direct scans; no ETFs or convertible bonds</td></tr></tbody></table></div>
+<h2>Coverage by month</h2>
+<div class="table-wrap"><table class="l2-months"><thead><tr><th scope="col">Month</th><th scope="col">Trading days</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>2026-09</code></td><td>21</td><td>none missing</td></tr><tr><td><code>2026-10</code></td><td>17</td><td>none missing</td></tr><tr><td><code>2026-11</code></td><td>21</td><td>none missing</td></tr><tr><td><strong>Total</strong></td><td><strong>59</strong></td><td>none missing</td></tr></tbody></table></div>
+<h2>What is inside</h2>
+<p>Every code, every trading day, carries three record types:</p>
+<div class="table-wrap"><table class="l2-contents"><thead><tr><th scope="col">Record type</th><th scope="col">Contents</th></tr></thead><tbody><tr><td>10-level snapshot</td><td>Last price, volume and turnover; bid/ask levels 1–10 with price, size and order counts; cumulative bid/ask size and more</td></tr><tr><td>Order submission</td><td>Sequence, time, type, price and size for every order; type codes differ between Shenzhen and Shanghai</td></tr><tr><td>Trade</td><td>Sequence, time, price, size and aggressor side (buy/sell) for every trade</td></tr></tbody></table></div>
+<h2>Units and time convention</h2>
+<ul class="notes"><li>Prices are integers: actual price = field / 10000 CNY. Do not mix them with v2's CNY fields without converting.</li><li>Volume is already in shares; do not multiply by 100.</li><li>10 levels means bid 1–10 and ask 1–10, each with price, size and order count.</li><li>To build minute bars, aggregate yourself: a snapshot at time t belongs to bar floor(t / 1m) + 1, matching the 241-bar convention in v2.</li><li>Tick tables keep exchange time and sequence as-is; they are not pre-aggregated or resampled.</li></ul>
+<h2>Independent cross-check</h2>
+<p>On 2026-11-10, 120 codes were sampled and 116 were in the package (6 of them convertible bonds); the stock comparison used 110. Independent snapshot and tick aggregation was compared value by value with this dataset:</p>
+<div class="table-wrap"><table class="l2-check"><thead><tr><th scope="col">Comparison</th><th scope="col">Sample</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Snapshot timestamps vs independent snapshots</td><td>116 codes</td><td>99.7% identical at the median</td></tr><tr><td>Price at the same timestamp</td><td>116 codes</td><td>100% equal</td></tr><tr><td>Cumulative turnover</td><td>116 codes</td><td>100% equal (within CNY 1)</td></tr><tr><td>Snapshot-aggregated 1m close vs v2 1m</td><td>110 stocks</td><td>99.97% exactly equal</td></tr><tr><td>Snapshot-aggregated 1m volume vs v2 1m</td><td>110 stocks</td><td>99.85% within 100 shares</td></tr><tr><td>Trade-aggregated 1d OHLC vs v2 1d</td><td>110 stocks</td><td>100% exactly equal</td></tr><tr><td>Trade-aggregated 1d turnover vs v2 1d</td><td>110 stocks</td><td>100% equal (relative error about 1e-8)</td></tr><tr><td>Trade-aggregated 1d volume vs v2 1d</td><td>110 stocks</td><td>92.7% exactly equal; the rest differ by an odd-lot remainder of 24–49 shares</td></tr><tr><td>Trade-aggregated 1m close vs v2 1m</td><td>110 stocks</td><td>79% (v2 1m is snapshot-aggregated, so minute boundaries differ)</td></tr><tr><td>Trade-aggregated 1m volume vs v2 1m</td><td>110 stocks</td><td>34% (same method difference)</td></tr></tbody></table></div>
+<p class="small">The lowest single code is 601319.SH at 83.8%. Lower 1-minute agreement than daily is expected: v2 minute bars are aggregated from snapshots, so trades near a minute boundary land in a neighbouring bar; daily OHLC still matches 100%.</p>
+<h2>Trial caveats</h2>
+<ul class="notes"><li>The trial covers only these three months and promises no further updates; the v2 tree remains the source for long-history, daily-incremental data.</li><li>Data from 2026-10-01 onward is sealed holdout: it is provided as usual, but must not be used for training, tuning or feature selection. 2026-09 is not affected.</li><li>The CSV package includes ETFs and convertible bonds (123xxx / 127xxx); v2 <code>stock/1m</code> does not include convertible bonds, so filter by code prefix.</li><li>Only 2026-11 has the stocks-only Parquet set; use CSV for 2026-09 and 2026-10.</li><li>The trial package is not listed in <code>manifest.json</code> and takes no part in daily incremental sync; verify against the files in the share directory.</li><li>Prices are x10000 integers and volume is in shares, unlike v2's CNY/shares units; convert before mixing.</li><li>This is a trial release, so fields and file naming may change in the next trial; treat v2 as the long-term interface.</li></ul>
+<p>The trial and the main dataset are released separately: if your research only needs 1-minute and daily bars, use v2; if you need book depth or tick detail, start with the trial.</p>
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="../en/quality.html">Data quality and verification</a></li>
+<li><a href="../en/datasets/stock-1m.html">1-minute bars</a></li>
+<li><a href="../en/faq.html">FAQ</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.005535</code> ·
+<a href="../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../en/quality.html">Data quality</a> ·
+<a href="../en/faq.html">FAQ</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

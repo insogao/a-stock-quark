@@ -1,0 +1,86 @@
+{
+ "id": "suspensions",
+ "name": {
+  "zh": "停牌日表（增量期）",
+  "en": "Suspension days (incremental period)"
+ },
+ "description": {
+  "zh": "A 股增量期全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与缺口分类表配合使用。",
+  "en": "Full-day suspension records for the incremental period, 2026-10-08 to 2026-12-04, 228 rows, with symbol, date and basis columns."
+ },
+ "path_pattern": "reference/suspensions.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/suspensions.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/suspensions.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "date",
+   "type": "string",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "停牌日期，字符串 YYYY-MM-DD",
+    "en": "Suspension date as a YYYY-MM-DD string"
+   }
+  },
+  {
+   "name": "basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "标记依据",
+    "en": "Basis for the flag"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2026-10-08",
+  "end": "2026-12-04"
+ },
+ "rows": 228,
+ "files": 1,
+ "bytes": 2953,
+ "state": {
+  "sealed": 1,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "date 以字符串存储（YYYY-MM-DD），读取后需要显式转日期。",
+   "只覆盖 2026-10 起的增量期；2011–2026-09 的停牌以 1 分钟线里的零成交平盘 bar 表示。",
+   "只记录全天停牌；盘中临时停牌不在本表。",
+   "basis 当前为 absent_from_bars，表示依据是行情缺失与名单核对。"
+  ],
+  "en": [
+   "date is stored as a string (YYYY-MM-DD); cast it explicitly after reading.",
+   "Covers the incremental period from 2026-10 only; 2011–2026-09 suspensions appear as zero-volume flat 1-minute bars.",
+   "Full-day suspensions only; intraday halts are not listed.",
+   "basis is currently absent_from_bars, meaning the flag is based on missing bars checked against the roster."
+  ]
+ },
+ "read_example": "import polars as pl\n\nsusp = (pl.read_parquet(\"reference/suspensions.parquet\")\n          .with_columns(pl.col(\"date\").str.to_date()))\nprint(susp.head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

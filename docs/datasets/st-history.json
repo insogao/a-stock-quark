@@ -1,0 +1,182 @@
+{
+ "id": "st-history",
+ "name": {
+  "zh": "ST 状态区间",
+  "en": "ST status intervals"
+ },
+ "description": {
+  "zh": "A 股 ST / ST 状态区间表，1998-04-28 至 2026-12-10，2,843 段；含公告日、区间依据、区间天数与交易所名单核对天数。",
+  "en": "ST / ST status intervals for China A-shares, 1998-04-28 to 2026-12-10, 2,843 intervals with announcement date, basis, day counts and exchange-list reconciliation."
+ },
+ "path_pattern": "reference/st_history.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/st-history.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/st-history.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "st_type",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "ST / ST",
+    "en": "ST / ST"
+   }
+  },
+  {
+   "name": "start_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "区间开始",
+    "en": "Interval start"
+   }
+  },
+  {
+   "name": "end_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "区间结束",
+    "en": "Interval end"
+   }
+  },
+  {
+   "name": "start_uncertainty_days",
+   "type": "int32",
+   "unit": {
+    "zh": "天",
+    "en": "days"
+   },
+   "notes": {
+    "zh": "开始边界可能误差",
+    "en": "Possible start-boundary error"
+   }
+  },
+  {
+   "name": "end_uncertainty_days",
+   "type": "int32",
+   "unit": {
+    "zh": "天",
+    "en": "days"
+   },
+   "notes": {
+    "zh": "结束边界可能误差",
+    "en": "Possible end-boundary error"
+   }
+  },
+  {
+   "name": "ann_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "公告日",
+    "en": "Announcement date"
+   }
+  },
+  {
+   "name": "change_reason",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "变更原因",
+    "en": "Change reason"
+   }
+  },
+  {
+   "name": "days_in_interval",
+   "type": "int32",
+   "unit": {
+    "zh": "天",
+    "en": "days"
+   },
+   "notes": {
+    "zh": "区间天数",
+    "en": "Days in interval"
+   }
+  },
+  {
+   "name": "st_days_exchange_list",
+   "type": "int32",
+   "unit": {
+    "zh": "天",
+    "en": "days"
+   },
+   "notes": {
+    "zh": "交易所名单天数",
+    "en": "Days in exchange list"
+   }
+  },
+  {
+   "name": "interval_basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "区间依据",
+    "en": "Interval basis"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "1998-04-28",
+  "end": "2026-12-10"
+ },
+ "rows": 2843,
+ "files": 1,
+ "bytes": 45133,
+ "state": {
+  "sealed": 1,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "区间可能与名称变更记录重叠或相邻；做逐日标记时要按日期判定，不要假设互斥。",
+   "ann_date 是公告日，可能等于或早于生效日；interval_basis 说明区间来源。",
+   "交易所名单天数与区间天数不一致时，表内保留两列，便于自行选择口径。",
+   "本表不替代风险警示公告原文，极端情况下以公告为准。"
+  ],
+  "en": [
+   "Intervals can overlap or abut name-change records; evaluate by date instead of assuming exclusivity.",
+   "ann_date is the announcement date and may precede the effective date; interval_basis records the source of the interval.",
+   "Where exchange-list days and interval days differ, both columns are kept so you can choose a convention.",
+   "This table is not a substitute for the original risk-warning notices."
+  ]
+ },
+ "read_example": "import polars as pl\n\nst = pl.read_parquet(\"reference/st_history.parquet\")\none = st.filter(pl.col(\"symbol\") == \"600000.XSHG\").sort(\"start_date\")\nprint(one)",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

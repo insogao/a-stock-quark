@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructions for AI agents: download and verify A-share Parquet data | a-stock-quark</title>
+<meta name="description" content="Copy-pasteable steps for an AI agent to fetch this A-share Parquet dataset: install the official drive skill, log in by QR code, save the share, download from the manifest, verify SHA256, pick files by task, and load with pandas / pyarrow.">
+<meta name="keywords" content="A-share data for AI agents, parquet market data sync, A-share minute data sha256, AI agent dataset download, quant data automation">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/ai-agents.html">
+<link rel="alternate" type="text/markdown" href="ai-agents.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/ai-agents.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/ai-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/ai-agents.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instructions for AI agents: download and verify A-share Parquet data | a-stock-quark">
+<meta property="og:description" content="Copy-pasteable steps for an AI agent to fetch this A-share Parquet dataset: install the official drive skill, log in by QR code, save the share, download from the manifest, verify SHA256, pick files by task, and load with pandas / pyarrow.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/ai-agents.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Instructions for AI agents","description":"Copy-pasteable steps for an AI agent to fetch this A-share Parquet dataset: install the official drive skill, log in by QR code, save the share, download from the manifest, verify SHA256, pick files by task, and load with pandas / pyarrow.","inLanguage":"en","totalTime":"PT30M","step":[{"@type":"HowToStep","position":1,"name":"0. Three hard rules first","text":"The data is Parquet under <local dir>/stock/…; every file is under 48 MB, so a full first pull can be automated. Use the v2 share only. The old v1 tree is frozen at 2026-12-10; never merge the two. The 1-minute ts is the bar END time: 09:30 is the call-auction bar and there are 241 bars per day. Never treat it as the start."},{"@type":"HowToStep","position":2,"name":"1. Install the official drive skill and log in","text":"Install the official skill from https://github.com/quark-clouddrive/quarkclouddrive_offical. Call its login command and hand the generated link or QR code to the user; the user scans or approves it. Verify with get-user-info, then ask the user for a local root directory (referred to as ./a-stock-data)."},{"@type":"HowToStep","position":3,"name":"2. Save the share and pull the first copy","text":"Save https://pan.quark.cn/s/751796d2385a (passcode b9dp) to the user's drive, then download it into <local dir> keeping relative paths. Prefer the repository's sync script: it pulls changed files only, replaces atomically, verifies SHA256 and retries on failure."},{"@type":"HowToStep","position":4,"name":"3. Pick files for the task instead of pulling everything","text":"The full tree is 1,275 files and 41.17 GB; most tasks need a small subset. Read files[].path in manifest.json first, then decide what to download."},{"@type":"HowToStep","position":5,"name":"4. Verify every file","text":"Verify immediately after download. sealed files never change; open files are still being appended and may change within the day. On a mismatch, wait 1–2 minutes, re-fetch manifest.json and the file, then retry."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../en/index.html">Home</a><a href="../en/datasets/index.html">Datasets</a><a href="../en/l2-trial.html">L2 trial</a><a href="../en/quality.html">Data quality</a><a href="../en/faq.html">FAQ</a><a href="../en/ai-agents.html" aria-current="page">For AI agents</a><a class="lang" href="../ai-agents.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../en/index.html">Home</a> / <span>For AI agents</span></nav>
+<h1>Instructions for AI agents</h1>
+<p class="answer">This page is an executable brief: log in with the official drive skill, save the public share, download only the files listed in <code>manifest.json</code>, verify each SHA256, then read with pandas or pyarrow. The dataset covers 2011-01-04 to 2026-12-10: 1,275 files, 41.17 GB, every file under 48 MB.</p>
+<p class="lede">Written for an AI agent, not for a browser visitor. Follow the steps in order; each one can be verified independently before moving on.</p>
+<h2>0. Three hard rules first</h2><p>The data is Parquet under <code>&lt;local dir&gt;/stock/…</code>; every file is under 48 MB, so a full first pull can be automated.</p><p>Use the v2 share only. The old v1 tree is frozen at 2026-12-10; never merge the two.</p><p>The 1-minute <code>ts</code> is the bar <strong>END</strong> time: <code>09:30</code> is the call-auction bar and there are 241 bars per day. Never treat it as the start.</p><h2>1. Install the official drive skill and log in</h2><p>Install the official skill from <code>https://github.com/quark-clouddrive/quarkclouddrive_offical</code>.</p><p>Call its <code>login</code> command and hand the generated link or QR code to the user; the user scans or approves it.</p><p>Verify with <code>get-user-info</code>, then ask the user for a local root directory (referred to as <code>./a-stock-data</code>).</p><h2>2. Save the share and pull the first copy</h2><p>Save <code>https://pan.quark.cn/s/751796d2385a</code> (passcode <code>b9dp</code>) to the user's drive, then download it into <code>&lt;local dir&gt;</code> keeping relative paths.</p><p>Prefer the repository's sync script: it pulls changed files only, replaces atomically, verifies SHA256 and retries on failure.</p><pre><code>python sync_datahub.py \
+  --cli &quot;&lt;path/to/quark-drive.cjs&gt;&quot; \
+  --share-url &quot;https://pan.quark.cn/s/751796d2385a&quot; \
+  --passcode &quot;b9dp&quot; \
+  --local-dir &quot;./a-stock-data&quot;</code></pre><h2>3. Pick files for the task instead of pulling everything</h2><p>The full tree is 1,275 files and 41.17 GB; most tasks need a small subset. Read <code>files[].path</code> in <code>manifest.json</code> first, then decide what to download.</p><div class="table-wrap"><table class="tasks"><thead><tr><th scope="col">Task</th><th scope="col">Files needed</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Daily bars only</td><td><code>stock/1d/&lt;YYYY&gt;.parquet</code> (16 files) + <code>stock/adj_factor/&lt;YYYY&gt;.parquet</code> + <code>reference/trade_calendar.parquet</code></td><td>Daily bars and factors are one file per year; align on the calendar first.</td></tr><tr><td>One year of 1-minute bars</td><td><code>stock/1m/&lt;YYYY&gt;/*.parquet</code></td><td>34–125 monthly parts for that year, depending on trading density.</td></tr><tr><td>All 1-minute bars</td><td><code>stock/1m/**</code> (1,157 files, 40.50 GB)</td><td>Split by month, so it can be pulled incrementally.</td></tr><tr><td>Latest increment</td><td>the 6 files with <code>state == "open"</code> in <code>manifest.json</code></td><td>Current-month minute parts, current-year daily and factor files.</td></tr><tr><td>Reference tables</td><td><code>reference/**</code> (77 files)</td><td>Master, calendar, suspensions, limits, capital, industry, chips, unlocks, trades.</td></tr><tr><td>Index bars</td><td><code>index/1d/*.parquet</code> (9 files)</td><td>Index file names use <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code>.</td></tr></tbody></table></div><h2>4. Verify every file</h2><p>Verify immediately after download. <code>sealed</code> files never change; <code>open</code> files are still being appended and may change within the day. On a mismatch, wait 1–2 minutes, re-fetch <code>manifest.json</code> and the file, then retry.</p><pre><code>import hashlib, json, pathlib
+
+root = pathlib.Path(&quot;./a-stock-data&quot;)
+man = json.loads((root / &quot;manifest.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+
+def sha256(p):
+    h = hashlib.sha256()
+    with p.open(&quot;rb&quot;) as f:
+        for chunk in iter(lambda: f.read(1 &lt;&lt; 20), b&quot;&quot;):
+            h.update(chunk)
+    return h.hexdigest()
+
+bad = []
+for e in man[&quot;files&quot;]:
+    p = root / e[&quot;path&quot;]
+    if not p.exists():
+        bad.append((e[&quot;path&quot;], &quot;missing&quot;))
+    elif p.stat().st_size != e[&quot;size&quot;]:
+        bad.append((e[&quot;path&quot;], &quot;size&quot;))
+    elif sha256(p) != e[&quot;sha256&quot;]:
+        bad.append((e[&quot;path&quot;], &quot;sha256&quot;))
+print(len(bad), bad[:5])</code></pre><h2>5. Load it: pandas and pyarrow</h2><p>1-minute and daily bars share 8 columns (<code>ts, symbol, open, high, low, close, volume, amount</code>); <code>volume</code> is in shares and <code>amount</code> is in CNY.</p><pre><code>import pandas as pd
+
+# One year of daily bars
+px = pd.read_parquet(&quot;a-stock-data/stock/1d/2024.parquet&quot;)
+px[&quot;date&quot;] = pd.to_datetime(px[&quot;ts&quot;], unit=&quot;ms&quot;, utc=True).dt.tz_convert(&quot;Asia/Shanghai&quot;).dt.date
+
+# One month of minute bars
+m = pd.read_parquet(&quot;a-stock-data/stock/1m/2024/2024-03.part-00.parquet&quot;)
+one = m[m[&quot;symbol&quot;] == &quot;600000.XSHG&quot;]
+
+# A reference table
+cal = pd.read_parquet(&quot;a-stock-data/reference/trade_calendar.parquet&quot;)</code></pre><pre><code>import pyarrow.dataset as ds
+
+d = ds.dataset(&quot;a-stock-data/stock/1m/2024&quot;, format=&quot;parquet&quot;)
+t = d.to_table(filter=ds.field(&quot;symbol&quot;) == &quot;600000.XSHG&quot;)
+df = t.to_pandas()</code></pre><h2>6. Conventions and hard rules</h2><ul class="notes"><li><code>ts</code>: 1-minute bars use the bar <strong>END</strong> time (<code>09:30</code> call auction, <code>09:31</code> covers 09:30:00–09:30:59, 241 bars per day); daily bars store 00:00 UTC of the day in milliseconds.</li><li>Units: <code>volume</code> is in shares (already multiplied from lots by 100) and <code>amount</code> is in CNY (already multiplied from thousands), so no conversion is needed.</li><li>Adjustment: factors are a change-event table; align with a backward asof on <code>(symbol, date)</code>. Backward-adjusted = raw x factor; forward-adjusted = raw x f(t) / f(anchor date); prices only.</li><li>Sealed holdout: data from <code>2026-10-01</code> onward is evaluation-only and must not enter training, tuning or feature selection; slice with <code>ts &lt; 2026-10-01</code> when loading.</li><li><code>sealed</code> files never change; only <code>open</code> files are appended. On a <code>sha256</code> mismatch, retry rather than overwrite or mixing sources.</li><li>Stock symbols use <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code>; index daily file names use <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code>.</li><li>Suspensions: fully suspended stocks are filled with 241 zero-volume flat bars from 2011 to 2026-09; from 2026-10 the fill stops, so read <code>reference/suspensions.parquet</code>.</li></ul><h2>7. Level-2 trial package (optional)</h2><p>If the task needs book depth or tick detail, fetch the trial package <code>https://pan.quark.cn/s/fb9b51845360</code> (passcode <code>dZqV</code>): 2026-09 to 2026-11, 59 trading days. The CSV package includes ETFs and convertible bonds, and a stocks-only Parquet set covers 2026-11. Prices are x10000 and volume is in shares, unlike v2's CNY/share units.</p><h2>8. Definition of done</h2><ul class="checklist"><li>Every downloaded file passes the <code>size</code> and <code>sha256</code> check against <code>manifest.json</code>, or is explicitly reported as missing.</li><li>Report back to the user: local path, file count, date range covered, and any failed files.</li><li>Never copy <code>manifest.json</code> or parquet files into a code repository.</li></ul>
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="../en/datasets/stock-1m.html">1-minute bars</a></li>
+<li><a href="../en/datasets/index.html">Datasets</a></li>
+<li><a href="../en/quality.html">Data quality</a></li>
+<li><a href="../en/l2-trial.html">L2 trial</a></li>
+<li><a href="../llms.txt">llms.txt</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.005535</code> ·
+<a href="../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../en/quality.html">Data quality</a> ·
+<a href="../en/faq.html">FAQ</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

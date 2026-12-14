@@ -16,6 +16,8 @@
 
 > **A 股全市场（含退市）2011 至今 1 分钟 / 日线 Parquet 行情库 · 夸克网盘公开共享 · AI 原生自动增量同步**
 
+> **网站（浏览器直接看，无需下载）**：[https://insogao.github.io/a-stock-quark/](https://insogao.github.io/a-stock-quark/) — 数据集索引、字段与单位、分年覆盖、校验结果与常见问题；英文版在 `/en/`。
+
 专为本地 AI 编程助手（Claude Code / Codex / Antigravity / OpenCode / WorkBuddy 等）与量化研究设计：
 - **v2 发布树（2026-12-15 起唯一更新）**：分钟线按月分片、日线按年一份、复权因子按年一份，全树 **1,275 个文件 / 41.17 GB**；
 - **全树都能自动下载**：所有文件都 `< 48 MB`（最大 46.1 MB），首次全量也不必手动搬大文件；
@@ -42,6 +44,7 @@
 
 - **分享地址**：https://pan.quark.cn/s/751796d2385a
 - **提取码**：`b9dp`
+- **数据网站**：https://insogao.github.io/a-stock-quark/ （数据集说明、字段口径、覆盖与校验结果，随清单重新生成）
 - **更新频率**：交易日 17:00 后自动增量更新（详见 [CHANGELOG.md](CHANGELOG.md)）
 - **校验索引**：网盘根目录的 `manifest.json` 是唯一真值（每文件的 `sha256` / `rows` / `min_date` / `max_date` / `state`）
 

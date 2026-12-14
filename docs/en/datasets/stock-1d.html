@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-share daily bar historical data download 2011-2026 parquet | a-stock-quark</title>
+<meta name="description" content="Free A-share daily bar history, 2011-01-04 to 2026-12-10: 14,371,980 rows, one Parquet file per year, sharing the same 8-column schema as the 1-minute bars.">
+<meta name="keywords" content="A-share daily bars, China stock daily data parquet, 2011-2026 daily OHLCV, full market daily bars including delisted">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.html">
+<link rel="alternate" type="text/markdown" href="stock-1d.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/stock-1d.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/stock-1d.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A-share daily bar historical data download 2011-2026 parquet | a-stock-quark">
+<meta property="og:description" content="Free A-share daily bar history, 2011-01-04 to 2026-12-10: 14,371,980 rows, one Parquet file per year, sharing the same 8-column schema as the 1-minute bars.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"A-share daily bars (2011–2026)","description":"Free A-share daily bar history, 2011-01-04 to 2026-12-10: 14,371,980 rows, one Parquet file per year, sharing the same 8-column schema as the 1-minute bars.","url":"https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A-share daily bars","China stock daily data parquet","2011-2026 daily OHLCV","full market daily bars including delisted"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"stock/1d/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"253387418 bytes"}],"temporalCoverage":"2011-01-04/2026-12-10"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../../en/index.html">Home</a><a href="../../en/datasets/index.html" aria-current="page">Datasets</a><a href="../../en/l2-trial.html">L2 trial</a><a href="../../en/quality.html">Data quality</a><a href="../../en/faq.html">FAQ</a><a href="../../en/ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/stock-1d.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../../en/index.html">Home</a> /
+<a href="../../en/datasets/index.html">Datasets</a> / <span>A-share daily bars (2011–2026)</span></nav>
+<p class="kicker">stock/1d/&lt;YYYY&gt;.parquet</p>
+<h1>A-share daily bars (2011–2026)</h1>
+<p class="answer">A-share daily bars (2011–2026) at <code>stock/1d/&lt;YYYY&gt;.parquet</code> covers 2011-01-04 to 2026-12-10: 16 files, 14,371,980 rows, 253.4 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated daily.</p>
+<p class="lede"><code>stock/1d/</code> stores full-market daily bars by year: 16 files and 14,371,980 rows from 2011-01-04 to 2026-12-10. Daily and 1-minute bars share the same 8-column Arrow schema, so Polars or DuckDB can scan <code>**/*.parquet</code> in one pass with no format stitching.</p>
+<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>14,371,980</b></div><div><span>Size</span><b>253.4 MB</b></div><div><span>Date range</span><b>2011-01-04 .. 2026-12-10</b></div><div><span>File state</span><b>15 sealed / 1 open</b></div></div>
+
+<aside class="download-box">
+<p><strong>Download the data</strong></p>
+<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
+<span class="code-pill">Passcode <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+<h2>Columns and units</h2>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>ts</code></td><td><code>int64</code></td><td>milliseconds</td><td>00:00 UTC of the trading date, in Unix milliseconds</td></tr><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code></td></tr><tr><td><code>open</code></td><td><code>double</code></td><td>CNY</td><td>Raw, unadjusted price</td></tr><tr><td><code>high</code></td><td><code>double</code></td><td>CNY</td><td>Raw, unadjusted price</td></tr><tr><td><code>low</code></td><td><code>double</code></td><td>CNY</td><td>Raw, unadjusted price</td></tr><tr><td><code>close</code></td><td><code>double</code></td><td>CNY</td><td>Raw, unadjusted price</td></tr><tr><td><code>volume</code></td><td><code>double</code></td><td>shares</td><td>Converted from lots (x100)</td></tr><tr><td><code>amount</code></td><td><code>double</code></td><td>CNY</td><td>Converted from thousand yuan (x1000)</td></tr></tbody></table></div>
+<h2>Coverage by year</h2>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Year</th><th scope="col">Files</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">Date range</th></tr></thead><tbody><tr><td>2011</td><td>1</td><td>517,695</td><td>8.3 MB</td><td>—</td></tr><tr><td>2012</td><td>1</td><td>571,411</td><td>9.0 MB</td><td>—</td></tr><tr><td>2013</td><td>1</td><td>569,588</td><td>9.3 MB</td><td>—</td></tr><tr><td>2014</td><td>1</td><td>575,331</td><td>9.6 MB</td><td>—</td></tr><tr><td>2015</td><td>1</td><td>578,398</td><td>11.0 MB</td><td>—</td></tr><tr><td>2016</td><td>1</td><td>655,448</td><td>12.0 MB</td><td>—</td></tr><tr><td>2017</td><td>1</td><td>757,061</td><td>13.2 MB</td><td>—</td></tr><tr><td>2018</td><td>1</td><td>827,873</td><td>14.2 MB</td><td>—</td></tr><tr><td>2019</td><td>1</td><td>897,282</td><td>15.9 MB</td><td>—</td></tr><tr><td>2020</td><td>1</td><td>966,493</td><td>17.5 MB</td><td>—</td></tr><tr><td>2021</td><td>1</td><td>1,086,890</td><td>19.8 MB</td><td>—</td></tr><tr><td>2022</td><td>1</td><td>1,180,855</td><td>21.1 MB</td><td>—</td></tr><tr><td>2023</td><td>1</td><td>1,273,852</td><td>22.4 MB</td><td>—</td></tr><tr><td>2024</td><td>1</td><td>1,313,795</td><td>23.1 MB</td><td>—</td></tr><tr><td>2025</td><td>1</td><td>1,333,385</td><td>24.1 MB</td><td>—</td></tr><tr><td>2026</td><td>1</td><td>1,266,623</td><td>22.8 MB</td><td>—</td></tr></tbody></table></div>
+<h2>Known caveats</h2>
+<ul class="notes"><li>Daily <code>ts</code> is 00:00 UTC of that date in milliseconds; convert with <code>pl.from_epoch("ts", time_unit="ms").dt.date()</code>.</li><li>As with 1-minute bars, prices are raw and unadjusted; apply the cumulative factors from <code>stock/adj_factor/</code>.</li><li><code>volume</code> is in shares and <code>amount</code> in CNY, already converted from source units.</li><li>Do not infer price limits from daily prices; use <code>reference/price_limits/</code> and its <code>limit_basis</code> column.</li></ul>
+<h2>Read example</h2>
+<pre><code>import polars as pl
+
+px = pl.read_parquet(&quot;stock/1d/2024.parquet&quot;)
+one = (px.filter(pl.col(&quot;symbol&quot;) == &quot;000001.XSHE&quot;)
+         .with_columns(pl.from_epoch(&quot;ts&quot;, time_unit=&quot;ms&quot;).dt.date().alias(&quot;date&quot;))
+         .select([&quot;date&quot;, &quot;open&quot;, &quot;high&quot;, &quot;low&quot;, &quot;close&quot;, &quot;volume&quot;]))
+print(one.head())</code></pre>
+<p class="small"><a href="../../en/datasets/index.html">Back to all datasets</a></p>
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="../../en/quality.html">Data quality and verification</a></li>
+<li><a href="../../en/faq.html">FAQ</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.005535</code> ·
+<a href="../../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../../en/quality.html">Data quality</a> ·
+<a href="../../en/faq.html">FAQ</a> ·
+<a href="../../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

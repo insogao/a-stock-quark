@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给 AI 助手的下载说明：A 股 Parquet 行情安装 下载 校验 读取 | a-stock-quark</title>
+<meta name="description" content="AI 助手可直接执行的 A 股 Parquet 数据获取步骤：安装官方网盘 Skill、扫码登录、保存分享、按清单下载、SHA256 校验、按任务选文件，以及 pandas / pyarrow 读取代码与密封留出期规则。">
+<meta name="keywords" content="A股 数据 AI 助手 下载, parquet 行情 自动同步, A股 分钟线 校验 sha256, AI agent A-share data, 量化数据 自动下载">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/ai-agents.html">
+<link rel="alternate" type="text/markdown" href="ai-agents.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/ai-agents.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/ai-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/ai-agents.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="给 AI 助手的下载说明：A 股 Parquet 行情安装 下载 校验 读取 | a-stock-quark">
+<meta property="og:description" content="AI 助手可直接执行的 A 股 Parquet 数据获取步骤：安装官方网盘 Skill、扫码登录、保存分享、按清单下载、SHA256 校验、按任务选文件，以及 pandas / pyarrow 读取代码与密封留出期规则。">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/ai-agents.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"给 AI 助手的下载说明","description":"AI 助手可直接执行的 A 股 Parquet 数据获取步骤：安装官方网盘 Skill、扫码登录、保存分享、按清单下载、SHA256 校验、按任务选文件，以及 pandas / pyarrow 读取代码与密封留出期规则。","inLanguage":"zh-CN","totalTime":"PT30M","step":[{"@type":"HowToStep","position":1,"name":"0. 先记住三条硬规则","text":"数据是 Parquet，按 <本地目录>/stock/… 组织；所有文件都小于 48 MB，首次全量也可以自动拉取。 只使用 v2 分享（旧 v1 已冻结在 2026-12-10，不要与 v2 合并）。 1 分钟 ts 是 bar 的结束时刻；09:30 是集合竞价 bar，全天 241 根。不要把 ts 当成开始时间。"},{"@type":"HowToStep","position":2,"name":"1. 安装官方网盘 Skill 并登录","text":"从 https://github.com/quark-clouddrive/quarkclouddrive_offical 安装官方 Skill。 调用该 Skill 的 login，把生成的授权链接或二维码交给用户；用户扫码确认后完成授权。 用 get-user-info 验证登录成功，然后请用户指定一个本地保存根目录（示例记为 ./a-stock-data）。"},{"@type":"HowToStep","position":3,"name":"2. 保存分享并首次下载","text":"把分享 https://pan.quark.cn/s/751796d2385a（提取码 b9dp）保存到用户自己的网盘，再按相对路径下载到 <本地目录>。 优先使用仓库自带的同步脚本，它只拉变更文件、原子替换、校验 SHA256 并在失败时重试："},{"@type":"HowToStep","position":4,"name":"3. 按任务选择文件，不要盲拉全树","text":"全树 1,275 个文件、41.17 GB；多数任务只需要其中一个子集。先读 manifest.json 的 files[].path，再决定下载范围。"},{"@type":"HowToStep","position":5,"name":"4. 校验每个文件","text":"下载后立刻校验。sealed 文件永不修改；open 文件表示当期仍在追加，同一天内可能变化。校验失败时等待 1–2 分钟，重新拉取 manifest.json 与该文件后重试。"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="index.html">首页</a><a href="datasets/index.html">数据集</a><a href="l2-trial.html">L2 试用</a><a href="quality.html">数据质量</a><a href="faq.html">常见问题</a><a href="ai-agents.html" aria-current="page">给 AI 助手</a><a class="lang" href="en/ai-agents.html">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="index.html">首页</a> / <span>给 AI 助手</span></nav>
+<h1>给 AI 助手的下载说明</h1>
+<p class="answer">本页是一份可执行说明：用官方网盘 Skill 登录后保存公开分享，按 <code>manifest.json</code> 只拉需要的文件，逐个校验 SHA256，再用 pandas 或 pyarrow 读取；数据覆盖 2011-01-04 至 2026-12-10，1,275 个文件 / 41.17 GB，全部小于 48 MB。</p>
+<p class="lede">面向 AI 助手，不面向浏览器用户。按顺序执行，每一步都能独立验证；遇到阻塞先确认上一步成功，再继续。</p>
+<h2>0. 先记住三条硬规则</h2><p>数据是 Parquet，按 <code>&lt;本地目录&gt;/stock/…</code> 组织；所有文件都小于 48 MB，首次全量也可以自动拉取。</p><p>只使用 v2 分享（旧 v1 已冻结在 2026-12-10，不要与 v2 合并）。</p><p>1 分钟 <code>ts</code> 是 bar 的<strong>结束</strong>时刻；<code>09:30</code> 是集合竞价 bar，全天 241 根。不要把 <code>ts</code> 当成开始时间。</p><h2>1. 安装官方网盘 Skill 并登录</h2><p>从 <code>https://github.com/quark-clouddrive/quarkclouddrive_offical</code> 安装官方 Skill。</p><p>调用该 Skill 的 <code>login</code>，把生成的授权链接或二维码交给用户；用户扫码确认后完成授权。</p><p>用 <code>get-user-info</code> 验证登录成功，然后请用户指定一个本地保存根目录（示例记为 <code>./a-stock-data</code>）。</p><h2>2. 保存分享并首次下载</h2><p>把分享 <code>https://pan.quark.cn/s/751796d2385a</code>（提取码 <code>b9dp</code>）保存到用户自己的网盘，再按相对路径下载到 <code>&lt;本地目录&gt;</code>。</p><p>优先使用仓库自带的同步脚本，它只拉变更文件、原子替换、校验 SHA256 并在失败时重试：</p><pre><code>python sync_datahub.py \
+  --cli &quot;&lt;path/to/quark-drive.cjs&gt;&quot; \
+  --share-url &quot;https://pan.quark.cn/s/751796d2385a&quot; \
+  --passcode &quot;b9dp&quot; \
+  --local-dir &quot;./a-stock-data&quot;</code></pre><h2>3. 按任务选择文件，不要盲拉全树</h2><p>全树 1,275 个文件、41.17 GB；多数任务只需要其中一个子集。先读 <code>manifest.json</code> 的 <code>files[].path</code>，再决定下载范围。</p><div class="table-wrap"><table class="tasks"><thead><tr><th scope="col">任务</th><th scope="col">需要的文件</th><th scope="col">说明</th></tr></thead><tbody><tr><td>只要日线</td><td><code>stock/1d/&lt;YYYY&gt;.parquet</code>（16 个）+ <code>stock/adj_factor/&lt;YYYY&gt;.parquet</code> + <code>reference/trade_calendar.parquet</code></td><td>日线与复权因子都是一年一份；先拉日历再按交易日对齐。</td></tr><tr><td>某一年的 1 分钟线</td><td><code>stock/1m/&lt;YYYY&gt;/*.parquet</code></td><td>该年 34–125 个按月分片，数量取决于成交密度。</td></tr><tr><td>全量 1 分钟线</td><td><code>stock/1m/**</code>（1,157 个文件，40.50 GB）</td><td>按月分片，可逐月增量下载。</td></tr><tr><td>最近增量</td><td><code>manifest.json</code> 中 <code>state == "open"</code> 的 6 个文件</td><td>当月分钟线分片、当年日线与当年复权因子。</td></tr><tr><td>参考表</td><td><code>reference/**</code>（77 个文件）</td><td>主表、日历、停牌、涨跌停、股本、行业、筹码、解禁、增减持。</td></tr><tr><td>指数日线</td><td><code>index/1d/*.parquet</code>（9 个文件）</td><td>指数文件名用 <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code>。</td></tr></tbody></table></div><h2>4. 校验每个文件</h2><p>下载后立刻校验。<code>sealed</code> 文件永不修改；<code>open</code> 文件表示当期仍在追加，同一天内可能变化。校验失败时等待 1–2 分钟，重新拉取 <code>manifest.json</code> 与该文件后重试。</p><pre><code>import hashlib, json, pathlib
+
+root = pathlib.Path(&quot;./a-stock-data&quot;)
+man = json.loads((root / &quot;manifest.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+
+def sha256(p):
+    h = hashlib.sha256()
+    with p.open(&quot;rb&quot;) as f:
+        for chunk in iter(lambda: f.read(1 &lt;&lt; 20), b&quot;&quot;):
+            h.update(chunk)
+    return h.hexdigest()
+
+bad = []
+for e in man[&quot;files&quot;]:
+    p = root / e[&quot;path&quot;]
+    if not p.exists():
+        bad.append((e[&quot;path&quot;], &quot;missing&quot;))
+    elif p.stat().st_size != e[&quot;size&quot;]:
+        bad.append((e[&quot;path&quot;], &quot;size&quot;))
+    elif sha256(p) != e[&quot;sha256&quot;]:
+        bad.append((e[&quot;path&quot;], &quot;sha256&quot;))
+print(len(bad), bad[:5])</code></pre><h2>5. 读取：pandas 与 pyarrow</h2><p>1 分钟线与日线共用 8 列（<code>ts, symbol, open, high, low, close, volume, amount</code>）；<code>volume</code> 单位是股，<code>amount</code> 单位是元。</p><pre><code>import pandas as pd
+
+# 一年日线
+px = pd.read_parquet(&quot;a-stock-data/stock/1d/2024.parquet&quot;)
+px[&quot;date&quot;] = pd.to_datetime(px[&quot;ts&quot;], unit=&quot;ms&quot;, utc=True).dt.tz_convert(&quot;Asia/Shanghai&quot;).dt.date
+
+# 一个月分钟线
+m = pd.read_parquet(&quot;a-stock-data/stock/1m/2024/2024-03.part-00.parquet&quot;)
+one = m[m[&quot;symbol&quot;] == &quot;600000.XSHG&quot;]
+
+# 参考表
+cal = pd.read_parquet(&quot;a-stock-data/reference/trade_calendar.parquet&quot;)</code></pre><pre><code>import pyarrow.dataset as ds
+
+d = ds.dataset(&quot;a-stock-data/stock/1m/2024&quot;, format=&quot;parquet&quot;)
+t = d.to_table(filter=ds.field(&quot;symbol&quot;) == &quot;600000.XSHG&quot;)
+df = t.to_pandas()</code></pre><h2>6. 口径与硬规则</h2><ul class="notes"><li><code>ts</code>：1 分钟为 bar <strong>结束</strong>时刻（<code>09:30</code> 集合竞价，<code>09:31</code> 覆盖 09:30:00–09:30:59，241 根/日）；日线为当日 00:00 UTC 的毫秒值。</li><li>单位：<code>volume</code> 为股（已由手 ×100），<code>amount</code> 为元（已由千元 ×1000），不需要再换算。</li><li>复权：因子是变更事件表，按 <code>(symbol, date)</code> 向后 asof 对齐；后复权 = 原始价 × 因子，前复权 = 原始价 × f(t) / f(锚定日)，只作用于价格。</li><li>密封留出期：<code>2026-10-01</code> 及以后只用于评估，不得进入训练、调参或特征选择；加载时按 <code>ts &lt; 2026-10-01</code> 切片。</li><li><code>sealed</code> 文件永不修改；只有 <code>open</code> 文件会追加。发现 <code>sha256</code> 不一致时重试，不要覆盖或混用来源。</li><li>股票代码用 <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code>；指数日线文件名用 <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code>。</li><li>停牌：2011–2026-09 的全天停牌填 241 根零成交平盘 bar；2026-10 起不伪造，查 <code>reference/suspensions.parquet</code>。</li></ul><h2>7. Level-2 试用包（可选）</h2><p>需要十档盘口或逐笔明细时，另取试用包 <code>https://pan.quark.cn/s/fb9b51845360</code>（提取码 <code>dZqV</code>）：2026-09 至 2026-11 共 59 个交易日，CSV 含 ETF 与可转债，2026-11 另有仅股票的 Parquet 集合；价格为 ×10000、数量为股，与 v2 的元 / 股口径不同。</p><h2>8. 完成标准</h2><ul class="checklist"><li><code>manifest.json</code> 中所有已下载文件通过 <code>size</code> 与 <code>sha256</code> 校验，或明确记录缺失项。</li><li>向用户报告：本地路径、下载文件数、覆盖日期范围、失败文件列表。</li><li>不要把 <code>manifest.json</code> 或 parquet 文件复制进代码仓库。</li></ul>
+<h2>相关页面</h2>
+<ul class="links">
+<li><a href="datasets/stock-1m.html">A 股 1 分钟 K 线</a></li>
+<li><a href="datasets/index.html">数据集</a></li>
+<li><a href="quality.html">数据质量</a></li>
+<li><a href="l2-trial.html">L2 试用</a></li>
+<li><a href="llms.txt">llms.txt</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
+<p class="meta">数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.005535</code> ·
+<a href="ai-agents.html">给 AI 助手</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
+<a href="quality.html">数据质量</a> ·
+<a href="faq.html">常见问题</a> ·
+<a href="llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

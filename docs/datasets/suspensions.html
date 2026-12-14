@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股 停牌 数据 2026 下载 parquet 停牌日 表 | a-stock-quark</title>
+<meta name="description" content="A 股增量期全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与缺口分类表配合使用。">
+<meta name="keywords" content="A股 停牌 数据 下载, 停牌日 parquet, 股票停牌 历史 2026, A股 停牌 缺口">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/datasets/suspensions.html">
+<link rel="alternate" type="text/markdown" href="suspensions.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/suspensions.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/datasets/suspensions.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/suspensions.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A股 停牌 数据 2026 下载 parquet 停牌日 表 | a-stock-quark">
+<meta property="og:description" content="A 股增量期全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与缺口分类表配合使用。">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/datasets/suspensions.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"停牌日表（增量期）","description":"A 股增量期全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与缺口分类表配合使用。","url":"https://insogao.github.io/a-stock-quark/datasets/suspensions.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 停牌 数据 下载","停牌日 parquet","股票停牌 历史 2026","A股 停牌 缺口"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/suspensions.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"2953 bytes"}],"temporalCoverage":"2026-10-08/2026-12-04"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../index.html">首页</a><a href="../datasets/index.html" aria-current="page">数据集</a><a href="../l2-trial.html">L2 试用</a><a href="../quality.html">数据质量</a><a href="../faq.html">常见问题</a><a href="../ai-agents.html">给 AI 助手</a><a class="lang" href="../en/datasets/suspensions.html">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../index.html">首页</a> /
+<a href="../datasets/index.html">数据集</a> / <span>停牌日表（增量期）</span></nav>
+<p class="kicker">reference/suspensions.parquet</p>
+<h1>停牌日表（增量期）</h1>
+<p class="answer">停牌日表（增量期）：<code>reference/suspensions.parquet</code>，覆盖 2026-10-08 至 2026-12-04，共 1 个文件、228 行、3.0 KB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。</p>
+<p class="lede"><code>reference/suspensions.parquet</code> 记录增量期的全天停牌：228 行，覆盖 2026-10-08 至 2026-12-04。三列分别是证券代码、停牌日期和标记依据。2026-10 起分钟线不再为停牌股票伪造零成交 bar，因此这张表是判断“没有 bar 是停牌还是缺口”的第一手依据。</p>
+<div class="facts"><div><span>文件</span><b>1</b></div><div><span>行数</span><b>228</b></div><div><span>容量</span><b>3.0 KB</b></div><div><span>时间范围</span><b>2026-10-08 .. 2026-12-04</b></div><div><span>文件状态</span><b>1 sealed / 0 open</b></div></div>
+
+<aside class="download-box">
+<p><strong>下载数据</strong></p>
+<p>夸克网盘公开分享，无需注册。下载后先读根目录的 <code>manifest.json</code>，再按 <code>size</code> 与 <code>sha256</code> 校验。</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">打开分享链接</a>
+<span class="code-pill">提取码 <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+<h2>字段与单位</h2>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + 交易所后缀</td></tr><tr><td><code>date</code></td><td><code>string</code></td><td>日期</td><td>停牌日期，字符串 <code>YYYY-MM-DD</code></td></tr><tr><td><code>basis</code></td><td><code>string</code></td><td>—</td><td>标记依据</td></tr></tbody></table></div>
+<h2>文件与覆盖</h2>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/suspensions.parquet</code></td><td>228</td><td>3.0 KB</td><td>sealed</td></tr></tbody></table></div>
+<h2>已知口径与注意事项</h2>
+<ul class="notes"><li><code>date</code> 以字符串存储（<code>YYYY-MM-DD</code>），读取后需要显式转日期。</li><li>只覆盖 2026-10 起的增量期；2011–2026-09 的停牌以 1 分钟线里的零成交平盘 bar 表示。</li><li>只记录全天停牌；盘中临时停牌不在本表。</li><li><code>basis</code> 当前为 <code>absent_from_bars</code>，表示依据是行情缺失与名单核对。</li></ul>
+<h2>读取示例</h2>
+<pre><code>import polars as pl
+
+susp = (pl.read_parquet(&quot;reference/suspensions.parquet&quot;)
+          .with_columns(pl.col(&quot;date&quot;).str.to_date()))
+print(susp.head())</code></pre>
+<p class="small"><a href="../datasets/index.html">返回数据集总览</a></p>
+<h2>相关页面</h2>
+<ul class="links">
+<li><a href="../quality.html">数据质量与校验</a></li>
+<li><a href="../faq.html">常见问题</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
+<p class="meta">数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.005535</code> ·
+<a href="../ai-agents.html">给 AI 助手</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
+<a href="../quality.html">数据质量</a> ·
+<a href="../faq.html">常见问题</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

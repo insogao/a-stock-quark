@@ -1,0 +1,280 @@
+{
+ "id": "securities-master",
+ "name": {
+  "zh": "证券主表（含退市）",
+  "en": "Securities master (including delisted)"
+ },
+ "description": {
+  "zh": "A 股证券主表，5,957 只（含退市），20 年上市与退市记录；列出交易所、板块、上市日、退市日、首末 bar 日与北交所口径列。",
+  "en": "Master table of 5,957 China A-share securities including delisted names, with exchange, board, listing and delisting dates, first/last bar dates and BSE-specific columns."
+ },
+ "path_pattern": "reference/securities_master.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/securities-master.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/securities-master.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "code",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码",
+    "en": "6-digit code"
+   }
+  },
+  {
+   "name": "exchange",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "XSHG / XSHE / XBSE",
+    "en": "XSHG / XSHE / XBSE"
+   }
+  },
+  {
+   "name": "board",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "板块，如 main / star / chinext / bse",
+    "en": "Board, e.g. main / star / chinext / bse"
+   }
+  },
+  {
+   "name": "list_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "上市日",
+    "en": "Listing date"
+   }
+  },
+  {
+   "name": "delist_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "退市日",
+    "en": "Delisting date"
+   }
+  },
+  {
+   "name": "first_bar_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "首根行情日期",
+    "en": "First bar date"
+   }
+  },
+  {
+   "name": "last_bar_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "末根行情日期",
+    "en": "Last bar date"
+   }
+  },
+  {
+   "name": "name_latest",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "最新证券简称",
+    "en": "Latest short name"
+   }
+  },
+  {
+   "name": "list_date_is_first_bar",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "上市日是否等于首根 bar 日",
+    "en": "Whether listing date equals first bar date"
+   }
+  },
+  {
+   "name": "list_date_basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "上市日依据",
+    "en": "Basis for the listing date"
+   }
+  },
+  {
+   "name": "delist_date_basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "退市日依据",
+    "en": "Basis for the delisting date"
+   }
+  },
+  {
+   "name": "bse_list_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "北交所挂牌日",
+    "en": "BSE listing date"
+   }
+  },
+  {
+   "name": "bse_list_basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "北交所挂牌日依据",
+    "en": "Basis for the BSE listing date"
+   }
+  },
+  {
+   "name": "pre_bse_cutoff_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "北交所口径切分日",
+    "en": "BSE cutoff date"
+   }
+  },
+  {
+   "name": "pre_bse_cutoff_quality",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "切分日质量标记",
+    "en": "Cutoff quality flag"
+   }
+  },
+  {
+   "name": "neeq_select_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "原精选层日期",
+    "en": "Former select-tier date"
+   }
+  },
+  {
+   "name": "delist_reason_class",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "退市原因分类",
+    "en": "Delisting reason class"
+   }
+  },
+  {
+   "name": "delist_reason_title",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "退市原因标题",
+    "en": "Delisting reason title"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "1990-12-10",
+  "end": "2026-12-08"
+ },
+ "rows": 5957,
+ "files": 1,
+ "bytes": 137478,
+ "state": {
+  "sealed": 1,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "上市日优先采用交易所记录，具体依据写在 list_date_basis；list_date_is_first_bar 标记上市日是否等于首根 bar 日。",
+   "北交所股票在 pre_bse_cutoff_date 之前的行属于原精选层 / 新三板阶段，回测应按该列排除或单独处理。",
+   "北交所的挂牌日与精选层起点不同，bse_list_date / bse_list_basis 单列说明，neeq_select_date 是原精选层日期。",
+   "退市字段可能为空（仍在上市）；delist_reason_class / delist_reason_title 为退市原因分类。",
+   "简称是当前最新值，历史简称请用 reference/name_history.parquet。"
+  ],
+  "en": [
+   "Listing dates prefer the exchange record; the basis is in list_date_basis, and list_date_is_first_bar says whether it equals the first bar date.",
+   "Rows before a BSE stock's pre_bse_cutoff_date belong to its former select-tier / NEEQ phase; exclude or handle them separately in backtests.",
+   "BSE listing dates and select-tier dates differ; bse_list_date / bse_list_basis describe the former and neeq_select_date the latter.",
+   "Delisting fields may be null for listed names; delist_reason_class / delist_reason_title classify the reason.",
+   "The short name is the latest value; for historical names use reference/name_history.parquet."
+  ]
+ },
+ "read_example": "import polars as pl\n\nsec = pl.read_parquet(\"reference/securities_master.parquet\")\nlive = sec.filter(pl.col(\"delist_date\").is_null())\nprint(live.select([\"symbol\", \"board\", \"list_date\"]).head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

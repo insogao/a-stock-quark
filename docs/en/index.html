@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free China A-share market data: 1-minute K-lines and daily bars (2011–2026) | a-stock-quark</title>
+<meta name="description" content="Free China A-share market dataset: 1,275 Parquet files, 41.17 GB, 3,568,081,090 rows, 1-minute and daily bars from 2011-01-04 to 2026-12-10, 15 reference tables, updated every trading day.">
+<meta name="keywords" content="China A-share data, A-share 1-minute bars download, parquet market data, free quant data, daily OHLCV">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free China A-share market data: 1-minute K-lines and daily bars (2011–2026) | a-stock-quark">
+<meta property="og:description" content="Free China A-share market dataset: 1,275 Parquet files, 41.17 GB, 3,568,081,090 rows, 1-minute and daily bars from 2011-01-04 to 2026-12-10, 15 reference tables, updated every trading day.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"a-stock-quark","url":"https://insogao.github.io/a-stock-quark/en/","description":"Free China A-share market dataset: 1,275 Parquet files, 41.17 GB, 3,568,081,090 rows, 1-minute and daily bars from 2011-01-04 to 2026-12-10, 15 reference tables, updated every trading day.","inLanguage":["en","zh-CN"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../en/index.html" aria-current="page">Home</a><a href="../en/datasets/index.html">Datasets</a><a href="../en/l2-trial.html">L2 trial</a><a href="../en/quality.html">Data quality</a><a href="../en/faq.html">FAQ</a><a href="../en/ai-agents.html">For AI agents</a><a class="lang" href="../index.html">中文</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap hero">
+<p class="kicker">2011-01-04 → 2026-12-10 · 1,275 files · 41.17 GB</p>
+<h1>China A-share 1-minute K-line history (2011–2026)</h1>
+<p class="answer">a-stock-quark is a free, public China A-share market dataset: 1,275 Parquet files, 41.17 GB and 3,568,081,090 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-10, 5,957 securities including delisted names, 15 reference tables and a Level-2 trial package. Download it from the v2 public share on Quark Drive (passcode b9dp); it is updated after each trading close with no account required.</p>
+<p class="lede">A completely free China A-share dataset: 1,275 Parquet files, 41.17 GB and 3,568,081,090 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-10, 5,957 securities including delisted names, and 15 reference tables. Every file is publicly downloadable without an account, and the tree is updated after each trading close.</p>
+<p class="actions"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
+<a class="btn ghost" href="../en/datasets/index.html">Browse all datasets</a></p>
+</section>
+<section class="wrap"><div class="stats"><div class="stat"><span>Data files</span><b>1,275</b><small>Parquet files, largest 46.1 MB</small></div><div class="stat"><span>Total size</span><b>41.17 GB</b><small>every file under 48 MB</small></div><div class="stat"><span>Total rows</span><b>3,568,081,090</b><small>1-minute + daily + reference</small></div><div class="stat"><span>Date span</span><b>2011-01-04 → 2026-12-10</b><small>1-minute and daily bars</small></div><div class="stat"><span>Securities</span><b>5,957</b><small>including delisted names</small></div><div class="stat"><span>Update</span><b>Every trading day</b><small>around 17:00 CST</small></div></div></section>
+<section class="wrap cols">
+<div class="panel">
+<h2>Read your first bar in 3 lines of Python</h2>
+<p>Run <code>pip install "polars[pyarrow]"</code>, place the share root on the current path, then:</p>
+<pre><code>import polars as pl
+
+lf = pl.scan_parquet(&quot;stock/1m/**/*.parquet&quot;)
+print(lf.filter(pl.col(&quot;symbol&quot;) == &quot;600000.XSHG&quot;).head(10).collect())</code></pre>
+</div>
+<aside class="download-box">
+<p><strong>Download the data</strong></p>
+<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
+<span class="code-pill">Passcode <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+</section>
+<section class="wrap panel">
+<h2>Why this data can be trusted</h2>
+<ul class="checklist"><li><strong>Per-file SHA256.</strong> <code>manifest.json</code> is the single source of truth for size, rows, date range, state and hash. <code>sealed</code> files never change, and every download can be verified byte for byte.</li><li><strong>Independent tick-level cross-check.</strong> Against independently aggregated ticks for 110 stocks: 99.97% of 1-minute closes match and 99.85% of volumes agree within 100 shares; daily open/high/low/close match 100%.</li><li><strong>Internal consistency.</strong> The first 1-minute open matches the daily bar for 98.0% of cases; aggregated 1-minute volume differs from daily volume by a 0.002% median relative gap, with 99.86% of stock-days within 2%.</li><li><strong>Event-based adjustment factors.</strong> Factors are cumulative ratios, so past adjusted values do not change when a new ex-date arrives; tables with <code>available_date</code> are read as of the version visible at the time.</li><li><strong>Sealed holdout.</strong> Data from 2026-10-01 onward is for holdout evaluation only and is excluded from training, tuning and feature selection; the user keeps that boundary.</li><li><strong>Incremental sync.</strong> All 1,275 files are under 48 MB (largest 46.1 MB), so a daily sync only needs the changed files listed in the manifest.</li></ul>
+<p class="small">This page and every dataset page list checkable columns, row counts and date ranges. The numbers are regenerated from <code>manifest.json</code> on each build.</p>
+</section>
+<section class="wrap">
+<h2>What is inside</h2>
+<div class="chips"><div class="chip"><b>1-minute bars</b><span>3,509,183,692 rows</span><small>from 2011-01-04, split by month</small></div><div class="chip"><b>Daily bars</b><span>14,371,980 rows</span><small>one file per year</small></div><div class="chip"><b>Reference tables</b><span>15 tables / 77 files</span><small>master, calendar, limits, capital, industry, unlocks</small></div><div class="chip"><b>Index bars</b><span>9 broad indices</span><small>39,356 rows</small></div></div>
+</section>
+<section class="wrap panel">
+<h2>Read this before you start</h2>
+<ul class="notes"><li>The 1-minute <code>ts</code> is the bar END time: <code>09:30</code> is the call-auction bar, <code>09:31</code> covers 09:30:00–09:30:59, and there are 241 bars per day.</li><li>Adjustment factors are a change-event table, not a daily table; align them with a backward asof join on <code>(symbol, date)</code>.</li><li>The v2 tree is the only updated version from 2026-12-15. The old v1 link still works but is frozen at 2026-12-10; never merge the two trees.</li><li>A Level-2 trial package for 2026-09 to 2026-11 (10-level snapshots, order submissions and trades) is released separately and is not part of v2.</li></ul>
+</section>
+<section class="wrap cta">
+<a class="btn" href="../en/l2-trial.html">View the Level-2 trial package</a>
+<a class="btn ghost" href="../en/quality.html">See the verification method and cross-check results</a>
+<a class="btn ghost" href="../en/faq.html">Read the FAQ</a>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.005535</code> ·
+<a href="../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../en/quality.html">Data quality</a> ·
+<a href="../en/faq.html">FAQ</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

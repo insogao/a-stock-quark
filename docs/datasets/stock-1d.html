@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股 日线 历史数据 下载 2011-2026 parquet 全市场含退市 | a-stock-quark</title>
+<meta name="description" content="A 股全市场日线历史数据，2011-01-04 至 2026-12-10，14,371,980 行，一年一个 Parquet 文件，与 1 分钟线共用同一套 8 列 Schema。">
+<meta name="keywords" content="A股 日线 数据 下载, 股票日线 parquet, 2011-2026 日行情, 全市场 日线 含退市, A股 历史行情 数据">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/datasets/stock-1d.html">
+<link rel="alternate" type="text/markdown" href="stock-1d.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/stock-1d.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/stock-1d.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A股 日线 历史数据 下载 2011-2026 parquet 全市场含退市 | a-stock-quark">
+<meta property="og:description" content="A 股全市场日线历史数据，2011-01-04 至 2026-12-10，14,371,980 行，一年一个 Parquet 文件，与 1 分钟线共用同一套 8 列 Schema。">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/datasets/stock-1d.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"A 股日线（2011–2026）","description":"A 股全市场日线历史数据，2011-01-04 至 2026-12-10，14,371,980 行，一年一个 Parquet 文件，与 1 分钟线共用同一套 8 列 Schema。","url":"https://insogao.github.io/a-stock-quark/datasets/stock-1d.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 日线 数据 下载","股票日线 parquet","2011-2026 日行情","全市场 日线 含退市","A股 历史行情 数据"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"stock/1d/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"253387418 bytes"}],"temporalCoverage":"2011-01-04/2026-12-10"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../index.html">首页</a><a href="../datasets/index.html" aria-current="page">数据集</a><a href="../l2-trial.html">L2 试用</a><a href="../quality.html">数据质量</a><a href="../faq.html">常见问题</a><a href="../ai-agents.html">给 AI 助手</a><a class="lang" href="../en/datasets/stock-1d.html">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../index.html">首页</a> /
+<a href="../datasets/index.html">数据集</a> / <span>A 股日线（2011–2026）</span></nav>
+<p class="kicker">stock/1d/&lt;YYYY&gt;.parquet</p>
+<h1>A 股日线（2011–2026）</h1>
+<p class="answer">A 股日线（2011–2026）：<code>stock/1d/&lt;YYYY&gt;.parquet</code>，覆盖 2011-01-04 至 2026-12-10，共 16 个文件、14,371,980 行、253.4 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），每交易日更新。</p>
+<p class="lede"><code>stock/1d/</code> 按年份保存全市场日线：2011–2026 共 16 个文件、14,371,980 行，覆盖 2011-01-04 至 2026-12-10。日线与 1 分钟线共用同一套 8 列 Arrow Schema，Polars 或 DuckDB 可以直接用 <code>**/*.parquet</code> 一次扫描，不需要拼接不同格式。</p>
+<div class="facts"><div><span>文件</span><b>16</b></div><div><span>行数</span><b>14,371,980</b></div><div><span>容量</span><b>253.4 MB</b></div><div><span>时间范围</span><b>2011-01-04 .. 2026-12-10</b></div><div><span>文件状态</span><b>15 sealed / 1 open</b></div></div>
+
+<aside class="download-box">
+<p><strong>下载数据</strong></p>
+<p>夸克网盘公开分享，无需注册。下载后先读根目录的 <code>manifest.json</code>，再按 <code>size</code> 与 <code>sha256</code> 校验。</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">打开分享链接</a>
+<span class="code-pill">提取码 <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+<h2>字段与单位</h2>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>ts</code></td><td><code>int64</code></td><td>毫秒</td><td>当日 00:00（UTC）的 Unix 毫秒</td></tr><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code></td></tr><tr><td><code>open</code></td><td><code>double</code></td><td>元</td><td>不复权原始价</td></tr><tr><td><code>high</code></td><td><code>double</code></td><td>元</td><td>不复权原始价</td></tr><tr><td><code>low</code></td><td><code>double</code></td><td>元</td><td>不复权原始价</td></tr><tr><td><code>close</code></td><td><code>double</code></td><td>元</td><td>不复权原始价</td></tr><tr><td><code>volume</code></td><td><code>double</code></td><td>股</td><td>原始手数 ×100 已换算</td></tr><tr><td><code>amount</code></td><td><code>double</code></td><td>元</td><td>原始千元 ×1000 已换算</td></tr></tbody></table></div>
+<h2>分年覆盖</h2>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">年份</th><th scope="col">文件数</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">日期范围</th></tr></thead><tbody><tr><td>2011</td><td>1</td><td>517,695</td><td>8.3 MB</td><td>—</td></tr><tr><td>2012</td><td>1</td><td>571,411</td><td>9.0 MB</td><td>—</td></tr><tr><td>2013</td><td>1</td><td>569,588</td><td>9.3 MB</td><td>—</td></tr><tr><td>2014</td><td>1</td><td>575,331</td><td>9.6 MB</td><td>—</td></tr><tr><td>2015</td><td>1</td><td>578,398</td><td>11.0 MB</td><td>—</td></tr><tr><td>2016</td><td>1</td><td>655,448</td><td>12.0 MB</td><td>—</td></tr><tr><td>2017</td><td>1</td><td>757,061</td><td>13.2 MB</td><td>—</td></tr><tr><td>2018</td><td>1</td><td>827,873</td><td>14.2 MB</td><td>—</td></tr><tr><td>2019</td><td>1</td><td>897,282</td><td>15.9 MB</td><td>—</td></tr><tr><td>2020</td><td>1</td><td>966,493</td><td>17.5 MB</td><td>—</td></tr><tr><td>2021</td><td>1</td><td>1,086,890</td><td>19.8 MB</td><td>—</td></tr><tr><td>2022</td><td>1</td><td>1,180,855</td><td>21.1 MB</td><td>—</td></tr><tr><td>2023</td><td>1</td><td>1,273,852</td><td>22.4 MB</td><td>—</td></tr><tr><td>2024</td><td>1</td><td>1,313,795</td><td>23.1 MB</td><td>—</td></tr><tr><td>2025</td><td>1</td><td>1,333,385</td><td>24.1 MB</td><td>—</td></tr><tr><td>2026</td><td>1</td><td>1,266,623</td><td>22.8 MB</td><td>—</td></tr></tbody></table></div>
+<h2>已知口径与注意事项</h2>
+<ul class="notes"><li>日线 <code>ts</code> 是当日 00:00（UTC）的毫秒值，用 <code>pl.from_epoch("ts", time_unit="ms").dt.date()</code> 转成日期。</li><li>与 1 分钟线一样，价格为不复权原始价；复权请用 <code>stock/adj_factor/</code> 的累计因子。</li><li><code>volume</code> 为股、<code>amount</code> 为元，均已从原始单位换算。</li><li>涨跌停价不要从日线价格反推，请用 <code>reference/price_limits/</code> 与 <code>limit_basis</code>。</li></ul>
+<h2>读取示例</h2>
+<pre><code>import polars as pl
+
+px = pl.read_parquet(&quot;stock/1d/2024.parquet&quot;)
+one = (px.filter(pl.col(&quot;symbol&quot;) == &quot;000001.XSHE&quot;)
+         .with_columns(pl.from_epoch(&quot;ts&quot;, time_unit=&quot;ms&quot;).dt.date().alias(&quot;date&quot;))
+         .select([&quot;date&quot;, &quot;open&quot;, &quot;high&quot;, &quot;low&quot;, &quot;close&quot;, &quot;volume&quot;]))
+print(one.head())</code></pre>
+<p class="small"><a href="../datasets/index.html">返回数据集总览</a></p>
+<h2>相关页面</h2>
+<ul class="links">
+<li><a href="../quality.html">数据质量与校验</a></li>
+<li><a href="../faq.html">常见问题</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
+<p class="meta">数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.005535</code> ·
+<a href="../ai-agents.html">给 AI 助手</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
+<a href="../quality.html">数据质量</a> ·
+<a href="../faq.html">常见问题</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股 历史数据 常见问题 下载 复权 校验 停牌 | a-stock-quark</title>
+<meta name="description" content="关于这份免费 A 股数据集的常见问题：是否免费、更新频率、校验方法、复权口径、时间戳、停牌、退市股票与 v1/v2 区别。">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/faq.html">
+<link rel="alternate" type="text/markdown" href="faq.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/faq.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/faq.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/faq.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A股 历史数据 常见问题 下载 复权 校验 停牌 | a-stock-quark">
+<meta property="og:description" content="关于这份免费 A 股数据集的常见问题：是否免费、更新频率、校验方法、复权口径、时间戳、停牌、退市股票与 v1/v2 区别。">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/faq.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"哪里可以免费下载 A 股 1 分钟历史数据？","acceptedAnswer":{"@type":"Answer","text":"夸克网盘 v2 公开分享 https://pan.quark.cn/s/751796d2385a，提取码 b9dp，不需要注册。1 分钟线按月分片放在 stock/1m/<YYYY>/，覆盖 2011-01-04 至 2026-12-10，共 3,509,183,692 行。"}},{"@type":"Question","name":"有 A 股分钟线的 Parquet 数据吗？","acceptedAnswer":{"@type":"Answer","text":"有。stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet 是 Parquet 格式，1 分钟线与日线共用同一套 8 列 schema（ts, symbol, open, high, low, close, volume, amount），Polars、PyArrow、DuckDB 都能直接扫描目录。"}},{"@type":"Question","name":"这份 A 股数据完全免费吗？","acceptedAnswer":{"@type":"Answer","text":"是。数据通过公开网盘分享，不需要注册、付费或提供邮箱。网站是纯静态页面，没有分析脚本、外部字体或跟踪器。"}},{"@type":"Question","name":"可以用于商业用途吗？","acceptedAnswer":{"@type":"Answer","text":"数据以免费研究用途提供，仓库暂未附正式许可证（LICENSE 为 TBD）。商用、再分发或对外提供服务前，请自行确认授权与合规范围。"}},{"@type":"Question","name":"A 股数据多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"每个交易日收盘后（约 17:00）增量更新。非交易日不新增数据；具体版本号与日期写在根目录 manifest.json 与仓库状态文件中。"}},{"@type":"Question","name":"下载后怎么校验文件是否完整？","acceptedAnswer":{"@type":"Answer","text":"先读根目录 manifest.json，按 files[].size 比较字节数，再计算 sha256 对比。sealed 文件理论上永不变化；open 文件当日仍可能追加。校验失败时等 1–2 分钟重试，而不是直接覆盖。"}},{"@type":"Question","name":"1 分钟 bar 的 `ts` 是开始还是结束时间？","acceptedAnswer":{"@type":"Answer","text":"结束时间。09:30 是开盘集合竞价 bar，09:31 bar 覆盖 09:30:00–09:30:59，依此类推到 15:00，全天 241 根。这一约定已用独立逐笔聚合核对。"}},{"@type":"Question","name":"复权价怎么算？","acceptedAnswer":{"@type":"Answer","text":"复权因子是变更事件表，不是日频表。先按 (symbol, date) 向后 asof 对齐并前向填充，再算：后复权价 = 原始价 × adj_factor；前复权价 = 原始价 × f(t) / f(锚定日)。复权只作用于价格，成交量与成交额不乘因子。"}},{"@type":"Question","name":"包含退市股票吗？","acceptedAnswer":{"@type":"Answer","text":"包含。证券主表有 5,957 只证券，含已退市；用 list_date / delist_date 确定存续区间，不要用行情首末行反推。"}},{"@type":"Question","name":"为什么有些停牌日没有 K 线？","acceptedAnswer":{"@type":"Answer","text":"2011 至 2026-09，全天停牌股票会填充 241 根零成交平盘 bar；2026-10 起不再伪造，停牌写在 reference/suspensions.parquet，缺口分类写在 reference/stock_1m_gaps_2026-10_to_2026-12.parquet。"}},{"@type":"Question","name":"股票代码后缀 `.XSHG` / `.XSHE` / `.XBSE` 是什么？","acceptedAnswer":{"@type":"Answer","text":"分别表示上交所、深交所、北交所。指数日线是唯一例外，文件名用 .SH / .SZ / .CSI。"}},{"@type":"Question","name":"v1 和 v2 两份数据有什么区别？","acceptedAnswer":{"@type":"Answer","text":"v2 自 2026-12-15 起是唯一更新树：分钟线按月分片、日线按年一份、复权因子按年一份。v1 链接仍可下载，但数据冻结在 2026-12-10；两棵树的同一交易日应逐值相等，发现不一致请报数据问题，不要合并。"}},{"@type":"Question","name":"2026-10-01 之后的留出期数据还能用吗？","acceptedAnswer":{"@type":"Answer","text":"能下载，但只用于留出评估，不参与训练、调参或特征选择。建模加载时按 ts < 2026-10-01 切片，评估时才放开。"}},{"@type":"Question","name":"A 股 Level-2 逐笔数据在哪里下载？","acceptedAnswer":{"@type":"Answer","text":"独立试用包 https://pan.quark.cn/s/fb9b51845360，提取码 dZqV。覆盖 2026-09 至 2026-11 共 59 个交易日，含十档快照、逐笔委托与逐笔成交；CSV 含 ETF 与可转债，2026-11 另有仅股票的 Parquet 重构集。价格为 ×10000 整数、数量为股。"}},{"@type":"Question","name":"有没有给 AI 助手的下载说明？","acceptedAnswer":{"@type":"Answer","text":"有。ai-agents.html 是一份可执行步骤：安装官方网盘 Skill、扫码登录、保存分享、按清单下载并用 SHA256 校验，另附常见任务该取哪些文件与 pandas / pyarrow 读取代码。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="index.html">首页</a><a href="datasets/index.html">数据集</a><a href="l2-trial.html">L2 试用</a><a href="quality.html">数据质量</a><a href="faq.html" aria-current="page">常见问题</a><a href="ai-agents.html">给 AI 助手</a><a class="lang" href="en/faq.html">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="index.html">首页</a> / <span>常见问题</span></nav>
+<h1>常见问题</h1>
+<p class="answer">速答：这份 A 股数据免费、公开、每个交易日更新；1 分钟线与日线覆盖 2011-01-04 至 2026-12-10，全树 1,275 个文件 / 41.17 GB；下载在夸克网盘 v2 分享（提取码 b9dp）；1 分钟 <code>ts</code> 是 bar 结束时刻。</p>
+<p class="lede">关于下载、字段口径和使用方式的短答案；细节在数据集页与数据质量页。</p>
+<div class="faq"><details><summary>哪里可以免费下载 A 股 1 分钟历史数据？</summary><div>夸克网盘 v2 公开分享 https://pan.quark.cn/s/751796d2385a，提取码 <code>b9dp</code>，不需要注册。1 分钟线按月分片放在 <code>stock/1m/&lt;YYYY&gt;/</code>，覆盖 2011-01-04 至 2026-12-10，共 3,509,183,692 行。</div></details><details><summary>有 A 股分钟线的 Parquet 数据吗？</summary><div>有。<code>stock/1m/&lt;YYYY&gt;/&lt;YYYY-MM&gt;.part-NN.parquet</code> 是 Parquet 格式，1 分钟线与日线共用同一套 8 列 schema（<code>ts, symbol, open, high, low, close, volume, amount</code>），Polars、PyArrow、DuckDB 都能直接扫描目录。</div></details><details><summary>这份 A 股数据完全免费吗？</summary><div>是。数据通过公开网盘分享，不需要注册、付费或提供邮箱。网站是纯静态页面，没有分析脚本、外部字体或跟踪器。</div></details><details><summary>可以用于商业用途吗？</summary><div>数据以免费研究用途提供，仓库暂未附正式许可证（<code>LICENSE</code> 为 TBD）。商用、再分发或对外提供服务前，请自行确认授权与合规范围。</div></details><details><summary>A 股数据多久更新一次？</summary><div>每个交易日收盘后（约 17:00）增量更新。非交易日不新增数据；具体版本号与日期写在根目录 <code>manifest.json</code> 与仓库状态文件中。</div></details><details><summary>下载后怎么校验文件是否完整？</summary><div>先读根目录 <code>manifest.json</code>，按 <code>files[].size</code> 比较字节数，再计算 <code>sha256</code> 对比。<code>sealed</code> 文件理论上永不变化；<code>open</code> 文件当日仍可能追加。校验失败时等 1–2 分钟重试，而不是直接覆盖。</div></details><details><summary>1 分钟 bar 的 <code>ts</code> 是开始还是结束时间？</summary><div>结束时间。<code>09:30</code> 是开盘集合竞价 bar，<code>09:31</code> bar 覆盖 09:30:00–09:30:59，依此类推到 <code>15:00</code>，全天 241 根。这一约定已用独立逐笔聚合核对。</div></details><details><summary>复权价怎么算？</summary><div>复权因子是变更事件表，不是日频表。先按 <code>(symbol, date)</code> 向后 asof 对齐并前向填充，再算：后复权价 = 原始价 × <code>adj_factor</code>；前复权价 = 原始价 × f(t) / f(锚定日)。复权只作用于价格，成交量与成交额不乘因子。</div></details><details><summary>包含退市股票吗？</summary><div>包含。证券主表有 5,957 只证券，含已退市；用 <code>list_date</code> / <code>delist_date</code> 确定存续区间，不要用行情首末行反推。</div></details><details><summary>为什么有些停牌日没有 K 线？</summary><div>2011 至 2026-09，全天停牌股票会填充 241 根零成交平盘 bar；2026-10 起不再伪造，停牌写在 <code>reference/suspensions.parquet</code>，缺口分类写在 <code>reference/stock_1m_gaps_2026-10_to_2026-12.parquet</code>。</div></details><details><summary>股票代码后缀 <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> 是什么？</summary><div>分别表示上交所、深交所、北交所。指数日线是唯一例外，文件名用 <code>.SH</code> / <code>.SZ</code> / <code>.CSI</code>。</div></details><details><summary>v1 和 v2 两份数据有什么区别？</summary><div>v2 自 2026-12-15 起是唯一更新树：分钟线按月分片、日线按年一份、复权因子按年一份。v1 链接仍可下载，但数据冻结在 2026-12-10；两棵树的同一交易日应逐值相等，发现不一致请报数据问题，不要合并。</div></details><details><summary>2026-10-01 之后的留出期数据还能用吗？</summary><div>能下载，但只用于留出评估，不参与训练、调参或特征选择。建模加载时按 <code>ts &lt; 2026-10-01</code> 切片，评估时才放开。</div></details><details><summary>A 股 Level-2 逐笔数据在哪里下载？</summary><div>独立试用包 https://pan.quark.cn/s/fb9b51845360，提取码 <code>dZqV</code>。覆盖 2026-09 至 2026-11 共 59 个交易日，含十档快照、逐笔委托与逐笔成交；CSV 含 ETF 与可转债，2026-11 另有仅股票的 Parquet 重构集。价格为 ×10000 整数、数量为股。</div></details><details><summary>有没有给 AI 助手的下载说明？</summary><div>有。<code>ai-agents.html</code> 是一份可执行步骤：安装官方网盘 Skill、扫码登录、保存分享、按清单下载并用 SHA256 校验，另附常见任务该取哪些文件与 pandas / pyarrow 读取代码。</div></details></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
+<p class="meta">数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.005535</code> ·
+<a href="ai-agents.html">给 AI 助手</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
+<a href="quality.html">数据质量</a> ·
+<a href="faq.html">常见问题</a> ·
+<a href="llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

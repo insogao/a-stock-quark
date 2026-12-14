@@ -1,0 +1,158 @@
+{
+ "id": "bse-code-map",
+ "name": {
+  "zh": "北交所旧代码映射",
+  "en": "BSE legacy code map"
+ },
+ "description": {
+  "zh": "北交所旧代码到 920xxx 的映射表，337 对；含旧代码、备选旧代码、旧 symbol、简称、切换日、冲突标记与配对依据。",
+  "en": "Mapping of 337 Beijing Stock Exchange legacy codes to current 920xxx codes, with old symbols, switch dates, conflict flags and pairing basis."
+ },
+ "path_pattern": "reference/bse_code_map.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "现行 920xxx.XBSE",
+    "en": "Current 920xxx.XBSE"
+   }
+  },
+  {
+   "name": "bse_code",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "现行 6 位代码",
+    "en": "Current 6-digit code"
+   }
+  },
+  {
+   "name": "old_code",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "旧代码",
+    "en": "Legacy code"
+   }
+  },
+  {
+   "name": "old_code_alt",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "备选旧代码",
+    "en": "Alternate legacy code"
+   }
+  },
+  {
+   "name": "old_symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "旧 symbol",
+    "en": "Legacy symbol"
+   }
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "证券简称",
+    "en": "Short name"
+   }
+  },
+  {
+   "name": "switch_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "代码切换日",
+    "en": "Code switch date"
+   }
+  },
+  {
+   "name": "conflict",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否存在冲突",
+    "en": "Conflict flag"
+   }
+  },
+  {
+   "name": "pair_basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "配对依据",
+    "en": "Pairing basis"
+   }
+  }
+ ],
+ "coverage": {
+  "start": null,
+  "end": null
+ },
+ "rows": 337,
+ "files": 1,
+ "bytes": 12780,
+ "state": {
+  "sealed": 1,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "switch_date 可能为空：并非每一对都能确定切换日。",
+   "pair_basis 标明配对依据，conflict 为真实冲突标记；冲突行不要直接用于回测。",
+   "映射只解决代码对应，不改变历史行情；旧代码阶段的行情仍按原代码存储。",
+   "pre_bse_cutoff_date 在证券主表中，用于区分原精选层阶段。"
+  ],
+  "en": [
+   "switch_date can be null because not every pair has a confirmed switch date.",
+   "pair_basis records how a pair was established and conflict marks genuine conflicts; do not use conflicting rows directly in backtests.",
+   "The map resolves codes only; it does not rewrite historical bars, which remain under the original code.",
+   "pre_bse_cutoff_date lives in the securities master and separates the former select-tier phase."
+  ]
+ },
+ "read_example": "import polars as pl\n\nbse = pl.read_parquet(\"reference/bse_code_map.parquet\")\nprint(bse.filter(pl.col(\"conflict\")).head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

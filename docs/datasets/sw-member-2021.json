@@ -1,0 +1,170 @@
+{
+ "id": "sw-member-2021",
+ "name": {
+  "zh": "申万行业归属 2021 版",
+  "en": "SW industry membership, 2021 edition"
+ },
+ "description": {
+  "zh": "申万 2021 版行业归属，7,766 行；含一级至三级行业代码与名称、纳入与移出日期、版本标记，与 2014 版不拼接。",
+  "en": "Shenwan 2021 industry membership, 7,766 rows, with level-1 to level-3 codes and names, in/out dates and version marker; never concatenated with the 2014 edition."
+ },
+ "path_pattern": "reference/sw_member_2021.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/sw-member-2021.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/sw-member-2021.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "l1_code",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "一级行业代码",
+    "en": "Level-1 code"
+   }
+  },
+  {
+   "name": "l1_name",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "一级行业名称",
+    "en": "Level-1 name"
+   }
+  },
+  {
+   "name": "l2_code",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "二级行业代码",
+    "en": "Level-2 code"
+   }
+  },
+  {
+   "name": "l2_name",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "二级行业名称",
+    "en": "Level-2 name"
+   }
+  },
+  {
+   "name": "l3_code",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "三级行业代码",
+    "en": "Level-3 code"
+   }
+  },
+  {
+   "name": "l3_name",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "三级行业名称",
+    "en": "Level-3 name"
+   }
+  },
+  {
+   "name": "in_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "纳入日期",
+    "en": "Membership start"
+   }
+  },
+  {
+   "name": "out_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "移出日期（右端包含）",
+    "en": "Membership end (inclusive)"
+   }
+  },
+  {
+   "name": "sw_version",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "分类版本",
+    "en": "Taxonomy version"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "1986-12-20",
+  "end": "2026-11-12"
+ },
+ "rows": 7766,
+ "files": 1,
+ "bytes": 90409,
+ "state": {
+  "sealed": 1,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "2021 版与 2014 版是两套分类，不要拼接；2014 版有效期约到 2021-12-10，2021 版从 2021-12-13 起。",
+   "out_date 为右端包含；为空表示仍属该行业。",
+   "2021 年后新设行业的历史归属不会倒推到 2021 年以前，早期区间的行业覆盖会比 2014 版稀。",
+   "行业分类会持续修订，历史归属以表内区间为准。"
+  ],
+  "en": [
+   "The 2021 and 2014 editions are different taxonomies; do not concatenate. The 2014 edition is valid to about 2021-12-10 and the 2021 edition starts on 2021-12-13.",
+   "out_date is inclusive on the right; null means the stock is still in that industry.",
+   "Industries created after 2021 are not back-filled before 2021, so early-period industry coverage is thinner than in the 2014 edition.",
+   "The taxonomy keeps being revised; use the intervals in this table as the historical record."
+  ]
+ },
+ "read_example": "import polars as pl\n\nsw = pl.read_parquet(\"reference/sw_member_2021.parquet\")\none = sw.filter(pl.col(\"symbol\") == \"000001.XSHE\").sort(\"in_date\")\nprint(one)",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

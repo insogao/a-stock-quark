@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China A-share chip distribution data download parquet cost percentiles | a-stock-quark</title>
+<meta name="description" content="Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11, 9,716,691 rows with cost percentiles, weighted average cost and winner rate.">
+<meta name="keywords" content="China A-share chip distribution, cost percentile parquet, winner rate data, holding cost distribution">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.html">
+<link rel="alternate" type="text/markdown" href="chip-distribution.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="China A-share chip distribution data download parquet cost percentiles | a-stock-quark">
+<meta property="og:description" content="Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11, 9,716,691 rows with cost percentiles, weighted average cost and winner rate.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Chip distribution (2018–2026)","description":"Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11, 9,716,691 rows with cost percentiles, weighted average cost and winner rate.","url":"https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share chip distribution","cost percentile parquet","winner rate data","holding cost distribution"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/chip_distribution_daily/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"58370127 bytes"}],"temporalCoverage":"2018-01-02/2026-12-11"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../../en/index.html">Home</a><a href="../../en/datasets/index.html" aria-current="page">Datasets</a><a href="../../en/l2-trial.html">L2 trial</a><a href="../../en/quality.html">Data quality</a><a href="../../en/faq.html">FAQ</a><a href="../../en/ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/chip-distribution.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../../en/index.html">Home</a> /
+<a href="../../en/datasets/index.html">Datasets</a> / <span>Chip distribution (2018–2026)</span></nav>
+<p class="kicker">reference/chip_distribution_daily/&lt;YYYY&gt;.parquet</p>
+<h1>Chip distribution (2018–2026)</h1>
+<p class="answer">Chip distribution (2018–2026) at <code>reference/chip_distribution_daily/&lt;YYYY&gt;.parquet</code> covers 2018-01-02 to 2026-12-11: 9 files, 9,716,691 rows, 58.4 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
+<p class="lede"><code>reference/chip_distribution_daily/</code> stores daily chip distribution by year: 9 files and 9,716,691 rows for 2018–2026. One row is one stock-day with the historical cost range, the 5/15/50/85/95 cost percentiles, the weighted average cost and the winner rate, useful for cross-sectional work on holding cost and trapped positions.</p>
+<div class="facts"><div><span>Files</span><b>9</b></div><div><span>Rows</span><b>9,716,691</b></div><div><span>Size</span><b>58.4 MB</b></div><div><span>Date range</span><b>2018-01-02 .. 2026-12-11</b></div><div><span>File state</span><b>9 sealed / 0 open</b></div></div>
+
+<aside class="download-box">
+<p><strong>Download the data</strong></p>
+<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
+<span class="code-pill">Passcode <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+<h2>Columns and units</h2>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>date</td><td>Trading date</td></tr><tr><td><code>his_low</code></td><td><code>double</code></td><td>CNY</td><td>Historical cost range low</td></tr><tr><td><code>his_high</code></td><td><code>double</code></td><td>CNY</td><td>Historical cost range high</td></tr><tr><td><code>cost_5pct</code></td><td><code>double</code></td><td>CNY</td><td>5th-percentile cost</td></tr><tr><td><code>cost_15pct</code></td><td><code>double</code></td><td>CNY</td><td>15th-percentile cost</td></tr><tr><td><code>cost_50pct</code></td><td><code>double</code></td><td>CNY</td><td>Median cost</td></tr><tr><td><code>cost_85pct</code></td><td><code>double</code></td><td>CNY</td><td>85th-percentile cost</td></tr><tr><td><code>cost_95pct</code></td><td><code>double</code></td><td>CNY</td><td>95th-percentile cost</td></tr><tr><td><code>weight_avg</code></td><td><code>double</code></td><td>CNY</td><td>Weighted average cost</td></tr><tr><td><code>winner_rate</code></td><td><code>double</code></td><td>%</td><td>Winner rate</td></tr></tbody></table></div>
+<h2>Coverage by year</h2>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Year</th><th scope="col">Files</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">Date range</th></tr></thead><tbody><tr><td>2018</td><td>1</td><td>765,169</td><td>4.0 MB</td><td>2018-01-02 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>828,222</td><td>4.3 MB</td><td>2019-01-02 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>893,057</td><td>5.2 MB</td><td>2020-01-02 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>1,011,690</td><td>6.1 MB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>1,129,364</td><td>6.9 MB</td><td>2022-01-04 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>1,232,366</td><td>6.9 MB</td><td>2023-01-03 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>1,285,713</td><td>7.7 MB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>1,313,256</td><td>8.3 MB</td><td>2025-01-02 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>1,257,854</td><td>8.9 MB</td><td>2026-01-05 .. 2026-12-11</td></tr></tbody></table></div>
+<h2>Known caveats</h2>
+<ul class="notes"><li><strong>321 codes have no distribution rows at all</strong>; they are absent, not null. Use an inner join or mark the missing names when aligning to the full market.</li><li><code>winner_rate</code> is a percentage; cost prices and weighted average cost are in CNY.</li><li>Coverage starts in 2018; earlier years are unavailable.</li><li>One row per stock-day; dates with a suspension or no distribution may be missing entirely.</li></ul>
+<h2>Read example</h2>
+<pre><code>import polars as pl
+
+chip = pl.scan_parquet(&quot;reference/chip_distribution_daily/*.parquet&quot;)
+one = (chip.filter((pl.col(&quot;symbol&quot;) == &quot;600000.XSHG&quot;)
+                  &amp; (pl.col(&quot;date&quot;) &gt;= pl.date(2024, 12, 1)))
+          .collect())
+print(one.head())</code></pre>
+<p class="small"><a href="../../en/datasets/index.html">Back to all datasets</a></p>
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="../../en/quality.html">Data quality and verification</a></li>
+<li><a href="../../en/faq.html">FAQ</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.005535</code> ·
+<a href="../../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../../en/quality.html">Data quality</a> ·
+<a href="../../en/faq.html">FAQ</a> ·
+<a href="../../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

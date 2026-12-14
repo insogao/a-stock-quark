@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China A-share data quality, SHA256 verification and cross-checks | a-stock-quark</title>
+<meta name="description" content="How this A-share dataset is verified: per-file SHA256, a manifest source of truth, independent tick-level cross-checks, internal consistency, timestamp convention and a sealed holdout.">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/quality.html">
+<link rel="alternate" type="text/markdown" href="quality.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/quality.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/quality.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/quality.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="China A-share data quality, SHA256 verification and cross-checks | a-stock-quark">
+<meta property="og:description" content="How this A-share dataset is verified: per-file SHA256, a manifest source of truth, independent tick-level cross-checks, internal consistency, timestamp convention and a sealed holdout.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/quality.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../en/index.html">Home</a><a href="../en/datasets/index.html">Datasets</a><a href="../en/l2-trial.html">L2 trial</a><a href="../en/quality.html" aria-current="page">Data quality</a><a href="../en/faq.html">FAQ</a><a href="../en/ai-agents.html">For AI agents</a><a class="lang" href="../quality.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../en/index.html">Home</a> / <span>Data quality</span></nav>
+<h1>Data quality and verification</h1>
+<p class="answer">This page reports recomputable checks: all 1,275 files are registered with a SHA256, row count and date range, and in the independent tick cross-check of 2026-11-10, 110 stocks show a 99.97% exact match on 1-minute closes, 99.85% of volumes within 100 shares, and a 100% match on daily open/high/low/close. The data is downloadable from the v2 public share on Quark Drive (passcode b9dp).</p>
+<p class="lede">The published tree does not rely on adjectives. Every file has a SHA256, conventions live in the schema and docs, and the key numbers are cross-checked against independent tick aggregation and internal consistency. Here is what you can recompute.</p>
+<div class="facts">
+<div><span>Current data version</span><b><code>v2.20261214.005535</code></b></div>
+<div><span>Files</span><b>1,275</b></div>
+<div><span>Rows</span><b>3,568,081,090</b></div>
+<div><span>Size</span><b>41.17 GB</b></div>
+<div><span>Date range</span><b>2011-01-04 .. 2026-12-10</b></div>
+</div>
+<h2>1. Per-file verification</h2>
+<p><code>manifest.json</code> records <code>size</code>, <code>rows</code>, <code>min_date</code> / <code>max_date</code>, <code>state</code> and <code>sha256</code> for every file, and is the single source of truth for downloads and sync. Compare <code>size</code> first, then <code>sha256</code>; <code>sealed</code> files never change while <code>open</code> files are still being appended. If a check fails, wait a minute or two and re-fetch both the manifest and the file instead of treating a transient upload state as corruption.</p>
+<h2>2. Independent tick-level cross-check</h2>
+<p>On 2026-11-10, 120 codes were sampled and 116 were usable (6 were convertible bonds and excluded from the stock comparison). Independent tick trades and snapshots were aggregated into 1-minute and daily bars, then compared value by value with this dataset. The sample is used only for match rates, never for market statistics.</p>
+<div class="table-wrap"><table class="qa"><thead><tr><th scope="col">Comparison</th><th scope="col">Sample</th><th scope="col">Result</th></tr></thead><tbody><tr><td>1-minute close vs independent tick aggregation</td><td>110 stocks</td><td>99.97% exactly equal</td></tr><tr><td>1-minute volume vs independent tick aggregation</td><td>110 stocks</td><td>99.85% within 100 shares</td></tr><tr><td>Daily OHLC vs independent tick aggregation</td><td>110 stocks</td><td>100% exactly equal</td></tr><tr><td>Daily amount vs independent tick aggregation</td><td>110 stocks</td><td>100% equal (relative error about 1e-8)</td></tr><tr><td>Daily volume vs independent tick aggregation</td><td>110 stocks</td><td>92.7% exactly equal; the rest differ by an odd-lot remainder of 24–49 shares</td></tr><tr><td>First 1-minute open vs daily open</td><td>Full market</td><td>98.0% match</td></tr><tr><td>Summed 1-minute volume vs daily volume</td><td>Full market</td><td>0.002% median relative gap; 99.86% within 2%</td></tr></tbody></table></div>
+<h2>3. Internal consistency</h2>
+<p>For the same trading day, 1-minute and daily bars are checked against each other: the first minute open should equal the daily open, and summed minute volume should be close to daily volume. Differences come mainly from odd lots and after-hours fixed-price trades, which are a known convention rather than random noise.</p>
+<div class="table-wrap"><table class="qa"><thead><tr><th scope="col">Comparison</th><th scope="col">Result</th></tr></thead><tbody><tr><td>First minute open</td><td>98.0% match with the daily open</td></tr><tr><td>Volume aggregation</td><td>0.002% median relative gap; 99.86% of stock-days within 2%</td></tr><tr><td>Source of differences</td><td>Odd lots and after-hours fixed-price trades, known and explainable</td></tr></tbody></table></div>
+<h2>4. Timestamp convention</h2>
+<p>The 1-minute <code>ts</code> is the bar's <strong>end</strong> time, not its start. <code>09:30</code> is the opening call-auction bar; the <code>09:31</code> bar covers 09:30:00–09:30:59, and so on through <code>15:00</code>, for 241 bars per day. The independent check confirms this rule: a snapshot at time t belongs to bar <code>floor(t / 1m) + 1</code>. The daily <code>ts</code> is 00:00 UTC of that date in milliseconds.</p>
+<h2>5. Sealed holdout</h2>
+<p>Data from <code>2026-10-01</code> onward is used only for holdout evaluation and is excluded from training, tuning, feature selection and any in-sample fitting. It is published as usual, but the user keeps the boundary: slice with <code>ts &lt; 2026-10-01</code> when loading for modelling and open it only for evaluation. The same applies to reference tables by <code>date</code> / <code>unlock_date</code> / <code>ann_date</code> falling on or after 2026-10-01.</p>
+<h2>6. Known boundaries</h2>
+<p>Minute bars are aggregated from matching snapshots, not tick trades. Use the reference tables for suspensions, price limits, ST status and name changes instead of inferring them from prices. Index bars are index levels, and Shenzhen index volume/amount cover constituents. The three reference tables added on 2026-12-14 (chip distribution, unlock schedule, shareholder trades) have no pre-migration version and carry <code>verified_against_legacy = false</code>; every other file was checked day by day against the pre-migration data.</p>
+<h2>7. Change log</h2>
+<ul class="notes"><li><b>2026-12-09</b> — First public release with a unified <code>history/</code> + <code>daily/</code> layout; every rolling minute part stayed under 48 MB.</li><li><b>2026-12-12</b> — The publish tree moved to the v2 layout with monthly parts; per-file size check found 0 missing and 0 mismatched files.</li><li><b>2026-12-14</b> — Added chip distribution, unlock schedule and shareholder-trade tables; the whole tree held 1,275 files / 41.17 GB.</li><li><b>2026-12-15</b> — v2 became the only updated tree; v1 is frozen at 2026-12-10 and kept for historical downloads.</li></ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.005535</code> ·
+<a href="../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../en/quality.html">Data quality</a> ·
+<a href="../en/faq.html">FAQ</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

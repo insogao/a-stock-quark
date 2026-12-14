@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China A-share securities master list, listing and delisting dates parquet | a-stock-quark</title>
+<meta name="description" content="Master table of 5,957 China A-share securities including delisted names, with exchange, board, listing and delisting dates, first/last bar dates and BSE-specific columns.">
+<meta name="keywords" content="China A-share stock list including delisted, securities master parquet, listing and delisting dates, A-share universe">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html">
+<link rel="alternate" type="text/markdown" href="securities-master.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/securities-master.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/securities-master.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="China A-share securities master list, listing and delisting dates parquet | a-stock-quark">
+<meta property="og:description" content="Master table of 5,957 China A-share securities including delisted names, with exchange, board, listing and delisting dates, first/last bar dates and BSE-specific columns.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Securities master (including delisted)","description":"Master table of 5,957 China A-share securities including delisted names, with exchange, board, listing and delisting dates, first/last bar dates and BSE-specific columns.","url":"https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share stock list including delisted","securities master parquet","listing and delisting dates","A-share universe"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/securities_master.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"137478 bytes"}],"temporalCoverage":"1990-12-10/2026-12-08"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../../en/index.html">Home</a><a href="../../en/datasets/index.html" aria-current="page">Datasets</a><a href="../../en/l2-trial.html">L2 trial</a><a href="../../en/quality.html">Data quality</a><a href="../../en/faq.html">FAQ</a><a href="../../en/ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/securities-master.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../../en/index.html">Home</a> /
+<a href="../../en/datasets/index.html">Datasets</a> / <span>Securities master (including delisted)</span></nav>
+<p class="kicker">reference/securities_master.parquet</p>
+<h1>Securities master (including delisted)</h1>
+<p class="answer">Securities master (including delisted) at <code>reference/securities_master.parquet</code> covers 1990-12-10 to 2026-12-08: 1 files, 5,957 rows, 137.5 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
+<p class="lede"><code>reference/securities_master.parquet</code> is the master table of 5,957 A-share securities, delisted names included. Beyond code, exchange and board, it provides listing and delisting dates, first and last bar dates, the latest short name, and BSE-specific <code>pre_bse_cutoff_date</code> and <code>neeq_select_date</code> columns. Use it to define the universe and each security's lifespan rather than inferring listing dates from the first bar.</p>
+<div class="facts"><div><span>Files</span><b>1</b></div><div><span>Rows</span><b>5,957</b></div><div><span>Size</span><b>137.5 KB</b></div><div><span>Date range</span><b>1990-12-10 .. 2026-12-08</b></div><div><span>File state</span><b>1 sealed / 0 open</b></div></div>
+<p class="small"><code>list_date</code> basis; includes delisted names, <code>delist_date</code> up to 2026-12-11</p>
+<aside class="download-box">
+<p><strong>Download the data</strong></p>
+<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
+<span class="code-pill">Passcode <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+<h2>Columns and units</h2>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>code</code></td><td><code>string</code></td><td>—</td><td>6-digit code</td></tr><tr><td><code>exchange</code></td><td><code>string</code></td><td>—</td><td><code>XSHG</code> / <code>XSHE</code> / <code>XBSE</code></td></tr><tr><td><code>board</code></td><td><code>string</code></td><td>—</td><td>Board, e.g. <code>main</code> / <code>star</code> / <code>chinext</code> / <code>bse</code></td></tr><tr><td><code>list_date</code></td><td><code>date32</code></td><td>date</td><td>Listing date</td></tr><tr><td><code>delist_date</code></td><td><code>date32</code></td><td>date</td><td>Delisting date</td></tr><tr><td><code>first_bar_date</code></td><td><code>date32</code></td><td>date</td><td>First bar date</td></tr><tr><td><code>last_bar_date</code></td><td><code>date32</code></td><td>date</td><td>Last bar date</td></tr><tr><td><code>name_latest</code></td><td><code>string</code></td><td>—</td><td>Latest short name</td></tr><tr><td><code>list_date_is_first_bar</code></td><td><code>bool</code></td><td>—</td><td>Whether listing date equals first bar date</td></tr><tr><td><code>list_date_basis</code></td><td><code>string</code></td><td>—</td><td>Basis for the listing date</td></tr><tr><td><code>delist_date_basis</code></td><td><code>string</code></td><td>—</td><td>Basis for the delisting date</td></tr><tr><td><code>bse_list_date</code></td><td><code>date32</code></td><td>date</td><td>BSE listing date</td></tr><tr><td><code>bse_list_basis</code></td><td><code>string</code></td><td>—</td><td>Basis for the BSE listing date</td></tr><tr><td><code>pre_bse_cutoff_date</code></td><td><code>date32</code></td><td>date</td><td>BSE cutoff date</td></tr><tr><td><code>pre_bse_cutoff_quality</code></td><td><code>string</code></td><td>—</td><td>Cutoff quality flag</td></tr><tr><td><code>neeq_select_date</code></td><td><code>date32</code></td><td>date</td><td>Former select-tier date</td></tr><tr><td><code>delist_reason_class</code></td><td><code>string</code></td><td>—</td><td>Delisting reason class</td></tr><tr><td><code>delist_reason_title</code></td><td><code>string</code></td><td>—</td><td>Delisting reason title</td></tr></tbody></table></div>
+<h2>File and coverage</h2>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File state</th></tr></thead><tbody><tr><td><code>reference/securities_master.parquet</code></td><td>5,957</td><td>137.5 KB</td><td>sealed</td></tr></tbody></table></div>
+<h2>Known caveats</h2>
+<ul class="notes"><li>Listing dates prefer the exchange record; the basis is in <code>list_date_basis</code>, and <code>list_date_is_first_bar</code> says whether it equals the first bar date.</li><li>Rows before a BSE stock's <code>pre_bse_cutoff_date</code> belong to its former select-tier / NEEQ phase; exclude or handle them separately in backtests.</li><li>BSE listing dates and select-tier dates differ; <code>bse_list_date</code> / <code>bse_list_basis</code> describe the former and <code>neeq_select_date</code> the latter.</li><li>Delisting fields may be null for listed names; <code>delist_reason_class</code> / <code>delist_reason_title</code> classify the reason.</li><li>The short name is the latest value; for historical names use <code>reference/name_history.parquet</code>.</li></ul>
+<h2>Read example</h2>
+<pre><code>import polars as pl
+
+sec = pl.read_parquet(&quot;reference/securities_master.parquet&quot;)
+live = sec.filter(pl.col(&quot;delist_date&quot;).is_null())
+print(live.select([&quot;symbol&quot;, &quot;board&quot;, &quot;list_date&quot;]).head())</code></pre>
+<p class="small"><a href="../../en/datasets/index.html">Back to all datasets</a></p>
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="../../en/quality.html">Data quality and verification</a></li>
+<li><a href="../../en/faq.html">FAQ</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.005535</code> ·
+<a href="../../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../../en/quality.html">Data quality</a> ·
+<a href="../../en/faq.html">FAQ</a> ·
+<a href="../../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

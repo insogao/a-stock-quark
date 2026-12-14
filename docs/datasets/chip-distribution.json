@@ -1,0 +1,182 @@
+{
+ "id": "chip-distribution",
+ "name": {
+  "zh": "筹码分布（2018–2026）",
+  "en": "Chip distribution (2018–2026)"
+ },
+ "description": {
+  "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。",
+  "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11, 9,716,691 rows with cost percentiles, weighted average cost and winner rate."
+ },
+ "path_pattern": "reference/chip_distribution_daily/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "交易日",
+    "en": "Trading date"
+   }
+  },
+  {
+   "name": "his_low",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "历史成本区间下限",
+    "en": "Historical cost range low"
+   }
+  },
+  {
+   "name": "his_high",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "历史成本区间上限",
+    "en": "Historical cost range high"
+   }
+  },
+  {
+   "name": "cost_5pct",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "5% 分位成本",
+    "en": "5th-percentile cost"
+   }
+  },
+  {
+   "name": "cost_15pct",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "15% 分位成本",
+    "en": "15th-percentile cost"
+   }
+  },
+  {
+   "name": "cost_50pct",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "50% 分位成本",
+    "en": "Median cost"
+   }
+  },
+  {
+   "name": "cost_85pct",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "85% 分位成本",
+    "en": "85th-percentile cost"
+   }
+  },
+  {
+   "name": "cost_95pct",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "95% 分位成本",
+    "en": "95th-percentile cost"
+   }
+  },
+  {
+   "name": "weight_avg",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "加权平均成本",
+    "en": "Weighted average cost"
+   }
+  },
+  {
+   "name": "winner_rate",
+   "type": "double",
+   "unit": {
+    "zh": "%",
+    "en": "%"
+   },
+   "notes": {
+    "zh": "获利比例",
+    "en": "Winner rate"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2018-01-02",
+  "end": "2026-12-11"
+ },
+ "rows": 9716691,
+ "files": 9,
+ "bytes": 58370127,
+ "state": {
+  "sealed": 9,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "321 只代码没有对应的分布行，即整只股票在该表中没有任何记录，不是空值行；做全市场对齐时需要 inner join 或自行标注缺失。",
+   "winner_rate 是百分数；成本价与加权平均成本单位为元。",
+   "数据从 2018 年开始，更早年份不可用。",
+   "一行对应一只股票一个交易日，停牌或无分布的日期可能整行缺席。"
+  ],
+  "en": [
+   "321 codes have no distribution rows at all; they are absent, not null. Use an inner join or mark the missing names when aligning to the full market.",
+   "winner_rate is a percentage; cost prices and weighted average cost are in CNY.",
+   "Coverage starts in 2018; earlier years are unavailable.",
+   "One row per stock-day; dates with a suspension or no distribution may be missing entirely."
+  ]
+ },
+ "read_example": "import polars as pl\n\nchip = pl.scan_parquet(\"reference/chip_distribution_daily/*.parquet\")\none = (chip.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 12, 1)))\n          .collect())\nprint(one.head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

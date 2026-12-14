@@ -1,0 +1,268 @@
+{
+ "id": "price-limits",
+ "name": {
+  "zh": "涨跌停价（2011–2026）",
+  "en": "Daily price limits (2011–2026)"
+ },
+ "description": {
+  "zh": "A 股逐日涨跌停价表，2011-01-04 至 2026-12-10，14,371,980 行；含官方价、规则计算价与 limit_basis，不用价格反推。",
+  "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-10, 14,371,980 rows, with official and rule-computed values plus limit_basis."
+ },
+ "path_pattern": "reference/price_limits/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/price-limits.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/price-limits.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "交易日",
+    "en": "Trading date"
+   }
+  },
+  {
+   "name": "ref_prev_close",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "涨跌停计算的参考前收",
+    "en": "Reference previous close"
+   }
+  },
+  {
+   "name": "limit_rate",
+   "type": "double",
+   "unit": {
+    "zh": "小数",
+    "en": "fraction"
+   },
+   "notes": {
+    "zh": "0.1 表示 10%",
+    "en": "0.1 means 10%"
+   }
+  },
+  {
+   "name": "limit_up",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "涨停价",
+    "en": "Limit-up price"
+   }
+  },
+  {
+   "name": "limit_down",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "跌停价",
+    "en": "Limit-down price"
+   }
+  },
+  {
+   "name": "limit_up_computed",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "按规则计算的涨停价",
+    "en": "Rule-computed limit-up"
+   }
+  },
+  {
+   "name": "limit_down_computed",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "按规则计算的跌停价",
+    "en": "Rule-computed limit-down"
+   }
+  },
+  {
+   "name": "rule_id",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "适用规则标识",
+    "en": "Applicable rule id"
+   }
+  },
+  {
+   "name": "is_st_used",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否按 ST 规则",
+    "en": "Whether ST rules applied"
+   }
+  },
+  {
+   "name": "hit_up",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "当日是否触及涨停",
+    "en": "Touched limit-up"
+   }
+  },
+  {
+   "name": "hit_down",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "当日是否触及跌停",
+    "en": "Touched limit-down"
+   }
+  },
+  {
+   "name": "close_at_up",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否收在涨停",
+    "en": "Closed at limit-up"
+   }
+  },
+  {
+   "name": "close_at_down",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否收在跌停",
+    "en": "Closed at limit-down"
+   }
+  },
+  {
+   "name": "ref_prev_close_method",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "参考前收取值方法",
+    "en": "Reference-close method"
+   }
+  },
+  {
+   "name": "is_pre_bse_listing",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否北交所原精选层阶段",
+    "en": "Pre-BSE-listing phase"
+   }
+  },
+  {
+   "name": "limit_uncertain",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "涨跌停口径是否不确定",
+    "en": "Limit basis uncertain"
+   }
+  },
+  {
+   "name": "limit_basis",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "official / computed / none",
+    "en": "official / computed / none"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2011-01-04",
+  "end": "2026-12-10"
+ },
+ "rows": 14371980,
+ "files": 16,
+ "bytes": 128280529,
+ "state": {
+  "sealed": 16,
+  "open": 0
+ },
+ "update": {
+  "zh": "随发布",
+  "en": "Per release"
+ },
+ "caveats": {
+  "zh": [
+   "limit_basis 区分 official（交易所公布）、computed（按规则计算）和 none（当日无涨跌停约束）；不要从价格反推。",
+   "交易所标注无涨跌停的交易日不发布价格带，不会用占位价填充。",
+   "limit_rate 是小数（0.1 表示 10%），不是百分数。",
+   "is_st_used 表示计算时是否按 ST 规则；limit_up_computed / limit_down_computed 保留规则值，便于对照官方值。",
+   "北交所 is_pre_bse_listing 标记原精选层阶段的行，回测需按需排除。"
+  ],
+  "en": [
+   "limit_basis separates official exchange values, computed rule values and none (no limit that day); never infer limits from prices.",
+   "Days the exchange marks as unlimited carry no price band instead of a placeholder.",
+   "limit_rate is a fraction (0.1 means 10%), not a percentage.",
+   "is_st_used records whether ST rules applied; limit_up_computed / limit_down_computed keep the rule values for comparison with official ones.",
+   "For BSE names, is_pre_bse_listing marks rows from the former select-tier phase."
+  ]
+ },
+ "read_example": "import polars as pl\n\nlim = pl.scan_parquet(\"reference/price_limits/*.parquet\")\none = (lim.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 1, 1)))\n          .collect())\nprint(one.head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

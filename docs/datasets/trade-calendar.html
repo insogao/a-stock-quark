@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股 交易日历 数据 下载 parquet 1990-2027 开市日 | a-stock-quark</title>
+<meta name="description" content="A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日；列为 date、is_open、prev_open、next_open，适合回测对齐与调仓日计算。">
+<meta name="keywords" content="A股 交易日历 下载, 交易日历 parquet, 回测 调仓日 日历, 1990-2027 开市日, A股 休市安排">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html">
+<link rel="alternate" type="text/markdown" href="trade-calendar.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/datasets/trade-calendar.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A股 交易日历 数据 下载 parquet 1990-2027 开市日 | a-stock-quark">
+<meta property="og:description" content="A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日；列为 date、is_open、prev_open、next_open，适合回测对齐与调仓日计算。">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"交易日历（1990–2027）","description":"A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日；列为 date、is_open、prev_open、next_open，适合回测对齐与调仓日计算。","url":"https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 交易日历 下载","交易日历 parquet","回测 调仓日 日历","1990-2027 开市日","A股 休市安排"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/trade_calendar.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"113718 bytes"}],"temporalCoverage":"1990-12-19/2027-12-31"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../index.html">首页</a><a href="../datasets/index.html" aria-current="page">数据集</a><a href="../l2-trial.html">L2 试用</a><a href="../quality.html">数据质量</a><a href="../faq.html">常见问题</a><a href="../ai-agents.html">给 AI 助手</a><a class="lang" href="../en/datasets/trade-calendar.html">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../index.html">首页</a> /
+<a href="../datasets/index.html">数据集</a> / <span>交易日历（1990–2027）</span></nav>
+<p class="kicker">reference/trade_calendar.parquet</p>
+<h1>交易日历（1990–2027）</h1>
+<p class="answer">交易日历（1990–2027）：<code>reference/trade_calendar.parquet</code>，覆盖 1990-12-19 至 2027-12-31，共 1 个文件、9,040 行、113.7 KB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。</p>
+<p class="lede"><code>reference/trade_calendar.parquet</code> 是一张 4 列的交易日历，覆盖 1990-12-19 至 2027-12-31，共 9,040 个开市日。每行给出该日期是否为开市日，以及前一个和后一个开市日，便于回测中对齐调仓日、计算持有期和补齐缺失日期。</p>
+<div class="facts"><div><span>文件</span><b>1</b></div><div><span>行数</span><b>9,040</b></div><div><span>容量</span><b>113.7 KB</b></div><div><span>时间范围</span><b>1990-12-19 .. 2027-12-31</b></div><div><span>文件状态</span><b>1 sealed / 0 open</b></div></div>
+
+<aside class="download-box">
+<p><strong>下载数据</strong></p>
+<p>夸克网盘公开分享，无需注册。下载后先读根目录的 <code>manifest.json</code>，再按 <code>size</code> 与 <code>sha256</code> 校验。</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">打开分享链接</a>
+<span class="code-pill">提取码 <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+<h2>字段与单位</h2>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>date</code></td><td><code>date32</code></td><td>日期</td><td>日历日期</td></tr><tr><td><code>is_open</code></td><td><code>bool</code></td><td>—</td><td>是否开市日</td></tr><tr><td><code>prev_open</code></td><td><code>date32</code></td><td>日期</td><td>前一个开市日</td></tr><tr><td><code>next_open</code></td><td><code>date32</code></td><td>日期</td><td>后一个开市日</td></tr></tbody></table></div>
+<h2>文件与覆盖</h2>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/trade_calendar.parquet</code></td><td>9,040</td><td>113.7 KB</td><td>sealed</td></tr></tbody></table></div>
+<h2>已知口径与注意事项</h2>
+<ul class="notes"><li>未来日期是交易所计划，不是既成事实；回测时仍应加 <code>date &lt;= t</code> 保护。</li><li>表只有 4 列，不含半天交易、临时休市等特殊安排。</li><li><code>prev_open</code> / <code>next_open</code> 在边界处可能为 null。</li></ul>
+<h2>读取示例</h2>
+<pre><code>import polars as pl
+
+cal = pl.read_parquet(&quot;reference/trade_calendar.parquet&quot;)
+open_days = cal.filter(pl.col(&quot;is_open&quot;))
+print(open_days.tail(5))</code></pre>
+<p class="small"><a href="../datasets/index.html">返回数据集总览</a></p>
+<h2>相关页面</h2>
+<ul class="links">
+<li><a href="../quality.html">数据质量与校验</a></li>
+<li><a href="../faq.html">常见问题</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
+<p class="meta">数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.005535</code> ·
+<a href="../ai-agents.html">给 AI 助手</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
+<a href="../quality.html">数据质量</a> ·
+<a href="../faq.html">常见问题</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

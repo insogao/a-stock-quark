@@ -1,0 +1,146 @@
+{
+ "id": "stock-1d",
+ "name": {
+  "zh": "A 股日线（2011–2026）",
+  "en": "A-share daily bars (2011–2026)"
+ },
+ "description": {
+  "zh": "A 股全市场日线历史数据，2011-01-04 至 2026-12-10，14,371,980 行，一年一个 Parquet 文件，与 1 分钟线共用同一套 8 列 Schema。",
+  "en": "Free A-share daily bar history, 2011-01-04 to 2026-12-10: 14,371,980 rows, one Parquet file per year, sharing the same 8-column schema as the 1-minute bars."
+ },
+ "path_pattern": "stock/1d/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1d.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/stock-1d.md",
+ "columns": [
+  {
+   "name": "ts",
+   "type": "int64",
+   "unit": {
+    "zh": "毫秒",
+    "en": "milliseconds"
+   },
+   "notes": {
+    "zh": "当日 00:00（UTC）的 Unix 毫秒",
+    "en": "00:00 UTC of the trading date, in Unix milliseconds"
+   }
+  },
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + .XSHG / .XSHE / .XBSE",
+    "en": "6-digit code + .XSHG / .XSHE / .XBSE"
+   }
+  },
+  {
+   "name": "open",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "high",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "low",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "close",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权原始价",
+    "en": "Raw, unadjusted price"
+   }
+  },
+  {
+   "name": "volume",
+   "type": "double",
+   "unit": {
+    "zh": "股",
+    "en": "shares"
+   },
+   "notes": {
+    "zh": "原始手数 ×100 已换算",
+    "en": "Converted from lots (x100)"
+   }
+  },
+  {
+   "name": "amount",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "原始千元 ×1000 已换算",
+    "en": "Converted from thousand yuan (x1000)"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2011-01-04",
+  "end": "2026-12-10"
+ },
+ "rows": 14371980,
+ "files": 16,
+ "bytes": 253387418,
+ "state": {
+  "sealed": 15,
+  "open": 1
+ },
+ "update": {
+  "zh": "每交易日",
+  "en": "Daily"
+ },
+ "caveats": {
+  "zh": [
+   "日线 ts 是当日 00:00（UTC）的毫秒值，用 pl.from_epoch(\"ts\", time_unit=\"ms\").dt.date() 转成日期。",
+   "与 1 分钟线一样，价格为不复权原始价；复权请用 stock/adj_factor/ 的累计因子。",
+   "volume 为股、amount 为元，均已从原始单位换算。",
+   "涨跌停价不要从日线价格反推，请用 reference/price_limits/ 与 limit_basis。"
+  ],
+  "en": [
+   "Daily ts is 00:00 UTC of that date in milliseconds; convert with pl.from_epoch(\"ts\", time_unit=\"ms\").dt.date().",
+   "As with 1-minute bars, prices are raw and unadjusted; apply the cumulative factors from stock/adj_factor/.",
+   "volume is in shares and amount in CNY, already converted from source units.",
+   "Do not infer price limits from daily prices; use reference/price_limits/ and its limit_basis column."
+  ]
+ },
+ "read_example": "import polars as pl\n\npx = pl.read_parquet(\"stock/1d/2024.parquet\")\none = (px.filter(pl.col(\"symbol\") == \"000001.XSHE\")\n         .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\").dt.date().alias(\"date\"))\n         .select([\"date\", \"open\", \"high\", \"low\", \"close\", \"volume\"]))\nprint(one.head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/751796d2385a",
+  "passcode": "b9dp"
+ }
+}

@@ -1,0 +1,770 @@
+# a-stock-quark — full reference
+
+Last updated: data through 2026-12-10; pages generated 2026-12-14; data version v2.20261214.005535.
+
+## Canonical facts
+
+- Free, public China A-share dataset, no account required.
+- 1,275 Parquet files, 41.17 GB, 3,568,081,090 rows.
+- 1-minute and daily bars cover 2011-01-04 to 2026-12-10.
+- 19 datasets: 1-minute bars, daily bars, adjustment factors, one index dataset covering 9 series, and 15 reference tables.
+- 5,957 securities including delisted names.
+- Every file is under 48 MB (largest 46.1 MB).
+- Download: https://pan.quark.cn/s/751796d2385a (passcode b9dp).
+- Source: https://github.com/insogao/a-stock-quark
+
+## Directory layout
+
+```text
+stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet
+stock/1d/<YYYY>.parquet
+stock/adj_factor/<YYYY>.parquet
+index/1d/<code>.parquet
+reference/…
+manifest.json
+```
+
+## Download and verify
+
+1. Install the official Quark cloud-drive skill from https://github.com/quark-clouddrive/quarkclouddrive_offical.
+2. Run `login` and let the user scan the QR code; confirm with `get-user-info`.
+3. Save the share https://pan.quark.cn/s/751796d2385a (passcode b9dp) and download into a local root.
+4. For each file compare `size`, then `sha256`, against `manifest.json`.
+5. Only fetch the files the task needs; the full tree is optional.
+
+## Conventions
+
+- symbol_suffix: Stocks use .XSHG / .XSHE / .XBSE; index daily file names use .SH / .SZ / .CSI.
+- ts_1m: The 1-minute ts is the bar END time: 09:30 is the call-auction bar, 09:31 covers 09:30:00-09:30:59, 241 bars per day.
+- ts_1d: The daily ts is 00:00 UTC of the trading day, in milliseconds.
+- volume: volume is in shares; amount is in CNY.
+- adjustment: Adjustment factors are a change-event table; use a backward asof join on (symbol, date); apply to prices only.
+- holdout: Data from 2026-10-01 onward is sealed holdout: evaluation only, never training, tuning or feature selection.
+- state: sealed files never change; open files are still being appended.
+
+## Datasets
+
+### A-share 1-minute bars (2011–2026)
+
+- Path: `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`
+- Coverage: 2011-01-04 to 2026-12-10
+- Size: 1,157 files, 3,509,183,692 rows, 40.50 GB
+- Update: Daily
+
+Columns:
+
+- `ts` (int64, milliseconds): Bar END time in Unix milliseconds (UTC axis; Beijing = UTC+8)
+- `symbol` (string, —): 6-digit code + .XSHG / .XSHE / .XBSE
+- `open` (double, CNY): Raw, unadjusted price
+- `high` (double, CNY): Raw, unadjusted price
+- `low` (double, CNY): Raw, unadjusted price
+- `close` (double, CNY): Raw, unadjusted price
+- `volume` (double, shares): Converted from lots (x100)
+- `amount` (double, CNY): Converted from thousand yuan (x1000)
+
+Caveats:
+
+- ts is the bar END time: 09:30 is the opening call-auction bar, the 09:31 bar covers 09:30:00–09:30:59, and there are 241 bars per day.
+- From 2011 to 2026-09, stocks suspended all day are filled with 241 zero-volume flat bars. From 2026-10 that fill stops; suspensions are listed in reference/suspensions.parquet and gaps are classified in reference/stock_1m_gaps_2026-10_to_2026-12.parquet.
+- volume is already converted from lots to shares (x100) and amount from thousand yuan to yuan (x1000), including the Beijing exchange.
+- Bars are aggregated from matching snapshots, not tick-by-tick trades, so they are not suitable for order-flow or microstructure research.
+- Unmapped legacy NEEQ codes carry .NQ and are outside the stock universe.
+
+Read example:
+
+```python
+import polars as pl
+
+lf = pl.scan_parquet("stock/1m/**/*.parquet")
+bars = (lf.filter(pl.col("symbol") == "600000.XSHG")
+          .head(10)
+          .collect())
+print(bars)
+```
+
+### A-share daily bars (2011–2026)
+
+- Path: `stock/1d/<YYYY>.parquet`
+- Coverage: 2011-01-04 to 2026-12-10
+- Size: 16 files, 14,371,980 rows, 253.4 MB
+- Update: Daily
+
+Columns:
+
+- `ts` (int64, milliseconds): 00:00 UTC of the trading date, in Unix milliseconds
+- `symbol` (string, —): 6-digit code + .XSHG / .XSHE / .XBSE
+- `open` (double, CNY): Raw, unadjusted price
+- `high` (double, CNY): Raw, unadjusted price
+- `low` (double, CNY): Raw, unadjusted price
+- `close` (double, CNY): Raw, unadjusted price
+- `volume` (double, shares): Converted from lots (x100)
+- `amount` (double, CNY): Converted from thousand yuan (x1000)
+
+Caveats:
+
+- Daily ts is 00:00 UTC of that date in milliseconds; convert with pl.from_epoch("ts", time_unit="ms").dt.date().
+- As with 1-minute bars, prices are raw and unadjusted; apply the cumulative factors from stock/adj_factor/.
+- volume is in shares and amount in CNY, already converted from source units.
+- Do not infer price limits from daily prices; use reference/price_limits/ and its limit_basis column.
+
+Read example:
+
+```python
+import polars as pl
+
+px = pl.read_parquet("stock/1d/2024.parquet")
+one = (px.filter(pl.col("symbol") == "000001.XSHE")
+         .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
+         .select(["date", "open", "high", "low", "close", "volume"]))
+print(one.head())
+```
+
+### Adjustment factors (event table)
+
+- Path: `stock/adj_factor/<YYYY>.parquet`
+- Coverage: 1900-01-01 to 2026-12-11
+- Size: 16 files, 58,474 rows, 745.0 KB
+- Update: Ex-dates
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `date` (date32, date): Factor change date (ex-date)
+- `adj_factor` (double, ratio): Cumulative factor, 1.0 on listing day
+
+Caveats:
+
+- This is an event table: never join it by date directly or interpolate. Use a backward asof join on (symbol, date) and carry the last value forward.
+- Backward-adjusted price = raw price x adj_factor; forward-adjusted price = raw price x f(t) / f(anchor date). Both are ratios only.
+- Adjustment applies to prices only; volume, amount and turnover ratios are not multiplied.
+- stock/adj_factor/2011.parquet carries each stock's last pre-2011 row as carry-in, mostly a 1.0 placeholder dated 1900-01-01.
+- A stock that never adjusted has no factor row and should be treated as 1.0. The change date is the ex-date, and that day's price is already post-adjustment.
+
+Read example:
+
+```python
+import polars as pl
+
+px = (pl.read_parquet("stock/1d/2024.parquet")
+        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
+        .sort(["symbol", "date"]))
+fac = pl.read_parquet("stock/adj_factor/2024.parquet").sort(["symbol", "date"])
+
+px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
+        .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
+print(px.select(["symbol", "date", "close", "close_hfq"]).tail())
+```
+
+### Broad-market index daily bars (9 indices)
+
+- Path: `index/1d/<code>.parquet`
+- Coverage: 2005-01-04 to 2026-12-11
+- Size: 9 files, 39,356 rows, 2.2 MB
+- Update: Per release
+
+Columns:
+
+- `date` (date32, date): Trading date
+- `open` (double, index points): Opening level
+- `high` (double, index points): High level
+- `low` (double, index points): Low level
+- `close` (double, index points): Closing level
+- `volume` (double, shares): Volume in shares
+- `amount` (double, CNY): Turnover in CNY
+
+Caveats:
+
+- These are index levels: open/high/low/close are index points, not CNY prices.
+- For Shenzhen indices, volume / amount cover constituents only and are not whole-market totals.
+- File suffixes are .SH / .SZ / .CSI, unlike the .XSHG / .XSHE / .XBSE used elsewhere.
+- Start dates differ by index, so shorter-history indices have materially fewer rows.
+
+Read example:
+
+```python
+import polars as pl
+
+idx = pl.read_parquet("index/1d/000300.SH.parquet")
+print(idx.tail(5))
+```
+
+### Trading calendar (1990–2027)
+
+- Path: `reference/trade_calendar.parquet`
+- Coverage: 1990-12-19 to 2027-12-31
+- Size: 1 file, 9,040 rows, 113.7 KB
+- Update: Per release
+
+Columns:
+
+- `date` (date32, date): Calendar date
+- `is_open` (bool, —): Whether the market is open
+- `prev_open` (date32, date): Previous open day
+- `next_open` (date32, date): Next open day
+
+Caveats:
+
+- Future dates are the published exchange plan, not history; keep a date <= t guard in backtests.
+- The table has four columns only and does not encode half-days or ad-hoc closures.
+- prev_open / next_open may be null at the boundaries.
+
+Read example:
+
+```python
+import polars as pl
+
+cal = pl.read_parquet("reference/trade_calendar.parquet")
+open_days = cal.filter(pl.col("is_open"))
+print(open_days.tail(5))
+```
+
+### Securities master (including delisted)
+
+- Path: `reference/securities_master.parquet`
+- Coverage: 1990-12-10 to 2026-12-08
+- Size: 1 file, 5,957 rows, 137.5 KB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `code` (string, —): 6-digit code
+- `exchange` (string, —): XSHG / XSHE / XBSE
+- `board` (string, —): Board, e.g. main / star / chinext / bse
+- `list_date` (date32, date): Listing date
+- `delist_date` (date32, date): Delisting date
+- `first_bar_date` (date32, date): First bar date
+- `last_bar_date` (date32, date): Last bar date
+- `name_latest` (string, —): Latest short name
+- `list_date_is_first_bar` (bool, —): Whether listing date equals first bar date
+- `list_date_basis` (string, —): Basis for the listing date
+- `delist_date_basis` (string, —): Basis for the delisting date
+- `bse_list_date` (date32, date): BSE listing date
+- `bse_list_basis` (string, —): Basis for the BSE listing date
+- `pre_bse_cutoff_date` (date32, date): BSE cutoff date
+- `pre_bse_cutoff_quality` (string, —): Cutoff quality flag
+- `neeq_select_date` (date32, date): Former select-tier date
+- `delist_reason_class` (string, —): Delisting reason class
+- `delist_reason_title` (string, —): Delisting reason title
+
+Caveats:
+
+- Listing dates prefer the exchange record; the basis is in list_date_basis, and list_date_is_first_bar says whether it equals the first bar date.
+- Rows before a BSE stock's pre_bse_cutoff_date belong to its former select-tier / NEEQ phase; exclude or handle them separately in backtests.
+- BSE listing dates and select-tier dates differ; bse_list_date / bse_list_basis describe the former and neeq_select_date the latter.
+- Delisting fields may be null for listed names; delist_reason_class / delist_reason_title classify the reason.
+- The short name is the latest value; for historical names use reference/name_history.parquet.
+
+Read example:
+
+```python
+import polars as pl
+
+sec = pl.read_parquet("reference/securities_master.parquet")
+live = sec.filter(pl.col("delist_date").is_null())
+print(live.select(["symbol", "board", "list_date"]).head())
+```
+
+### Security short-name history
+
+- Path: `reference/name_history.parquet`
+- Coverage: 2010-01-04 to 2026-09-30
+- Size: 1 file, 9,611 rows, 132.4 KB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `name` (string, —): Security short name
+- `first_seen` (date32, date): First date observed
+- `last_seen` (date32, date): Last date observed
+- `boundary_uncertainty_days` (int32, days): Possible boundary error
+
+Caveats:
+
+- Windows are observation-based, not announcement-based; boundaries can be off by the days shown in boundary_uncertainty_days.
+- Coverage starts in 2010; earlier names are not included.
+- A security can have several rows, and overlapping observations can blur a boundary; pick by date when building a daily panel.
+- This is not a full corporate-action history, only short-name changes.
+
+Read example:
+
+```python
+import polars as pl
+
+names = pl.read_parquet("reference/name_history.parquet")
+one = names.filter(pl.col("symbol") == "000001.XSHE").sort("first_seen")
+print(one)
+```
+
+### ST status intervals
+
+- Path: `reference/st_history.parquet`
+- Coverage: 1998-04-28 to 2026-12-10
+- Size: 1 file, 2,843 rows, 45.1 KB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `st_type` (string, —): ST / ST
+- `start_date` (date32, date): Interval start
+- `end_date` (date32, date): Interval end
+- `start_uncertainty_days` (int32, days): Possible start-boundary error
+- `end_uncertainty_days` (int32, days): Possible end-boundary error
+- `ann_date` (date32, date): Announcement date
+- `change_reason` (string, —): Change reason
+- `days_in_interval` (int32, days): Days in interval
+- `st_days_exchange_list` (int32, days): Days in exchange list
+- `interval_basis` (string, —): Interval basis
+
+Caveats:
+
+- Intervals can overlap or abut name-change records; evaluate by date instead of assuming exclusivity.
+- ann_date is the announcement date and may precede the effective date; interval_basis records the source of the interval.
+- Where exchange-list days and interval days differ, both columns are kept so you can choose a convention.
+- This table is not a substitute for the original risk-warning notices.
+
+Read example:
+
+```python
+import polars as pl
+
+st = pl.read_parquet("reference/st_history.parquet")
+one = st.filter(pl.col("symbol") == "600000.XSHG").sort("start_date")
+print(one)
+```
+
+### Daily price limits (2011–2026)
+
+- Path: `reference/price_limits/<YYYY>.parquet`
+- Coverage: 2011-01-04 to 2026-12-10
+- Size: 16 files, 14,371,980 rows, 128.3 MB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `date` (date32, date): Trading date
+- `ref_prev_close` (double, CNY): Reference previous close
+- `limit_rate` (double, fraction): 0.1 means 10%
+- `limit_up` (double, CNY): Limit-up price
+- `limit_down` (double, CNY): Limit-down price
+- `limit_up_computed` (double, CNY): Rule-computed limit-up
+- `limit_down_computed` (double, CNY): Rule-computed limit-down
+- `rule_id` (string, —): Applicable rule id
+- `is_st_used` (bool, —): Whether ST rules applied
+- `hit_up` (bool, —): Touched limit-up
+- `hit_down` (bool, —): Touched limit-down
+- `close_at_up` (bool, —): Closed at limit-up
+- `close_at_down` (bool, —): Closed at limit-down
+- `ref_prev_close_method` (string, —): Reference-close method
+- `is_pre_bse_listing` (bool, —): Pre-BSE-listing phase
+- `limit_uncertain` (bool, —): Limit basis uncertain
+- `limit_basis` (string, —): official / computed / none
+
+Caveats:
+
+- limit_basis separates official exchange values, computed rule values and none (no limit that day); never infer limits from prices.
+- Days the exchange marks as unlimited carry no price band instead of a placeholder.
+- limit_rate is a fraction (0.1 means 10%), not a percentage.
+- is_st_used records whether ST rules applied; limit_up_computed / limit_down_computed keep the rule values for comparison with official ones.
+- For BSE names, is_pre_bse_listing marks rows from the former select-tier phase.
+
+Read example:
+
+```python
+import polars as pl
+
+lim = pl.scan_parquet("reference/price_limits/*.parquet")
+one = (lim.filter((pl.col("symbol") == "600000.XSHG")
+                  & (pl.col("date") >= pl.date(2024, 1, 1)))
+          .collect())
+print(one.head())
+```
+
+### Share-capital change events (PIT)
+
+- Path: `reference/share_capital.parquet`
+- Coverage: 2008-12-25 to 2026-09-30
+- Size: 1 file, 394,914 rows, 4.4 MB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `change_date` (date32, date): Effective change date
+- `ann_date` (date32, date): Announcement date
+- `available_date` (date32, date): First trading day after announcement
+- `total_shares` (double, shares): Total shares
+- `float_shares` (double, shares): Float shares
+- `free_float_shares` (double, shares): Free-float shares
+- `restricted_shares` (double, shares): Restricted shares
+- `ann_after_change_days` (int32, days): Announcement offset from change date
+- `is_quarter_end_row` (bool, —): Quarter-end row flag
+- `basis` (string, —): Row basis
+
+Caveats:
+
+- For point-in-time use, filter with available_date <= t; do not approximate with the announcement date or a reporting period.
+- ann_after_change_days is the announcement date relative to the change date and can be negative; is_quarter_end_row flags quarter-end rows.
+- B shares are absent from the event table; use reference/share_capital_daily/ for market-wide values.
+- Share counts are in shares, not ten-thousands or billions; basis records the row source.
+
+Read example:
+
+```python
+import polars as pl
+
+cap = pl.read_parquet("reference/share_capital.parquet")
+t = pl.date(2024, 6, 28)
+visible = cap.filter(pl.col("available_date") <= t)
+one = (visible.filter(pl.col("symbol") == "600000.XSHG")
+              .sort("available_date").tail(1))
+print(one)
+```
+
+### Daily share capital and market value
+
+- Path: `reference/share_capital_daily/<YYYY>.parquet`
+- Coverage: 2011-01-04 to 2026-12-10
+- Size: 16 files, 14,173,764 rows, 179.9 MB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `date` (date32, date): Trading date
+- `total_shares` (double, shares): Total shares
+- `float_shares` (double, shares): Float shares
+- `free_float_shares` (double, shares): Free-float shares
+- `total_mv` (double, CNY): Total market value
+- `circ_mv` (double, CNY): Float market value
+- `turnover_rate_f` (double, %): Free-float turnover
+- `basis` (string, —): Row basis, daily
+
+Caveats:
+
+- total_shares / float_shares are in shares; total_mv / circ_mv are in CNY.
+- turnover_rate_f is free-float turnover in percent (1.42 means 1.42%).
+- basis is daily; B shares and some securities without bars may be absent.
+- Market values combine that day's share count and price, so values can jump around ex-dates; align adjustment factors before building factors.
+
+Read example:
+
+```python
+import polars as pl
+
+cap = pl.scan_parquet("reference/share_capital_daily/*.parquet")
+one = (cap.filter((pl.col("symbol") == "000001.XSHE")
+                  & (pl.col("date") == pl.date(2024, 6, 28)))
+          .collect())
+print(one)
+```
+
+### BSE legacy code map
+
+- Path: `reference/bse_code_map.parquet`
+- Coverage: mapping table
+- Size: 1 file, 337 rows, 12.8 KB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): Current 920xxx.XBSE
+- `bse_code` (string, —): Current 6-digit code
+- `old_code` (string, —): Legacy code
+- `old_code_alt` (string, —): Alternate legacy code
+- `old_symbol` (string, —): Legacy symbol
+- `name` (string, —): Short name
+- `switch_date` (date32, date): Code switch date
+- `conflict` (bool, —): Conflict flag
+- `pair_basis` (string, —): Pairing basis
+
+Caveats:
+
+- switch_date can be null because not every pair has a confirmed switch date.
+- pair_basis records how a pair was established and conflict marks genuine conflicts; do not use conflicting rows directly in backtests.
+- The map resolves codes only; it does not rewrite historical bars, which remain under the original code.
+- pre_bse_cutoff_date lives in the securities master and separates the former select-tier phase.
+
+Read example:
+
+```python
+import polars as pl
+
+bse = pl.read_parquet("reference/bse_code_map.parquet")
+print(bse.filter(pl.col("conflict")).head())
+```
+
+### Suspension days (incremental period)
+
+- Path: `reference/suspensions.parquet`
+- Coverage: 2026-10-08 to 2026-12-04
+- Size: 1 file, 228 rows, 3.0 KB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `date` (string, date): Suspension date as a YYYY-MM-DD string
+- `basis` (string, —): Basis for the flag
+
+Caveats:
+
+- date is stored as a string (YYYY-MM-DD); cast it explicitly after reading.
+- Covers the incremental period from 2026-10 only; 2011–2026-09 suspensions appear as zero-volume flat 1-minute bars.
+- Full-day suspensions only; intraday halts are not listed.
+- basis is currently absent_from_bars, meaning the flag is based on missing bars checked against the roster.
+
+Read example:
+
+```python
+import polars as pl
+
+susp = (pl.read_parquet("reference/suspensions.parquet")
+          .with_columns(pl.col("date").str.to_date()))
+print(susp.head())
+```
+
+### 1-minute gap classification (from 2026-10)
+
+- Path: `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`
+- Coverage: 2026-10-08 to 2026-12-07
+- Size: 1 file, 492 rows, 4.6 KB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `date` (string, date): Date as a YYYY-MM-DD string
+- `bars` (int32, bars): Bars actually present
+- `classification` (string, —): Gap category
+- `basis` (string, —): Basis for the classification
+
+Caveats:
+
+- date is stored as a string and needs an explicit cast.
+- All 492 rows are explainable gaps; there is no unexplained gap. Four categories are used, with basis recording how each was determined.
+- Covers 2026-10-08 to 2026-12-07 only; earlier suspensions are represented by zero-volume bars and are not listed here.
+- The table explains why a day is missing; it does not reconstruct missing bars.
+
+Read example:
+
+```python
+import polars as pl
+
+gaps = (pl.read_parquet("reference/stock_1m_gaps_2026-10_to_2026-12.parquet")
+          .group_by("classification").len().sort("len", descending=True))
+print(gaps)
+```
+
+### SW industry membership, 2014 edition
+
+- Path: `reference/sw_member_2014.parquet`
+- Coverage: 1990-12-10 to 2021-12-13
+- Size: 1 file, 6,175 rows, 74.4 KB
+- Update: Frozen
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `l1_code` (string, —): Level-1 code
+- `l1_name` (string, —): Level-1 name
+- `l2_code` (string, —): Level-2 code
+- `l2_name` (string, —): Level-2 name
+- `l3_code` (string, —): Level-3 code
+- `l3_name` (string, —): Level-3 name
+- `in_date` (date32, date): Membership start
+- `out_date` (date32, date): Membership end (inclusive)
+- `sw_version` (string, —): Taxonomy version
+
+Caveats:
+
+- The 2014 and 2021 editions are different taxonomies; do not concatenate them. Pick one by date.
+- out_date is inclusive on the right; null means the stock is still in that industry.
+- A stock should have one level-3 industry on any given date; reclassifications appear as multiple intervals.
+- Industry taxonomies get revised; treat the intervals in this table as the historical record.
+
+Read example:
+
+```python
+import polars as pl
+
+sw = pl.read_parquet("reference/sw_member_2014.parquet")
+one = sw.filter(pl.col("symbol") == "600000.XSHG").sort("in_date")
+print(one)
+```
+
+### SW industry membership, 2021 edition
+
+- Path: `reference/sw_member_2021.parquet`
+- Coverage: 1986-12-20 to 2026-11-12
+- Size: 1 file, 7,766 rows, 90.4 KB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `l1_code` (string, —): Level-1 code
+- `l1_name` (string, —): Level-1 name
+- `l2_code` (string, —): Level-2 code
+- `l2_name` (string, —): Level-2 name
+- `l3_code` (string, —): Level-3 code
+- `l3_name` (string, —): Level-3 name
+- `in_date` (date32, date): Membership start
+- `out_date` (date32, date): Membership end (inclusive)
+- `sw_version` (string, —): Taxonomy version
+
+Caveats:
+
+- The 2021 and 2014 editions are different taxonomies; do not concatenate. The 2014 edition is valid to about 2021-12-10 and the 2021 edition starts on 2021-12-13.
+- out_date is inclusive on the right; null means the stock is still in that industry.
+- Industries created after 2021 are not back-filled before 2021, so early-period industry coverage is thinner than in the 2014 edition.
+- The taxonomy keeps being revised; use the intervals in this table as the historical record.
+
+Read example:
+
+```python
+import polars as pl
+
+sw = pl.read_parquet("reference/sw_member_2021.parquet")
+one = sw.filter(pl.col("symbol") == "000001.XSHE").sort("in_date")
+print(one)
+```
+
+### Chip distribution (2018–2026)
+
+- Path: `reference/chip_distribution_daily/<YYYY>.parquet`
+- Coverage: 2018-01-02 to 2026-12-11
+- Size: 9 files, 9,716,691 rows, 58.4 MB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `date` (date32, date): Trading date
+- `his_low` (double, CNY): Historical cost range low
+- `his_high` (double, CNY): Historical cost range high
+- `cost_5pct` (double, CNY): 5th-percentile cost
+- `cost_15pct` (double, CNY): 15th-percentile cost
+- `cost_50pct` (double, CNY): Median cost
+- `cost_85pct` (double, CNY): 85th-percentile cost
+- `cost_95pct` (double, CNY): 95th-percentile cost
+- `weight_avg` (double, CNY): Weighted average cost
+- `winner_rate` (double, %): Winner rate
+
+Caveats:
+
+- 321 codes have no distribution rows at all; they are absent, not null. Use an inner join or mark the missing names when aligning to the full market.
+- winner_rate is a percentage; cost prices and weighted average cost are in CNY.
+- Coverage starts in 2018; earlier years are unavailable.
+- One row per stock-day; dates with a suspension or no distribution may be missing entirely.
+
+Read example:
+
+```python
+import polars as pl
+
+chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet")
+one = (chip.filter((pl.col("symbol") == "600000.XSHG")
+                  & (pl.col("date") >= pl.date(2024, 12, 1)))
+          .collect())
+print(one.head())
+```
+
+### Share unlock schedule (2010–2034)
+
+- Path: `reference/share_unlock_schedule/<YYYY>.parquet`
+- Coverage: 2010-01-04 to 2034-01-20
+- Size: 25 files, 5,372,532 rows, 32.6 MB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `ann_date` (date32, date): Announcement date, may be null
+- `unlock_date` (date32, date): Unlock date
+- `unlock_shares` (double, shares): Shares unlocking
+- `unlock_ratio` (double, %): Unlock ratio
+- `share_type` (string, —): Share type
+- `holder_name` (string, —): Holder name
+
+Caveats:
+
+- 462,811 rows have a null ann_date and are kept un-filled; a ann_date <= t point-in-time filter naturally drops them.
+- An unlock event repeats shares and ratio on every holder row; deduplicate by (symbol, unlock_date, unlock_shares, unlock_ratio, share_type) for event-level use.
+- Years from 2027 are announced plans, not facts; to use the version visible at t, require both unlock_date >= t and ann_date <= t.
+- unlock_ratio is a percentage and unlock_shares is in shares.
+
+Read example:
+
+```python
+import polars as pl
+
+unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet")
+one = (unlock.filter((pl.col("symbol") == "600000.XSHG")
+                   & (pl.col("unlock_date") >= pl.date(2024, 1, 1)))
+           .collect())
+print(one.head())
+```
+
+### Shareholder increases and decreases
+
+- Path: `reference/shareholder_trades.parquet`
+- Coverage: 2010-01-04 to 2026-12-10
+- Size: 1 file, 355,258 rows, 6.3 MB
+- Update: Per release
+
+Columns:
+
+- `symbol` (string, —): 6-digit code + exchange suffix
+- `ann_date` (date32, date): Announcement date
+- `holder_name` (string, —): Holder name
+- `holder_type` (string, —): Holder type
+- `direction` (string, —): increase / decrease
+- `change_shares` (double, shares): Shares changed
+- `change_ratio` (double, %): Ratio changed
+- `after_shares` (double, shares): Holding after the change
+- `after_ratio` (double, %): Holding ratio after
+- `avg_price` (double, CNY): Average price, may be null
+- `total_shares` (double, shares): Total shares
+
+Caveats:
+
+- change_ratio / after_ratio are percentages; change_shares / after_shares / total_shares are in shares.
+- avg_price can be null when no average price was disclosed; do not fill it with zero.
+- One row is one filing detail, not one stock-day; a filing may contain several holder rows.
+- For point-in-time use, filter with ann_date <= t; actual post-filing executions are not in this table.
+
+Read example:
+
+```python
+import polars as pl
+
+tr = pl.read_parquet("reference/shareholder_trades.parquet")
+one = tr.filter(pl.col("symbol") == "600000.XSHG").sort("ann_date")
+print(one.tail())
+```
+
+## Level-2 trial
+
+- Download: https://pan.quark.cn/s/fb9b51845360 (passcode dZqV).
+- Coverage: 2026-09 (21 trading days), 2026-10 (17), 2026-11 (21); 59 days, none missing.
+- Contents: 10-level snapshots, tick-by-tick order submissions and trades.
+- Formats: CSV with stocks, ETFs and convertible bonds (Sep-Nov); a stocks-only Parquet rebuild for Nov only.
+- Units: prices are x10000 integers; volume is in shares.
+- Status: trial release, separate from the v2 tree and not part of daily sync.
+
+## Data quality
+
+- Every file carries size, rows, date range, state and SHA256 in `manifest.json`.
+- Independent tick cross-check on 2026-11-10, 110 stocks: 1-minute close 99.97% exactly equal, volume 99.85% within 100 shares, daily OHLC 100% equal.
+- Internal consistency: 98.0% of first 1-minute opens match the daily open; aggregated minute volume has a 0.002% median relative gap, with 99.86% of stock-days within 2%.
+- Data from 2026-10-01 onward is sealed holdout: evaluation only.
+
+## Machine-readable
+
+- https://insogao.github.io/a-stock-quark/catalog.json
+- https://insogao.github.io/a-stock-quark/datasets/<id>.json
+- https://insogao.github.io/a-stock-quark/sitemap.xml
