@@ -56,6 +56,7 @@ UPDATE_SHORT = {
     "stock-1d": ("每交易日", "Daily"),
     "adj-factor": ("除权日", "Ex-dates"),
     "index-1d": ("随发布", "Per release"),
+    "index-1m": ("随发布", "Per release"),
     "trade-calendar": ("随发布", "Per release"),
     "securities-master": ("随发布", "Per release"),
     "name-history": ("随发布", "Per release"),
@@ -820,7 +821,8 @@ def build_catalog(aggs: dict, stats: dict) -> dict:
         "downloads": {
             "v2": {"url": SHARE_URL, "passcode": SHARE_CODE,
                    "layout": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet, stock/1d/<YYYY>.parquet, "
-                             "stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, reference/"},
+                             "stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, "
+                             "index/1m/<code>/<YYYY>.parquet, reference/"},
             "level2_trial": {"url": L2_SHARE_URL, "passcode": L2_SHARE_CODE,
                              "coverage": "2026-09 to 2026-11, 59 trading days",
                              "formats": "CSV (stocks, ETFs, convertible bonds) and a stocks-only Parquet set for 2026-11"},
@@ -842,7 +844,7 @@ def build_llms(aggs: dict, stats: dict) -> str:
         "",
         f"> Free, public China A-share market dataset: {fmt_int(stats['files'])} Parquet files, "
         f"{fmt_size(stats['bytes'])} and {fmt_int(stats['rows'])} rows, with 1-minute and daily bars "
-        f"from {stats['start']} to {stats['end']}, 19 datasets including 15 reference tables, plus a "
+        f"from {stats['start']} to {stats['end']}, 20 datasets including 15 reference tables, plus a "
         f"Level-2 trial package (2026-09 to 2026-11). Download from Quark Drive "
         f"{SHARE_URL} (passcode {SHARE_CODE}); updated every trading day.",
         "",
@@ -910,8 +912,8 @@ def build_llms_full(aggs: dict, stats: dict) -> str:
         f"- {fmt_int(stats['files'])} Parquet files, {fmt_size(stats['bytes'])}, "
         f"{fmt_int(stats['rows'])} rows.",
         f"- 1-minute and daily bars cover {stats['start']} to {stats['end']}.",
-        "- 19 datasets: 1-minute bars, daily bars, adjustment factors, one index dataset "
-        "covering 9 series, and 15 reference tables.",
+        "- 20 datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over 9 "
+        "series, index 1-minute bars over 6 series, and 15 reference tables.",
         "- 5,957 securities including delisted names.",
         f"- Every file is under 48 MB (largest 46.1 MB).",
         f"- Download: {SHARE_URL} (passcode {SHARE_CODE}).",
@@ -924,6 +926,7 @@ def build_llms_full(aggs: dict, stats: dict) -> str:
         "stock/1d/<YYYY>.parquet",
         "stock/adj_factor/<YYYY>.parquet",
         "index/1d/<code>.parquet",
+        "index/1m/<code>/<YYYY>.parquet",
         "reference/…",
         "manifest.json",
         "```",

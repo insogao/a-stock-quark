@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/st-history.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/st-history.md
-> 数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.005535
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
 
 [首页](../index.html) / [数据集](../datasets/index.html) / ST 状态区间
 
@@ -9,14 +9,14 @@ reference/st_history.parquet
 
 # ST 状态区间
 
-ST 状态区间：`reference/st_history.parquet`，覆盖 1998-04-28 至 2026-12-10，共 1 个文件、2,843 行、45.1 KB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
+ST 状态区间：`reference/st_history.parquet`，覆盖 1998-04-28 至 2026-12-09，共 1 个文件、2,843 行、45.1 KB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
 
 `reference/st_history.parquet` 给出 2,843 段 ST / *ST 状态区间，覆盖 1998-04-28 至 2026-12-10。每段包含 `st_type`、起止日期、公告日、名称变更原因和区间依据；`st_days_exchange_list` 是该区间在交易所名单中的天数，用于核对区间是否完整。
 
 - **文件**: **1**
 - **行数**: **2,843**
 - **容量**: **45.1 KB**
-- **时间范围**: **1998-04-28 .. 2026-12-10**
+- **时间范围**: **1998-04-28 .. 2026-12-09**
 - **文件状态**: **1 sealed / 0 open**
 
 状态区间起止

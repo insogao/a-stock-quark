@@ -1,6 +1,6 @@
 # a-stock-quark
 
-> Free, public China A-share market dataset: 1,275 Parquet files, 41.17 GB and 3,568,081,090 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-10, 19 datasets including 15 reference tables, plus a Level-2 trial package (2026-09 to 2026-11). Download from Quark Drive https://pan.quark.cn/s/751796d2385a (passcode b9dp); updated every trading day.
+> Free, public China A-share market dataset: 1,393 Parquet files, 41.51 GB and 3,590,990,132 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-14, 20 datasets including 15 reference tables, plus a Level-2 trial package (2026-09 to 2026-11). Download from Quark Drive https://pan.quark.cn/s/751796d2385a (passcode b9dp); updated every trading day.
 
 ## Start here
 - [Instructions for AI agents](https://insogao.github.io/a-stock-quark/ai-agents.md): install the drive skill, log in, download, verify SHA256 and load with pandas.
@@ -16,14 +16,15 @@
 - [Instructions for AI agents](https://insogao.github.io/a-stock-quark/ai-agents.md)
 
 ## Datasets
-- [A-share 1-minute bars (2011–2026)](https://insogao.github.io/a-stock-quark/datasets/stock-1m.md) — `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`, 2011-01-04..2026-12-10, 3,509,183,692 rows, 1,157 files, 40.50 GB
-- [A-share daily bars (2011–2026)](https://insogao.github.io/a-stock-quark/datasets/stock-1d.md) — `stock/1d/<YYYY>.parquet`, 2011-01-04..2026-12-10, 14,371,980 rows, 16 files, 253.4 MB
-- [Adjustment factors (event table)](https://insogao.github.io/a-stock-quark/datasets/adj-factor.md) — `stock/adj_factor/<YYYY>.parquet`, 1900-01-01..2026-12-11, 58,474 rows, 16 files, 745.0 KB
+- [A-share 1-minute bars (2011–2026)](https://insogao.github.io/a-stock-quark/datasets/stock-1m.md) — `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`, 2011-01-04..2026-12-14, 3,511,871,083 rows, 1,158 files, 40.53 GB
+- [A-share daily bars (2011–2026)](https://insogao.github.io/a-stock-quark/datasets/stock-1d.md) — `stock/1d/<YYYY>.parquet`, 2011-01-04..2026-12-14, 14,383,131 rows, 16 files, 253.6 MB
+- [Adjustment factors (event table)](https://insogao.github.io/a-stock-quark/datasets/adj-factor.md) — `stock/adj_factor/<YYYY>.parquet`, 1900-01-01..2026-12-14, 58,477 rows, 16 files, 745.1 KB
 - [Broad-market index daily bars (9 indices)](https://insogao.github.io/a-stock-quark/datasets/index-1d.md) — `index/1d/<code>.parquet`, 2005-01-04..2026-12-11, 39,356 rows, 9 files, 2.2 MB
+- [Broad-market index 1-minute bars (6 indices)](https://insogao.github.io/a-stock-quark/datasets/index-1m.md) — `index/1m/<code>/<YYYY>.parquet`, 2011-01-04..2026-11-30, 4,766,016 rows, 82 files, 210.7 MB
 - [Trading calendar (1990–2027)](https://insogao.github.io/a-stock-quark/datasets/trade-calendar.md) — `reference/trade_calendar.parquet`, 1990-12-19..2027-12-31, 9,040 rows, 1 file, 113.7 KB
 - [Securities master (including delisted)](https://insogao.github.io/a-stock-quark/datasets/securities-master.md) — `reference/securities_master.parquet`, 1990-12-10..2026-12-08, 5,957 rows, 1 file, 137.5 KB
 - [Security short-name history](https://insogao.github.io/a-stock-quark/datasets/name-history.md) — `reference/name_history.parquet`, 2010-01-04..2026-09-30, 9,611 rows, 1 file, 132.4 KB
-- [ST status intervals](https://insogao.github.io/a-stock-quark/datasets/st-history.md) — `reference/st_history.parquet`, 1998-04-28..2026-12-10, 2,843 rows, 1 file, 45.1 KB
+- [ST status intervals](https://insogao.github.io/a-stock-quark/datasets/st-history.md) — `reference/st_history.parquet`, 1998-04-28..2026-12-09, 2,843 rows, 1 file, 45.1 KB
 - [Daily price limits (2011–2026)](https://insogao.github.io/a-stock-quark/datasets/price-limits.md) — `reference/price_limits/<YYYY>.parquet`, 2011-01-04..2026-12-10, 14,371,980 rows, 16 files, 128.3 MB
 - [Share-capital change events (PIT)](https://insogao.github.io/a-stock-quark/datasets/share-capital.md) — `reference/share_capital.parquet`, 2008-12-25..2026-09-30, 394,914 rows, 1 file, 4.4 MB
 - [Daily share capital and market value](https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md) — `reference/share_capital_daily/<YYYY>.parquet`, 2011-01-04..2026-12-10, 14,173,764 rows, 16 files, 179.9 MB
@@ -32,9 +33,9 @@
 - [1-minute gap classification (from 2026-10)](https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md) — `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`, 2026-10-08..2026-12-07, 492 rows, 1 file, 4.6 KB
 - [SW industry membership, 2014 edition](https://insogao.github.io/a-stock-quark/datasets/sw-member-2014.md) — `reference/sw_member_2014.parquet`, 1990-12-10..2021-12-13, 6,175 rows, 1 file, 74.4 KB
 - [SW industry membership, 2021 edition](https://insogao.github.io/a-stock-quark/datasets/sw-member-2021.md) — `reference/sw_member_2021.parquet`, 1986-12-20..2026-11-12, 7,766 rows, 1 file, 90.4 KB
-- [Chip distribution (2018–2026)](https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md) — `reference/chip_distribution_daily/<YYYY>.parquet`, 2018-01-02..2026-12-11, 9,716,691 rows, 9 files, 58.4 MB
-- [Share unlock schedule (2010–2034)](https://insogao.github.io/a-stock-quark/datasets/share-unlock.md) — `reference/share_unlock_schedule/<YYYY>.parquet`, 2010-01-04..2034-01-20, 5,372,532 rows, 25 files, 32.6 MB
-- [Shareholder increases and decreases](https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md) — `reference/shareholder_trades.parquet`, 2010-01-04..2026-12-10, 355,258 rows, 1 file, 6.3 MB
+- [Chip distribution (2018–2026)](https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md) — `reference/chip_distribution_daily/<YYYY>.parquet`, 2018-01-02..2026-12-11, 19,433,382 rows, 18 files, 116.7 MB
+- [Share unlock schedule (2010–2034)](https://insogao.github.io/a-stock-quark/datasets/share-unlock.md) — `reference/share_unlock_schedule/<YYYY>.parquet`, 2005-08-19..2034-01-20, 10,745,064 rows, 50 files, 65.2 MB
+- [Shareholder increases and decreases](https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md) — `reference/shareholder_trades.parquet`, 2010-01-04..2026-12-10, 710,516 rows, 2 files, 12.6 MB
 
 ## Machine-readable files
 - [catalog.json](https://insogao.github.io/a-stock-quark/catalog.json)
@@ -45,6 +46,7 @@
 - [stock-1d.json](https://insogao.github.io/a-stock-quark/datasets/stock-1d.json)
 - [adj-factor.json](https://insogao.github.io/a-stock-quark/datasets/adj-factor.json)
 - [index-1d.json](https://insogao.github.io/a-stock-quark/datasets/index-1d.json)
+- [index-1m.json](https://insogao.github.io/a-stock-quark/datasets/index-1m.json)
 - [trade-calendar.json](https://insogao.github.io/a-stock-quark/datasets/trade-calendar.json)
 - [securities-master.json](https://insogao.github.io/a-stock-quark/datasets/securities-master.json)
 - [name-history.json](https://insogao.github.io/a-stock-quark/datasets/name-history.json)
@@ -66,4 +68,4 @@
 - Level-2 trial (2026-09 to 2026-11): https://pan.quark.cn/s/fb9b51845360 — passcode `dZqV`
 - Source repository: https://github.com/insogao/a-stock-quark
 
-Last updated: data through 2026-12-10; pages generated 2026-12-14.
+Last updated: data through 2026-12-14; pages generated 2026-12-14.

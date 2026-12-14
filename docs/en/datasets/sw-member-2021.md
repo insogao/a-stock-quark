@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/sw-member-2021.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/sw-member-2021.md
-> Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: v2.20261214.005535
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
 
 [Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / SW industry membership, 2021 edition
 

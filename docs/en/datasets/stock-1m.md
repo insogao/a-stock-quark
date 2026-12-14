@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.md
-> Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: v2.20261214.005535
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
 
 [Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / A-share 1-minute bars (2011–2026)
 
@@ -9,15 +9,15 @@ stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet
 
 # A-share 1-minute bars (2011–2026)
 
-A-share 1-minute bars (2011–2026) at `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet` covers 2011-01-04 to 2026-12-10: 1,157 files, 3,509,183,692 rows, 40.50 GB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated daily.
+A-share 1-minute bars (2011–2026) at `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet` covers 2011-01-04 to 2026-12-14: 1,158 files, 3,511,871,083 rows, 40.53 GB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated daily.
 
 `stock/1m/` holds the full-market 1-minute K-line history from 2011-01-04 to 2026-12-10: 1,157 Parquet files and 3,509,183,692 rows. Each row is one 1-minute bar. `ts` is the bar END time, `symbol` is a 6-digit code plus exchange suffix, and prices are raw (unadjusted). Parts are organised by year and month, and every file stays under 48 MB, which keeps automated sync and selective scans simple.
 
-- **Files**: **1,157**
-- **Rows**: **3,509,183,692**
-- **Size**: **40.50 GB**
-- **Date range**: **2011-01-04 .. 2026-12-10**
-- **File state**: **1,153 sealed / 4 open**
+- **Files**: **1,158**
+- **Rows**: **3,511,871,083**
+- **Size**: **40.53 GB**
+- **Date range**: **2011-01-04 .. 2026-12-14**
+- **File state**: **1,153 sealed / 5 open**
 
 **Download the data**
 
@@ -59,7 +59,7 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2023 | 100 | 306,752,994 | 3.51 GB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 113 | 316,531,328 | 3.69 GB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 125 | 321,744,640 | 3.91 GB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 117 | 305,471,882 | 3.87 GB | 2026-01-05 .. 2026-12-10 |
+| 2026 | 118 | 308,159,273 | 3.91 GB | 2026-01-05 .. 2026-12-14 |
 
 ## Known caveats
 

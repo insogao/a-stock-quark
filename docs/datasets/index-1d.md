@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/index-1d.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/index-1d.md
-> 数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.005535
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.200844
 
 [首页](../index.html) / [数据集](../datasets/index.html) / 宽基指数日线（9 个指数）
 

@@ -250,4 +250,70 @@ print(px.select(["symbol", "date", "close", "close_hfq"]).tail())""",
 idx = pl.read_parquet("index/1d/000300.SH.parquet")
 print(idx.tail(5))""",
     },
+    {
+        "id": "index-1m",
+        "kind": "index",
+        "prefix": "index/1m/",
+        "path": "index/1m/<code>/<YYYY>.parquet",
+        "coverage": "years",
+        "year_label": "指数分钟年文件",
+        "range_hint": ("2011-01-04", "2026-11-30"),
+        "zh": {
+            "name": "宽基指数分钟线（6 个指数）",
+            "seo_title": "A股 指数 1分钟K线 历史数据 下载 上证指数 沪深300 parquet",
+            "desc": "6 个 A 股宽基指数 1 分钟 K 线，2011-01-04 至 2026-11-30，每个指数按年份分文件；列为 ts + symbol + OHLC + volume + amount，与个股分钟线同一套 8 列。",
+            "intro": "`index/1m/` 保存 6 个宽基指数的 1 分钟 K 线：上证指数、沪深 300、科创 50、中证 1000、深证成指与创业板指。每个指数一个目录，一年一个 Parquet 文件（`index/1m/<code>/<YYYY>.parquet`），共 82 个文件。列与个股 1 分钟线完全一致，`symbol` 用 `.SH` / `.SZ` 后缀而不是 `.XSHG` / `.XSHE`，因此可以把指数分钟线与个股分钟线放进同一套读取代码。",
+            "kw": ["上证指数 分钟线 下载", "沪深300 1分钟K线 parquet", "指数 分钟数据 历史",
+                   "A股 指数 日内行情", "科创50 1分钟数据"],
+        },
+        "en": {
+            "name": "Broad-market index 1-minute bars (6 indices)",
+            "seo_title": "China A-share index 1-minute bars download: SSE, CSI 300 parquet",
+            "desc": "1-minute bars for 6 China A-share broad indices, 2011-01-04 to 2026-11-30, one file per index per year; ts + symbol + OHLC + volume + amount, the same 8 columns as the stock minute bars.",
+            "intro": "`index/1m/` holds 1-minute bars for 6 broad indices: SSE Composite, CSI 300, STAR 50, CSI 1000, SZSE Component and ChiNext. Each index is one directory with one Parquet file per year (`index/1m/<code>/<YYYY>.parquet`), 82 files in total. The columns match the stock 1-minute bars exactly; `symbol` uses `.SH` / `.SZ` instead of `.XSHG` / `.XSHE`, so index and stock minute bars can share one loader.",
+            "kw": ["SSE Composite minute bars", "CSI 300 1-minute parquet",
+                   "China index intraday data", "index minute bars download"],
+        },
+        "update": {
+            "zh": "随发布更新；当年文件为 `open`，往年文件 `sealed`。分钟史本身只从 2009 年起，各指数起始日不同。",
+            "en": "Updated with releases; the current year's files are `open`, earlier years are `sealed`. Minute history itself starts in 2009, and each index has its own first day.",
+        },
+        "caveats": {
+            "zh": [
+                "`ts` 同样是 bar 结束时刻：`09:30` 是集合竞价 bar，`09:31` 覆盖 09:30:00–09:30:59，全天 241 根（没有 `13:00` 那根）。",
+                "`open/high/low/close` 是指数点位，不是元；不要当作可交易价格。",
+                "`000688.SH`（科创 50）的 `volume` / `amount` 与日线不同口径且倍数不固定，**量额请用 `index/1d`**，OHLC 可直接使用。",
+                "只有 6 个指数有分钟线；`index/1d` 的 9 个指数里，中证 500、国证 2000 与中证 2000 没有分钟数据。",
+                "`000688.SH` 从 2021-01-04、`000852.SH` 从 2015-01-05 起才有数据，不能用来向前回补更早的日线。",
+            ],
+            "en": [
+                "`ts` is the bar END time too: `09:30` is the call-auction bar, `09:31` covers 09:30:00-09:30:59, and there are 241 bars per day (no `13:00` bar).",
+                "`open/high/low/close` are index levels, not CNY prices; do not treat them as tradable prices.",
+                "For `000688.SH` (STAR 50) `volume` / `amount` are on a different, non-constant scale from the daily bars: use `index/1d` for turnover, the OHLC is exact.",
+                "Only 6 of the 9 indices in `index/1d` have minute bars; CSI 500, CNI 2000 and CSI 2000 do not.",
+                "`000688.SH` starts 2021-01-04 and `000852.SH` starts 2015-01-05, so they cannot backfill earlier daily history.",
+            ],
+        },
+        "schema": [
+            S("ts", "int64", "毫秒", "bar 结束时刻的 Unix 毫秒", "milliseconds",
+              "Bar END time in Unix milliseconds"),
+            S("symbol", "string", "—", "指数代码 + `.SH` / `.SZ`", "—",
+              "Index code + `.SH` / `.SZ`"),
+            S("open", "double", "指数点", "开盘点位", "index points", "Opening level"),
+            S("high", "double", "指数点", "最高点位", "index points", "High level"),
+            S("low", "double", "指数点", "最低点位", "index points", "Low level"),
+            S("close", "double", "指数点", "收盘点位", "index points", "Closing level"),
+            S("volume", "double", "股", "成交量（股）；`000688.SH` 口径不可用",
+              "shares", "Volume in shares; unavailable for `000688.SH`"),
+            S("amount", "double", "元", "成交额（元）；`000688.SH` 口径不可用",
+              "CNY", "Turnover in CNY; unavailable for `000688.SH`"),
+        ],
+        "example": """import polars as pl
+
+bars = pl.read_parquet("index/1m/000300.SH/2024.parquet")
+hs300 = (bars.with_columns(
+            pl.from_epoch("ts", time_unit="ms").dt.convert_time_zone("Asia/Shanghai").alias("dt"))
+         .select(["dt", "open", "high", "low", "close", "volume"]))
+print(hs300.head())""",
+    },
 ]

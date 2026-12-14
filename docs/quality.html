@@ -33,11 +33,11 @@
 <p class="answer">本页给出可复算的校验结果：全树 1,275 个文件逐一登记 SHA256、行数与日期范围；2026-11-10 的独立逐笔核对中，110 只股票的 1 分钟收盘价一致率 99.97%、成交量 99.85% 落在 100 股以内，日线开高低收 100% 一致。数据下载在夸克网盘 v2 分享（提取码 b9dp）。</p>
 <p class="lede">发布树不靠形容词证明自己：每个文件都有 SHA256，口径写进字段和文档，关键数字用独立逐笔聚合与内部一致性两组结果交叉核对。下面是可以复算的部分。</p>
 <div class="facts">
-<div><span>当前数据版本</span><b><code>v2.20261214.005535</code></b></div>
-<div><span>文件</span><b>1,275</b></div>
-<div><span>行数</span><b>3,568,081,090</b></div>
-<div><span>容量</span><b>41.17 GB</b></div>
-<div><span>时间范围</span><b>2011-01-04 .. 2026-12-10</b></div>
+<div><span>当前数据版本</span><b><code>v2.20261214.200844</code></b></div>
+<div><span>文件</span><b>1,393</b></div>
+<div><span>行数</span><b>3,590,990,132</b></div>
+<div><span>容量</span><b>41.51 GB</b></div>
+<div><span>时间范围</span><b>2011-01-04 .. 2026-12-14</b></div>
 </div>
 <h2>1. 逐文件校验</h2>
 <p><code>manifest.json</code> 登记每个文件的 <code>size</code>、<code>rows</code>、<code>min_date</code> / <code>max_date</code>、<code>state</code> 与 <code>sha256</code>，是下载与同步的唯一真值。建议顺序：先比 <code>size</code>，再算 <code>sha256</code>；<code>sealed</code> 文件永不修改，<code>open</code> 文件表示当期仍在追加。若校验失败，等 1–2 分钟后重新拉取 <code>manifest.json</code> 与该文件再试，避免把上传过程中的瞬时状态当成损坏。</p>
@@ -58,7 +58,7 @@
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-10 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.005535</code> ·
+<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.200844</code> ·
 <a href="ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
 <a href="quality.html">数据质量</a> ·

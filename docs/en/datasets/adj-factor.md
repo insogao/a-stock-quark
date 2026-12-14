@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md
-> Data through: 2026-12-10 · Page generated: 2026-12-14 · Data version: v2.20261214.005535
+> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.200844
 
 [Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Adjustment factors (event table)
 
@@ -9,14 +9,14 @@ stock/adj_factor/<YYYY>.parquet
 
 # Adjustment factors (event table)
 
-Adjustment factors (event table) at `stock/adj_factor/<YYYY>.parquet` covers 1900-01-01 to 2026-12-11: 16 files, 58,474 rows, 745.0 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated ex-dates.
+Adjustment factors (event table) at `stock/adj_factor/<YYYY>.parquet` covers 1900-01-01 to 2026-12-14: 16 files, 58,477 rows, 745.1 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated ex-dates.
 
 `stock/adj_factor/` is a change-event table, not a daily table: a row exists only when a stock's adjustment factor changes on an ex-rights or ex-dividend day. The 2011–2026 set has 16 files and 58,474 rows. Align it to a daily panel with a backward asof join on `(symbol, date)`, then compute backward- or forward-adjusted prices; dates without a new row carry the last change forward.
 
 - **Files**: **16**
-- **Rows**: **58,474**
-- **Size**: **745.0 KB**
-- **Date range**: **1900-01-01 .. 2026-12-11**
+- **Rows**: **58,477**
+- **Size**: **745.1 KB**
+- **Date range**: **1900-01-01 .. 2026-12-14**
 - **File state**: **15 sealed / 1 open**
 
 includes pre-2011 carry-in placeholder rows (`1900-01-01`)
@@ -41,22 +41,22 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 
 | Year | Files | Rows | Size | Date range |
 | --- | --- | --- | --- | --- |
-| 2011 | 1 | 7,824 | 63.2 KB | — |
-| 2012 | 1 | 1,977 | 26.6 KB | — |
-| 2013 | 1 | 1,958 | 27.4 KB | — |
-| 2014 | 1 | 2,186 | 30.0 KB | — |
-| 2015 | 1 | 2,508 | 33.3 KB | — |
-| 2016 | 1 | 2,481 | 33.3 KB | — |
-| 2017 | 1 | 3,091 | 39.7 KB | — |
-| 2018 | 1 | 3,146 | 43.1 KB | — |
-| 2019 | 1 | 3,060 | 41.5 KB | — |
-| 2020 | 1 | 3,393 | 44.5 KB | — |
-| 2021 | 1 | 3,837 | 49.7 KB | — |
-| 2022 | 1 | 3,974 | 53.0 KB | — |
-| 2023 | 1 | 4,036 | 54.7 KB | — |
-| 2024 | 1 | 4,925 | 67.5 KB | — |
-| 2025 | 1 | 5,074 | 68.9 KB | — |
-| 2026 | 1 | 5,004 | 68.4 KB | — |
+| 2011 | 1 | 7,824 | 63.2 KB | 1900-01-01 .. 2011-12-29 |
+| 2012 | 1 | 1,977 | 26.6 KB | 2012-01-05 .. 2012-12-31 |
+| 2013 | 1 | 1,958 | 27.4 KB | 2013-01-04 .. 2013-12-24 |
+| 2014 | 1 | 2,186 | 30.0 KB | 2014-01-06 .. 2014-12-31 |
+| 2015 | 1 | 2,508 | 33.3 KB | 2015-01-06 .. 2015-12-31 |
+| 2016 | 1 | 2,481 | 33.3 KB | 2016-01-06 .. 2016-12-30 |
+| 2017 | 1 | 3,091 | 39.7 KB | 2017-01-03 .. 2017-12-29 |
+| 2018 | 1 | 3,146 | 43.1 KB | 2018-01-03 .. 2018-12-28 |
+| 2019 | 1 | 3,060 | 41.5 KB | 2019-01-03 .. 2019-12-31 |
+| 2020 | 1 | 3,393 | 44.5 KB | 2020-01-03 .. 2020-12-31 |
+| 2021 | 1 | 3,837 | 49.7 KB | 2021-01-04 .. 2021-12-31 |
+| 2022 | 1 | 3,974 | 53.0 KB | 2022-01-05 .. 2022-12-30 |
+| 2023 | 1 | 4,036 | 54.7 KB | 2023-01-06 .. 2023-12-29 |
+| 2024 | 1 | 4,925 | 67.5 KB | 2024-01-02 .. 2024-12-31 |
+| 2025 | 1 | 5,074 | 68.9 KB | 2025-01-03 .. 2025-12-31 |
+| 2026 | 1 | 5,007 | 68.4 KB | 2026-01-05 .. 2026-12-14 |
 
 ## Known caveats
 

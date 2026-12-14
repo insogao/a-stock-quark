@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China A-share index 1-minute bars download: SSE, CSI 300 parquet | a-stock-quark</title>
+<meta name="description" content="1-minute bars for 6 China A-share broad indices, 2011-01-04 to 2026-11-30, one file per index per year; ts + symbol + OHLC + volume + amount, the same 8 columns as the stock minute bars.">
+<meta name="keywords" content="SSE Composite minute bars, CSI 300 1-minute parquet, China index intraday data, index minute bars download">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/index-1m.html">
+<link rel="alternate" type="text/markdown" href="index-1m.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/index-1m.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/datasets/index-1m.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/index-1m.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="China A-share index 1-minute bars download: SSE, CSI 300 parquet | a-stock-quark">
+<meta property="og:description" content="1-minute bars for 6 China A-share broad indices, 2011-01-04 to 2026-11-30, one file per index per year; ts + symbol + OHLC + volume + amount, the same 8 columns as the stock minute bars.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/index-1m.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Broad-market index 1-minute bars (6 indices)","description":"1-minute bars for 6 China A-share broad indices, 2011-01-04 to 2026-11-30, one file per index per year; ts + symbol + OHLC + volume + amount, the same 8 columns as the stock minute bars.","url":"https://insogao.github.io/a-stock-quark/en/datasets/index-1m.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["SSE Composite minute bars","CSI 300 1-minute parquet","China index intraday data","index minute bars download"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"index/1m/<code>/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"210689812 bytes"}],"temporalCoverage":"2011-01-04/2026-11-30"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../en/index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../../en/index.html">Home</a><a href="../../en/datasets/index.html" aria-current="page">Datasets</a><a href="../../en/l2-trial.html">L2 trial</a><a href="../../en/quality.html">Data quality</a><a href="../../en/faq.html">FAQ</a><a href="../../en/ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/index-1m.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="../../en/index.html">Home</a> /
+<a href="../../en/datasets/index.html">Datasets</a> / <span>Broad-market index 1-minute bars (6 indices)</span></nav>
+<p class="kicker">index/1m/&lt;code&gt;/&lt;YYYY&gt;.parquet</p>
+<h1>Broad-market index 1-minute bars (6 indices)</h1>
+<p class="answer">Broad-market index 1-minute bars (6 indices) at <code>index/1m/&lt;code&gt;/&lt;YYYY&gt;.parquet</code> covers 2011-01-04 to 2026-11-30: 82 files, 4,766,016 rows, 210.7 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
+<p class="lede"><code>index/1m/</code> holds 1-minute bars for 6 broad indices: SSE Composite, CSI 300, STAR 50, CSI 1000, SZSE Component and ChiNext. Each index is one directory with one Parquet file per year (<code>index/1m/&lt;code&gt;/&lt;YYYY&gt;.parquet</code>), 82 files in total. The columns match the stock 1-minute bars exactly; <code>symbol</code> uses <code>.SH</code> / <code>.SZ</code> instead of <code>.XSHG</code> / <code>.XSHE</code>, so index and stock minute bars can share one loader.</p>
+<div class="facts"><div><span>Files</span><b>82</b></div><div><span>Rows</span><b>4,766,016</b></div><div><span>Size</span><b>210.7 MB</b></div><div><span>Date range</span><b>2011-01-04 .. 2026-11-30</b></div><div><span>File state</span><b>76 sealed / 6 open</b></div></div>
+
+<aside class="download-box">
+<p><strong>Download the data</strong></p>
+<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
+<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
+<span class="code-pill">Passcode <b>b9dp</b></span></p>
+<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+</aside>
+<h2>Columns and units</h2>
+<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>ts</code></td><td><code>int64</code></td><td>milliseconds</td><td>Bar END time in Unix milliseconds</td></tr><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>Index code + <code>.SH</code> / <code>.SZ</code></td></tr><tr><td><code>open</code></td><td><code>double</code></td><td>index points</td><td>Opening level</td></tr><tr><td><code>high</code></td><td><code>double</code></td><td>index points</td><td>High level</td></tr><tr><td><code>low</code></td><td><code>double</code></td><td>index points</td><td>Low level</td></tr><tr><td><code>close</code></td><td><code>double</code></td><td>index points</td><td>Closing level</td></tr><tr><td><code>volume</code></td><td><code>double</code></td><td>shares</td><td>Volume in shares; unavailable for <code>000688.SH</code></td></tr><tr><td><code>amount</code></td><td><code>double</code></td><td>CNY</td><td>Turnover in CNY; unavailable for <code>000688.SH</code></td></tr></tbody></table></div>
+<h2>Coverage by year</h2>
+<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Year</th><th scope="col">Files</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">Date range</th></tr></thead><tbody><tr><td>2011</td><td>4</td><td>235,216</td><td>9.5 MB</td><td>2011-01-04 .. 2011-12-30</td></tr><tr><td>2012</td><td>4</td><td>234,252</td><td>9.4 MB</td><td>2012-01-04 .. 2012-12-31</td></tr><tr><td>2013</td><td>4</td><td>229,432</td><td>9.3 MB</td><td>2013-01-04 .. 2013-12-31</td></tr><tr><td>2014</td><td>4</td><td>236,180</td><td>9.5 MB</td><td>2014-01-02 .. 2014-12-31</td></tr><tr><td>2015</td><td>5</td><td>294,020</td><td>13.7 MB</td><td>2015-01-05 .. 2015-12-31</td></tr><tr><td>2016</td><td>5</td><td>294,020</td><td>12.9 MB</td><td>2016-01-04 .. 2016-12-30</td></tr><tr><td>2017</td><td>5</td><td>294,020</td><td>12.2 MB</td><td>2017-01-03 .. 2017-12-29</td></tr><tr><td>2018</td><td>5</td><td>292,815</td><td>12.7 MB</td><td>2018-01-02 .. 2018-12-28</td></tr><tr><td>2019</td><td>5</td><td>294,020</td><td>12.6 MB</td><td>2019-01-02 .. 2019-12-31</td></tr><tr><td>2020</td><td>5</td><td>292,815</td><td>12.9 MB</td><td>2020-01-02 .. 2020-12-31</td></tr><tr><td>2021</td><td>6</td><td>351,378</td><td>15.0 MB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>6</td><td>349,932</td><td>15.1 MB</td><td>2022-01-04 .. 2022-12-30</td></tr><tr><td>2023</td><td>6</td><td>349,932</td><td>16.0 MB</td><td>2023-01-03 .. 2023-12-29</td></tr><tr><td>2024</td><td>6</td><td>349,932</td><td>17.0 MB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>6</td><td>351,378</td><td>17.0 MB</td><td>2025-01-02 .. 2025-12-31</td></tr><tr><td>2026</td><td>6</td><td>316,674</td><td>15.8 MB</td><td>2026-01-05 .. 2026-11-30</td></tr></tbody></table></div>
+<h2>Known caveats</h2>
+<ul class="notes"><li><code>ts</code> is the bar END time too: <code>09:30</code> is the call-auction bar, <code>09:31</code> covers 09:30:00-09:30:59, and there are 241 bars per day (no <code>13:00</code> bar).</li><li><code>open/high/low/close</code> are index levels, not CNY prices; do not treat them as tradable prices.</li><li>For <code>000688.SH</code> (STAR 50) <code>volume</code> / <code>amount</code> are on a different, non-constant scale from the daily bars: use <code>index/1d</code> for turnover, the OHLC is exact.</li><li>Only 6 of the 9 indices in <code>index/1d</code> have minute bars; CSI 500, CNI 2000 and CSI 2000 do not.</li><li><code>000688.SH</code> starts 2021-01-04 and <code>000852.SH</code> starts 2015-01-05, so they cannot backfill earlier daily history.</li></ul>
+<h2>Read example</h2>
+<pre><code>import polars as pl
+
+bars = pl.read_parquet(&quot;index/1m/000300.SH/2024.parquet&quot;)
+hs300 = (bars.with_columns(
+            pl.from_epoch(&quot;ts&quot;, time_unit=&quot;ms&quot;).dt.convert_time_zone(&quot;Asia/Shanghai&quot;).alias(&quot;dt&quot;))
+         .select([&quot;dt&quot;, &quot;open&quot;, &quot;high&quot;, &quot;low&quot;, &quot;close&quot;, &quot;volume&quot;]))
+print(hs300.head())</code></pre>
+<p class="small"><a href="../../en/datasets/index.html">Back to all datasets</a></p>
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="../../en/quality.html">Data quality and verification</a></li>
+<li><a href="../../en/faq.html">FAQ</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
+<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.200844</code> ·
+<a href="../../en/ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
+<a href="../../en/quality.html">Data quality</a> ·
+<a href="../../en/faq.html">FAQ</a> ·
+<a href="../../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

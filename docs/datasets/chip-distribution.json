@@ -149,11 +149,11 @@
   "start": "2018-01-02",
   "end": "2026-12-11"
  },
- "rows": 9716691,
- "files": 9,
- "bytes": 58370127,
+ "rows": 19433382,
+ "files": 18,
+ "bytes": 116740254,
  "state": {
-  "sealed": 9,
+  "sealed": 18,
   "open": 0
  },
  "update": {

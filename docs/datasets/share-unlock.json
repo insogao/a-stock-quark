@@ -98,14 +98,14 @@
   }
  ],
  "coverage": {
-  "start": "2010-01-04",
+  "start": "2005-08-19",
   "end": "2034-01-20"
  },
- "rows": 5372532,
- "files": 25,
- "bytes": 32575366,
+ "rows": 10745064,
+ "files": 50,
+ "bytes": 65150732,
  "state": {
-  "sealed": 25,
+  "sealed": 50,
   "open": 0
  },
  "update": {
