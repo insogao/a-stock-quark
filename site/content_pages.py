@@ -458,7 +458,7 @@ L2 = {
         "formats_intro": "两种格式任选：",
         "formats": [
             ["CSV 完整版", "2026-09 至 2026-11", "股票、ETF、可转债",
-             "每个代码每个交易日三个文件：十档快照、逐笔委托、逐笔成交"],
+             "每个交易日一个 7z 压缩包，解压后每个代码三个文件：十档快照、逐笔委托、逐笔成交"],
             ["Parquet 版", "2026-11", "股票",
              "列名与类型统一，适合直接扫描"],
         ],
@@ -513,7 +513,7 @@ L2 = {
         "formats_intro": "Pick either format:",
         "formats": [
             ["CSV full set", "2026-09 to 2026-11", "Stocks, ETFs, convertible bonds",
-             "Three files per code per trading day: 10-level snapshots, orders, trades"],
+             "One 7z archive per trading day; unpacked, three files per code: 10-level snapshots, orders, trades"],
             ["Parquet set", "2026-11", "Stocks",
              "Unified column names and types for direct scans"],
         ],

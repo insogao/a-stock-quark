@@ -45,7 +45,7 @@
 <div class="facts"><div><span>覆盖月份</span><b>2026-09 至 2026-11</b></div><div><span>交易日</span><b>59（无缺失）</b></div><div><span>数据内容</span><b>十档快照 · 逐笔委托 · 逐笔成交</b></div><div><span>格式</span><b>CSV / Parquet</b></div><div><span>价格单位</span><b>×10000 整数</b></div><div><span>数量单位</span><b>股</b></div></div>
 <h2>格式与覆盖</h2>
 <p>两种格式任选：</p>
-<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="l2-formats"><thead><tr><th scope="col">格式</th><th scope="col">月份</th><th scope="col">品种</th><th scope="col">结构</th></tr></thead><tbody><tr><td>CSV 完整版</td><td>2026-09 至 2026-11</td><td>股票、ETF、可转债</td><td>每个代码每个交易日三个文件：十档快照、逐笔委托、逐笔成交</td></tr><tr><td>Parquet 版</td><td>2026-11</td><td>股票</td><td>列名与类型统一，适合直接扫描</td></tr></tbody></table></div>
+<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="l2-formats"><thead><tr><th scope="col">格式</th><th scope="col">月份</th><th scope="col">品种</th><th scope="col">结构</th></tr></thead><tbody><tr><td>CSV 完整版</td><td>2026-09 至 2026-11</td><td>股票、ETF、可转债</td><td>每个交易日一个 7z 压缩包，解压后每个代码三个文件：十档快照、逐笔委托、逐笔成交</td></tr><tr><td>Parquet 版</td><td>2026-11</td><td>股票</td><td>列名与类型统一，适合直接扫描</td></tr></tbody></table></div>
 <h2>月度覆盖</h2>
 <div class="table-wrap"><table class="l2-months"><thead><tr><th scope="col">月份</th><th scope="col">交易日</th><th scope="col">状态</th></tr></thead><tbody><tr><td><code>2026-09</code></td><td>21</td><td>完整</td></tr><tr><td><code>2026-10</code></td><td>17</td><td>完整</td></tr><tr><td><code>2026-11</code></td><td>21</td><td>完整</td></tr><tr><td><strong>合计</strong></td><td><strong>59</strong></td><td>完整</td></tr></tbody></table></div>
 <h2>数据内容</h2>

@@ -34,7 +34,7 @@ Pick either format:
 
 | Format | Months | Universe | Layout |
 | --- | --- | --- | --- |
-| CSV full set | 2026-09 to 2026-11 | Stocks, ETFs, convertible bonds | Three files per code per trading day: 10-level snapshots, orders, trades |
+| CSV full set | 2026-09 to 2026-11 | Stocks, ETFs, convertible bonds | One 7z archive per trading day; unpacked, three files per code: 10-level snapshots, orders, trades |
 | Parquet set | 2026-11 | Stocks | Unified column names and types for direct scans |
 
 ## Coverage by month
