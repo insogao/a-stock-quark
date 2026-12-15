@@ -1,44 +1,60 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/stock-1m.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/stock-1m.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / A 股 1 分钟 K 线（2011–2026）
+[首页](../index.html) / [数据集](index.html) / A 股 1 分钟 K 线（2011–2026）
 
 stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet
 
 # A 股 1 分钟 K 线（2011–2026）
 
-A 股 1 分钟 K 线（2011–2026）：`stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`，覆盖 2011-01-04 至 2026-12-14，共 1,158 个文件、3,511,871,083 行、40.53 GB；免费下载在夸克网盘 v2 分享（提取码 b9dp），每交易日更新。
+A 股 1 分钟 K 线（2011–2026）：覆盖 2011-01-04 至 2026-12-14，共 1,158 个文件、3,511,871,083 行、40.53 GB，每交易日更新，免费下载，无需注册。
 
-`stock/1m/` 按月分片保存全市场 1 分钟 K 线，覆盖 2011-01-04 至 2026-12-10，共 1,157 个 Parquet 文件、3,509,183,692 行。每行是一根 1 分钟 bar：`ts` 为 bar 结束时刻，`symbol` 为 6 位代码加交易所后缀，价格为不复权原始价。分片按年月组织，单文件始终小于 48 MB，便于自动同步和按需扫描。
+全市场每只 A 股（含已退市）从 2011 年起的每一根 1 分钟 K 线，每个交易日 241 根，从 `09:30` 开盘集合竞价那根到 `15:00` 收盘那根。每个月按体积拆成几个小文件（单个都小于 48 MB），想研究哪一年、哪个月就下哪几个文件。价格是不复权原始价，配合复权因子即可得到前复权 / 后复权价；停牌日在 2026-09 及以前以零成交平盘 K 线表示，2026-10 起记录在停牌表 `reference/suspensions.parquet`。
 
-- **文件**: **1,158**
-- **行数**: **3,511,871,083**
-- **容量**: **40.53 GB**
-- **时间范围**: **2011-01-04 .. 2026-12-14**
-- **文件状态**: **1,153 sealed / 5 open**
+- **文件**: 1,158
+- **行数**: 3,511,871,083
+- **容量**: 40.53 GB
+- **时间范围**: 2011-01-04 .. 2026-12-14
+- **更新频率**: 每交易日更新
+- **文件状态**: 1,153 已归档 / 5 更新中
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
 | 列 | 类型 | 单位 | 说明 |
 | --- | --- | --- | --- |
-| `ts` | `int64` | 毫秒 | bar 结束时刻的 Unix 毫秒（UTC 时间轴，北京时间 = UTC+8） |
-| `symbol` | `string` | — | 6 位代码 + `.XSHG` / `.XSHE` / `.XBSE` |
+| `ts` | `int64` | 毫秒 | K 线**结束**时刻的 Unix 毫秒（UTC 时间轴，北京时间 = UTC+8）；`09:30` 为开盘集合竞价，每天 241 根 |
+| `symbol` | `string` | — | 6 位代码 + `.XSHG`（上交所）/ `.XSHE`（深交所）/ `.XBSE`（北交所） |
 | `open` | `double` | 元 | 不复权原始价 |
 | `high` | `double` | 元 | 不复权原始价 |
 | `low` | `double` | 元 | 不复权原始价 |
 | `close` | `double` | 元 | 不复权原始价 |
-| `volume` | `double` | 股 | 原始手数 ×100 已换算 |
-| `amount` | `double` | 元 | 原始千元 ×1000 已换算 |
+| `volume` | `double` | 股 | 成交量（股） |
+| `amount` | `double` | 元 | 成交额（元） |
+
+## 读取示例
+
+```python
+import polars as pl
+
+# one month of minute bars; each month is split into a few part files
+bars = pl.read_parquet("stock/1m/2024/2024-03.part-00.parquet")
+one = (bars.filter(pl.col("symbol") == "600000.XSHG")
+           .with_columns(pl.from_epoch("ts", time_unit="ms")
+                           .dt.replace_time_zone("UTC")
+                           .dt.convert_time_zone("Asia/Shanghai")
+                           .alias("bar_end")))   # ts = bar END time
+print(one.head(5))
+```
 
 ## 分年覆盖
 
@@ -61,32 +77,13 @@ A 股 1 分钟 K 线（2011–2026）：`stock/1m/<YYYY>/<YYYY-MM>.part-NN.parqu
 | 2025 | 125 | 321,744,640 | 3.91 GB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 118 | 308,159,273 | 3.91 GB | 2026-01-05 .. 2026-12-14 |
 
-## 已知口径与注意事项
-
-- `ts` 是 bar 结束时刻：`09:30` 是开盘集合竞价 bar，`09:31` bar 覆盖 09:30:00–09:30:59，全天共 241 根。
-- 2011 至 2026-09 的全天停牌股票会填充 241 根零成交平盘 bar；2026-10 起不再伪造，停牌见 `reference/suspensions.parquet`，缺口分类见 `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`。
-- `volume` 已由手换算为股（×100），`amount` 已由千元换算为元（×1000），北交所同样处理。
-- 数据由撮合成交快照聚合，不含逐笔成交明细，不适合订单流或微观结构研究。
-- 未映射到交易所的新三板老代码记 `.NQ`，不在股票池内。
-
-## 读取示例
-
-```python
-import polars as pl
-
-lf = pl.scan_parquet("stock/1m/**/*.parquet")
-bars = (lf.filter(pl.col("symbol") == "600000.XSHG")
-          .head(10)
-          .collect())
-print(bars)
-```
-
-[返回数据集总览](../datasets/index.html)
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 

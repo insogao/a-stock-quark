@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Daily share capital and market value
+[Home](../index.html) / [Datasets](index.html) / Daily share capital and market value
 
 reference/share_capital_daily/<YYYY>.parquet
 
 # Daily share capital and market value
 
-Daily share capital and market value at `reference/share_capital_daily/<YYYY>.parquet` covers 2011-01-04 to 2026-12-10: 16 files, 14,173,764 rows, 179.9 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Daily share capital and market value covers 2011-01-04 to 2026-12-10: 16 files, 14,173,764 rows, 179.9 MB. Updated in batches; free download, no registration.
 
-`reference/share_capital_daily/` provides daily share capital and market value by year: 16 files and 14,173,764 rows for 2011–2026. One row is one stock-day with total shares, float shares, free-float shares, total market cap, float market cap and free-float turnover, suited to size buckets, weighting and liquidity filters.
+`reference/share_capital_daily/` gives share capital and market value for every stock-day by year: total, float and free-float shares, total and float market cap, and free-float turnover, everything needed for size buckets, cap weighting and liquidity filters in one table.
 
-- **Files**: **16**
-- **Rows**: **14,173,764**
-- **Size**: **179.9 MB**
-- **Date range**: **2011-01-04 .. 2026-12-10**
-- **File state**: **15 sealed / 1 open**
+- **Files**: 16
+- **Rows**: 14,173,764
+- **Size**: 179.9 MB
+- **Date range**: 2011-01-04 .. 2026-12-10
+- **Updates**: Updated in batches
+- **File status**: 15 archived / 1 updating
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -40,6 +41,18 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `circ_mv` | `double` | CNY | Float market value |
 | `turnover_rate_f` | `double` | % | Free-float turnover |
 | `basis` | `string` | — | Row basis, `daily` |
+
+## Read example
+
+```python
+import polars as pl
+
+cap = pl.scan_parquet("reference/share_capital_daily/*.parquet")
+one = (cap.filter((pl.col("symbol") == "000001.XSHE")
+                  & (pl.col("date") == pl.date(2024, 6, 28)))
+          .collect())
+print(one)
+```
 
 ## Coverage by year
 
@@ -62,31 +75,13 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2025 | 1 | 1,313,898 | 17.3 MB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 1 | 1,253,673 | 17.2 MB | 2026-01-05 .. 2026-12-10 |
 
-## Known caveats
-
-- `total_shares` / `float_shares` are in shares; `total_mv` / `circ_mv` are in CNY.
-- `turnover_rate_f` is free-float turnover in percent (1.42 means 1.42%).
-- `basis` is `daily`; B shares and some securities without bars may be absent.
-- Market values combine that day's share count and price, so values can jump around ex-dates; align adjustment factors before building factors.
-
-## Read example
-
-```python
-import polars as pl
-
-cap = pl.scan_parquet("reference/share_capital_daily/*.parquet")
-one = (cap.filter((pl.col("symbol") == "000001.XSHE")
-                  & (pl.col("date") == pl.date(2024, 6, 28)))
-          .collect())
-print(one)
-```
-
-[Back to all datasets](../../en/datasets/index.html)
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

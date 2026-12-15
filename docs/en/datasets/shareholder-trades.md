@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Shareholder increases and decreases
+[Home](../index.html) / [Datasets](index.html) / Shareholder increases and decreases
 
 reference/shareholder_trades.parquet
 
 # Shareholder increases and decreases
 
-Shareholder increases and decreases at `reference/shareholder_trades.parquet` covers 2010-01-04 to 2026-12-10: 1 files, 355,258 rows, 6.3 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Shareholder increases and decreases covers 2010-01-04 to 2026-12-10: 1 file, 355,258 rows, 6.3 MB. Updated in batches; free download, no registration.
 
-`reference/shareholder_trades.parquet` contains 355,258 shareholder increase/decrease filing details from 2010-01-04 to 2026-12-10. One row is one filing detail with the holder name and type, the direction (`increase` or `decrease`), shares and ratio changed, post-trade holdings and ratio, average price and total shares.
+`reference/shareholder_trades.parquet` contains 355,258 shareholder increase/decrease filing details: holder name and type, direction, shares and ratio changed, post-trade holding and ratio, average price and total shares, everything needed to follow major holders and insiders.
 
-- **Files**: **1**
-- **Rows**: **355,258**
-- **Size**: **6.3 MB**
-- **Date range**: **2010-01-04 .. 2026-12-10**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 355,258
+- **Size**: 6.3 MB
+- **Date range**: 2010-01-04 .. 2026-12-10
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -43,19 +44,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `avg_price` | `double` | CNY | Average price, may be null |
 | `total_shares` | `double` | shares | Total shares |
 
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/shareholder_trades.parquet` | 355,258 | 6.3 MB | sealed |
-
-## Known caveats
-
-- `change_ratio` / `after_ratio` are percentages; `change_shares` / `after_shares` / `total_shares` are in shares.
-- `avg_price` can be null when no average price was disclosed; do not fill it with zero.
-- One row is one filing detail, not one stock-day; a filing may contain several holder rows.
-- For point-in-time use, filter with `ann_date <= t`; actual post-filing executions are not in this table.
-
 ## Read example
 
 ```python
@@ -66,12 +54,19 @@ one = tr.filter(pl.col("symbol") == "600000.XSHG").sort("ann_date")
 print(one.tail())
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/shareholder_trades.parquet` | 355,258 | 6.3 MB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

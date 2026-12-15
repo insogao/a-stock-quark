@@ -5,12 +5,13 @@
   "en": "Trading calendar (1990–2027)"
  },
  "description": {
-  "zh": "A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日；列为 date、is_open、prev_open、next_open，适合回测对齐与调仓日计算。",
-  "en": "China A-share trading calendar, 1990-12-19 to 2027-12-31, 9,040 open days; columns date, is_open, prev_open and next_open for backtest alignment."
+  "zh": "A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日，含前一个与后一个开市日，回测对齐调仓日一步到位。",
+  "en": "China A-share trading calendar, 1990-12-19 to 2027-12-31: 9,040 open days with the previous and next open day, ready for backtest alignment."
  },
  "path_pattern": "reference/trade_calendar.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/trade-calendar.md",
  "columns": [
   {
    "name": "date",
@@ -73,24 +74,23 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "未来日期是交易所计划，不是既成事实；回测时仍应加 date <= t 保护。",
-   "表只有 4 列，不含半天交易、临时休市等特殊安排。",
-   "prev_open / next_open 在边界处可能为 null。"
+   "每行是一个开市日；未来日期来自交易所公布的休市安排，回测时配合 date <= t 使用。",
+   "prev_open / next_open 在首尾日期为空。"
   ],
   "en": [
-   "Future dates are the published exchange plan, not history; keep a date <= t guard in backtests.",
-   "The table has four columns only and does not encode half-days or ad-hoc closures.",
-   "prev_open / next_open may be null at the boundaries."
+   "One row per open day; future dates come from the exchange's published schedule, so pair them with date <= t in backtests.",
+   "prev_open / next_open are null at the first and last dates."
   ]
  },
  "read_example": "import polars as pl\n\ncal = pl.read_parquet(\"reference/trade_calendar.parquet\")\nopen_days = cal.filter(pl.col(\"is_open\"))\nprint(open_days.tail(5))",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

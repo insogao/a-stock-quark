@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / 1-minute gap classification (from 2026-10)
+[Home](../index.html) / [Datasets](index.html) / 1-minute gap classification (from 2026-10)
 
 reference/stock_1m_gaps_2026-10_to_2026-12.parquet
 
 # 1-minute gap classification (from 2026-10)
 
-1-minute gap classification (from 2026-10) at `reference/stock_1m_gaps_2026-10_to_2026-12.parquet` covers 2026-10-08 to 2026-12-07: 1 files, 492 rows, 4.6 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+1-minute gap classification (from 2026-10) covers 2026-10-08 to 2026-12-07: 1 file, 492 rows, 4.6 KB. Updated in batches; free download, no registration.
 
-`reference/stock_1m_gaps_2026-10_to_2026-12.parquet` classifies security-days in the incremental period that lack a full 241-bar day: 492 rows from 2026-10-08 to 2026-12-07. Categories cover full-day suspension, pre-IPO, short first-day bars and dates after the last observation, while a `bars` column records how many bars actually exist.
+`reference/stock_1m_gaps_2026-10_to_2026-12.parquet` classifies every security-day from 2026-10 with fewer than 241 minute bars. All 492 rows are explained: full-day suspension, pre-listing, listing day or after the last appearance, and a `bars` column records how many bars the day has.
 
-- **Files**: **1**
-- **Rows**: **492**
-- **Size**: **4.6 KB**
-- **Date range**: **2026-10-08 .. 2026-12-07**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 492
+- **Size**: 4.6 KB
+- **Date range**: 2026-10-08 .. 2026-12-07
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -37,19 +38,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `classification` | `string` | — | Gap category |
 | `basis` | `string` | — | Basis for the classification |
 
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/stock_1m_gaps_2026-10_to_2026-12.parquet` | 492 | 4.6 KB | sealed |
-
-## Known caveats
-
-- `date` is stored as a string and needs an explicit cast.
-- All 492 rows are explainable gaps; there is no unexplained gap. Four categories are used, with `basis` recording how each was determined.
-- Covers 2026-10-08 to 2026-12-07 only; earlier suspensions are represented by zero-volume bars and are not listed here.
-- The table explains why a day is missing; it does not reconstruct missing bars.
-
 ## Read example
 
 ```python
@@ -60,12 +48,19 @@ gaps = (pl.read_parquet("reference/stock_1m_gaps_2026-10_to_2026-12.parquet")
 print(gaps)
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/stock_1m_gaps_2026-10_to_2026-12.parquet` | 492 | 4.6 KB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

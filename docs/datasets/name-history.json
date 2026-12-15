@@ -5,12 +5,13 @@
   "en": "Security short-name history"
  },
  "description": {
-  "zh": "A 股证券简称变更记录，2010-01-04 至 2026-09-30，9,611 行；每行给出简称与首次 / 末次观测日，并用边界不确定天数标注区间误差。",
-  "en": "Historical short names for A-share securities, 2010-01-04 to 2026-09-30, 9,611 rows, with first/last seen dates and a boundary-uncertainty field."
+  "zh": "A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。",
+  "en": "Short-name history for China A-shares since 2010: 9,611 rows with first and last seen dates and a boundary-uncertainty field."
  },
  "path_pattern": "reference/name_history.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/name-history.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/name-history.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/name-history.md",
  "columns": [
   {
    "name": "symbol",
@@ -85,26 +86,23 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "区间是观测口径，不是公告口径；边界可能有误差，见 boundary_uncertainty_days。",
-   "只覆盖 2010 年起，更早的简称不在表内。",
-   "一只证券可以有多行；同一日期可能因观测重叠出现边界模糊，做逐日面板时需按日期选取。",
-   "本表不是完整的公司行为历史，只记录简称变化。"
+   "区间按简称实际出现日期记录，边界误差见 boundary_uncertainty_days。",
+   "一只证券可以有多行；做逐日面板时按日期选取。"
   ],
   "en": [
-   "Windows are observation-based, not announcement-based; boundaries can be off by the days shown in boundary_uncertainty_days.",
-   "Coverage starts in 2010; earlier names are not included.",
-   "A security can have several rows, and overlapping observations can blur a boundary; pick by date when building a daily panel.",
-   "This is not a full corporate-action history, only short-name changes."
+   "Windows follow the dates a name was observed; the tolerance is in boundary_uncertainty_days.",
+   "A security can have several rows; pick by date for a daily panel."
   ]
  },
  "read_example": "import polars as pl\n\nnames = pl.read_parquet(\"reference/name_history.parquet\")\none = names.filter(pl.col(\"symbol\") == \"000001.XSHE\").sort(\"first_seen\")\nprint(one)",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

@@ -6,11 +6,12 @@
  },
  "description": {
   "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。",
-  "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11, 9,716,691 rows with cost percentiles, weighted average cost and winner rate."
+  "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11: 9,716,691 rows with cost percentiles, weighted average cost and winner rate."
  },
  "path_pattern": "reference/chip_distribution_daily/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md",
  "columns": [
   {
    "name": "symbol",
@@ -157,26 +158,23 @@
   "open": 1
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "321 只代码没有对应的分布行，即整只股票在该表中没有任何记录，不是空值行；做全市场对齐时需要 inner join 或自行标注缺失。",
-   "winner_rate 是百分数；成本价与加权平均成本单位为元。",
-   "数据从 2018 年开始，更早年份不可用。",
-   "一行对应一只股票一个交易日，停牌或无分布的日期可能整行缺席。"
+   "winner_rate 为百分数；成本价与加权平均成本单位为元。",
+   "一行对应一只股票一个交易日；与全市场对齐时用 join。"
   ],
   "en": [
-   "321 codes have no distribution rows at all; they are absent, not null. Use an inner join or mark the missing names when aligning to the full market.",
-   "winner_rate is a percentage; cost prices and weighted average cost are in CNY.",
-   "Coverage starts in 2018; earlier years are unavailable.",
-   "One row per stock-day; dates with a suspension or no distribution may be missing entirely."
+   "winner_rate is a percentage; costs are in CNY.",
+   "One row per stock-day; join when aligning to the full market."
   ]
  },
  "read_example": "import polars as pl\n\nchip = pl.scan_parquet(\"reference/chip_distribution_daily/*.parquet\")\none = (chip.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 12, 1)))\n          .collect())\nprint(one.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

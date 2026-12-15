@@ -1,33 +1,34 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/securities-master.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Securities master (including delisted)
+[Home](../index.html) / [Datasets](index.html) / Securities master (including delisted)
 
 reference/securities_master.parquet
 
 # Securities master (including delisted)
 
-Securities master (including delisted) at `reference/securities_master.parquet` covers 1990-12-10 to 2026-12-08: 1 files, 5,957 rows, 137.5 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Securities master (including delisted) covers 1990-12-10 to 2026-12-08: 1 file, 5,957 rows, 137.5 KB. Updated in batches; free download, no registration.
 
-`reference/securities_master.parquet` is the master table of 5,957 A-share securities, delisted names included. Beyond code, exchange and board, it provides listing and delisting dates, first and last bar dates, the latest short name, and BSE-specific `pre_bse_cutoff_date` and `neeq_select_date` columns. Use it to define the universe and each security's lifespan rather than inferring listing dates from the first bar.
+`reference/securities_master.parquet` lists 5,957 A-shares with every delisted name included. Beyond code, exchange and board, it gives listing and delisting dates, first and last bar dates, the latest short name, and the BSE-specific `pre_bse_cutoff_date` and `neeq_select_date`. Use it to define the universe and each stock's lifespan in a full-market backtest.
 
-- **Files**: **1**
-- **Rows**: **5,957**
-- **Size**: **137.5 KB**
-- **Date range**: **1990-12-10 .. 2026-12-08**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 5,957
+- **Size**: 137.5 KB
+- **Date range**: 1990-12-10 .. 2026-12-08
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-`list_date` basis; includes delisted names, `delist_date` up to 2026-12-11
+By listing date `list_date`; delisted names included.
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -53,20 +54,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `delist_reason_class` | `string` | — | Delisting reason class |
 | `delist_reason_title` | `string` | — | Delisting reason title |
 
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/securities_master.parquet` | 5,957 | 137.5 KB | sealed |
-
-## Known caveats
-
-- Listing dates prefer the exchange record; the basis is in `list_date_basis`, and `list_date_is_first_bar` says whether it equals the first bar date.
-- Rows before a BSE stock's `pre_bse_cutoff_date` belong to its former select-tier / NEEQ phase; exclude or handle them separately in backtests.
-- BSE listing dates and select-tier dates differ; `bse_list_date` / `bse_list_basis` describe the former and `neeq_select_date` the latter.
-- Delisting fields may be null for listed names; `delist_reason_class` / `delist_reason_title` classify the reason.
-- The short name is the latest value; for historical names use `reference/name_history.parquet`.
-
 ## Read example
 
 ```python
@@ -77,12 +64,19 @@ live = sec.filter(pl.col("delist_date").is_null())
 print(live.select(["symbol", "board", "list_date"]).head())
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/securities_master.parquet` | 5,957 | 137.5 KB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

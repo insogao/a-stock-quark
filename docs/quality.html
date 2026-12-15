@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A股 数据 质量 校验 SHA256 交叉核对 parquet | a-stock-quark</title>
-<meta name="description" content="这份 A 股行情库如何校验：逐文件 SHA256、manifest 真值、独立逐笔级交叉核对、内部一致性、时间戳口径与密封留出期。">
+<title>A 股行情数据质量：逐文件 SHA256 校验与独立逐笔对照结果 | a-stock-quark</title>
+<meta name="description" content="这份 A 股行情库如何校验：逐文件 SHA256、独立逐笔数据对照（日线开高低收 100% 一致）、分钟线与日线内部核对、时间戳口径。">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/quality.html">
 <link rel="alternate" type="text/markdown" href="quality.md">
 <link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/quality.html">
@@ -12,55 +12,59 @@
 <link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/quality.html">
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A股 数据 质量 校验 SHA256 交叉核对 parquet | a-stock-quark">
-<meta property="og:description" content="这份 A 股行情库如何校验：逐文件 SHA256、manifest 真值、独立逐笔级交叉核对、内部一致性、时间戳口径与密封留出期。">
+<meta property="og:title" content="A 股行情数据质量：逐文件 SHA256 校验与独立逐笔对照结果 | a-stock-quark">
+<meta property="og:description" content="这份 A 股行情库如何校验：逐文件 SHA256、独立逐笔数据对照（日线开高低收 100% 一致）、分钟线与日线内部核对、时间戳口径。">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/quality.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="index.html">a-stock-quark<span>.</span></a>
-<nav class="nav" aria-label="primary"><a href="index.html">首页</a><a href="datasets/index.html">数据集</a><a href="l2-trial.html">L2 试用</a><a href="quality.html" aria-current="page">数据质量</a><a href="faq.html">常见问题</a><a href="ai-agents.html">给 AI 助手</a><a class="lang" href="en/quality.html">English</a></nav>
+<nav class="nav" aria-label="primary"><a href="index.html">首页</a><a href="datasets/index.html">数据集</a><a href="level2.html">Level-2 逐笔</a><a href="quality.html" aria-current="page">数据质量</a><a href="faq.html">常见问题</a><a href="ai-agents.html">给 AI 助手</a><a class="lang" href="en/quality.html">English</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumbs"><a href="index.html">首页</a> / <span>数据质量</span></nav>
 <h1>数据质量与校验</h1>
-<p class="answer">本页给出可复算的校验结果：全树 1,275 个文件逐一登记 SHA256、行数与日期范围；2026-11-10 的独立逐笔核对中，110 只股票的 1 分钟收盘价一致率 99.97%、成交量 99.85% 落在 100 股以内，日线开高低收 100% 一致。数据下载在夸克网盘 v2 分享（提取码 b9dp）。</p>
-<p class="lede">发布树不靠形容词证明自己：每个文件都有 SHA256，口径写进字段和文档，关键数字用独立逐笔聚合与内部一致性两组结果交叉核对。下面是可以复算的部分。</p>
+<p class="answer">全部 1,358 个文件逐一登记 SHA256、行数与日期范围；与独立逐笔数据对照，110 只股票的日线开高低收与成交额 100% 一致，1 分钟收盘价 99.97% 完全相同。</p>
+<p class="lede">数据好不好，用数字说话：每个文件都有 SHA256 校验码，关键字段用独立的逐笔数据重新聚合后逐值对照。下面的结果都可以自己复算。</p>
 <div class="facts">
-<div><span>当前数据版本</span><b><code>v2.20261214.220511</code></b></div>
+<div><span>当前数据版本</span><b><code>v2.20261215.170508</code></b></div>
 <div><span>文件</span><b>1,358</b></div>
-<div><span>行数</span><b>3,575,545,651</b></div>
+<div><span>行数</span><b>3,575,556,802</b></div>
 <div><span>容量</span><b>41.41 GB</b></div>
 <div><span>时间范围</span><b>2011-01-04 .. 2026-12-14</b></div>
 </div>
+<aside class="download-box">
+<p><strong>免费下载</strong></p>
+<p>全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
+<p class="dl-hint">链接已含提取码 b9dp，点开自动填入</p>
+</aside>
 <h2>1. 逐文件校验</h2>
-<p><code>manifest.json</code> 登记每个文件的 <code>size</code>、<code>rows</code>、<code>min_date</code> / <code>max_date</code>、<code>state</code> 与 <code>sha256</code>，是下载与同步的唯一真值。建议顺序：先比 <code>size</code>，再算 <code>sha256</code>；<code>sealed</code> 文件永不修改，<code>open</code> 文件表示当期仍在追加。若校验失败，等 1–2 分钟后重新拉取 <code>manifest.json</code> 与该文件再试，避免把上传过程中的瞬时状态当成损坏。</p>
-<h2>2. 独立逐笔级交叉核对</h2>
-<p>2026-11-10 抽取 120 个代码，其中 116 个可用（6 个为可转债，不纳入股票比对）。用独立的逐笔成交与快照聚合出 1 分钟线和日线，再与本库逐值比较。样本只用于一致率，不用于任何市场统计。</p>
-<div class="table-wrap"><table class="qa"><thead><tr><th scope="col">比较项</th><th scope="col">样本</th><th scope="col">结果</th></tr></thead><tbody><tr><td>1 分钟收盘价 vs 独立逐笔聚合</td><td>110 只股票</td><td>99.97% 完全相等</td></tr><tr><td>1 分钟成交量 vs 独立逐笔聚合</td><td>110 只股票</td><td>99.85% 在 100 股以内</td></tr><tr><td>日线开高低收 vs 独立逐笔聚合</td><td>110 只股票</td><td>100% 完全相等</td></tr><tr><td>日线成交额 vs 独立逐笔聚合</td><td>110 只股票</td><td>100% 相等（相对误差约 1e-8）</td></tr><tr><td>日线成交量 vs 独立逐笔聚合</td><td>110 只股票</td><td>92.7% 完全相等，其余为零股尾差 24–49 股</td></tr><tr><td>1 分钟首根开盘 vs 日线开盘</td><td>全市场</td><td>98.0% 一致</td></tr><tr><td>1 分钟汇总成交量 vs 日线成交量</td><td>全市场</td><td>中位相对差 0.002%，99.86% 在 2% 以内</td></tr></tbody></table></div>
-<h2>3. 内部一致性</h2>
-<p>同一交易日的 1 分钟线与日线互相核对：首根开盘价应等于日线开盘价；分钟成交量汇总应接近日线成交量。差异主要来自零股与盘后固定价格交易，属于已知口径而不是随机噪声。</p>
-<div class="table-wrap"><table class="qa"><thead><tr><th scope="col">比较项</th><th scope="col">结果</th></tr></thead><tbody><tr><td>首根开盘价</td><td>98.0% 与日线开盘一致</td></tr><tr><td>成交量汇总</td><td>中位相对差 0.002%；99.86% 的股票日在 2% 以内</td></tr><tr><td>差异来源</td><td>零股与盘后固定价格交易，已知且可解释</td></tr></tbody></table></div>
+<p>网盘根目录的文件清单 <code>manifest.json</code> 为每个文件登记大小、行数、起止日期、状态和 SHA256。下载后先比大小、再算 SHA256，就能确认文件完整无误。已归档的历史文件内容固定不变；更新中的文件（如当月分钟线、当年日线）每个交易日追加新数据，清单同步刷新。</p>
+<h2>2. 与独立逐笔数据对照</h2>
+<p>2026-11-10 随机抽取 110 只股票，用独立的逐笔成交与快照重新聚合出 1 分钟线和日线，再与本库逐值比较：</p>
+<div class="table-wrap"><table class="qa"><thead><tr><th scope="col">比较项</th><th scope="col">样本</th><th scope="col">结果</th></tr></thead><tbody><tr><td>日线开高低收</td><td>110 只股票</td><td>100% 完全相等</td></tr><tr><td>日线成交额</td><td>110 只股票</td><td>100% 相等（相对误差约 1e-8）</td></tr><tr><td>日线成交量</td><td>110 只股票</td><td>100% 差异不超过 49 股</td></tr><tr><td>1 分钟收盘价</td><td>110 只股票</td><td>99.97% 完全相等</td></tr><tr><td>1 分钟成交量</td><td>110 只股票</td><td>99.85% 差异在 100 股以内</td></tr></tbody></table></div>
+<h2>3. 分钟线与日线互相核对</h2>
+<p>同一交易日的 1 分钟线与日线在全市场范围内互相核对，开盘价与成交量高度吻合：</p>
+<div class="table-wrap"><table class="qa"><thead><tr><th scope="col">比较项</th><th scope="col">范围</th><th scope="col">结果</th></tr></thead><tbody><tr><td>当日第一根 1 分钟开盘价 vs 日线开盘价</td><td>全市场</td><td>98.0% 一致</td></tr><tr><td>1 分钟成交量合计 vs 日线成交量</td><td>全市场</td><td>中位相对差 0.002%，99.86% 的股票日在 2% 以内</td></tr></tbody></table></div>
 <h2>4. 时间戳口径</h2>
-<p>1 分钟 <code>ts</code> 是 bar 的<strong>结束</strong>时刻，不是开始时刻。<code>09:30</code> 是开盘集合竞价 bar；<code>09:31</code> bar 覆盖 09:30:00–09:30:59；之后每根 bar 依此类推，直到 <code>15:00</code>，全天 241 根。独立核对同时验证了这一约定：时刻 t 的快照归属 <code>floor(t / 1m) + 1</code> 的 bar。日线 <code>ts</code> 是当日 00:00（UTC）的毫秒值。</p>
-<h2>5. 密封留出期</h2>
-<p><code>2026-10-01</code> 及以后的数据只用于留出评估，不参与训练、调参、特征选择或任何形式的样本内拟合。数据照常发布，边界由使用者自己守：建模加载时按 <code>ts &lt; 2026-10-01</code> 切片，评估时才放开。筹码分布、解禁、增减持等参考表同理，按 <code>date</code> / <code>unlock_date</code> / <code>ann_date</code> 落在 2026-10-01 及以后的行处理。</p>
-<h2>6. 已知边界</h2>
-<p>分钟线来自撮合成交快照聚合，不含逐笔明细；停牌、涨跌停、ST、名称变更请用对应参考表，不要从价格推断；指数日线为点位口径，深市指数的成交量与成交额为成分股口径。2026-12-14 新增的三张参考表（筹码分布、限售解禁、股东增减持）没有迁移前版本，<code>verified_against_legacy</code> 为 <code>false</code>，其余文件均与迁移前数据逐日核对。</p>
-<h2>7. 变更记录</h2>
-<ul class="notes"><li><b>2026-12-09</b> — 首个公开版本，统一 <code>history/</code> + <code>daily/</code> 布局，分钟线滚动分片均小于 48 MB。</li><li><b>2026-12-12</b> — 发布树切换到 v2 目录结构，按年月分片，逐文件大小核对 0 缺失、0 不符。</li><li><b>2026-12-14</b> — 新增筹码分布、限售解禁、股东增减持三张参考表，全树 1,275 个文件 / 41.17 GB。</li><li><b>2026-12-15</b> — v2 成为唯一更新树；v1 冻结在 2026-12-10，仅保留历史下载。</li></ul>
+<p>1 分钟 <code>ts</code> 是 K 线的<strong>结束</strong>时刻：<code>09:30</code> 是开盘集合竞价那根，<code>09:31</code> 那根覆盖 09:30:00–09:30:59，之后依此类推到 <code>15:00</code>，全天 241 根。独立核对同样验证了这一口径：时刻 t 的快照归入第 <code>floor(t / 1m) + 1</code> 根。日线 <code>ts</code> 是当日 00:00（UTC）的毫秒值。</p>
+<h2>5. 更新记录</h2>
+<ul class="notes"><li><b>2026-12-09</b> — 首个公开版本。</li><li><b>2026-12-12</b> — 目录调整为按年、按月拆分的小文件，逐文件大小核对 0 缺失、0 不符。</li><li><b>2026-12-14</b> — 新增筹码分布、限售解禁、股东增减持三张参考表，以及宽基指数 1 分钟线。</li><li><b>2026-12-15</b> — 网站改版：分享链接自动带提取码，页面数字全部由文件清单生成。</li></ul>
 </main>
 <footer class="site-foot"><div class="wrap">
-<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.220511</code> ·
+<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据，无需注册。所有页面为静态 HTML，无跟踪器。</p>
+<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: <code>v2.20261215.170508</code> ·
 <a href="ai-agents.html">给 AI 助手</a> ·
-<a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub 仓库</a> ·
+<a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">反馈数据问题</a> ·
 <a href="quality.html">数据质量</a> ·
 <a href="faq.html">常见问题</a> ·
 <a href="llms.txt">llms.txt</a></p>

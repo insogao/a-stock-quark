@@ -1,33 +1,34 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/share-capital.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/share-capital.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / 股本变更事件（PIT）
+[首页](../index.html) / [数据集](index.html) / 股本变更事件（按公告时点取数）
 
 reference/share_capital.parquet
 
-# 股本变更事件（PIT）
+# 股本变更事件（按公告时点取数）
 
-股本变更事件（PIT）：`reference/share_capital.parquet`，覆盖 2008-12-25 至 2026-09-30，共 1 个文件、394,914 行、4.4 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
+股本变更事件（按公告时点取数）：覆盖 2008-12-25 至 2026-09-30，共 1 个文件、394,914 行、4.4 MB，批量更新，免费下载，无需注册。
 
-`reference/share_capital.parquet` 是 394,914 条股本变更事件，覆盖 2008-12-25 至 2026-09-30（`ann_date` 口径）。它保留 `ann_date`（公告日）、`available_date`（公告后首个交易日）和 `change_date`（生效日），总股本、流通股本、自由流通股本与限售股本以股为单位分开记录。
+`reference/share_capital.parquet` 收录 394,914 条股本变更事件。每条同时保留 `ann_date`（公告日）、`available_date`（公告后首个交易日）和 `change_date`（生效日），总股本、流通股本、自由流通股本与限售股本以股为单位分列。回测时用 `available_date <= 当天日期` 筛选，就只会用到当时已经公开的数据（point-in-time）。
 
-- **文件**: **1**
-- **行数**: **394,914**
-- **容量**: **4.4 MB**
-- **时间范围**: **2008-12-25 .. 2026-09-30**
-- **文件状态**: **1 sealed / 0 open**
+- **文件**: 1
+- **行数**: 394,914
+- **容量**: 4.4 MB
+- **时间范围**: 2008-12-25 .. 2026-09-30
+- **更新频率**: 批量更新
+- **文件状态**: 1 已归档
 
-`ann_date` 口径
+按公告日 `ann_date` 统计
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
@@ -45,19 +46,6 @@ reference/share_capital.parquet
 | `is_quarter_end_row` | `bool` | — | 是否季末补录行 |
 | `basis` | `string` | — | 行来源 |
 
-## 文件与覆盖
-
-| 路径 | 行数 | 容量 | 文件状态 |
-| --- | --- | --- | --- |
-| `reference/share_capital.parquet` | 394,914 | 4.4 MB | sealed |
-
-## 已知口径与注意事项
-
-- 做 PIT 时用 `available_date <= t` 取当时可见版本，不要用公告日或报告期近似。
-- `ann_after_change_days` 是公告日相对变更日的天数，可为负；`is_quarter_end_row` 标记季末补录行。
-- B 股不在事件表中；需要全口径市值时请用 `reference/share_capital_daily/`。
-- 股本单位是股，不是万股或亿元；`basis` 说明行来源。
-
 ## 读取示例
 
 ```python
@@ -71,12 +59,19 @@ one = (visible.filter(pl.col("symbol") == "600000.XSHG")
 print(one)
 ```
 
-[返回数据集总览](../datasets/index.html)
+## 文件与覆盖
+
+| 路径 | 行数 | 容量 | 文件状态 |
+| --- | --- | --- | --- |
+| `reference/share_capital.parquet` | 394,914 | 4.4 MB | 已归档 |
+
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 

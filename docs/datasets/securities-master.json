@@ -5,12 +5,13 @@
   "en": "Securities master (including delisted)"
  },
  "description": {
-  "zh": "A 股证券主表，5,957 只（含退市），20 年上市与退市记录；列出交易所、板块、上市日、退市日、首末 bar 日与北交所口径列。",
-  "en": "Master table of 5,957 China A-share securities including delisted names, with exchange, board, listing and delisting dates, first/last bar dates and BSE-specific columns."
+  "zh": "A 股证券主表，5,957 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
+  "en": "Master table of 5,957 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
  },
  "path_pattern": "reference/securities_master.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/securities-master.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/securities-master.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/securities-master.md",
  "columns": [
   {
    "name": "symbol",
@@ -253,28 +254,27 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "上市日优先采用交易所记录，具体依据写在 list_date_basis；list_date_is_first_bar 标记上市日是否等于首根 bar 日。",
-   "北交所股票在 pre_bse_cutoff_date 之前的行属于原精选层 / 新三板阶段，回测应按该列排除或单独处理。",
-   "北交所的挂牌日与精选层起点不同，bse_list_date / bse_list_basis 单列说明，neeq_select_date 是原精选层日期。",
-   "退市字段可能为空（仍在上市）；delist_reason_class / delist_reason_title 为退市原因分类。",
-   "简称是当前最新值，历史简称请用 reference/name_history.parquet。"
+   "上市日依据见 list_date_basis；list_date_is_first_bar 标记上市日是否等于首根行情日。",
+   "北交所股票在 pre_bse_cutoff_date 之前属于原精选层 / 新三板阶段，可按该列筛选。",
+   "delist_date 为空表示仍在上市；退市原因见 delist_reason_class / delist_reason_title。",
+   "简称为最新值，历史简称见 reference/name_history.parquet。"
   ],
   "en": [
-   "Listing dates prefer the exchange record; the basis is in list_date_basis, and list_date_is_first_bar says whether it equals the first bar date.",
-   "Rows before a BSE stock's pre_bse_cutoff_date belong to its former select-tier / NEEQ phase; exclude or handle them separately in backtests.",
-   "BSE listing dates and select-tier dates differ; bse_list_date / bse_list_basis describe the former and neeq_select_date the latter.",
-   "Delisting fields may be null for listed names; delist_reason_class / delist_reason_title classify the reason.",
-   "The short name is the latest value; for historical names use reference/name_history.parquet."
+   "The listing-date basis is in list_date_basis; list_date_is_first_bar flags whether it equals the first bar date.",
+   "BSE rows before pre_bse_cutoff_date belong to the former select-tier / NEEQ phase; filter on that column.",
+   "A null delist_date means still listed; the reason is in delist_reason_class / delist_reason_title.",
+   "The short name is the latest value; historical names are in reference/name_history.parquet."
   ]
  },
  "read_example": "import polars as pl\n\nsec = pl.read_parquet(\"reference/securities_master.parquet\")\nlive = sec.filter(pl.col(\"delist_date\").is_null())\nprint(live.select([\"symbol\", \"board\", \"list_date\"]).head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

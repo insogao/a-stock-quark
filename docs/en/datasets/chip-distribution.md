@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Chip distribution (2018–2026)
+[Home](../index.html) / [Datasets](index.html) / Chip distribution (2018–2026)
 
 reference/chip_distribution_daily/<YYYY>.parquet
 
 # Chip distribution (2018–2026)
 
-Chip distribution (2018–2026) at `reference/chip_distribution_daily/<YYYY>.parquet` covers 2018-01-02 to 2026-12-11: 9 files, 9,716,691 rows, 58.4 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Chip distribution (2018–2026) covers 2018-01-02 to 2026-12-11: 9 files, 9,716,691 rows, 58.4 MB. Updated in batches; free download, no registration.
 
-`reference/chip_distribution_daily/` stores daily chip distribution by year: 9 files and 9,716,691 rows for 2018–2026. One row is one stock-day with the historical cost range, the 5/15/50/85/95 cost percentiles, the weighted average cost and the winner rate, useful for cross-sectional work on holding cost and trapped positions.
+`reference/chip_distribution_daily/` stores the daily chip distribution for every stock by year: historical cost range, the 5/15/50/85/95 cost percentiles, weighted average cost and winner rate, ready for research on holding cost, trapped and profitable positions.
 
-- **Files**: **9**
-- **Rows**: **9,716,691**
-- **Size**: **58.4 MB**
-- **Date range**: **2018-01-02 .. 2026-12-11**
-- **File state**: **8 sealed / 1 open**
+- **Files**: 9
+- **Rows**: 9,716,691
+- **Size**: 58.4 MB
+- **Date range**: 2018-01-02 .. 2026-12-11
+- **Updates**: Updated in batches
+- **File status**: 8 archived / 1 updating
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -43,6 +44,18 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `weight_avg` | `double` | CNY | Weighted average cost |
 | `winner_rate` | `double` | % | Winner rate |
 
+## Read example
+
+```python
+import polars as pl
+
+chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet")
+one = (chip.filter((pl.col("symbol") == "600000.XSHG")
+                  & (pl.col("date") >= pl.date(2024, 12, 1)))
+          .collect())
+print(one.head())
+```
+
 ## Coverage by year
 
 | Year | Files | Rows | Size | Date range |
@@ -57,31 +70,13 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2025 | 1 | 1,313,256 | 8.3 MB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 1 | 1,257,854 | 8.9 MB | 2026-01-05 .. 2026-12-11 |
 
-## Known caveats
-
-- **321 codes have no distribution rows at all**; they are absent, not null. Use an inner join or mark the missing names when aligning to the full market.
-- `winner_rate` is a percentage; cost prices and weighted average cost are in CNY.
-- Coverage starts in 2018; earlier years are unavailable.
-- One row per stock-day; dates with a suspension or no distribution may be missing entirely.
-
-## Read example
-
-```python
-import polars as pl
-
-chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet")
-one = (chip.filter((pl.col("symbol") == "600000.XSHG")
-                  & (pl.col("date") >= pl.date(2024, 12, 1)))
-          .collect())
-print(one.head())
-```
-
-[Back to all datasets](../../en/datasets/index.html)
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

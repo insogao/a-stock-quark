@@ -3,7 +3,7 @@
 这个目录生成公开静态站点，输出到仓库的 `docs/`，由 GitHub Pages 从 `docs/` 发布。
 每页同时输出 HTML 与 Markdown 副本，另有 `llms.txt` 等面向 AI 助手与爬虫的机器可读文件。
 
-The generator writes plain static HTML + CSS + a tiny vanilla JS table filter into
+The generator writes plain static HTML + CSS + a tiny vanilla JS (table filter, copy buttons) into
 `docs/`, which GitHub Pages serves. Every page also gets a Markdown twin, and the build
 emits `llms.txt`, `llms-full.txt` and a JSON catalog for AI agents and crawlers. There is
 no framework, no build step at runtime and no external script, font or tracker.
@@ -14,7 +14,7 @@ no framework, no build step at runtime and no external script, font or tracker.
 python site/build_site.py <path-to-manifest.json>
 ```
 
-- `<path-to-manifest.json>` 是 v2 发布树的清单，页面上的文件数、行数、容量、日期范围与 sealed/open 状态全部来自它；脚本不读取行情文件，也不会把 `manifest.json` 或任何 parquet 写进仓库。
+- `<path-to-manifest.json>` 是网盘根目录的文件清单，页面上的文件数、行数、容量、日期范围与文件状态全部来自它；脚本不读取行情文件，也不会把 `manifest.json` 或任何 parquet 写进仓库。
 - 默认输出到仓库根目录的 `docs/`；可用 `--out-dir` 改到别处做本地预览。
 - 默认站点根是 `https://insogao.github.io/a-stock-quark`。换自定义域名时只改一个值：`site/build_site.py` 顶部的 `SITE_URL`，或构建时传 `--base-url`：
 
@@ -30,12 +30,12 @@ python site/build_site.py <path-to-manifest.json> --base-url https://data.exampl
 docs/
   index.html                  中文首页（同名 .md 为 Markdown 副本）
   datasets/index.html         数据集总览（可筛选）
-  datasets/<id>.html          19 个数据集页 + datasets/<id>.json 单条记录
-  l2-trial.html               Level-2 试用包（3 个月，独立于 v2）
+  datasets/<id>.html          20 个数据集页 + datasets/<id>.json 单条记录
+  level2.html                 Level-2 十档与逐笔（2026 年 9–11 月）；旧地址自动跳转到这里
   quality.html                数据质量与校验
   faq.html                    常见问题
   ai-agents.html              给 AI 助手的下载说明
-  en/...                      以上页面的英文版（共 25 页 × 2 种语言）
+  en/...                      以上页面的英文版（共 26 页 × 2 种语言）
   assets/site.css, site.js    样式与表格筛选
   llms.txt                    简短索引，给 AI 助手的第一入口
   llms-full.txt               全量事实、schema、口径与下载步骤
@@ -46,7 +46,7 @@ docs/
 
 每页都有唯一的 `<title>` 与 meta description、canonical、hreflang（zh-CN / en /
 x-default）、`<link rel="alternate" type="text/markdown">` 和 Open Graph 标签；每个数据集页
-与 L2 试用页另有 schema.org `Dataset` JSON-LD，数据集总览有 `DataCatalog`，FAQ 页有
+与 Level-2 页另有 schema.org `Dataset` JSON-LD，数据集总览有 `DataCatalog`，FAQ 页有
 `FAQPage`，AI 助手页有 `HowTo` JSON-LD。
 
 `robots.txt` 对主流搜索与 AI 爬虫（GPTBot、ClaudeBot、PerplexityBot、Google-Extended、
@@ -64,12 +64,13 @@ Markdown 副本由 `mdrender.py` 从生成的 HTML 正文转换而来，不单�
 python site/build_site.py <path-to-manifest.json> --quiet
 ```
 
-页面顶部与页脚显示的版本号、行数和日期会随清单自动变化；数据集的结构、字段说明和
-注意事项是静态文案，位于：
+页面上所有文件数、行数、容量和日期都由清单生成：文案里写 `{files}`、`{gb}`、`{start}`、
+`{ds_rows}` 等占位符，由 `build_site.py` 的 `global_tokens` / `dataset_tokens` 填入。
+字段说明与介绍是静态文案，位于：
 
 - `content_market.py`：1 分钟线、日线、复权因子、指数
 - `content_reference.py`：15 张参考表
-- `content_pages.py`：首页、L2 试用页、数据质量页、FAQ、AI 助手页与界面文案
+- `content_pages.py`：首页、Level-2 页、数据质量页、FAQ、AI 助手页与界面文案
 - `model.py`：字段 schema 的小工具
 - `mdrender.py`：HTML → Markdown 副本转换
 
@@ -81,13 +82,12 @@ parquet / `manifest.json` 副本。仓库的每日发布脚本自带同类检查
 
 ## 口径提醒 / Conventions
 
-- 1 分钟 `ts` 是 bar 的**结束**时刻：`09:30` 为集合竞价 bar，`09:31` 覆盖
+- 1 分钟 `ts` 是 K 线的**结束**时刻：`09:30` 为开盘集合竞价，`09:31` 覆盖
   09:30:00–09:30:59，全天 241 根。
-- 股票代码后缀 `.XSHG` / `.XSHE` / `.XBSE`；两处例外：`stock/adj_factor/` 用
-  `.SH` / `.SZ` / `.BJ` / `.NQ`（映射 `.SH->.XSHG`、`.SZ->.XSHE`、`.BJ->.XBSE`，丢弃 `.NQ`），
+- 股票代码后缀 `.XSHG` / `.XSHE` / `.XBSE`；`stock/adj_factor/` 用
+  `.SH` / `.SZ` / `.BJ` / `.NQ`（映射 `.SH->.XSHG`、`.SZ->.XSHE`、`.BJ->.XBSE`，`.NQ` 行不参与映射），
   `index/1d/`、`index/1m/` 用 `.SH` / `.SZ` / `.CSI`。
-- 所有展示数字必须来自清单或仓库文档，不要在文案里手写新的统计值。
-- L2 试用页（`l2-trial.html`）的覆盖天数与一致率来自 2026-11-10 的独立交叉核对报告，不受清单驱动；
-  改文案前先对照报告，且只写一致率与覆盖，不写 2026-10-01 及以后的市场统计。
-- `llms.txt` / `llms-full.txt` / `catalog.json` 里的数字与页面同源，均来自清单，改格式时保持
-  同一组规范值（文件数、行数、容量、日期范围、版本号）。
+- 所有展示数字必须来自清单（用占位符），不要在文案里手写统计值。
+- 分享链接一律带 `?pwd=` 提取码（`SHARE_FULL` / `L2_SHARE_FULL`）；文案里用 `[文字](链接)` 或裸链接，`md_inline` 会渲染成可点击链接。
+- Level-2 页的覆盖天数与核对结果来自 2026-11-10 的独立交叉核对报告，不受清单驱动。
+- `llms.txt` / `llms-full.txt` / `catalog.json` 与页面同源，均来自清单。

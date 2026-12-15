@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free China A-share Level-2 data: 10-level snapshots, orders and trades (Sep–Nov 2026) | a-stock-quark</title>
+<meta name="description" content="Free China A-share Level-2 data for September–November 2026: 59 trading days with none missing, 10-level snapshots, order submissions and trades; CSV with stocks, ETFs and convertible bonds, plus a stocks Parquet set for November.">
+<meta name="keywords" content="China A-share Level-2 data, 10-level order book download, tick trades and orders parquet, A-share high-frequency data free, Level-2 snapshot CSV">
+<link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/level2.html">
+<link rel="alternate" type="text/markdown" href="level2.md">
+<link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/level2.html">
+<link rel="alternate" hreflang="en" href="https://insogao.github.io/a-stock-quark/en/level2.html">
+<link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/level2.html">
+<meta property="og:site_name" content="a-stock-quark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free China A-share Level-2 data: 10-level snapshots, orders and trades (Sep–Nov 2026) | a-stock-quark">
+<meta property="og:description" content="Free China A-share Level-2 data for September–November 2026: 59 trading days with none missing, 10-level snapshots, order submissions and trades; CSV with stocks, ETFs and convertible bonds, plus a stocks Parquet set for November.">
+<meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/level2.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Level-2 depth and ticks · Sep–Nov 2026 (3 months, free)","description":"Free China A-share Level-2 data for September–November 2026: 59 trading days with none missing, 10-level snapshots, order submissions and trades; CSV with stocks, ETFs and convertible bonds, plus a stocks Parquet set for November.","url":"https://insogao.github.io/a-stock-quark/en/level2.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share Level-2 data","10-level order book download","tick trades and orders parquet","A-share high-frequency data free","Level-2 snapshot CSV"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2026-09-01/2026-11-30","variableMeasured":["order book depth","order submissions","trades"],"distribution":[{"@type":"DataDownload","name":"Level-2 depth and tick data, Sep-Nov 2026 (CSV and Parquet)","contentUrl":"https://pan.quark.cn/s/fb9b51845360?pwd=dZqV","encodingFormat":["text/csv","application/vnd.apache.parquet"]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="index.html">Home</a><a href="datasets/index.html">Datasets</a><a href="level2.html" aria-current="page">Level-2</a><a href="quality.html">Data quality</a><a href="faq.html">FAQ</a><a href="ai-agents.html">For AI agents</a><a class="lang" href="../level2.html">中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> / <span>Level-2</span></nav>
+<p class="kicker">Free · 10-level book + orders + trades</p>
+<h1>Level-2 depth and ticks · Sep–Nov 2026 (3 months, free)</h1>
+<p class="answer">Free A-share Level-2 data for 59 trading days from September to November 2026: 10-level snapshots, order submissions and trades, with every trading day present. The CSV set covers stocks, ETFs and convertible bonds, and November also has a stocks Parquet set with unified columns.</p>
+<aside class="download-box">
+<p><strong>Download the Level-2 data for free</strong></p>
+<p>September–November 2026: 10-level snapshots, order submissions and trades, in CSV and Parquet.</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/fb9b51845360?pwd=dZqV" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode dZqV; it fills in automatically</p>
+</aside>
+<p class="lede">The order-book depth and every single order and trade that 1-minute bars cannot show. Checked value by value against independent snapshots on 2026-11-10: prices at the same timestamp match 100% and cumulative turnover matches 100%.</p>
+<div class="facts"><div><span>Months covered</span><b>2026-09 to 2026-11</b></div><div><span>Trading days</span><b>59 (none missing)</b></div><div><span>Contents</span><b>10-level snapshots · orders · trades</b></div><div><span>Formats</span><b>CSV / Parquet</b></div><div><span>Price unit</span><b>x10000 integers</b></div><div><span>Volume unit</span><b>shares</b></div></div>
+<h2>Formats and coverage</h2>
+<p>Pick either format:</p>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="l2-formats"><thead><tr><th scope="col">Format</th><th scope="col">Months</th><th scope="col">Universe</th><th scope="col">Layout</th></tr></thead><tbody><tr><td>CSV full set</td><td>2026-09 to 2026-11</td><td>Stocks, ETFs, convertible bonds</td><td>Three files per code per trading day: 10-level snapshots, orders, trades</td></tr><tr><td>Parquet set</td><td>2026-11</td><td>Stocks</td><td>Unified column names and types for direct scans</td></tr></tbody></table></div>
+<h2>Coverage by month</h2>
+<div class="table-wrap"><table class="l2-months"><thead><tr><th scope="col">Month</th><th scope="col">Trading days</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>2026-09</code></td><td>21</td><td>complete</td></tr><tr><td><code>2026-10</code></td><td>17</td><td>complete</td></tr><tr><td><code>2026-11</code></td><td>21</td><td>complete</td></tr><tr><td><strong>Total</strong></td><td><strong>59</strong></td><td>complete</td></tr></tbody></table></div>
+<h2>What is inside</h2>
+<p>Every code, every trading day, carries three record types:</p>
+<div class="table-wrap"><table class="l2-contents"><thead><tr><th scope="col">Record type</th><th scope="col">Contents</th></tr></thead><tbody><tr><td>10-level snapshot</td><td>Last price, volume and turnover; bid/ask levels 1–10 with price, size and order counts; cumulative bid/ask size and more</td></tr><tr><td>Order submission</td><td>Sequence, time, type, price and size for every order</td></tr><tr><td>Trade</td><td>Sequence, time, price, size and aggressor side (buy/sell) for every trade</td></tr></tbody></table></div>
+<h2>Units and time convention</h2>
+<ul class="notes"><li>Prices are stored as integers: price in CNY = field / 10000.</li><li>Volume is in shares.</li><li>10 levels means bid 1–10 and ask 1–10, each with price, size and order count.</li><li>To build minute bars, a snapshot at time t belongs to bar floor(t / 1m) + 1, matching the 241-bar convention of the main dataset.</li><li>Tick tables keep exchange time and sequence as recorded, with no pre-aggregation or resampling.</li></ul>
+<h2>Independent cross-check</h2>
+<p>Sample check on 2026-11-10: independent snapshot and tick data was re-aggregated and compared value by value with this package and with the main dataset:</p>
+<div class="table-wrap"><table class="l2-check"><thead><tr><th scope="col">Comparison</th><th scope="col">Sample</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Price at the same timestamp</td><td>116 codes</td><td>100% equal</td></tr><tr><td>Cumulative turnover</td><td>116 codes</td><td>100% equal (within CNY 1)</td></tr><tr><td>Snapshot timestamps</td><td>116 codes</td><td>99.7% identical at the median</td></tr><tr><td>Snapshot-aggregated 1-minute close vs main 1-minute bars</td><td>110 stocks</td><td>99.97% exactly equal</td></tr><tr><td>Snapshot-aggregated 1-minute volume vs main 1-minute bars</td><td>110 stocks</td><td>99.85% within 100 shares</td></tr><tr><td>Trade-aggregated daily OHLC vs main daily bars</td><td>110 stocks</td><td>100% exactly equal</td></tr><tr><td>Trade-aggregated daily turnover vs main daily bars</td><td>110 stocks</td><td>100% equal (relative error about 1e-8)</td></tr></tbody></table></div>
+<p>Use Level-2 together with the main dataset: the main set gives 1-minute and daily bars since 2011, and Level-2 adds order-book depth and tick detail.</p>
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="datasets/stock-1m.html">A-share 1-minute bars</a></li>
+<li><a href="quality.html">Data quality and verification</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
+<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: <code>v2.20261215.170508</code> ·
+<a href="ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
+<a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·
+<a href="quality.html">Data quality</a> ·
+<a href="faq.html">FAQ</a> ·
+<a href="../llms.txt">llms.txt</a></p>
+</div></footer>
+</body>
+</html>

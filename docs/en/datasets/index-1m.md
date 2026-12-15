@@ -1,44 +1,60 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/index-1m.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/index-1m.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Broad-market index 1-minute bars (6 indices)
+[Home](../index.html) / [Datasets](index.html) / Broad-market index 1-minute bars (6 indices)
 
 index/1m/<code>/<YYYY>.parquet
 
 # Broad-market index 1-minute bars (6 indices)
 
-Broad-market index 1-minute bars (6 indices) at `index/1m/<code>/<YYYY>.parquet` covers 2011-01-04 to 2026-11-30: 82 files, 4,766,016 rows, 210.7 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Broad-market index 1-minute bars (6 indices) covers 2011-01-04 to 2026-11-30: 82 files, 4,766,016 rows, 210.7 MB. Updated in batches; free download, no registration.
 
-`index/1m/` holds 1-minute bars for 6 broad indices: SSE Composite, CSI 300, STAR 50, CSI 1000, SZSE Component and ChiNext. Each index is one directory with one Parquet file per year (`index/1m/<code>/<YYYY>.parquet`), 82 files in total. The columns match the stock 1-minute bars exactly; `symbol` uses `.SH` / `.SZ` instead of `.XSHG` / `.XSHE`, so index and stock minute bars can share one loader.
+1-minute bars for SSE Composite, CSI 300, STAR 50, CSI 1000, SZSE Component and ChiNext: one directory per index with one Parquet file per year (`index/1m/<code>/<YYYY>.parquet`). The columns match the stock 1-minute bars exactly, with `ts` as the bar END time and 241 bars a day, so one loader handles index and stock minute bars together.
 
-- **Files**: **82**
-- **Rows**: **4,766,016**
-- **Size**: **210.7 MB**
-- **Date range**: **2011-01-04 .. 2026-11-30**
-- **File state**: **76 sealed / 6 open**
+- **Files**: 82
+- **Rows**: 4,766,016
+- **Size**: 210.7 MB
+- **Date range**: 2011-01-04 .. 2026-11-30
+- **Updates**: Updated in batches
+- **File status**: 76 archived / 6 updating
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
 | Column | Type | Unit | Notes |
 | --- | --- | --- | --- |
-| `ts` | `int64` | milliseconds | Bar END time in Unix milliseconds |
+| `ts` | `int64` | milliseconds | Bar **END** time in Unix milliseconds (UTC axis), 241 bars per day |
 | `symbol` | `string` | — | Index code + `.SH` / `.SZ` |
 | `open` | `double` | index points | Opening level |
 | `high` | `double` | index points | High level |
 | `low` | `double` | index points | Low level |
 | `close` | `double` | index points | Closing level |
-| `volume` | `double` | shares | Volume in shares; unavailable for `000688.SH` |
-| `amount` | `double` | CNY | Turnover in CNY; unavailable for `000688.SH` |
+| `volume` | `double` | shares | Volume in shares; for STAR 50 use `index/1d` |
+| `amount` | `double` | CNY | Turnover in CNY; for STAR 50 use `index/1d` |
+
+## Read example
+
+```python
+import polars as pl
+
+bars = pl.read_parquet("index/1m/000300.SH/2024.parquet")
+hs300 = (bars.with_columns(
+            pl.from_epoch("ts", time_unit="ms")
+              .dt.replace_time_zone("UTC")
+              .dt.convert_time_zone("Asia/Shanghai")
+              .alias("dt"))
+         .select(["dt", "open", "high", "low", "close", "volume"]))
+print(hs300.head())
+```
 
 ## Coverage by year
 
@@ -61,32 +77,13 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2025 | 6 | 351,378 | 17.0 MB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 6 | 316,674 | 15.8 MB | 2026-01-05 .. 2026-11-30 |
 
-## Known caveats
-
-- `ts` is the bar END time too: `09:30` is the call-auction bar, `09:31` covers 09:30:00-09:30:59, and there are 241 bars per day (no `13:00` bar).
-- `open/high/low/close` are index levels, not CNY prices; do not treat them as tradable prices.
-- For `000688.SH` (STAR 50) `volume` / `amount` are on a different, non-constant scale from the daily bars: use `index/1d` for turnover, the OHLC is exact.
-- Only 6 of the 9 indices in `index/1d` have minute bars; CSI 500, CNI 2000 and CSI 2000 do not.
-- `000688.SH` starts 2021-01-04 and `000852.SH` starts 2015-01-05, so they cannot backfill earlier daily history.
-
-## Read example
-
-```python
-import polars as pl
-
-bars = pl.read_parquet("index/1m/000300.SH/2024.parquet")
-hs300 = (bars.with_columns(
-            pl.from_epoch("ts", time_unit="ms").dt.convert_time_zone("Asia/Shanghai").alias("dt"))
-         .select(["dt", "open", "high", "low", "close", "volume"]))
-print(hs300.head())
-```
-
-[Back to all datasets](../../en/datasets/index.html)
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

@@ -5,12 +5,13 @@
   "en": "Share unlock schedule (2010–2034)"
  },
  "description": {
-  "zh": "A 股限售解禁明细，2010-01-04 至 2034-01-20，5,372,532 行；按解禁日分年，一行一条持有人明细，含公告日、解禁数量与比例。",
-  "en": "Restricted-share unlock details for China A-shares, 2010-01-04 to 2034-01-20, 5,372,532 rows by unlock year, one row per holder with announcement and ratio."
+  "zh": "A 股限售解禁明细，2010-01-04 至 2034-01-20，5,372,532 行；按解禁日分年，一行一条持有人明细，含公告日、解禁数量与比例，并含已公告的未来解禁计划。",
+  "en": "Restricted-share unlock details for China A-shares, 2010-01-04 to 2034-01-20: 5,372,532 rows by unlock year, one row per holder with announcement date, shares and ratio, announced future unlocks included."
  },
  "path_pattern": "reference/share_unlock_schedule/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/share-unlock.md",
  "columns": [
   {
    "name": "symbol",
@@ -109,26 +110,25 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "462,811 行的 ann_date 为 null，保留不插补；按 ann_date <= t 做 PIT 时这些行会被自然排除。",
-   "同一解禁事件会在每条持有人记录上重复数量与比例；取事件口径请按 (symbol, unlock_date, unlock_shares, unlock_ratio, share_type) 去重。",
-   "2027 及以后是公告计划，并非既成事实；回测取当日可见版本需同时满足 unlock_date >= t 与 ann_date <= t。",
-   "unlock_ratio 是百分数，unlock_shares 单位为股。"
+   "同一解禁事件的数量与比例出现在每条持有人记录上；事件口径按 (symbol, unlock_date, unlock_shares, unlock_ratio, share_type) 去重。",
+   "按公告时点取数用 ann_date <= t。",
+   "unlock_ratio 为百分数，unlock_shares 单位为股。"
   ],
   "en": [
-   "462,811 rows have a null ann_date and are kept un-filled; a ann_date <= t point-in-time filter naturally drops them.",
-   "An unlock event repeats shares and ratio on every holder row; deduplicate by (symbol, unlock_date, unlock_shares, unlock_ratio, share_type) for event-level use.",
-   "Years from 2027 are announced plans, not facts; to use the version visible at t, require both unlock_date >= t and ann_date <= t.",
+   "An event's shares and ratio repeat on every holder row; deduplicate by (symbol, unlock_date, unlock_shares, unlock_ratio, share_type) for event-level use.",
+   "Point-in-time: filter with ann_date <= t.",
    "unlock_ratio is a percentage and unlock_shares is in shares."
   ]
  },
- "read_example": "import polars as pl\n\nunlock = pl.scan_parquet(\"reference/share_unlock_schedule/*.parquet\")\none = (unlock.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                   & (pl.col(\"unlock_date\") >= pl.date(2024, 1, 1)))\n           .collect())\nprint(one.head())",
+ "read_example": "import polars as pl\n\nunlock = pl.scan_parquet(\"reference/share_unlock_schedule/*.parquet\")\n# announced unlocks from 2027 onward, whole market\nupcoming = (unlock.filter(pl.col(\"unlock_date\") >= pl.date(2027, 1, 1))\n                  .sort(\"unlock_date\")\n                  .collect())\nprint(upcoming.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

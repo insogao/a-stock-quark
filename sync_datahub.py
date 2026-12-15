@@ -3,6 +3,10 @@
 Reads the shared folder's manifest.json via the official Quark CLI, downloads
 only new or changed files strictly under 50 MB, verifies SHA256 with atomic
 rename and retry on mismatch, and never deletes local files outside the manifest.
+
+The share URL may carry the passcode (`...?pwd=b9dp`); `--passcode` overrides it.
+`--prefix` (repeatable) limits the sync to matching manifest paths, e.g.
+`--prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet`.
 """
 from __future__ import annotations
 
@@ -13,7 +17,8 @@ import os
 import subprocess
 import time
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
+from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 MAX_AUTO_DOWNLOAD_BYTES = 50_000_000  # strictly < 50 MB
 
@@ -26,14 +31,46 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def split_share_url(url: str) -> tuple[str, str]:
+    """Return (url without query, passcode from ?pwd= or "")."""
+    parts = urlsplit(url)
+    pwd = (parse_qs(parts.query).get("pwd") or [""])[0]
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, "", "")), pwd
+
+
+def normalize_prefixes(prefixes: Iterable[str] | None) -> tuple[str, ...]:
+    return tuple(p.replace("\\", "/").lstrip("./") for p in (prefixes or ()) if p and p.strip())
+
+
+def path_selected(rel_path: str, prefixes: tuple[str, ...]) -> bool:
+    """True when no prefix is given or the path starts with one of them."""
+    return not prefixes or rel_path.startswith(prefixes)
+
+
+def dir_may_contain(rel_dir: str, prefixes: tuple[str, ...]) -> bool:
+    """True when a directory can hold selected files (used to prune the remote walk)."""
+    if not prefixes:
+        return True
+    d = rel_dir.rstrip("/") + "/"
+    return any(p.startswith(d) or d.startswith(p if p.endswith("/") else p + "/") for p in prefixes)
+
+
 class QuarkShareClient:
     """Thin wrapper around the official quark-drive CLI for share browsing & download."""
 
-    def __init__(self, cli_path: str, share_url: str, passcode: str = "", session_id: str = "datahub-sync"):
+    def __init__(self, cli_path: str, share_url: str, passcode: str = "", session_id: str = "datahub-sync",
+                 prefixes: Iterable[str] | None = None):
         self.cli_path = cli_path
-        self.share_url = share_url
-        self.passcode = passcode
+        self.share_url, url_pwd = split_share_url(share_url)
+        self.passcode = passcode or url_pwd
         self.session_id = session_id
+        self.prefixes = normalize_prefixes(prefixes)
+
+    def _share_args(self) -> list[str]:
+        args = ["share-detail", "--url", self.share_url]
+        if self.passcode:
+            args += ["--passcode", self.passcode]
+        return args
 
     def _run(self, args: list[str]) -> dict:
         cmd = ["node", self.cli_path, *args, "--session-id", self.session_id, "--session-input", "sync datahub"]
@@ -50,7 +87,7 @@ class QuarkShareClient:
 
     def list_share_tree(self) -> dict[str, dict]:
         """Recursively map relative POSIX paths -> {fid, size, updated_at} in the shared folder."""
-        root_res = self._run(["share-detail", "--url", self.share_url])
+        root_res = self._run(self._share_args())
         if root_res.get("code") != 0:
             raise RuntimeError(f"share-detail failed: {root_res}")
         top_files = root_res.get("data", {}).get("files", [])
@@ -62,13 +99,14 @@ class QuarkShareClient:
         return index
 
     def _walk(self, pdir_fid: str, prefix: str, index: dict[str, dict]) -> None:
-        res = self._run(["share-detail", "--url", self.share_url, "--pdir-fid", pdir_fid])
+        res = self._run([*self._share_args(), "--pdir-fid", pdir_fid])
         if res.get("code") != 0:
             raise RuntimeError(f"share-detail failed for pdir={pdir_fid}: {res}")
         for it in res.get("data", {}).get("files", []):
             rel = f"{prefix}/{it['filename']}" if prefix else it["filename"]
             if it.get("file_type") == "0":
-                self._walk(it["fid"], rel, index)
+                if dir_may_contain(rel, self.prefixes):
+                    self._walk(it["fid"], rel, index)
             else:
                 index[rel] = {
                     "fid": it["fid"],
@@ -98,6 +136,7 @@ def sync_from_manifest(
     max_bytes: int = MAX_AUTO_DOWNLOAD_BYTES,
     max_retries: int = 2,
     retry_delay_s: float = 2.0,
+    prefixes: Iterable[str] | None = None,
 ) -> dict:
     """Sync files listed in `manifest` into `local_root`.
 
@@ -105,7 +144,9 @@ def sync_from_manifest(
     - Verifies SHA256 against manifest before atomic rename into final path.
     - Retries on SHA256 mismatch up to `max_retries` times.
     - Never deletes any local files that are not in the manifest.
+    - With `prefixes`, only manifest paths starting with one of them are synced.
     """
+    selected = normalize_prefixes(prefixes)
     local_root.mkdir(parents=True, exist_ok=True)
     tmp_dir = local_root / ".sync_tmp"
     summary = {
@@ -114,10 +155,14 @@ def sync_from_manifest(
         "skipped_over_50mb": [],
         "skipped_missing_remote": [],
         "failed_checksum": [],
+        "not_selected": 0,
     }
 
     for entry in manifest.get("files", []):
         rel_path = entry["path"]
+        if not path_selected(rel_path, selected):
+            summary["not_selected"] += 1
+            continue
         expected_size = int(entry["size"])
         expected_sha = entry["sha256"].lower()
         dest = local_root / Path(rel_path)
@@ -168,16 +213,21 @@ def sync_from_manifest(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sync Quark-hosted A-share datahub incrementally")
     parser.add_argument("--cli", required=True, help="Path to official quark-drive.cjs")
-    parser.add_argument("--share-url", required=True, help="Quark public share URL")
-    parser.add_argument("--passcode", default="", help="Extraction code (if any)")
+    parser.add_argument("--share-url", required=True,
+                        help="Quark public share URL; may include the passcode as ?pwd=XXXX")
+    parser.add_argument("--passcode", default="", help="Extraction code (overrides ?pwd= in the URL)")
+    parser.add_argument("--prefix", action="append", default=[],
+                        help="Only sync manifest paths starting with this prefix (repeatable), "
+                             "e.g. stock/1d/ or reference/trade_calendar.parquet")
     parser.add_argument("--local-dir", type=Path, required=True, help="Local destination root")
     args = parser.parse_args()
 
-    client = QuarkShareClient(args.cli, args.share_url, args.passcode)
+    client = QuarkShareClient(args.cli, args.share_url, args.passcode, prefixes=args.prefix)
     remote_index = client.list_share_tree()
     if "manifest.json" not in remote_index:
         raise SystemExit("ERROR: manifest.json not found in shared folder")
 
+    args.local_dir.mkdir(parents=True, exist_ok=True)
     tmp_dir = args.local_dir / ".sync_tmp"
     manifest_tmp = client.download_to_temp(remote_index["manifest.json"]["fid"], tmp_dir, "manifest.json")
     manifest = json.loads(manifest_tmp.read_text(encoding="utf-8"))
@@ -188,6 +238,7 @@ def main() -> None:
         manifest=manifest,
         remote_index=remote_index,
         download_fn=client.download_to_temp,
+        prefixes=args.prefix,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
     if res["failed_checksum"]:

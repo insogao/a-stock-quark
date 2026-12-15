@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build the static a-stock-quark website into docs/ for GitHub Pages.
 
-Inputs : a manifest.json from the v2 publisher, which owns every count, size and
+Inputs : a manifest.json from the publisher, which owns every count, size and
          date range shown on the site.
-Outputs: plain HTML + CSS + a tiny vanilla JS table filter, sitemap.xml and
+Outputs: plain HTML + CSS + a tiny vanilla JS (table filter, copy buttons),
+         Markdown twins, catalog.json, llms.txt, llms-full.txt, sitemap.xml and
          robots.txt. Chinese pages live at the site root, English under /en/.
 
 Usage:
@@ -12,8 +13,11 @@ Usage:
     python site/build_site.py <path/to/manifest.json> --out-dir docs
 
 Re-runnable: the daily publish can call it with the newest manifest after the
-tree is updated. It never reads the data tree and never writes parquet or
+data is updated. It never reads the data files and never writes parquet or
 manifest files into the repository.
+
+Copy in content_*.py carries no numbers: every count, size and date is a
+`{token}` filled here from the manifest (see `global_tokens` / `dataset_tokens`).
 """
 
 from __future__ import annotations
@@ -32,7 +36,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from content_market import MARKET_DATASETS
-from content_pages import (AI_AGENTS, FAQ, HOME, L2, QUALITY, UI)
+from content_pages import AI_AGENTS, FAQ, HOME, L2, QUALITY, UI
 from content_reference import REFERENCE_DATASETS
 from mdrender import html_to_md
 
@@ -43,63 +47,110 @@ SITE_URL = "https://insogao.github.io/a-stock-quark"
 
 SHARE_URL = "https://pan.quark.cn/s/751796d2385a"
 SHARE_CODE = "b9dp"
+SHARE_FULL = f"{SHARE_URL}?pwd={SHARE_CODE}"
 L2_SHARE_URL = "https://pan.quark.cn/s/fb9b51845360"
 L2_SHARE_CODE = "dZqV"
+L2_SHARE_FULL = f"{L2_SHARE_URL}?pwd={L2_SHARE_CODE}"
 REPO_URL = "https://github.com/insogao/a-stock-quark"
+ISSUES_URL = REPO_URL + "/issues"
 TITLE_SUFFIX = "a-stock-quark"
+# Former file name of the Level-2 page, kept as a redirect stub.
+REDIRECT_OLD = "l2-" + "trial"
 TODAY = date.today().isoformat()
 
 DATASETS = MARKET_DATASETS + REFERENCE_DATASETS
 
-UPDATE_SHORT = {
-    "stock-1m": ("每交易日", "Daily"),
-    "stock-1d": ("每交易日", "Daily"),
-    "adj-factor": ("除权日", "Ex-dates"),
-    "index-1d": ("随发布", "Per release"),
-    "index-1m": ("随发布", "Per release"),
-    "trade-calendar": ("随发布", "Per release"),
-    "securities-master": ("随发布", "Per release"),
-    "name-history": ("随发布", "Per release"),
-    "st-history": ("随发布", "Per release"),
-    "price-limits": ("随发布", "Per release"),
-    "share-capital": ("随发布", "Per release"),
-    "share-capital-daily": ("随发布", "Per release"),
-    "bse-code-map": ("随发布", "Per release"),
-    "suspensions": ("随发布", "Per release"),
-    "stock-1m-gaps": ("随发布", "Per release"),
-    "sw-member-2014": ("已冻结", "Frozen"),
-    "sw-member-2021": ("随发布", "Per release"),
-    "chip-distribution": ("随发布", "Per release"),
-    "share-unlock": ("随发布", "Per release"),
-    "shareholder-trades": ("随发布", "Per release"),
+INDEX_NAMES = {
+    "000001.SH": ("上证指数", "SSE Composite"),
+    "000300.SH": ("沪深 300", "CSI 300"),
+    "000688.SH": ("科创 50", "STAR 50"),
+    "000852.SH": ("中证 1000", "CSI 1000"),
+    "000905.SH": ("中证 500", "CSI 500"),
+    "399001.SZ": ("深证成指", "SZSE Component"),
+    "399006.SZ": ("创业板指", "ChiNext"),
+    "399303.SZ": ("国证 2000", "CNI 2000"),
+    "932000.CSI": ("中证 2000", "CSI 2000"),
 }
 
-INDEX_INFO = [
-    ("000001.SH", ("上证指数", "SSE Composite"), ("2005-01-04", "2026-12-11")),
-    ("000300.SH", ("沪深 300", "CSI 300"), ("2005-01-04", "2026-12-11")),
-    ("000688.SH", ("科创 50", "STAR 50"), ("2020-01-02", "2026-12-11")),
-    ("000852.SH", ("中证 1000", "CSI 1000"), ("2005-01-04", "2026-12-11")),
-    ("000905.SH", ("中证 500", "CSI 500"), ("2005-01-04", "2026-12-11")),
-    ("399001.SZ", ("深证成指", "SZSE Component"), ("2005-01-04", "2026-12-11")),
-    ("399006.SZ", ("创业板指", "ChiNext"), ("2010-06-01", "2026-12-11")),
-    ("399303.SZ", ("国证 2000", "CNI 2000"), ("2010-01-04", "2026-12-11")),
-    ("932000.CSI", ("中证 2000", "CSI 2000"), ("2015-01-05", "2026-12-11")),
-]
+# Keys whose values are code; they are token-filled but never markdown-rendered.
+CODE_KEYS = {"example", "quickstart", "code", "load", "load2"}
 
 
 # ---------------------------------------------------------------------------
 # small helpers
 # ---------------------------------------------------------------------------
+_TOKEN = re.compile(r"\{([a-z][a-z0-9_]*)\}")
+
+
+def fill(text: str, tpl: dict) -> str:
+    """Replace known `{token}`s; unknown braces (code, templates) stay as-is."""
+    return _TOKEN.sub(lambda m: str(tpl[m.group(1)]) if m.group(1) in tpl else m.group(0), text)
+
+
+def deep_fill(obj, tpl: dict):
+    if isinstance(obj, str):
+        return fill(obj, tpl)
+    if isinstance(obj, dict):
+        return {k: deep_fill(v, tpl) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [deep_fill(v, tpl) for v in obj]
+    if isinstance(obj, tuple):
+        return tuple(deep_fill(v, tpl) for v in obj)
+    return obj
+
+
+_INLINE = re.compile(
+    r"(?P<code>`[^`]+`)"
+    r"|\[(?P<label>[^\]]+)\]\((?P<href>[^)\s]+)\)"
+    r"|(?P<url>https?://[^\s<>()（）`，。；、]+[^\s<>()（）`，。；、.,;:!?])"
+)
+
+
+def _anchor(href: str, label_html: str) -> str:
+    ext = href.startswith("http")
+    attrs = ' target="_blank" rel="noopener noreferrer"' if ext else ""
+    return f'<a href="{html.escape(href, quote=True)}"{attrs}>{label_html}</a>'
+
+
+def _bold(s: str) -> str:
+    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+
+
 def md_inline(text: str) -> str:
-    """Escape and render the tiny markdown subset used in the copy."""
-    out = html.escape(str(text), quote=False)
-    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
-    out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
-    return out
+    """Render the tiny markdown subset used in the copy.
+
+    Supports `code`, **bold**, [label](url) and bare http(s) URLs (auto-linked).
+    URLs inside `code` stay plain code.
+    """
+    text = str(text)
+    out: list[str] = []
+    pos = 0
+    for m in _INLINE.finditer(text):
+        out.append(_bold(html.escape(text[pos:m.start()], quote=False)))
+        if m.group("code"):
+            out.append(f"<code>{html.escape(m.group('code')[1:-1], quote=False)}</code>")
+        elif m.group("href"):
+            label = md_inline(m.group("label"))
+            out.append(_anchor(m.group("href"), label))
+        else:
+            url = m.group("url")
+            out.append(_anchor(url, html.escape(url, quote=False)))
+        pos = m.end()
+    out.append(_bold(html.escape(text[pos:], quote=False)))
+    return "".join(out)
 
 
-def plain(text: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"[`*]", "", str(text))).strip()
+def plain(text: str, keep_urls: bool = False) -> str:
+    """Markdown -> plain text for meta tags, JSON-LD and JSON (keeps `*ST`)."""
+    s = str(text)
+    if keep_urls:
+        s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
+                   lambda m: m.group(1) if m.group(1) == m.group(2) or not m.group(2).startswith("http")
+                   else f"{m.group(1)} ({m.group(2)})", s)
+    else:
+        s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r"\1", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s).replace("`", "")
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def fmt_int(n: int | float | None) -> str:
@@ -130,19 +181,37 @@ def page_url(rel: str) -> str:
 
 
 def rel_prefix(zh_rel: str, lang: str) -> str:
+    """Relative path from a page to the site root (assets, llms.txt)."""
     full = ("en/" if lang == "en" else "") + zh_rel
     return "../" * full.count("/")
 
 
-def table(headers: list[str], rows: list[list[str]], cls: str = "") -> str:
+def lang_root(zh_rel: str) -> str:
+    """Relative path from a page to the root of its own language tree."""
+    return "../" * zh_rel.count("/")
+
+
+def table(headers: list[str], rows: list[list[str]], cls: str = "", hint: str = "") -> str:
     head = "".join(f"<th scope=\"col\">{h}</th>" for h in headers)
     body = "".join(
         "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows
     )
+    wide = len(headers) >= 4
+    hint_html = f'<p class="scroll-hint">{hint}</p>' if (wide and hint) else ""
     return (
-        f'<div class="table-wrap"><table class="{cls}">'
+        f'{hint_html}<div class="table-wrap{" wide" if wide else ""}"><table class="{cls}">'
         f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
     )
+
+
+def state_words(lang: str, sealed: int, opened: int) -> str:
+    w = UI[lang]["state_words"]
+    parts = []
+    if sealed:
+        parts.append(f"{fmt_int(sealed)} {w['sealed']}")
+    if opened:
+        parts.append(f"{fmt_int(opened)} {w['open']}")
+    return " / ".join(parts) or "—"
 
 
 # ---------------------------------------------------------------------------
@@ -171,8 +240,12 @@ def aggregate(ds: dict, files: list[dict]) -> dict:
     years = defaultdict(lambda: {"files": 0, "rows": 0, "bytes": 0,
                                  "min": None, "max": None})
     by_name = {}
+    codes = set()
     for f in rows:
         by_name[Path(f["path"]).name] = f
+        parts = f["path"].split("/")
+        if ds.get("prefix", "").startswith("index/1m/") and len(parts) >= 4:
+            codes.add(parts[2])
         m = re.search(r"/(\d{4})(?=/|\.)", f["path"])
         if m:
             g = years[m.group(1)]
@@ -186,7 +259,58 @@ def aggregate(ds: dict, files: list[dict]) -> dict:
     return {
         "files": len(rows), "rows": total_rows, "bytes": total_bytes,
         "start": start, "end": end, "sealed": sealed, "open": opened,
-        "years": dict(years), "by_name": by_name, "items": rows,
+        "years": dict(years), "by_name": by_name, "items": rows, "codes": len(codes),
+    }
+
+
+def dataset_tokens(a: dict) -> dict:
+    ys = sorted(a["years"])
+    return {
+        "ds_files": fmt_int(a["files"]), "ds_rows": fmt_int(a["rows"]),
+        "ds_size": fmt_size(a["bytes"]), "ds_start": a["start"] or "—",
+        "ds_end": a["end"] or "—",
+        "ds_y0": ys[0] if ys else (a["start"] or "")[:4],
+        "ds_y1": ys[-1] if ys else (a["end"] or "")[:4],
+        "ds_codes": fmt_int(a["codes"]),
+    }
+
+
+def global_tokens(stats: dict, aggs: dict, files: list[dict]) -> dict:
+    def size_of(prefixes):
+        sel = [f for f in files if f["path"].startswith(tuple(prefixes))]
+        return len(sel), sum(int(f.get("size") or 0) for f in sel)
+
+    m1 = aggs["stock-1m"]
+    year_sizes = [g["bytes"] for g in m1["years"].values()] or [0]
+    ref_n, ref_b = size_of(["reference/"])
+    idx_n, idx_b = size_of(["index/"])
+    dp_n, dp_b = size_of(["stock/1d/", "stock/adj_factor/", "reference/trade_calendar.parquet"])
+    d2024 = next((f for f in files if f["path"] == "stock/1d/2024.parquet"), {})
+    n_market = len(MARKET_DATASETS)
+    return {
+        "files": fmt_int(stats["files"]), "gb": fmt_size(stats["bytes"])[:-3],
+        "rows": fmt_int(stats["rows"]), "rows_yi": f"{stats['rows'] / 1e8:.1f}",
+        "rows_bn": f"{stats['rows'] / 1e9:.2f}",
+        "start": stats["start"], "end": stats["end"],
+        "start_year": stats["start"][:4], "end_year": stats["end"][:4],
+        "n": len(DATASETS), "n_market": n_market, "n_ref": len(DATASETS) - n_market,
+        "ref_files": fmt_int(ref_n), "ref_size": fmt_size(ref_b),
+        "idx_files": fmt_int(idx_n), "idx_size": fmt_size(idx_b),
+        "sec_count": fmt_int(aggs["securities-master"]["rows"]),
+        "max_mb": fmt_size(max((int(f.get("size") or 0) for f in files), default=0)),
+        "m1_rows": fmt_int(m1["rows"]), "m1_files": fmt_int(m1["files"]),
+        "m1_gb": fmt_size(m1["bytes"])[:-3],
+        "m1_year_min": fmt_size(min(year_sizes)), "m1_year_max": fmt_size(max(year_sizes)),
+        "d1_rows": fmt_int(aggs["stock-1d"]["rows"]), "d1_files": fmt_int(aggs["stock-1d"]["files"]),
+        "adj_rows": fmt_int(aggs["adj-factor"]["rows"]), "adj_files": fmt_int(aggs["adj-factor"]["files"]),
+        "idx1d_n": fmt_int(aggs["index-1d"]["files"]), "idx1d_rows": fmt_int(aggs["index-1d"]["rows"]),
+        "idx1m_n": fmt_int(aggs["index-1m"]["codes"]), "idx1m_rows": fmt_int(aggs["index-1m"]["rows"]),
+        "idx1m_files": fmt_int(aggs["index-1m"]["files"]),
+        "daily_pack_files": fmt_int(dp_n), "daily_pack_size": fmt_size(dp_b),
+        "d2024_size": fmt_size(d2024.get("size")),
+        "share_full": SHARE_FULL, "code": SHARE_CODE,
+        "l2_share_full": L2_SHARE_FULL, "l2_code": L2_SHARE_CODE,
+        "repo": REPO_URL,
     }
 
 
@@ -198,25 +322,26 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
                current: str = "") -> str:
     u = UI[lang]
     prefix = rel_prefix(zh_rel, lang)
-    root = "en/" if lang == "en" else ""
+    lr = lang_root(zh_rel)
     md_name = re.sub(r"\.html$", ".md", zh_rel.rsplit("/", 1)[-1])
     zh_url = page_url(zh_rel)
     en_url = page_url("en/" + zh_rel)
-    canonical = page_url(root + zh_rel)
+    canonical = page_url(("en/" if lang == "en" else "") + zh_rel)
     nav = [
         ("home", u["nav_home"], "index.html"),
         ("datasets", u["nav_datasets"], "datasets/index.html"),
-        ("l2", u["nav_l2"], "l2-trial.html"),
+        ("l2", u["nav_l2"], "level2.html"),
         ("quality", u["nav_quality"], "quality.html"),
         ("faq", u["nav_faq"], "faq.html"),
         ("agents", u["nav_agents"], "ai-agents.html"),
     ]
     nav_html = "".join(
-        f'<a href="{prefix}{root}{href}"'
+        f'<a href="{lr}{href}"'
         + (' aria-current="page"' if key == current else "")
         + f">{label}</a>"
         for key, label, href in nav
     )
+    switch = (f"{prefix}en/{zh_rel}" if lang == "zh" else f"{prefix}{zh_rel}")
     full_title = title if title.endswith(TITLE_SUFFIX) else f"{title} | {TITLE_SUFFIX}"
     kw = ""
     if keywords:
@@ -248,21 +373,23 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="{prefix}assets/site.css">
+<script src="{prefix}assets/site.js" defer></script>
 {ld}</head>
 <body>
 <a class="skip" href="#main">{u['skip']}</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="{prefix}{root}index.html">a-stock-quark<span>.</span></a>
-<nav class="nav" aria-label="primary">{nav_html}<a class="lang" href="{prefix}{'en/' if lang == 'zh' else ''}{zh_rel}">{u['lang_switch']}</a></nav>
+<a class="brand" href="{lr}index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary">{nav_html}<a class="lang" href="{switch}">{u['lang_switch']}</a></nav>
 </div></header>
 {body}
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — {md_inline(u['footer_note'])}</p>
 <p class="meta">{u['data_through']}: {_SPAN[1]} · {u['built']}: {_BUILT} · {u['manifest']}: <code>{html.escape(_VERSION)}</code> ·
-<a href="{prefix}{root}ai-agents.html">{u['nav_agents']}</a> ·
+<a href="{lr}ai-agents.html">{u['nav_agents']}</a> ·
 <a href="{REPO_URL}" rel="noopener">{u['footer_links']}</a> ·
-<a href="{prefix}{root}quality.html">{u['nav_quality']}</a> ·
-<a href="{prefix}{root}faq.html">{u['nav_faq']}</a> ·
+<a href="{ISSUES_URL}" rel="noopener">{u['footer_issues']}</a> ·
+<a href="{lr}quality.html">{u['nav_quality']}</a> ·
+<a href="{lr}faq.html">{u['nav_faq']}</a> ·
 <a href="{prefix}llms.txt">llms.txt</a></p>
 </div></footer>
 </body>
@@ -270,14 +397,18 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
 """
 
 
+def dl_button(href: str, label: str, hint: str) -> str:
+    return (f'<p class="dl-row"><a class="btn btn-big" href="{href}" target="_blank" '
+            f'rel="noopener noreferrer">{label}</a></p>\n'
+            f'<p class="dl-hint">{md_inline(hint)}</p>')
+
+
 def download_box(lang: str) -> str:
     u = UI[lang]
     return f"""<aside class="download-box">
 <p><strong>{u['download_title']}</strong></p>
 <p>{md_inline(u['download_body'])}</p>
-<p class="dl-row"><a class="btn" href="{SHARE_URL}" target="_blank" rel="noopener noreferrer">{u['download_link']}</a>
-<span class="code-pill">{u['download_code']} <b>{SHARE_CODE}</b></span></p>
-<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+{dl_button(SHARE_FULL, u['download_link'], u['download_hint'])}
 </aside>"""
 
 
@@ -285,67 +416,57 @@ def code_block(code: str) -> str:
     return f'<pre><code>{html.escape(code)}</code></pre>'
 
 
-def answer_html(lang: str, text: str) -> str:
+def answer_html(text: str) -> str:
     return f'<p class="answer">{md_inline(text)}</p>'
 
 
 # ---------------------------------------------------------------------------
 # home
 # ---------------------------------------------------------------------------
-def build_home(stats: dict, lang: str) -> str:
+def build_home(lang: str) -> str:
     u, h = UI[lang], HOME[lang]
-    tpl = {"files": fmt_int(stats["files"]), "gb": fmt_size(stats["bytes"])[: -3],
-           "rows": fmt_int(stats["rows"]), "start": stats["start"],
-           "end": stats["end"]}
     cards = "".join(
         f'<div class="stat"><span>{md_inline(label)}</span>'
-        f'<b>{md_inline(value.format(**tpl))}</b>'
-        f'<small>{md_inline(note.format(**tpl))}</small></div>'
+        f'<b>{md_inline(value)}</b>'
+        f'<small>{md_inline(note)}</small></div>'
         for label, value, note in h["stats"]
     )
-    trust = "".join(f"<li>{md_inline(item.format(**tpl))}</li>" for item in h["trust"])
+    trust = "".join(f"<li>{md_inline(item)}</li>" for item in h["trust"])
     chips = "".join(
         f'<div class="chip"><b>{md_inline(a)}</b><span>{md_inline(b)}</span><small>{md_inline(c)}</small></div>'
         for a, b, c in h["chips"]
     )
-    notes = "".join(f"<li>{md_inline(n.format(**tpl))}</li>" for n in h["notes"])
-    prefix = rel_prefix("index.html", lang)
-    root = "en/" if lang == "en" else ""
     body = f"""<main id="main">
 <section class="wrap hero">
-<p class="kicker">{tpl['start']} → {tpl['end']} · {tpl['files']} {'个文件' if lang == 'zh' else 'files'} · {tpl['gb']} GB</p>
+<p class="kicker">{md_inline(h['kicker'])}</p>
 <h1>{md_inline(h['h1'])}</h1>
-{answer_html(lang, h['answer'].format(**tpl))}
-<p class="lede">{md_inline(h['lede'].format(**tpl))}</p>
-<p class="actions"><a class="btn" href="{SHARE_URL}" target="_blank" rel="noopener noreferrer">{UI[lang]['download_link']}</a>
-<a class="btn ghost" href="{prefix}{root}datasets/index.html">{u['datasets_link']}</a></p>
+{answer_html(h['answer'])}
+<p class="actions"><a class="btn btn-big" href="{SHARE_FULL}" target="_blank" rel="noopener noreferrer">{u['download_link']}</a>
+<a class="btn ghost" href="datasets/index.html">{md_inline(u['datasets_link'])}</a></p>
+<p class="dl-hint">{md_inline(h['hero_hint'])}</p>
 </section>
 <section class="wrap"><div class="stats">{cards}</div></section>
+<section class="wrap panel">
+<h2>{u['trust_title']}</h2>
+<ul class="checklist">{trust}</ul>
+</section>
 <section class="wrap cols">
 <div class="panel">
-<h2>{u['quickstart_title']}</h2>
+<h2>{md_inline(u['quickstart_title'])}</h2>
 <p>{md_inline(u['quickstart_note'])}</p>
 {code_block(h['quickstart'])}
 </div>
 {download_box(lang)}
 </section>
-<section class="wrap panel">
-<h2>{u['trust_title']}</h2>
-<ul class="checklist">{trust}</ul>
-<p class="small">{md_inline(u['seo_note'])}</p>
-</section>
 <section class="wrap">
 <h2>{md_inline(h['chips_title'])}</h2>
 <div class="chips">{chips}</div>
-</section>
-<section class="wrap panel">
-<h2>{md_inline(h['notes_title'])}</h2>
-<ul class="notes">{notes}</ul>
+<p class="small">{md_inline(u['seo_note'])}</p>
 </section>
 <section class="wrap cta">
-<a class="btn" href="{prefix}{root}l2-trial.html">{md_inline(h['cta_l2'])}</a>
-<a class="btn ghost" href="{prefix}{root}quality.html">{md_inline(h['cta_quality'])}</a>
-<a class="btn ghost" href="{prefix}{root}faq.html">{md_inline(h['cta_faq'])}</a>
+<a class="btn" href="level2.html">{md_inline(h['cta_l2'])}</a>
+<a class="btn ghost" href="quality.html">{md_inline(h['cta_quality'])}</a>
+<a class="btn ghost" href="faq.html">{md_inline(h['cta_faq'])}</a>
 </section>
 </main>"""
     return body
@@ -354,18 +475,13 @@ def build_home(stats: dict, lang: str) -> str:
 # ---------------------------------------------------------------------------
 # dataset index
 # ---------------------------------------------------------------------------
-def build_dataset_index(aggs: dict, lang: str, stats: dict) -> str:
+def build_dataset_index(aggs: dict, lang: str) -> str:
     u = UI[lang]
-    prefix = rel_prefix("datasets/index.html", lang)
-    root = "en/" if lang == "en" else ""
-    tpl = {"n": len(DATASETS), "files": fmt_int(stats["files"]),
-           "gb": fmt_size(stats["bytes"])[: -3], "start": stats["start"],
-           "end": stats["end"]}
     trs = []
     for ds in DATASETS:
         a = aggs[ds["id"]]
         meta = ds[lang]
-        short = UPDATE_SHORT.get(ds["id"], ("随发布", "Per release"))[0 if lang == "zh" else 1]
+        upd = ds["update"][0 if lang == "zh" else 1]
         rng = f"{a['start']} .. {a['end']}" if a["start"] and a["end"] else u["no_range"]
         search = " ".join([meta["name"], ds["path"], " ".join(meta["kw"]), ds["id"]]).lower()
         cells = [
@@ -374,20 +490,24 @@ def build_dataset_index(aggs: dict, lang: str, stats: dict) -> str:
             html.escape(rng),
             f'<span class="num">{fmt_int(a["rows"])}</span>',
             f'<span class="num">{fmt_int(a["files"])}</span>',
-            html.escape(short),
+            html.escape(upd),
             f'<a href="{ds["id"]}.html">{u["table_detail"]}</a>',
         ]
         trs.append(f'<tr data-search="{html.escape(search, quote=True)}">' +
                    "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
     return f"""<main id="main" class="wrap">
-<nav class="crumbs"><a href="{prefix}{root}index.html">{u['home']}</a> / <span>{u['nav_datasets']}</span></nav>
+<nav class="crumbs"><a href="../index.html">{u['home']}</a> / <span>{u['nav_datasets']}</span></nav>
 <h1>{u['datasets_title']}</h1>
-{answer_html(lang, u['datasets_answer'].format(**tpl))}
+{answer_html(u['datasets_answer'])}
 <p class="lede">{md_inline(u['datasets_body'])}</p>
+{download_box(lang)}
+<h2>{u['coverage_title_short']}</h2>
+<p>{md_inline(u['coverage_body'])}</p>
 <label class="filter-label" for="ds-filter">{u['filters']}</label>
 <input id="ds-filter" class="filter" type="search" autocomplete="off" placeholder="{u['filters']}">
 <p id="ds-count" class="small" data-template="{html.escape(u['filter_count'], quote=True)}" data-total="{len(DATASETS)}">{u['filter_count'].format(n=len(DATASETS), total=len(DATASETS))}</p>
-<div class="table-wrap"><table id="ds-table" class="ds-table">
+<p class="scroll-hint">{u['scroll_hint']}</p>
+<div class="table-wrap wide"><table id="ds-table" class="ds-table">
 <thead><tr><th>{u['table_dataset']}</th><th>{u['table_path']}</th><th>{u['table_range']}</th><th class="num">{u['table_rows']}</th><th class="num">{u['table_files']}</th><th>{u['table_update']}</th><th>{u['table_detail']}</th></tr></thead>
 <tbody>{''.join(trs)}</tbody>
 </table></div>
@@ -399,17 +519,19 @@ def build_dataset_index(aggs: dict, lang: str, stats: dict) -> str:
 # ---------------------------------------------------------------------------
 def coverage_table(ds: dict, a: dict, lang: str) -> str:
     u = UI[lang]
+    sw = u["state_words"]
+    hint = u["scroll_hint"]
     if ds["coverage"] == "index":
         rows = []
-        for code, names, rng in INDEX_INFO:
-            f = a["by_name"].get(f"{code}.parquet")
-            if not f:
-                continue
-            rows.append([f"<code>{code}</code>", md_inline(names[0 if lang == "zh" else 1]),
-                         fmt_int(f.get("rows")), f"{rng[0]} .. {rng[1]}",
-                         html.escape(f.get("state", ""))])
-        return table([u["table_dataset"], u["index_name"], u["table_rows_n"],
-                      u["table_dates"], u["state"]], rows, "coverage")
+        for f in sorted(a["items"], key=lambda f: f["path"]):
+            code = Path(f["path"]).name[: -len(".parquet")]
+            names = INDEX_NAMES.get(code, (code, code))
+            dates = (f"{f['min_date']} .. {f['max_date']}"
+                     if f.get("min_date") and f.get("max_date") else "—")
+            rows.append([f"<code>{html.escape(code)}</code>", md_inline(names[0 if lang == "zh" else 1]),
+                         fmt_int(f.get("rows")), dates, sw.get(f.get("state", ""), "—")])
+        return table([u["index_code"], u["index_name"], u["table_rows_n"],
+                      u["table_dates"], u["state"]], rows, "coverage", hint)
     if ds["coverage"] == "years":
         rows = []
         for year in sorted(a["years"]):
@@ -418,11 +540,25 @@ def coverage_table(ds: dict, a: dict, lang: str) -> str:
             rows.append([year, fmt_int(g["files"]), fmt_int(g["rows"]),
                          fmt_size(g["bytes"]), dates])
         return table([u["table_year"], u["table_files_n"], u["table_rows_n"],
-                      u["table_size"], u["table_dates"]], rows, "coverage")
+                      u["table_size"], u["table_dates"]], rows, "coverage", hint)
     rows = [[f"<code>{html.escape(f['path'])}</code>", fmt_int(f.get("rows")),
-             fmt_size(f.get("size")), html.escape(f.get("state", ""))]
+             fmt_size(f.get("size")), sw.get(f.get("state", ""), "—")]
             for f in a["items"]]
-    return table([u["table_path"], u["table_rows_n"], u["table_size"], u["state"]], rows, "coverage")
+    return table([u["table_path"], u["table_rows_n"], u["table_size"], u["state"]],
+                 rows, "coverage", hint)
+
+
+def dataset_answer(ds: dict, a: dict, lang: str) -> str:
+    meta = ds[lang]
+    upd = ds["update"][0 if lang == "zh" else 1]
+    if lang == "zh":
+        span = f"覆盖 {a['start']} 至 {a['end']}，" if a["start"] and a["end"] else ""
+        return (f"{meta['name']}：{span}共 {fmt_int(a['files'])} 个文件、{fmt_int(a['rows'])} 行、"
+                f"{fmt_size(a['bytes'])}，{upd}，免费下载，无需注册。")
+    files = "1 file" if a["files"] == 1 else f"{fmt_int(a['files'])} files"
+    span = f"covers {a['start']} to {a['end']}: " if a["start"] and a["end"] else "has "
+    return (f"{meta['name']} {span}{files}, {fmt_int(a['rows'])} rows, {fmt_size(a['bytes'])}. "
+            f"{upd}; free download, no registration.")
 
 
 def build_dataset_page(ds: dict, a: dict, lang: str) -> tuple[str, dict]:
@@ -435,13 +571,11 @@ def build_dataset_page(ds: dict, a: dict, lang: str) -> tuple[str, dict]:
         (u["rows"], fmt_int(a["rows"])),
         (u["size"], fmt_size(a["bytes"])),
         (u["range"], rng),
-        (u["state"], f"{fmt_int(a['sealed'])} sealed / {fmt_int(a['open'])} open"),
+        (u["update"], ds["update"][0 if lang == "zh" else 1]),
+        (u["state"], state_words(lang, a["sealed"], a["open"])),
     ]
     fact_html = "".join(f'<div><span>{k}</span><b>{md_inline(v)}</b></div>' for k, v in facts)
-    notes = ""
-    if note:
-        notes = f'<p class="small">{md_inline(note[lang])}</p>'
-    caveats = "".join(f"<li>{md_inline(c)}</li>" for c in ds["caveats"][lang])
+    notes = f'<p class="small">{md_inline(note[lang])}</p>' if note else ""
     schema_rows = []
     for col in ds["schema"]:
         schema_rows.append([
@@ -451,65 +585,40 @@ def build_dataset_page(ds: dict, a: dict, lang: str) -> tuple[str, dict]:
             md_inline(col["nz"] if lang == "zh" else col["ne"]),
         ])
     schema_html = table([u["table_col"], u["table_type"], u["table_unit"], u["table_note"]],
-                        schema_rows, "schema")
-    prefix = rel_prefix(f"datasets/{ds['id']}.html", lang)
-    root = "en/" if lang == "en" else ""
-    upd = UPDATE_SHORT.get(ds["id"], ("随发布", "Per release"))[0 if lang == "zh" else 1]
-    if a["start"] and a["end"]:
-        if lang == "zh":
-            ans = (f"{meta['name']}：`{ds['path']}`，覆盖 {a['start']} 至 {a['end']}，"
-                   f"共 {fmt_int(a['files'])} 个文件、{fmt_int(a['rows'])} 行、{fmt_size(a['bytes'])}；"
-                   f"免费下载在夸克网盘 v2 分享（提取码 {SHARE_CODE}），{upd}更新。")
-        else:
-            ans = (f"{meta['name']} at `{ds['path']}` covers {a['start']} to {a['end']}: "
-                   f"{fmt_int(a['files'])} files, {fmt_int(a['rows'])} rows, {fmt_size(a['bytes'])}. "
-                   f"Free download from the v2 public share on Quark Drive (passcode {SHARE_CODE}); "
-                   f"updated {upd.lower()}.")
-    else:
-        if lang == "zh":
-            ans = (f"{meta['name']}：`{ds['path']}`，共 {fmt_int(a['files'])} 个文件、"
-                   f"{fmt_int(a['rows'])} 行、{fmt_size(a['bytes'])}；免费下载在夸克网盘 v2 分享"
-                   f"（提取码 {SHARE_CODE}），{upd}更新。")
-        else:
-            ans = (f"{meta['name']} at `{ds['path']}`: {fmt_int(a['files'])} files, "
-                   f"{fmt_int(a['rows'])} rows, {fmt_size(a['bytes'])}. Free download from the v2 "
-                   f"public share on Quark Drive (passcode {SHARE_CODE}); updated {upd.lower()}.")
+                        schema_rows, "schema", u["scroll_hint"])
     cov_title = {
         "years": u["coverage_title"],
         "index": u["coverage_index"],
         "file": u["coverage_file"],
     }.get(ds["coverage"], u["coverage_title"])
     body = f"""<main id="main" class="wrap">
-<nav class="crumbs"><a href="{prefix}{root}index.html">{u['home']}</a> /
-<a href="{prefix}{root}datasets/index.html">{u['nav_datasets']}</a> / <span>{md_inline(meta['name'])}</span></nav>
+<nav class="crumbs"><a href="../index.html">{u['home']}</a> /
+<a href="index.html">{u['nav_datasets']}</a> / <span>{md_inline(meta['name'])}</span></nav>
 <p class="kicker">{html.escape(ds['path'])}</p>
 <h1>{md_inline(meta['name'])}</h1>
-{answer_html(lang, ans)}
+{answer_html(dataset_answer(ds, a, lang))}
 <p class="lede">{md_inline(meta['intro'])}</p>
 <div class="facts">{fact_html}</div>
 {notes}
 {download_box(lang)}
 <h2>{u['schema_title']}</h2>
 {schema_html}
-<h2>{cov_title}</h2>
-{coverage_table(ds, a, lang)}
-<h2>{u['caveats_title']}</h2>
-<ul class="notes">{caveats}</ul>
 <h2>{u['example_title']}</h2>
 {code_block(ds['example'])}
-<p class="small"><a href="{prefix}{root}datasets/index.html">{u['back_index']}</a></p>
+<h2>{cov_title}</h2>
+{coverage_table(ds, a, lang)}
+<p class="small"><a href="index.html">{u['back_index']}</a></p>
 <h2>{u['related']}</h2>
 <ul class="links">
-<li><a href="{prefix}{root}quality.html">{u['related_quality']}</a></li>
-<li><a href="{prefix}{root}faq.html">{u['related_faq']}</a></li>
+<li><a href="../quality.html">{u['related_quality']}</a></li>
+<li><a href="../faq.html">{u['related_faq']}</a></li>
+<li><a href="../level2.html">{u['nav_l2']}</a></li>
 </ul>
 </main>"""
-    start = a["start"]
-    end = a["end"]
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": meta["name"],
+        "name": plain(meta["name"]),
         "description": plain(meta["desc"]),
         "url": page_url(("en/" if lang == "en" else "") + f"datasets/{ds['id']}.html"),
         "isAccessibleForFree": True,
@@ -517,18 +626,16 @@ def build_dataset_page(ds: dict, a: dict, lang: str) -> tuple[str, dict]:
         "creator": {"@type": "Organization", "name": "a-stock-quark", "url": REPO_URL},
         "keywords": meta["kw"],
         "spatialCoverage": {"@type": "Place", "name": "China A-share market"},
+        "temporalCoverage": (f"{a['start']}/{a['end']}" if a["start"] and a["end"]
+                             else f"{_SPAN[0]}/{_SPAN[1]}"),
         "distribution": [{
             "@type": "DataDownload",
             "name": ds["path"],
-            "contentUrl": SHARE_URL,
+            "contentUrl": SHARE_FULL,
             "encodingFormat": "application/vnd.apache.parquet",
             "contentSize": f"{a['bytes']} bytes",
         }],
     }
-    if start and end:
-        jsonld["temporalCoverage"] = f"{start}/{end}"
-    else:
-        jsonld["temporalCoverage"] = f"{_SPAN[0]}/{_SPAN[1]}"
     return body, jsonld
 
 
@@ -538,19 +645,16 @@ def build_dataset_page(ds: dict, a: dict, lang: str) -> tuple[str, dict]:
 def build_quality(lang: str, stats: dict) -> str:
     q = QUALITY[lang]
     u = UI[lang]
-    prefix = rel_prefix("quality.html", lang)
-    root = "en/" if lang == "en" else ""
     s = q["sections"]
     qa_html = table(q["qa_table_head"], [[md_inline(c) for c in row] for row in q["qa_rows"]], "qa")
-    internal_rows = [[md_inline(c) for c in row] for row in q["internal_rows"]]
-    internal_html = table([q["qa_table_head"][0], q["qa_table_head"][2]], internal_rows, "qa")
+    internal_html = table(q["internal_head"], [[md_inline(c) for c in row] for row in q["internal_rows"]], "qa")
     changelog = "".join(
         f'<li><b>{html.escape(d)}</b> — {md_inline(text)}</li>' for d, text in q["changelog_items"]
     )
-    body = f"""<main id="main" class="wrap">
-<nav class="crumbs"><a href="{prefix}{root}index.html">{u['home']}</a> / <span>{u['nav_quality']}</span></nav>
+    return f"""<main id="main" class="wrap">
+<nav class="crumbs"><a href="index.html">{u['home']}</a> / <span>{u['nav_quality']}</span></nav>
 <h1>{q['h1']}</h1>
-{answer_html(lang, q['answer'])}
+{answer_html(q['answer'])}
 <p class="lede">{md_inline(q['lede'])}</p>
 <div class="facts">
 <div><span>{q['state_note']}</span><b><code>{html.escape(_VERSION)}</code></b></div>
@@ -559,6 +663,7 @@ def build_quality(lang: str, stats: dict) -> str:
 <div><span>{u['size']}</span><b>{fmt_size(stats['bytes'])}</b></div>
 <div><span>{u['range']}</span><b>{stats['start']} .. {stats['end']}</b></div>
 </div>
+{download_box(lang)}
 <h2>{s['hash']}</h2>
 <p>{md_inline(s['hash_body'])}</p>
 <h2>{s['qa']}</h2>
@@ -569,66 +674,54 @@ def build_quality(lang: str, stats: dict) -> str:
 {internal_html}
 <h2>{s['ts']}</h2>
 <p>{md_inline(s['ts_body'])}</p>
-<h2>{s['holdout']}</h2>
-<p>{md_inline(s['holdout_body'])}</p>
-<h2>{s['limits']}</h2>
-<p>{md_inline(s['limits_body'])}</p>
 <h2>{s['changelog']}</h2>
 <ul class="notes">{changelog}</ul>
 </main>"""
-    return body
 
 
 def build_faq(lang: str) -> str:
     f = FAQ[lang]
     u = UI[lang]
-    prefix = rel_prefix("faq.html", lang)
-    root = "en/" if lang == "en" else ""
     items = "".join(
         f"<details><summary>{md_inline(q)}</summary><div>{md_inline(a)}</div></details>"
         for q, a in f["items"]
     )
     return f"""<main id="main" class="wrap">
-<nav class="crumbs"><a href="{prefix}{root}index.html">{u['home']}</a> / <span>{u['nav_faq']}</span></nav>
+<nav class="crumbs"><a href="index.html">{u['home']}</a> / <span>{u['nav_faq']}</span></nav>
 <h1>{f['h1']}</h1>
-{answer_html(lang, f['answer'])}
+{answer_html(f['answer'])}
 <p class="lede">{md_inline(f['lede'])}</p>
 <div class="faq">{items}</div>
+{download_box(lang)}
 </main>"""
 
 
 # ---------------------------------------------------------------------------
-# Level-2 trial
+# Level-2 (served at level2.html; the former URL becomes a redirect stub)
 # ---------------------------------------------------------------------------
 def l2_download_box(lang: str) -> str:
     u = UI[lang]
     return f"""<aside class="download-box">
 <p><strong>{u['l2_download_title']}</strong></p>
 <p>{md_inline(u['l2_download_body'])}</p>
-<p class="dl-row"><a class="btn" href="{L2_SHARE_URL}" target="_blank" rel="noopener noreferrer">{u['l2_download_link']}</a>
-<span class="code-pill">{u['l2_passcode']} <b>{L2_SHARE_CODE}</b></span></p>
-<p class="small"><code>202609/</code> · <code>202610/</code> · <code>202611/</code> · CSV + Parquet</p>
+{dl_button(L2_SHARE_FULL, u['l2_download_link'], u['l2_download_hint'])}
 </aside>"""
 
 
 def build_l2(lang: str) -> str:
     p = L2[lang]
     u = UI[lang]
-    prefix = rel_prefix("l2-trial.html", lang)
-    root = "en/" if lang == "en" else ""
     facts = "".join(
         f'<div><span>{md_inline(k)}</span><b>{md_inline(v)}</b></div>' for k, v in p["facts"]
     )
     formats = table(
         [u["l2_table_format"], u["l2_table_months"], u["l2_table_universe"], u["l2_table_layout"]],
-        [[md_inline(c) for c in row] for row in p["formats"]], "l2-formats")
+        [[md_inline(c) for c in row] for row in p["formats"]], "l2-formats", u["scroll_hint"])
     contents = table(
         [u["l2_table_kind"], u["l2_table_desc"]],
         [[md_inline(c) for c in row] for row in p["contents"]], "l2-contents")
     units = "".join(f"<li>{md_inline(item)}</li>" for item in p["units"])
-    months_rows = [
-        [f"<code>{html.escape(m)}</code>", d, s] for m, d, s in p["months"]
-    ]
+    months_rows = [[f"<code>{html.escape(m)}</code>", d, s] for m, d, s in p["months"]]
     months_rows.append([
         f"<strong>{md_inline(p['months_total'][0])}</strong>",
         f"<strong>{md_inline(p['months_total'][1])}</strong>",
@@ -636,17 +729,16 @@ def build_l2(lang: str) -> str:
     ])
     months = table([u["l2_table_month"], u["l2_table_days"], u["l2_table_status"]],
                    months_rows, "l2-months")
-    check_full = table([md_inline(h) for h in u["l2_check_head"]],
-                       [[md_inline(c) for c in row] for row in p["check_rows"]], "l2-check")
-    caveats = "".join(f"<li>{md_inline(c)}</li>" for c in p["caveats"])
-    body = f"""<main id="main" class="wrap">
-<nav class="crumbs"><a href="{prefix}{root}index.html">{u['home']}</a> / <span>{u['nav_l2']}</span></nav>
+    check = table([md_inline(h) for h in u["l2_check_head"]],
+                  [[md_inline(c) for c in row] for row in p["check_rows"]], "l2-check")
+    return f"""<main id="main" class="wrap">
+<nav class="crumbs"><a href="index.html">{u['home']}</a> / <span>{u['nav_l2']}</span></nav>
 <p class="kicker">{md_inline(p['badge'])}</p>
 <h1>{md_inline(p['h1'])}</h1>
-{answer_html(lang, p['answer'])}
+{answer_html(p['answer'])}
+{l2_download_box(lang)}
 <p class="lede">{md_inline(p['lede'])}</p>
 <div class="facts">{facts}</div>
-{l2_download_box(lang)}
 <h2>{u['l2_formats']}</h2>
 <p>{md_inline(p['formats_intro'])}</p>
 {formats}
@@ -659,19 +751,15 @@ def build_l2(lang: str) -> str:
 <ul class="notes">{units}</ul>
 <h2>{u['l2_check']}</h2>
 <p>{md_inline(p['check_intro'])}</p>
-{check_full}
-<p class="small">{md_inline(p['check_note'])}</p>
-<h2>{u['l2_caveats']}</h2>
-<ul class="notes">{caveats}</ul>
+{check}
 <p>{md_inline(p['closing'])}</p>
 <h2>{u['related']}</h2>
 <ul class="links">
-<li><a href="{prefix}{root}quality.html">{u['related_quality']}</a></li>
-<li><a href="{prefix}{root}datasets/stock-1m.html">{md_inline('1m' if lang == 'zh' else '1-minute bars')}</a></li>
-<li><a href="{prefix}{root}faq.html">{u['related_faq']}</a></li>
+<li><a href="datasets/stock-1m.html">{u['related_1m']}</a></li>
+<li><a href="quality.html">{u['related_quality']}</a></li>
+<li><a href="faq.html">{u['related_faq']}</a></li>
 </ul>
 </main>"""
-    return body
 
 
 def l2_jsonld(lang: str) -> dict:
@@ -679,11 +767,11 @@ def l2_jsonld(lang: str) -> dict:
     return {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": p["h1"],
+        "name": plain(p["h1"]),
         "description": plain(p["desc"]),
-        "url": page_url(("en/" if lang == "en" else "") + "l2-trial.html"),
+        "url": page_url(("en/" if lang == "en" else "") + "level2.html"),
         "isAccessibleForFree": True,
-        "license": "Trial release, free for research and education; no warranty. " + REPO_URL,
+        "license": "Free for research and education; no warranty. " + REPO_URL,
         "creator": {"@type": "Organization", "name": "a-stock-quark", "url": REPO_URL},
         "keywords": p["kw"],
         "spatialCoverage": {"@type": "Place", "name": "China A-share market"},
@@ -691,8 +779,8 @@ def l2_jsonld(lang: str) -> dict:
         "variableMeasured": ["order book depth", "order submissions", "trades"],
         "distribution": [{
             "@type": "DataDownload",
-            "name": "Level-2 trial package (CSV and Parquet)",
-            "contentUrl": L2_SHARE_URL,
+            "name": "Level-2 depth and tick data, Sep-Nov 2026 (CSV and Parquet)",
+            "contentUrl": L2_SHARE_FULL,
             "encodingFormat": ["text/csv", "application/vnd.apache.parquet"],
         }],
     }
@@ -704,16 +792,14 @@ def l2_jsonld(lang: str) -> dict:
 def build_ai_agents(lang: str) -> str:
     a = AI_AGENTS[lang]
     u = UI[lang]
-    prefix = rel_prefix("ai-agents.html", lang)
-    root = "en/" if lang == "en" else ""
     parts = []
-    for i, step in enumerate(a["steps"]):
+    for step in a["steps"]:
         parts.append(f"<h2>{md_inline(step['h'])}</h2>")
         for para in step["p"]:
             parts.append(f"<p>{md_inline(para)}</p>")
         if step.get("code"):
             parts.append(code_block(step["code"]))
-        if i == 3:
+        if step.get("table"):
             parts.append(table([md_inline(h) for h in a["tasks_head"]],
                                [[md_inline(c) for c in row] for row in a["tasks"]],
                                "tasks"))
@@ -729,22 +815,21 @@ def build_ai_agents(lang: str) -> str:
     parts.append(f"<h2>{md_inline(a['done_h'])}</h2>")
     parts.append("<ul class=\"checklist\">" +
                  "".join(f"<li>{md_inline(r)}</li>" for r in a["done"]) + "</ul>")
-    body = f"""<main id="main" class="wrap">
-<nav class="crumbs"><a href="{prefix}{root}index.html">{u['home']}</a> / <span>{u['nav_agents']}</span></nav>
+    return f"""<main id="main" class="wrap">
+<nav class="crumbs"><a href="index.html">{u['home']}</a> / <span>{u['nav_agents']}</span></nav>
 <h1>{md_inline(a['h1'])}</h1>
-{answer_html(lang, a['answer'])}
+{answer_html(a['answer'])}
 <p class="lede">{md_inline(a['lede'])}</p>
 {''.join(parts)}
 <h2>{u['related']}</h2>
 <ul class="links">
-<li><a href="{prefix}{root}datasets/stock-1m.html">{md_inline('A 股 1 分钟 K 线' if lang == 'zh' else '1-minute bars')}</a></li>
-<li><a href="{prefix}{root}datasets/index.html">{u['nav_datasets']}</a></li>
-<li><a href="{prefix}{root}quality.html">{u['nav_quality']}</a></li>
-<li><a href="{prefix}{root}l2-trial.html">{u['nav_l2']}</a></li>
-<li><a href="{prefix}llms.txt">llms.txt</a></li>
+<li><a href="datasets/stock-1m.html">{u['related_1m']}</a></li>
+<li><a href="datasets/index.html">{u['nav_datasets']}</a></li>
+<li><a href="quality.html">{u['nav_quality']}</a></li>
+<li><a href="level2.html">{u['nav_l2']}</a></li>
+<li><a href="{rel_prefix('ai-agents.html', lang)}llms.txt">llms.txt</a></li>
 </ul>
 </main>"""
-    return body
 
 
 def ai_agents_jsonld(lang: str) -> dict:
@@ -752,13 +837,13 @@ def ai_agents_jsonld(lang: str) -> dict:
     return {
         "@context": "https://schema.org",
         "@type": "HowTo",
-        "name": a["h1"],
+        "name": plain(a["h1"]),
         "description": plain(a["desc"]),
         "inLanguage": "zh-CN" if lang == "zh" else "en",
         "totalTime": "PT30M",
         "step": [
             {"@type": "HowToStep", "position": i + 1, "name": plain(s["h"]),
-             "text": plain(" ".join(s["p"]))}
+             "text": plain(" ".join(s["p"]), keep_urls=True)}
             for i, s in enumerate(a["steps"])
         ],
     }
@@ -768,14 +853,14 @@ def ai_agents_jsonld(lang: str) -> dict:
 # machine-readable catalog + llms.txt
 # ---------------------------------------------------------------------------
 def catalog_record(ds: dict, a: dict) -> dict:
-    upd_zh, upd_en = UPDATE_SHORT.get(ds["id"], ("随发布", "Per release"))
     return {
         "id": ds["id"],
-        "name": {"zh": ds["zh"]["name"], "en": ds["en"]["name"]},
+        "name": {"zh": plain(ds["zh"]["name"]), "en": plain(ds["en"]["name"])},
         "description": {"zh": plain(ds["zh"]["desc"]), "en": plain(ds["en"]["desc"])},
         "path_pattern": ds["path"],
         "url": page_url(f"datasets/{ds['id']}.html"),
         "markdown": page_url(f"datasets/{ds['id']}.md"),
+        "markdown_en": page_url(f"en/datasets/{ds['id']}.md"),
         "columns": [
             {
                 "name": c["n"],
@@ -790,28 +875,27 @@ def catalog_record(ds: dict, a: dict) -> dict:
         "files": a["files"],
         "bytes": a["bytes"],
         "state": {"sealed": a["sealed"], "open": a["open"]},
-        "update": {"zh": upd_zh, "en": upd_en},
-        "caveats": {"zh": [plain(c) for c in ds["caveats"]["zh"]],
-                    "en": [plain(c) for c in ds["caveats"]["en"]]},
+        "update": {"zh": ds["update"][0], "en": ds["update"][1]},
+        "usage_notes": {"zh": [plain(c) for c in ds["notes"]["zh"]],
+                        "en": [plain(c) for c in ds["notes"]["en"]]},
         "read_example": ds["example"],
-        "download": {"url": SHARE_URL, "passcode": SHARE_CODE},
+        "download": {"url": SHARE_FULL, "share_url": SHARE_URL, "passcode": SHARE_CODE},
     }
 
 
 CATALOG_CONVENTIONS = {
-    "symbol_suffix": "1m/1d bars and reference tables use .XSHG / .XSHE / .XBSE; two exceptions: stock/adj_factor uses .SH / .SZ / .BJ / .NQ (map SH->XSHG, SZ->XSHE, BJ->XBSE, drop .NQ), and index daily/minute file names use .SH / .SZ / .CSI.",
+    "symbol_suffix": "1m/1d bars and reference tables use .XSHG / .XSHE / .XBSE. stock/adj_factor uses .SH / .SZ / .BJ (map SH->XSHG, SZ->XSHE, BJ->XBSE; the few .NQ rows are left out). Index daily/minute file names use .SH / .SZ / .CSI.",
     "ts_1m": "The 1-minute ts is the bar END time: 09:30 is the call-auction bar, 09:31 covers 09:30:00-09:30:59, 241 bars per day.",
     "ts_1d": "The daily ts is 00:00 UTC of the trading day, in milliseconds.",
     "volume": "volume is in shares; amount is in CNY.",
-    "adjustment": "Adjustment factors are a change-event table; use a backward asof join on (symbol, date); apply to prices only.",
-    "holdout": "Data from 2026-10-01 onward is sealed holdout: evaluation only, never training, tuning or feature selection.",
-    "state": "sealed files never change; open files are still being appended.",
+    "adjustment": "Adjustment factors are one row per ex-date event; read every year, map the suffix, then backward asof join on (symbol, date); apply to prices only; stocks without a factor use 1.0.",
+    "state": "manifest state 'sealed' = archived, content fixed; 'open' = still being appended in the current period.",
 }
 
 
 def build_catalog(aggs: dict, stats: dict) -> dict:
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "generated": _BUILT,
         "data_version": _VERSION,
         "site": _BASE + "/",
@@ -819,61 +903,69 @@ def build_catalog(aggs: dict, stats: dict) -> dict:
         "coverage": {"start": stats["start"], "end": stats["end"]},
         "totals": {"files": stats["files"], "rows": stats["rows"], "bytes": stats["bytes"]},
         "downloads": {
-            "v2": {"url": SHARE_URL, "passcode": SHARE_CODE,
-                   "layout": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet, stock/1d/<YYYY>.parquet, "
-                             "stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, "
-                             "index/1m/<code>/<YYYY>.parquet, reference/"},
-            "level2_trial": {"url": L2_SHARE_URL, "passcode": L2_SHARE_CODE,
-                             "coverage": "2026-09 to 2026-11, 59 trading days",
-                             "formats": "CSV (stocks, ETFs, convertible bonds) and a stocks-only Parquet set for 2026-11"},
+            "main": {"url": SHARE_FULL, "share_url": SHARE_URL, "passcode": SHARE_CODE,
+                     "layout": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet, stock/1d/<YYYY>.parquet, "
+                               "stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, "
+                               "index/1m/<code>/<YYYY>.parquet, reference/, manifest.json"},
+            "level2": {"url": L2_SHARE_FULL, "share_url": L2_SHARE_URL, "passcode": L2_SHARE_CODE,
+                       "coverage": "2026-09 to 2026-11, 59 trading days",
+                       "formats": "CSV (stocks, ETFs, convertible bonds) and a stocks Parquet set for 2026-11"},
         },
         "conventions": CATALOG_CONVENTIONS,
         "documents": {
             "llms_txt": _BASE + "/llms.txt",
             "llms_full_txt": _BASE + "/llms-full.txt",
             "ai_agents": _BASE + "/ai-agents.md",
+            "ai_agents_en": _BASE + "/en/ai-agents.md",
+            "sync_script": REPO_URL + "/blob/main/sync_datahub.py",
             "sitemap": _BASE + "/sitemap.xml",
         },
         "datasets": [catalog_record(ds, aggs[ds["id"]]) for ds in DATASETS],
     }
 
 
-def build_llms(aggs: dict, stats: dict) -> str:
+def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
     lines = [
         "# a-stock-quark",
         "",
-        f"> Free, public China A-share market dataset: {fmt_int(stats['files'])} Parquet files, "
+        f"> Free, public China A-share market dataset, no registration: {fmt_int(stats['files'])} Parquet files, "
         f"{fmt_size(stats['bytes'])} and {fmt_int(stats['rows'])} rows, with 1-minute and daily bars "
-        f"from {stats['start']} to {stats['end']}, 20 datasets including 15 reference tables, plus a "
-        f"Level-2 trial package (2026-09 to 2026-11). Download from Quark Drive "
-        f"{SHARE_URL} (passcode {SHARE_CODE}); updated every trading day.",
+        f"for the whole market including delisted names from {stats['start']} to {stats['end']}, "
+        f"{len(DATASETS)} datasets including {tpl['n_ref']} reference tables, plus Level-2 depth and tick data "
+        f"for 2026-09 to 2026-11. Download (passcode included in the link): {SHARE_FULL} ; "
+        "updated every trading day.",
         "",
         "## Start here",
-        f"- [Instructions for AI agents]({_BASE}/ai-agents.md): install the drive skill, log in, "
-        "download, verify SHA256 and load with pandas.",
+        f"- [Instructions for AI agents (English)]({_BASE}/en/ai-agents.md): set up, choose scope, "
+        "download with sync_datahub.py, verify SHA256 and load with pandas.",
+        f"- [Instructions for AI agents (Chinese)]({_BASE}/ai-agents.md)",
         f"- [All key facts in one file]({_BASE}/llms-full.txt): every dataset, schema, unit, "
-        "coverage, caveat and download step.",
+        "coverage and download step.",
         f"- [Machine-readable catalog]({_BASE}/catalog.json): one JSON record per dataset.",
         "",
-        "## Pages",
+        "## Pages (English)",
     ]
-    for rel, label in (
+    pages = (
         ("index.md", "Home"),
         ("datasets/index.md", "Dataset index"),
-        ("l2-trial.md", "Level-2 trial"),
+        ("level2.md", "Level-2 depth and ticks"),
         ("quality.md", "Data quality and verification"),
         ("faq.md", "FAQ"),
         ("ai-agents.md", "Instructions for AI agents"),
-    ):
-        lines.append(f"- [{label}]({_BASE}/{rel})")
+    )
+    for rel, label in pages:
+        lines.append(f"- [{label}]({_BASE}/en/{rel})")
+    lines += ["", "## Pages (Chinese)"]
+    for rel, label in pages:
+        lines.append(f"- [{label} (zh)]({_BASE}/{rel})")
     lines.append("")
-    lines.append("## Datasets")
+    lines.append("## Datasets (English pages; Chinese at the same path without /en)")
     for ds in DATASETS:
         a = aggs[ds["id"]]
         rng = f"{a['start']}..{a['end']}" if a["start"] and a["end"] else "mapping table"
         files = "1 file" if a["files"] == 1 else f"{fmt_int(a['files'])} files"
         lines.append(
-            f"- [{plain(ds['en']['name'])}]({_BASE}/datasets/{ds['id']}.md) — `{ds['path']}`, "
+            f"- [{plain(ds['en']['name'])}]({_BASE}/en/datasets/{ds['id']}.md) — `{ds['path']}`, "
             f"{rng}, {fmt_int(a['rows'])} rows, {files}, {fmt_size(a['bytes'])}"
         )
     lines += [
@@ -889,9 +981,9 @@ def build_llms(aggs: dict, stats: dict) -> str:
     lines += [
         "",
         "## Downloads",
-        f"- v2 tree (only updated version): {SHARE_URL} — passcode `{SHARE_CODE}`",
-        f"- Level-2 trial (2026-09 to 2026-11): {L2_SHARE_URL} — passcode `{L2_SHARE_CODE}`",
-        f"- Source repository: {REPO_URL}",
+        f"- Main dataset (passcode {SHARE_CODE} included in the link): {SHARE_FULL}",
+        f"- Level-2 depth and ticks, 2026-09 to 2026-11 (passcode {L2_SHARE_CODE} included): {L2_SHARE_FULL}",
+        f"- Source repository and sync script: {REPO_URL}",
         "",
         f"Last updated: data through {stats['end']}; pages generated {_BUILT}.",
         "",
@@ -899,7 +991,7 @@ def build_llms(aggs: dict, stats: dict) -> str:
     return "\n".join(lines)
 
 
-def build_llms_full(aggs: dict, stats: dict) -> str:
+def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
     out = [
         "# a-stock-quark — full reference",
         "",
@@ -908,16 +1000,16 @@ def build_llms_full(aggs: dict, stats: dict) -> str:
         "",
         "## Canonical facts",
         "",
-        f"- Free, public China A-share dataset, no account required.",
+        "- Free, public China A-share dataset; no registration on this site.",
         f"- {fmt_int(stats['files'])} Parquet files, {fmt_size(stats['bytes'])}, "
         f"{fmt_int(stats['rows'])} rows.",
-        f"- 1-minute and daily bars cover {stats['start']} to {stats['end']}.",
-        "- 20 datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over 9 "
-        "series, index 1-minute bars over 6 series, and 15 reference tables.",
-        "- 5,957 securities including delisted names.",
-        f"- Every file is under 48 MB (largest 46.1 MB).",
-        f"- Download: {SHARE_URL} (passcode {SHARE_CODE}).",
-        f"- Source: {REPO_URL}",
+        f"- 1-minute and daily bars cover {stats['start']} to {stats['end']}, 241 one-minute bars per trading day.",
+        f"- {len(DATASETS)} datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over "
+        f"{tpl['idx1d_n']} series, index 1-minute bars over {tpl['idx1m_n']} series, and {tpl['n_ref']} reference tables.",
+        f"- {tpl['sec_count']} securities including delisted names.",
+        f"- Every file is under 48 MB (largest {tpl['max_mb']}).",
+        f"- Download (passcode {SHARE_CODE} included in the link): {SHARE_FULL}",
+        f"- Source and sync script: {REPO_URL}",
         "",
         "## Directory layout",
         "",
@@ -933,12 +1025,16 @@ def build_llms_full(aggs: dict, stats: dict) -> str:
         "",
         "## Download and verify",
         "",
-        "1. Install the official Quark cloud-drive skill from "
-        "https://github.com/quark-clouddrive/quarkclouddrive_offical.",
-        "2. Run `login` and let the user scan the QR code; confirm with `get-user-info`.",
-        f"3. Save the share {SHARE_URL} (passcode {SHARE_CODE}) and download into a local root.",
-        "4. For each file compare `size`, then `sha256`, against `manifest.json`.",
-        "5. Only fetch the files the task needs; the full tree is optional.",
+        f"1. `git clone {REPO_URL}.git` to get `sync_datahub.py`; make sure Python 3.9+ and Node.js are installed.",
+        "2. Install the official Quark Drive skill from "
+        "https://github.com/quark-clouddrive/quarkclouddrive_offical and locate its `quark-drive.cjs`.",
+        "3. Run the skill's `login` and let the user scan the QR code; confirm with `get-user-info`.",
+        "4. Choose the scope for the task (path prefixes such as `stock/1d/`, `stock/adj_factor/`, "
+        "`reference/trade_calendar.parquet`); the full dataset is optional.",
+        f"5. Run `python sync_datahub.py --cli <path/to/quark-drive.cjs> --share-url \"{SHARE_FULL}\" "
+        "--local-dir ./a-stock-data --prefix stock/1d/ ...` (omit --prefix for everything). "
+        "It downloads only changed files and verifies SHA256.",
+        "6. For each file compare `size`, then `sha256`, against `manifest.json`.",
         "",
         "## Conventions",
         "",
@@ -950,13 +1046,14 @@ def build_llms_full(aggs: dict, stats: dict) -> str:
         a = aggs[ds["id"]]
         rng = f"{a['start']} to {a['end']}" if a["start"] and a["end"] else "mapping table"
         out += [
-            f"### {ds['en']['name']}",
+            f"### {plain(ds['en']['name'])}",
             "",
             f"- Path: `{ds['path']}`",
             f"- Coverage: {rng}",
             f"- Size: {'1 file' if a['files'] == 1 else fmt_int(a['files']) + ' files'}, "
             f"{fmt_int(a['rows'])} rows, {fmt_size(a['bytes'])}",
-            f"- Update: {UPDATE_SHORT.get(ds['id'], ('随发布', 'Per release'))[1]}",
+            f"- Update: {ds['update'][1]}",
+            f"- Page: {_BASE}/en/datasets/{ds['id']}.md",
             "",
             "Columns:",
             "",
@@ -964,9 +1061,9 @@ def build_llms_full(aggs: dict, stats: dict) -> str:
         for c in ds["schema"]:
             out.append(f"- `{c['n']}` ({c['t']}, {plain(c['ue'])}): {plain(c['ne'])}")
         out.append("")
-        out.append("Caveats:")
+        out.append("Usage notes:")
         out.append("")
-        for c in ds["caveats"]["en"]:
+        for c in ds["notes"]["en"]:
             out.append(f"- {plain(c)}")
         out.append("")
         out.append("Read example:")
@@ -976,26 +1073,24 @@ def build_llms_full(aggs: dict, stats: dict) -> str:
         out.append("```")
         out.append("")
     out += [
-        "## Level-2 trial",
+        "## Level-2 depth and ticks",
         "",
-        f"- Download: {L2_SHARE_URL} (passcode {L2_SHARE_CODE}).",
+        f"- Download (passcode {L2_SHARE_CODE} included in the link): {L2_SHARE_FULL}",
         "- Coverage: 2026-09 (21 trading days), 2026-10 (17), 2026-11 (21); 59 days, none missing.",
         "- Contents: 10-level snapshots, tick-by-tick order submissions and trades.",
-        "- Formats: CSV with stocks, ETFs and convertible bonds (Sep-Nov); a stocks-only Parquet "
-        "rebuild for Nov only.",
+        "- Formats: CSV with stocks, ETFs and convertible bonds (Sep-Nov); a stocks Parquet set for Nov.",
         "- Units: prices are x10000 integers; volume is in shares.",
-        "- Status: trial release, separate from the v2 tree and not part of daily sync.",
+        "- Distributed as its own share, separate from the main dataset and its manifest.",
         "",
         "## Data quality",
         "",
         "- Every file carries size, rows, date range, state and SHA256 in `manifest.json`.",
-        "- Independent tick cross-check on 2026-11-10, 110 stocks: 1-minute close 99.97% exactly "
-        "equal, volume 99.85% within 100 shares, daily OHLC 100% equal.",
-        "- Internal consistency: 98.0% of first 1-minute opens match the daily open; aggregated "
-        "minute volume has a 0.002% median relative gap, with 99.86% of stock-days within 2%.",
-        "- Data from 2026-10-01 onward is sealed holdout: evaluation only.",
+        "- Independent tick cross-check on 2026-11-10, 110 stocks: daily OHLC and turnover 100% equal; "
+        "1-minute close 99.97% exactly equal; 1-minute volume 99.85% within 100 shares.",
+        "- Internal consistency: 98.0% of first 1-minute opens match the daily open; summed "
+        "minute volume has a 0.002% median relative gap to daily volume.",
         "",
-        f"## Machine-readable",
+        "## Machine-readable",
         "",
         f"- {_BASE}/catalog.json",
         f"- {_BASE}/datasets/<id>.json",
@@ -1026,14 +1121,15 @@ def build_robots() -> str:
 # ---------------------------------------------------------------------------
 _VERSION = ""
 _BASE = SITE_URL
-_SPAN = ("2011-01-04", "2026-12-10")
+_SPAN = ("", "")
 _BUILT = TODAY
 
 
 def main() -> int:
     global _VERSION, _BASE, _SPAN, _BUILT
+    global DATASETS, MARKET_DATASETS, HOME, QUALITY, FAQ, L2, AI_AGENTS, UI
     ap = argparse.ArgumentParser(description="Build the static a-stock-quark site.")
-    ap.add_argument("manifest", type=Path, help="path to a v2 manifest.json")
+    ap.add_argument("manifest", type=Path, help="path to manifest.json")
     ap.add_argument("--base-url", default=SITE_URL, help="public site root, no trailing slash")
     ap.add_argument("--out-dir", type=Path, default=None, help="output directory (default: <repo>/docs)")
     ap.add_argument("--quiet", action="store_true")
@@ -1056,7 +1152,7 @@ def main() -> int:
     earliest = min(
         (f["min_date"] for f in files
          if f.get("min_date") and f.get("kind") in ("1m", "1d")),
-        default="2011-01-04",
+        default=latest,
     )
     _VERSION = manifest.get("manifest_version") or manifest.get("version") or "v2"
     built_at = (manifest.get("built_at") or "")[:10] or TODAY
@@ -1064,6 +1160,15 @@ def main() -> int:
     stats = {"files": total_files, "bytes": total_bytes, "rows": total_rows,
              "start": earliest, "end": latest}
     _SPAN = (earliest, latest)
+
+    # Aggregate per dataset, then fill every `{token}` in the copy from the manifest.
+    aggs = {ds["id"]: aggregate(ds, files) for ds in DATASETS}
+    tpl = global_tokens(stats, aggs, files)
+    DATASETS = [deep_fill(ds, {**tpl, **dataset_tokens(aggs[ds["id"]])}) for ds in DATASETS]
+    MARKET_DATASETS = DATASETS[: len(MARKET_DATASETS)]
+    UI = {lang: {k: (v if k in ("filter_count",) else deep_fill(v, tpl)) for k, v in d.items()}
+          for lang, d in UI.items()}
+    HOME, QUALITY, FAQ, L2, AI_AGENTS = (deep_fill(x, tpl) for x in (HOME, QUALITY, FAQ, L2, AI_AGENTS))
 
     # Clear generated files so a renamed dataset does not leave stale pages.
     for sub in ("datasets", "en", "en/datasets"):
@@ -1084,56 +1189,41 @@ def main() -> int:
         write_text(out_dir / rel, page)
         written.append(rel)
         u = UI[lang]
-        canonical = page_url(("en/" if lang == "en" else "") + zh_rel)
-        md_canonical = page_url(("en/" if lang == "en" else "") + re.sub(r"\.html$", ".md", zh_rel))
+        canonical = page_url(rel)
+        md_canonical = page_url(re.sub(r"\.html$", ".md", rel))
         header = (
             f"<!-- markdown twin of {canonical} -->\n\n"
             f"> {u['md_source']}: {md_canonical}\n"
             f"> {u['data_through']}: {_SPAN[1]} · {u['built']}: {_BUILT} · "
             f"{u['manifest']}: {_VERSION}\n\n"
         )
+        rp = rel_prefix(zh_rel, lang)
         tail = (
-            f"\n---\n\n{u['md_machine']}: [catalog.json]({rel_prefix(zh_rel, lang)}catalog.json) · "
-            f"[llms.txt]({rel_prefix(zh_rel, lang)}llms.txt) · "
-            f"[llms-full.txt]({rel_prefix(zh_rel, lang)}llms-full.txt)\n"
+            f"\n---\n\n{u['md_machine']}: [catalog.json]({rp}catalog.json) · "
+            f"[llms.txt]({rp}llms.txt) · [llms-full.txt]({rp}llms-full.txt)\n"
         )
         write_text(out_dir / rel.replace(".html", ".md"),
                    header + html_to_md(body) + tail)
         written.append(rel.replace(".html", ".md"))
 
     # home
-    home_desc = {
-        "zh": HOME["zh"]["desc"].format(
-            files=fmt_int(stats["files"]), gb=fmt_size(stats["bytes"])[: -3],
-            rows=fmt_int(stats["rows"]), start=stats["start"], end=stats["end"]),
-        "en": HOME["en"]["desc"].format(
-            files=fmt_int(stats["files"]), gb=fmt_size(stats["bytes"])[: -3],
-            rows=fmt_int(stats["rows"]), start=stats["start"], end=stats["end"]),
-    }
-    emit("index.html", "zh", HOME["zh"]["seo_title"], home_desc["zh"],
-         build_home(stats, "zh"),
-         {"@context": "https://schema.org", "@type": "WebSite",
-          "name": "a-stock-quark", "url": base + "/",
-          "description": plain(home_desc["zh"]),
-          "inLanguage": ["zh-CN", "en"]},
-         ["A股 1分钟K线", "A股 历史数据 下载", "parquet 行情数据", "全市场 日线 数据", "量化 数据 免费"], "home")
-    emit("index.html", "en", HOME["en"]["seo_title"], home_desc["en"],
-         build_home(stats, "en"),
-         {"@context": "https://schema.org", "@type": "WebSite",
-          "name": "a-stock-quark", "url": base + "/en/",
-          "description": plain(home_desc["en"]),
-          "inLanguage": ["en", "zh-CN"]},
-         ["China A-share data", "A-share 1-minute bars download", "parquet market data",
-          "free quant data", "daily OHLCV"], "home")
-
-    aggs = {ds["id"]: aggregate(ds, files) for ds in DATASETS}
+    for lang, kw in (("zh", ["A股 1分钟K线", "A股 历史数据 下载", "parquet 行情数据", "全市场 日线 数据", "量化 数据 免费"]),
+                     ("en", ["China A-share data", "A-share 1-minute bars download", "parquet market data",
+                             "free quant data", "daily OHLCV"])):
+        emit("index.html", lang, HOME[lang]["seo_title"], HOME[lang]["desc"],
+             build_home(lang),
+             {"@context": "https://schema.org", "@type": "WebSite",
+              "name": "a-stock-quark", "url": base + ("/en/" if lang == "en" else "/"),
+              "description": plain(HOME[lang]["desc"]),
+              "inLanguage": ["zh-CN", "en"] if lang == "zh" else ["en", "zh-CN"]},
+             kw, "home")
 
     # dataset index
     for lang in ("zh", "en"):
-        title = "数据集总览：A股 1分钟K线 日线 参考表 parquet" if lang == "zh" else \
-            "Dataset index: A-share 1-minute, daily and reference tables in Parquet"
-        desc = "全部数据集索引，含路径、时间范围、行数与更新频率。" if lang == "zh" else \
-            "Index of every dataset with path, date range, row count and update cadence."
+        title = (f"A 股数据集总览：1 分钟线、日线、复权因子、指数与 {tpl['n_ref']} 张参考表（Parquet）"
+                 if lang == "zh" else
+                 f"Dataset index: A-share 1-minute, daily, adjustment, index and {tpl['n_ref']} reference tables (Parquet)")
+        desc = UI[lang]["datasets_answer"]
         cat_root = base + ("/en/" if lang == "en" else "/")
         catalog_ld = {
             "@context": "https://schema.org",
@@ -1145,7 +1235,7 @@ def main() -> int:
             "dataset": [
                 {
                     "@type": "Dataset",
-                    "name": ds[lang]["name"],
+                    "name": plain(ds[lang]["name"]),
                     "description": plain(ds[lang]["desc"]),
                     "url": page_url(("en/" if lang == "en" else "") + f"datasets/{ds['id']}.html"),
                 }
@@ -1153,7 +1243,7 @@ def main() -> int:
             ],
         }
         emit("datasets/index.html", lang, title, desc,
-             build_dataset_index(aggs, lang, stats), catalog_ld,
+             build_dataset_index(aggs, lang), catalog_ld,
              ["A股 数据集", "parquet 数据集", "A-share datasets"], "datasets")
 
     # dataset pages
@@ -1163,10 +1253,22 @@ def main() -> int:
             emit(f"datasets/{ds['id']}.html", lang, ds[lang]["seo_title"],
                  ds[lang]["desc"], body, jsonld, ds[lang]["kw"], "datasets")
 
-    # level-2 trial
+    # level-2
     for lang in ("zh", "en"):
-        emit("l2-trial.html", lang, L2[lang]["seo_title"], L2[lang]["desc"],
+        emit("level2.html", lang, L2[lang]["seo_title"], L2[lang]["desc"],
              build_l2(lang), l2_jsonld(lang), L2[lang]["kw"], "l2")
+
+    # Old Level-2 URL: keep it alive as a redirect so existing links do not 404.
+    for lang in ("zh", "en"):
+        rel = ("en/" if lang == "en" else "")
+        target = page_url(rel + "level2.html")
+        write_text(out_dir / (rel + REDIRECT_OLD + ".html"), (
+            '<!doctype html>\n<html><head><meta charset="utf-8">\n'
+            '<meta http-equiv="refresh" content="0; url=level2.html">\n'
+            f'<link rel="canonical" href="{target}">\n<meta name="robots" content="noindex">\n'
+            '<title>Level-2</title></head>\n<body><p><a href="level2.html">Level-2</a></p></body></html>\n'))
+        write_text(out_dir / (rel + REDIRECT_OLD + ".md"),
+                   f"Moved: [level2.md](level2.md) · {page_url(rel + 'level2.md')}\n")
 
     # instructions for AI agents
     for lang in ("zh", "en"):
@@ -1182,8 +1284,8 @@ def main() -> int:
             "@type": "FAQPage",
             "inLanguage": "zh-CN" if lang == "zh" else "en",
             "mainEntity": [
-                {"@type": "Question", "name": q,
-                 "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                {"@type": "Question", "name": plain(q),
+                 "acceptedAnswer": {"@type": "Answer", "text": plain(a, keep_urls=True)}}
                 for q, a in FAQ[lang]["items"]
             ],
         }
@@ -1205,12 +1307,12 @@ def main() -> int:
         rec = catalog_record(ds, aggs[ds["id"]])
         write_text(out_dir / f"datasets/{ds['id']}.json",
                    json.dumps(rec, ensure_ascii=False, indent=1) + "\n")
-    write_text(out_dir / "llms.txt", build_llms(aggs, stats))
-    write_text(out_dir / "llms-full.txt", build_llms_full(aggs, stats))
+    write_text(out_dir / "llms.txt", build_llms(aggs, stats, tpl))
+    write_text(out_dir / "llms-full.txt", build_llms_full(aggs, stats, tpl))
     written += ["catalog.json", "llms.txt", "llms-full.txt"]
 
     # sitemap: html + markdown twins (with hreflang) + machine files + robots
-    pages = ("index.html", "datasets/index.html", "l2-trial.html", "ai-agents.html",
+    pages = ("index.html", "datasets/index.html", "level2.html", "ai-agents.html",
              "quality.html", "faq.html")
     page_rels = list(pages) + [f"datasets/{ds['id']}.html" for ds in DATASETS]
     entries = []
@@ -1242,13 +1344,10 @@ def main() -> int:
     written += ["sitemap.xml", "robots.txt", f"datasets/*.json ({len(DATASETS)})"]
 
     if not args.quiet:
-        print(f"manifest   {args.manifest}")
+        print(f"manifest   {args.manifest.name}")
         print(f"version    {_VERSION}")
         print(f"base url   {base}")
-        print(f"output     {out_dir}")
         print(f"pages      {len(written)} files")
-        for rel in written:
-            print(f"  {rel}")
     return 0
 
 

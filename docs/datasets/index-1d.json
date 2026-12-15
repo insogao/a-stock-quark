@@ -5,12 +5,13 @@
   "en": "Broad-market index daily bars (9 indices)"
  },
  "description": {
-  "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-11，39,356 行；文件名为 .SH/.SZ/.CSI 后缀，列为 date + OHLC + volume + amount。",
-  "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-11, 39,356 rows; file names use .SH/.SZ/.CSI and columns are date + OHLC + volume + amount."
+  "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-11，39,356 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
+  "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-11: 39,356 rows, one Parquet file per index, with date + OHLC + volume + turnover."
  },
  "path_pattern": "index/1d/<code>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/index-1d.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/index-1d.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/index-1d.md",
  "columns": [
   {
    "name": "date",
@@ -80,8 +81,8 @@
     "en": "shares"
    },
    "notes": {
-    "zh": "成交量（股）",
-    "en": "Volume in shares"
+    "zh": "成交量（股）；深市指数为成分股口径",
+    "en": "Volume in shares; constituents for Shenzhen indices"
    }
   },
   {
@@ -92,8 +93,8 @@
     "en": "CNY"
    },
    "notes": {
-    "zh": "成交额（元）",
-    "en": "Turnover in CNY"
+    "zh": "成交额（元）；深市指数为成分股口径",
+    "en": "Turnover in CNY; constituents for Shenzhen indices"
    }
   }
  ],
@@ -109,26 +110,25 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "指数为点位口径：open/high/low/close 是指数点，不是元。",
-   "深市指数的 volume / amount 是成分股口径，不等于全市场总量；不要用它统计全市场成交。",
-   "文件名后缀是 .SH / .SZ / .CSI，与 1m/1d 行情和参考表的 .XSHG / .XSHE / .XBSE 不同，也与 stock/adj_factor 的 .SH / .SZ / .BJ 不同。",
-   "各指数起始日期不同，短历史指数的行数明显更少。"
+   "open/high/low/close 为指数点位。",
+   "深市指数的 volume / amount 为成分股口径。",
+   "文件名后缀为 .SH / .SZ / .CSI。"
   ],
   "en": [
-   "These are index levels: open/high/low/close are index points, not CNY prices.",
-   "For Shenzhen indices, volume / amount cover constituents only and are not whole-market totals.",
-   "File suffixes are .SH / .SZ / .CSI, unlike the .XSHG / .XSHE / .XBSE of the 1m/1d bars and reference tables, and unlike the .SH / .SZ / .BJ of stock/adj_factor.",
-   "Start dates differ by index, so shorter-history indices have materially fewer rows."
+   "open/high/low/close are index points.",
+   "Shenzhen index volume / amount cover constituents.",
+   "File suffixes are .SH / .SZ / .CSI."
   ]
  },
  "read_example": "import polars as pl\n\nidx = pl.read_parquet(\"index/1d/000300.SH.parquet\")\nprint(idx.tail(5))",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

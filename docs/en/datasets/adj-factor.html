@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A-share adjustment factor data download, forward/backward adjusted prices | a-stock-quark</title>
-<meta name="description" content="A-share adjustment-factor change events from 1900-01-01 to 2026-12-11: 58,474 rows, one Parquet file per year, aligned by backward asof on (symbol, date).">
+<title>Free A-share adjustment factor data: forward and backward adjusted prices (Parquet) | a-stock-quark</title>
+<meta name="description" content="A-share adjustment factors: 58,477 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices.">
 <meta name="keywords" content="A-share adjustment factor, forward adjusted price, backward adjusted price, ex-dividend data parquet, asof adjustment factors">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html">
 <link rel="alternate" type="text/markdown" href="adj-factor.md">
@@ -13,77 +13,80 @@
 <link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/datasets/adj-factor.html">
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A-share adjustment factor data download, forward/backward adjusted prices | a-stock-quark">
-<meta property="og:description" content="A-share adjustment-factor change events from 1900-01-01 to 2026-12-11: 58,474 rows, one Parquet file per year, aligned by backward asof on (symbol, date).">
+<meta property="og:title" content="Free A-share adjustment factor data: forward and backward adjusted prices (Parquet) | a-stock-quark">
+<meta property="og:description" content="A-share adjustment factors: 58,477 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices.">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Adjustment factors (event table)","description":"A-share adjustment-factor change events from 1900-01-01 to 2026-12-11: 58,474 rows, one Parquet file per year, aligned by backward asof on (symbol, date).","url":"https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A-share adjustment factor","forward adjusted price","backward adjusted price","ex-dividend data parquet","asof adjustment factors"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"stock/adj_factor/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"745057 bytes"}],"temporalCoverage":"1900-01-01/2026-12-14"}</script>
+<script src="../../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Adjustment factors (ex-date events)","description":"A-share adjustment factors: 58,477 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices.","url":"https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A-share adjustment factor","forward adjusted price","backward adjusted price","ex-dividend data parquet","asof adjustment factors"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1900-01-01/2026-12-14","distribution":[{"@type":"DataDownload","name":"stock/adj_factor/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"745057 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="../../en/index.html">a-stock-quark<span>.</span></a>
-<nav class="nav" aria-label="primary"><a href="../../en/index.html">Home</a><a href="../../en/datasets/index.html" aria-current="page">Datasets</a><a href="../../en/l2-trial.html">L2 trial</a><a href="../../en/quality.html">Data quality</a><a href="../../en/faq.html">FAQ</a><a href="../../en/ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/adj-factor.html">中文</a></nav>
+<a class="brand" href="../index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../index.html">Home</a><a href="../datasets/index.html" aria-current="page">Datasets</a><a href="../level2.html">Level-2</a><a href="../quality.html">Data quality</a><a href="../faq.html">FAQ</a><a href="../ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/adj-factor.html">中文</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<nav class="crumbs"><a href="../../en/index.html">Home</a> /
-<a href="../../en/datasets/index.html">Datasets</a> / <span>Adjustment factors (event table)</span></nav>
+<nav class="crumbs"><a href="../index.html">Home</a> /
+<a href="index.html">Datasets</a> / <span>Adjustment factors (ex-date events)</span></nav>
 <p class="kicker">stock/adj_factor/&lt;YYYY&gt;.parquet</p>
-<h1>Adjustment factors (event table)</h1>
-<p class="answer">Adjustment factors (event table) at <code>stock/adj_factor/&lt;YYYY&gt;.parquet</code> covers 1900-01-01 to 2026-12-14: 16 files, 58,477 rows, 745.1 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated ex-dates.</p>
-<p class="lede"><code>stock/adj_factor/</code> is a change-event table, not a daily table: a row exists only when a stock's adjustment factor changes on an ex-rights or ex-dividend day. The 2011–2026 set has 16 files and 58,474 rows. Align it to a daily panel with a backward asof join on <code>(symbol, date)</code>, then compute backward- or forward-adjusted prices; dates without a new row carry the last change forward.</p>
-<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>58,477</b></div><div><span>Size</span><b>745.1 KB</b></div><div><span>Date range</span><b>1900-01-01 .. 2026-12-14</b></div><div><span>File state</span><b>15 sealed / 1 open</b></div></div>
-<p class="small">includes pre-2011 carry-in placeholder rows (<code>1900-01-01</code>)</p>
+<h1>Adjustment factors (ex-date events)</h1>
+<p class="answer">Adjustment factors (ex-date events) covers 1900-01-01 to 2026-12-14: 16 files, 58,477 rows, 745.1 KB. Updated every trading day (new rows on ex-dates); free download, no registration.</p>
+<p class="lede">Adjustment factors are recorded per ex-rights / ex-dividend event: when a stock goes ex, one row with its cumulative factor is added. One file per year, under 1 MB in total. Read every year and match each bar to the latest factor at or before its date (a backward asof join) to get the factor for any day: backward-adjusted = raw x <code>adj_factor</code>; forward-adjusted = raw x f(t) / f(anchor date). Factor files use <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code>, which correspond to <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> in the bars; the example below includes the mapping.</p>
+<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>58,477</b></div><div><span>Size</span><b>745.1 KB</b></div><div><span>Date range</span><b>1900-01-01 .. 2026-12-14</b></div><div><span>Updates</span><b>Updated every trading day (new rows on ex-dates)</b></div><div><span>File status</span><b>15 archived / 1 updating</b></div></div>
+<p class="small">The 1900-01-01 start comes from opening rows: the 2011 file carries each stock's last pre-2011 factor (mostly 1.0), so a factor is available from the first day of 2011.</p>
 <aside class="download-box">
-<p><strong>Download the data</strong></p>
-<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
-<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
-<span class="code-pill">Passcode <b>b9dp</b></span></p>
-<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+<p><strong>Free download</strong></p>
+<p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
-<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code> / <code>.NQ</code> (unlike the bar tables)</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>date</td><td>Factor change date (ex-date)</td></tr><tr><td><code>adj_factor</code></td><td><code>double</code></td><td>ratio</td><td>Cumulative factor, 1.0 on listing day</td></tr></tbody></table></div>
-<h2>Coverage by year</h2>
-<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Year</th><th scope="col">Files</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">Date range</th></tr></thead><tbody><tr><td>2011</td><td>1</td><td>7,824</td><td>63.2 KB</td><td>1900-01-01 .. 2011-12-29</td></tr><tr><td>2012</td><td>1</td><td>1,977</td><td>26.6 KB</td><td>2012-01-05 .. 2012-12-31</td></tr><tr><td>2013</td><td>1</td><td>1,958</td><td>27.4 KB</td><td>2013-01-04 .. 2013-12-24</td></tr><tr><td>2014</td><td>1</td><td>2,186</td><td>30.0 KB</td><td>2014-01-06 .. 2014-12-31</td></tr><tr><td>2015</td><td>1</td><td>2,508</td><td>33.3 KB</td><td>2015-01-06 .. 2015-12-31</td></tr><tr><td>2016</td><td>1</td><td>2,481</td><td>33.3 KB</td><td>2016-01-06 .. 2016-12-30</td></tr><tr><td>2017</td><td>1</td><td>3,091</td><td>39.7 KB</td><td>2017-01-03 .. 2017-12-29</td></tr><tr><td>2018</td><td>1</td><td>3,146</td><td>43.1 KB</td><td>2018-01-03 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>3,060</td><td>41.5 KB</td><td>2019-01-03 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>3,393</td><td>44.5 KB</td><td>2020-01-03 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>3,837</td><td>49.7 KB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>3,974</td><td>53.0 KB</td><td>2022-01-05 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>4,036</td><td>54.7 KB</td><td>2023-01-06 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>4,925</td><td>67.5 KB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>5,074</td><td>68.9 KB</td><td>2025-01-03 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>5,007</td><td>68.4 KB</td><td>2026-01-05 .. 2026-12-14</td></tr></tbody></table></div>
-<h2>Known caveats</h2>
-<ul class="notes"><li>This is an event table: never join it by date directly or interpolate. Use a backward asof join on <code>(symbol, date)</code> and carry the last value forward.</li><li>Backward-adjusted price = raw price x <code>adj_factor</code>; forward-adjusted price = raw price x f(t) / f(anchor date). Both are ratios only.</li><li>Adjustment applies to prices only; volume, amount and turnover ratios are not multiplied.</li><li><code>symbol</code> uses <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code> / <code>.NQ</code> (e.g. <code>600000.SH</code>), not the <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> of the 1m / 1d bars: this is the only stock table with a different suffix. Map it first (<code>.SH-&gt;.XSHG</code>, <code>.SZ-&gt;.XSHE</code>, <code>.BJ-&gt;.XBSE</code>, drop <code>.NQ</code>, which has no v2 counterpart) or join on the 6-digit code.</li><li><code>stock/adj_factor/2011.parquet</code> carries each stock's last pre-2011 row as carry-in, mostly a 1.0 placeholder dated <code>1900-01-01</code>.</li><li>A stock that never adjusted has no factor row and should be treated as 1.0. The change date is the ex-date, and that day's price is already post-adjustment.</li></ul>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code> (= <code>.XSHG</code> / <code>.XSHE</code> / <code>.XBSE</code> in the bars)</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>date</td><td>Ex-date (factor effective date)</td></tr><tr><td><code>adj_factor</code></td><td><code>double</code></td><td>ratio</td><td>Cumulative factor, 1.0 on listing day</td></tr></tbody></table></div>
 <h2>Read example</h2>
 <pre><code>import polars as pl
 
-# Bars use .XSHG/.XSHE/.XBSE, factors use .SH/.SZ/.BJ/.NQ: map suffixes or join on the 6-digit code.
-SUFFIX = dict(SH=&quot;XSHG&quot;, SZ=&quot;XSHE&quot;, BJ=&quot;XBSE&quot;)
-def to_v2_symbol(symbol: str):
-    code, suf = symbol.rsplit(&quot;.&quot;, 1)
-    return code + &quot;.&quot; + SUFFIX[suf] if suf in SUFFIX else None  # .NQ dropped
+# daily bars for one year
 px = (pl.read_parquet(&quot;stock/1d/2024.parquet&quot;)
-        .with_columns(pl.from_epoch(&quot;ts&quot;, time_unit=&quot;ms&quot;).dt.date().alias(&quot;date&quot;),
-                      pl.col(&quot;symbol&quot;).str.slice(0, 6).alias(&quot;code&quot;))
-        .sort([&quot;code&quot;, &quot;date&quot;]))
-fac = (pl.read_parquet(&quot;stock/adj_factor/2024.parquet&quot;)
-         .with_columns(pl.col(&quot;symbol&quot;).str.slice(0, 6).alias(&quot;code&quot;))
-         .sort([&quot;code&quot;, &quot;date&quot;]))
+        .with_columns(pl.from_epoch(&quot;ts&quot;, time_unit=&quot;ms&quot;).dt.date().alias(&quot;date&quot;))
+        .sort([&quot;symbol&quot;, &quot;date&quot;]))
 
-px = (px.join_asof(fac, on=&quot;date&quot;, by=&quot;code&quot;, strategy=&quot;backward&quot;)
+# factors: read ALL years and map .SH/.SZ/.BJ -&gt; .XSHG/.XSHE/.XBSE
+fac = (pl.read_parquet(&quot;stock/adj_factor/*.parquet&quot;)
+         .filter(~pl.col(&quot;symbol&quot;).str.ends_with(&quot;.NQ&quot;))
+         .with_columns(pl.col(&quot;symbol&quot;)
+                         .str.replace(r&quot;\.SH$&quot;, &quot;.XSHG&quot;)
+                         .str.replace(r&quot;\.SZ$&quot;, &quot;.XSHE&quot;)
+                         .str.replace(r&quot;\.BJ$&quot;, &quot;.XBSE&quot;))
+         .sort([&quot;symbol&quot;, &quot;date&quot;]))
+
+px = (px.join_asof(fac, on=&quot;date&quot;, by=&quot;symbol&quot;, strategy=&quot;backward&quot;)
+        .with_columns(pl.col(&quot;adj_factor&quot;).fill_null(1.0))
         .with_columns((pl.col(&quot;close&quot;) * pl.col(&quot;adj_factor&quot;)).alias(&quot;close_hfq&quot;)))
-print(px.select([&quot;symbol&quot;, &quot;date&quot;, &quot;close&quot;, &quot;close_hfq&quot;]).tail())</code></pre>
-<p class="small"><a href="../../en/datasets/index.html">Back to all datasets</a></p>
+print(px.filter(pl.col(&quot;symbol&quot;) == &quot;600000.XSHG&quot;)
+        .select([&quot;symbol&quot;, &quot;date&quot;, &quot;close&quot;, &quot;adj_factor&quot;, &quot;close_hfq&quot;]).tail())</code></pre>
+<h2>Coverage by year</h2>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">Year</th><th scope="col">Files</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">Date range</th></tr></thead><tbody><tr><td>2011</td><td>1</td><td>7,824</td><td>63.2 KB</td><td>1900-01-01 .. 2011-12-29</td></tr><tr><td>2012</td><td>1</td><td>1,977</td><td>26.6 KB</td><td>2012-01-05 .. 2012-12-31</td></tr><tr><td>2013</td><td>1</td><td>1,958</td><td>27.4 KB</td><td>2013-01-04 .. 2013-12-24</td></tr><tr><td>2014</td><td>1</td><td>2,186</td><td>30.0 KB</td><td>2014-01-06 .. 2014-12-31</td></tr><tr><td>2015</td><td>1</td><td>2,508</td><td>33.3 KB</td><td>2015-01-06 .. 2015-12-31</td></tr><tr><td>2016</td><td>1</td><td>2,481</td><td>33.3 KB</td><td>2016-01-06 .. 2016-12-30</td></tr><tr><td>2017</td><td>1</td><td>3,091</td><td>39.7 KB</td><td>2017-01-03 .. 2017-12-29</td></tr><tr><td>2018</td><td>1</td><td>3,146</td><td>43.1 KB</td><td>2018-01-03 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>3,060</td><td>41.5 KB</td><td>2019-01-03 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>3,393</td><td>44.5 KB</td><td>2020-01-03 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>3,837</td><td>49.7 KB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>3,974</td><td>53.0 KB</td><td>2022-01-05 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>4,036</td><td>54.7 KB</td><td>2023-01-06 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>4,925</td><td>67.5 KB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>5,074</td><td>68.9 KB</td><td>2025-01-03 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>5,007</td><td>68.4 KB</td><td>2026-01-05 .. 2026-12-14</td></tr></tbody></table></div>
+<p class="small"><a href="index.html">Back to all datasets</a></p>
 <h2>Related pages</h2>
 <ul class="links">
-<li><a href="../../en/quality.html">Data quality and verification</a></li>
-<li><a href="../../en/faq.html">FAQ</a></li>
+<li><a href="../quality.html">Data quality and verification</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../level2.html">Level-2</a></li>
 </ul>
 </main>
 <footer class="site-foot"><div class="wrap">
-<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
-<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.220511</code> ·
-<a href="../../en/ai-agents.html">For AI agents</a> ·
-<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
-<a href="../../en/quality.html">Data quality</a> ·
-<a href="../../en/faq.html">FAQ</a> ·
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
+<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: <code>v2.20261215.170508</code> ·
+<a href="../ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
+<a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·
+<a href="../quality.html">Data quality</a> ·
+<a href="../faq.html">FAQ</a> ·
 <a href="../../llms.txt">llms.txt</a></p>
 </div></footer>
 </body>

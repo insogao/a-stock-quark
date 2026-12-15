@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/trade-calendar.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/trade-calendar.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Trading calendar (1990–2027)
+[Home](../index.html) / [Datasets](index.html) / Trading calendar (1990–2027)
 
 reference/trade_calendar.parquet
 
 # Trading calendar (1990–2027)
 
-Trading calendar (1990–2027) at `reference/trade_calendar.parquet` covers 1990-12-19 to 2027-12-31: 1 files, 9,040 rows, 113.7 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Trading calendar (1990–2027) covers 1990-12-19 to 2027-12-31: 1 file, 9,040 rows, 113.7 KB. Updated in batches; free download, no registration.
 
-`reference/trade_calendar.parquet` is a four-column trading calendar covering 1990-12-19 to 2027-12-31 with 9,040 open days. Each row says whether the date is open and gives the previous and next open day, which simplifies rebalance alignment, holding-period maths and date completion in backtests.
+`reference/trade_calendar.parquet` lists all 9,040 open days from 1990-12-19 to 2027-12-31, each with the previous and next open day, which makes rebalance alignment, holding periods and date completion simple. The exchange's published future holiday schedule is included.
 
-- **Files**: **1**
-- **Rows**: **9,040**
-- **Size**: **113.7 KB**
-- **Date range**: **1990-12-19 .. 2027-12-31**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 9,040
+- **Size**: 113.7 KB
+- **Date range**: 1990-12-19 .. 2027-12-31
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -35,18 +36,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `is_open` | `bool` | — | Whether the market is open |
 | `prev_open` | `date32` | date | Previous open day |
 | `next_open` | `date32` | date | Next open day |
-
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/trade_calendar.parquet` | 9,040 | 113.7 KB | sealed |
-
-## Known caveats
-
-- Future dates are the published exchange plan, not history; keep a `date <= t` guard in backtests.
-- The table has four columns only and does not encode half-days or ad-hoc closures.
-- `prev_open` / `next_open` may be null at the boundaries.
 
 ## Read example
 
@@ -58,12 +47,19 @@ open_days = cal.filter(pl.col("is_open"))
 print(open_days.tail(5))
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/trade_calendar.parquet` | 9,040 | 113.7 KB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

@@ -5,12 +5,13 @@
   "en": "Shareholder increases and decreases"
  },
  "description": {
-  "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、方向、变动股数、比例与均价。",
-  "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10, 355,258 rows with holder type, direction, shares, ratios and average price."
+  "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、增减方向、变动股数、比例与均价。",
+  "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10: 355,258 rows with holder type, direction, shares, ratios and average price."
  },
  "path_pattern": "reference/shareholder_trades.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md",
  "columns": [
   {
    "name": "symbol",
@@ -157,26 +158,23 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "change_ratio / after_ratio 为百分数，change_shares / after_shares / total_shares 单位为股。",
-   "avg_price 可为 null（公告未披露均价）；不要用 0 填补。",
-   "一行是一条公告明细，不是一天一只股票一行；聚合时注意同一公告可能包含多条持有人记录。",
-   "按公告日做 PIT 时应使用 ann_date <= t，公告日之后的实际成交信息不在本表。"
+   "change_ratio / after_ratio 为百分数；股数单位为股。",
+   "一行是一条公告明细；按公告时点取数用 ann_date <= t。"
   ],
   "en": [
-   "change_ratio / after_ratio are percentages; change_shares / after_shares / total_shares are in shares.",
-   "avg_price can be null when no average price was disclosed; do not fill it with zero.",
-   "One row is one filing detail, not one stock-day; a filing may contain several holder rows.",
-   "For point-in-time use, filter with ann_date <= t; actual post-filing executions are not in this table."
+   "change_ratio / after_ratio are percentages; shares are in shares.",
+   "One row per filing detail; point-in-time filter with ann_date <= t."
   ]
  },
  "read_example": "import polars as pl\n\ntr = pl.read_parquet(\"reference/shareholder_trades.parquet\")\none = tr.filter(pl.col(\"symbol\") == \"600000.XSHG\").sort(\"ann_date\")\nprint(one.tail())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

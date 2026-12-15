@@ -120,3 +120,43 @@ def test_sync_retries_on_sha256_mismatch_and_succeeds(tmp_path: Path) -> None:
     assert res["downloaded"] == ["stock/1d/daily/2026.parquet"]
     assert res["failed_checksum"] == []
     assert (tmp_path / "stock/1d/daily/2026.parquet").read_bytes() == good_bytes
+
+
+def test_prefix_limits_sync_to_selected_paths(tmp_path: Path) -> None:
+    a, b = b"daily-2024", b"minute-2024-03"
+    manifest = {"files": [
+        {"path": "stock/1d/2024.parquet", "size": len(a), "sha256": _sha(a)},
+        {"path": "stock/1m/2024/2024-03.part-00.parquet", "size": len(b), "sha256": _sha(b)},
+    ]}
+    remote_index = {
+        "stock/1d/2024.parquet": {"fid": "a", "size": len(a), "updated_at": 1},
+        "stock/1m/2024/2024-03.part-00.parquet": {"fid": "b", "size": len(b), "updated_at": 1},
+    }
+    blobs = {"a": a, "b": b}
+
+    def dl(fid: str, temp_dir: Path, name: str) -> Path:
+        temp_dir.mkdir(parents=True, exist_ok=True)
+        out = temp_dir / name
+        out.write_bytes(blobs[fid])
+        return out
+
+    res = sync_from_manifest(tmp_path, manifest, remote_index, dl, retry_delay_s=0, prefixes=["stock/1d/"])
+    assert res["downloaded"] == ["stock/1d/2024.parquet"]
+    assert res["not_selected"] == 1
+    assert not (tmp_path / "stock/1m").exists()
+
+
+def test_share_url_passcode_and_prefix_pruning() -> None:
+    from sync_datahub import QuarkShareClient, dir_may_contain, split_share_url
+
+    assert split_share_url("https://pan.quark.cn/s/abc?pwd=b9dp") == ("https://pan.quark.cn/s/abc", "b9dp")
+    c = QuarkShareClient("cli.cjs", "https://pan.quark.cn/s/abc?pwd=b9dp")
+    assert c.share_url == "https://pan.quark.cn/s/abc" and c.passcode == "b9dp"
+    assert c._share_args() == ["share-detail", "--url", "https://pan.quark.cn/s/abc", "--passcode", "b9dp"]
+    assert QuarkShareClient("cli.cjs", "https://pan.quark.cn/s/abc?pwd=x", passcode="y").passcode == "y"
+
+    pre = ("stock/1d/", "reference/trade_calendar.parquet")
+    assert dir_may_contain("stock", pre) and dir_may_contain("stock/1d", pre)
+    assert dir_may_contain("reference", pre)
+    assert not dir_may_contain("stock/1m", pre) and not dir_may_contain("index", pre)
+    assert dir_may_contain("anything", ())

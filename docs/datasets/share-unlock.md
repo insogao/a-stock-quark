@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/share-unlock.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/share-unlock.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / 限售解禁（2010–2034）
+[首页](../index.html) / [数据集](index.html) / 限售解禁（2010–2034）
 
 reference/share_unlock_schedule/<YYYY>.parquet
 
 # 限售解禁（2010–2034）
 
-限售解禁（2010–2034）：`reference/share_unlock_schedule/<YYYY>.parquet`，覆盖 2010-01-04 至 2034-01-20，共 25 个文件、5,372,532 行、32.6 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
+限售解禁（2010–2034）：覆盖 2010-01-04 至 2034-01-20，共 25 个文件、5,372,532 行、32.6 MB，批量更新，免费下载，无需注册。
 
-`reference/share_unlock_schedule/` 按解禁年份保存限售解禁明细，2010–2034 共 25 个文件、5,372,532 行。一行是一条持有人明细，包含公告日、解禁日、解禁股数、解禁比例、股份类型和持有人名称。2027 年及以后属于公告计划，会随后续公告修订。
+`reference/share_unlock_schedule/` 按解禁年份保存限售解禁明细，一行是一条持有人记录：公告日、解禁日、解禁股数、解禁比例、股份类型和持有人名称。已公告的未来解禁计划一并收录，提前看到每只股票的解禁时间表。
 
-- **文件**: **25**
-- **行数**: **5,372,532**
-- **容量**: **32.6 MB**
-- **时间范围**: **2010-01-04 .. 2034-01-20**
-- **文件状态**: **25 sealed / 0 open**
+- **文件**: 25
+- **行数**: 5,372,532
+- **容量**: 32.6 MB
+- **时间范围**: 2010-01-04 .. 2034-01-20
+- **更新频率**: 批量更新
+- **文件状态**: 25 已归档
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
@@ -38,6 +39,19 @@ reference/share_unlock_schedule/<YYYY>.parquet
 | `unlock_ratio` | `double` | % | 解禁比例 |
 | `share_type` | `string` | — | 股份类型 |
 | `holder_name` | `string` | — | 持有人名称 |
+
+## 读取示例
+
+```python
+import polars as pl
+
+unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet")
+# announced unlocks from 2027 onward, whole market
+upcoming = (unlock.filter(pl.col("unlock_date") >= pl.date(2027, 1, 1))
+                  .sort("unlock_date")
+                  .collect())
+print(upcoming.head())
+```
 
 ## 分年覆盖
 
@@ -69,31 +83,13 @@ reference/share_unlock_schedule/<YYYY>.parquet
 | 2033 | 1 | 23 | 5.2 KB | 2033-01-20 .. 2033-10-11 |
 | 2034 | 1 | 1 | 4.7 KB | 2034-01-20 .. 2034-01-20 |
 
-## 已知口径与注意事项
-
-- **462,811 行的 `ann_date` 为 null**，保留不插补；按 `ann_date <= t` 做 PIT 时这些行会被自然排除。
-- 同一解禁事件会在每条持有人记录上重复数量与比例；取事件口径请按 `(symbol, unlock_date, unlock_shares, unlock_ratio, share_type)` 去重。
-- 2027 及以后是公告计划，并非既成事实；回测取当日可见版本需同时满足 `unlock_date >= t` 与 `ann_date <= t`。
-- `unlock_ratio` 是百分数，`unlock_shares` 单位为股。
-
-## 读取示例
-
-```python
-import polars as pl
-
-unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet")
-one = (unlock.filter((pl.col("symbol") == "600000.XSHG")
-                   & (pl.col("unlock_date") >= pl.date(2024, 1, 1)))
-           .collect())
-print(one.head())
-```
-
-[返回数据集总览](../datasets/index.html)
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 

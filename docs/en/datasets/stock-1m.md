@@ -1,44 +1,60 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / A-share 1-minute bars (2011–2026)
+[Home](../index.html) / [Datasets](index.html) / A-share 1-minute bars (2011–2026)
 
 stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet
 
 # A-share 1-minute bars (2011–2026)
 
-A-share 1-minute bars (2011–2026) at `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet` covers 2011-01-04 to 2026-12-14: 1,158 files, 3,511,871,083 rows, 40.53 GB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated daily.
+A-share 1-minute bars (2011–2026) covers 2011-01-04 to 2026-12-14: 1,158 files, 3,511,871,083 rows, 40.53 GB. Updated every trading day; free download, no registration.
 
-`stock/1m/` holds the full-market 1-minute K-line history from 2011-01-04 to 2026-12-10: 1,157 Parquet files and 3,509,183,692 rows. Each row is one 1-minute bar. `ts` is the bar END time, `symbol` is a 6-digit code plus exchange suffix, and prices are raw (unadjusted). Parts are organised by year and month, and every file stays under 48 MB, which keeps automated sync and selective scans simple.
+Every 1-minute bar of every A-share, delisted names included, since 2011: 241 bars per trading day, from the `09:30` opening call-auction bar to the `15:00` closing bar. Each month is split by size into a few small files (each under 48 MB), so you can download exactly the years and months you study. Prices are raw; combine them with the adjustment factors for forward or backward adjusted prices. Suspension days up to 2026-09 appear as zero-volume flat bars; from 2026-10 they are listed in `reference/suspensions.parquet`.
 
-- **Files**: **1,158**
-- **Rows**: **3,511,871,083**
-- **Size**: **40.53 GB**
-- **Date range**: **2011-01-04 .. 2026-12-14**
-- **File state**: **1,153 sealed / 5 open**
+- **Files**: 1,158
+- **Rows**: 3,511,871,083
+- **Size**: 40.53 GB
+- **Date range**: 2011-01-04 .. 2026-12-14
+- **Updates**: Updated every trading day
+- **File status**: 1,153 archived / 5 updating
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
 | Column | Type | Unit | Notes |
 | --- | --- | --- | --- |
-| `ts` | `int64` | milliseconds | Bar END time in Unix milliseconds (UTC axis; Beijing = UTC+8) |
-| `symbol` | `string` | — | 6-digit code + `.XSHG` / `.XSHE` / `.XBSE` |
+| `ts` | `int64` | milliseconds | Bar **END** time in Unix milliseconds (UTC axis; Beijing = UTC+8); `09:30` is the call auction, 241 bars per day |
+| `symbol` | `string` | — | 6-digit code + `.XSHG` (Shanghai) / `.XSHE` (Shenzhen) / `.XBSE` (Beijing) |
 | `open` | `double` | CNY | Raw, unadjusted price |
 | `high` | `double` | CNY | Raw, unadjusted price |
 | `low` | `double` | CNY | Raw, unadjusted price |
 | `close` | `double` | CNY | Raw, unadjusted price |
-| `volume` | `double` | shares | Converted from lots (x100) |
-| `amount` | `double` | CNY | Converted from thousand yuan (x1000) |
+| `volume` | `double` | shares | Volume in shares |
+| `amount` | `double` | CNY | Turnover in CNY |
+
+## Read example
+
+```python
+import polars as pl
+
+# one month of minute bars; each month is split into a few part files
+bars = pl.read_parquet("stock/1m/2024/2024-03.part-00.parquet")
+one = (bars.filter(pl.col("symbol") == "600000.XSHG")
+           .with_columns(pl.from_epoch("ts", time_unit="ms")
+                           .dt.replace_time_zone("UTC")
+                           .dt.convert_time_zone("Asia/Shanghai")
+                           .alias("bar_end")))   # ts = bar END time
+print(one.head(5))
+```
 
 ## Coverage by year
 
@@ -61,32 +77,13 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2025 | 125 | 321,744,640 | 3.91 GB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 118 | 308,159,273 | 3.91 GB | 2026-01-05 .. 2026-12-14 |
 
-## Known caveats
-
-- `ts` is the bar END time: `09:30` is the opening call-auction bar, the `09:31` bar covers 09:30:00–09:30:59, and there are 241 bars per day.
-- From 2011 to 2026-09, stocks suspended all day are filled with 241 zero-volume flat bars. From 2026-10 that fill stops; suspensions are listed in `reference/suspensions.parquet` and gaps are classified in `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`.
-- `volume` is already converted from lots to shares (x100) and `amount` from thousand yuan to yuan (x1000), including the Beijing exchange.
-- Bars are aggregated from matching snapshots, not tick-by-tick trades, so they are not suitable for order-flow or microstructure research.
-- Unmapped legacy NEEQ codes carry `.NQ` and are outside the stock universe.
-
-## Read example
-
-```python
-import polars as pl
-
-lf = pl.scan_parquet("stock/1m/**/*.parquet")
-bars = (lf.filter(pl.col("symbol") == "600000.XSHG")
-          .head(10)
-          .collect())
-print(bars)
-```
-
-[Back to all datasets](../../en/datasets/index.html)
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

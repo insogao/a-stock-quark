@@ -5,12 +5,13 @@
   "en": "Daily share capital and market value"
  },
  "description": {
-  "zh": "A 股每日股本与市值表，2011-01-04 至 2026-12-10，14,173,764 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
-  "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-10, 14,173,764 rows with total/float shares, market caps and free-float turnover."
+  "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-10，14,173,764 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
+  "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-10: 14,173,764 rows with total/float shares, market caps and free-float turnover."
  },
  "path_pattern": "reference/share_capital_daily/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md",
  "columns": [
   {
    "name": "symbol",
@@ -133,26 +134,25 @@
   "open": 1
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
    "total_shares / float_shares 单位为股，total_mv / circ_mv 单位为元。",
-   "turnover_rate_f 是自由流通换手率，单位为百分数（1.42 表示 1.42%）。",
-   "basis 固定为 daily；B 股与部分无行情证券可能缺席。",
-   "市值由当日股本与价格计算，除权日附近可能出现口径跳变，做因子时建议先对齐复权因子。"
+   "turnover_rate_f 为百分数（1.42 表示 1.42%）。",
+   "basis 固定为 daily。"
   ],
   "en": [
-   "total_shares / float_shares are in shares; total_mv / circ_mv are in CNY.",
-   "turnover_rate_f is free-float turnover in percent (1.42 means 1.42%).",
-   "basis is daily; B shares and some securities without bars may be absent.",
-   "Market values combine that day's share count and price, so values can jump around ex-dates; align adjustment factors before building factors."
+   "total_shares / float_shares are in shares; total_mv / circ_mv in CNY.",
+   "turnover_rate_f is a percentage (1.42 means 1.42%).",
+   "basis is daily."
   ]
  },
  "read_example": "import polars as pl\n\ncap = pl.scan_parquet(\"reference/share_capital_daily/*.parquet\")\none = (cap.filter((pl.col(\"symbol\") == \"000001.XSHE\")\n                  & (pl.col(\"date\") == pl.date(2024, 6, 28)))\n          .collect())\nprint(one)",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

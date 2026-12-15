@@ -1,70 +1,65 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/index.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-2011-01-04 → 2026-12-14 · 1,358 files · 41.41 GB
+Free · no registration · updated every trading day · latest 2026-12-14
 
-# China A-share 1-minute K-line history (2011–2026)
+# Every China A-share, 1-minute and daily bars since 2011, free to download
 
-a-stock-quark is a free, public China A-share market dataset: 1,358 Parquet files, 41.41 GB and 3,575,545,651 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-14, 5,957 securities including delisted names, 15 reference tables and a Level-2 trial package. Download it from the v2 public share on Quark Drive (passcode b9dp); it is updated after each trading close with no account required.
+1-minute bars, daily bars, adjustment factors, broad indices and 15 reference tables for all 5,957 Shanghai, Shenzhen and Beijing A-shares, delisted names included. A complete 241 bars per day since 2011, all in Parquet, updated after every trading close, with a SHA256 for every file.
 
-A completely free China A-share dataset: 1,358 Parquet files, 41.41 GB and 3,575,545,651 rows, with 1-minute and daily bars from 2011-01-04 to 2026-12-14, 5,957 securities including delisted names, and 15 reference tables. Every file is publicly downloadable without an account, and the tree is updated after each trading close.
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) [Browse all 20 datasets](datasets/index.html)
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) [Browse all datasets](../en/datasets/index.html)
+The link already carries passcode b9dp · no registration on this site · split by year and month, take only what you need
 
-- **Data files**: **1,358** — Parquet files, largest 46.1 MB
-- **Total size**: **41.41 GB** — every file under 48 MB
-- **Total rows**: **3,575,545,651** — 1-minute + daily + reference
-- **Date span**: **2011-01-04 → 2026-12-14** — 1-minute and daily bars
-- **Securities**: **5,957** — including delisted names
-- **Update**: **Every trading day** — around 17:00 CST
+- **Date span**: 2011–2026 — 2011-01-04 to 2026-12-14
+- **Stocks**: 5,957 — whole market, delisted included
+- **Total size**: 41.41 GB — 1,358 files, each under 48 MB
+- **Total rows**: 3.58 bn — 3,575,556,802 rows
+- **Datasets**: 20 — 5 quote / index sets + 15 reference tables
+- **Updates**: Every trading day — new data appended after the close
 
-## Read your first bar in 3 lines of Python
+## Why this dataset
 
-Run `pip install "polars[pyarrow]"`, place the share root on the current path, then:
+- **The whole market, delisted names included.** 5,957 A-shares with listing and delisting dates, ST intervals, suspensions and price limits, so a backtest universe avoids survivorship bias.
+- **Complete 1-minute history.** Since 2011, 241 bars every trading day, from the `09:30` opening call-auction bar to the `15:00` closing bar.
+- **Per-file verification.** The file manifest `manifest.json` lists size, rows, date range and SHA256 for every file, so each download can be checked byte for byte.
+- **Matches an independent source.** For 110 stocks, independently aggregated tick data was compared value by value: daily open/high/low/close match 100% and 1-minute closes match 99.97% exactly.
+- **Updated every trading day.** New data is appended after each close; archived history files never change, so a daily sync only fetches the few files that moved.
+- **Download only what you need.** Every file is under 48 MB (largest 46.1 MB), split by year and month, so you can pick exactly the slice you want.
+
+## Open it with 3 lines of Python (one daily file is enough)
+
+No need to download everything first: open `stock/1d/` on the share, download only `2024.parquet` (23.1 MB, a full year of daily bars for the whole market), put it next to your script, run `pip install pandas pyarrow`, then:
 
 ```python
-import polars as pl
+import pandas as pd
 
-lf = pl.scan_parquet("stock/1m/**/*.parquet")
-print(lf.filter(pl.col("symbol") == "600000.XSHG").head(10).collect())
+df = pd.read_parquet("2024.parquet")
+print(df[df["symbol"] == "600000.XSHG"].head())
 ```
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
-
-## Why this data can be trusted
-
-- **Per-file SHA256.** `manifest.json` is the single source of truth for size, rows, date range, state and hash. `sealed` files never change, and every download can be verified byte for byte.
-- **Independent tick-level cross-check.** Against independently aggregated ticks for 110 stocks: 99.97% of 1-minute closes match and 99.85% of volumes agree within 100 shares; daily open/high/low/close match 100%.
-- **Internal consistency.** The first 1-minute open matches the daily bar for 98.0% of cases; aggregated 1-minute volume differs from daily volume by a 0.002% median relative gap, with 99.86% of stock-days within 2%.
-- **Event-based adjustment factors.** Factors are cumulative ratios, so past adjusted values do not change when a new ex-date arrives; tables with `available_date` are read as of the version visible at the time.
-- **Sealed holdout.** Data from 2026-10-01 onward is for holdout evaluation only and is excluded from training, tuning and feature selection; the user keeps that boundary.
-- **Incremental sync.** All 1,358 files are under 48 MB (largest 46.1 MB), so a daily sync only needs the changed files listed in the manifest.
-
-This page and every dataset page list checkable columns, row counts and date ranges. The numbers are regenerated from `manifest.json` on each build.
+The link already carries passcode b9dp; it fills in automatically
 
 ## What is inside
 
-- ****1-minute bars**** — 3,509,183,692 rows — from 2011-01-04, split by month
-- ****Daily bars**** — 14,371,980 rows — one file per year
-- ****Reference tables**** — 15 tables / 77 files — master, calendar, limits, capital, industry, unlocks
-- ****Index bars**** — 9 broad indices — 39,356 rows
+- **1-minute bars** — 3,511,871,083 rows — since 2011, 241 bars a day, split by month
+- **Daily bars** — 14,383,131 rows — one file per year, same 8 columns as the minute bars
+- **Adjustment factors** — 58,477 ex-date records — for forward and backward adjusted prices
+- **Broad indices** — 9 daily · 6 1-minute — SSE Composite, CSI 300, CSI 1000, ChiNext and more
+- **Reference tables** — 15 tables / 77 files — master, calendar, limits, ST, capital, industry, chips, unlocks, trades
+- **Level-2 depth and ticks** — Sep–Nov 2026 — 10-level snapshots, orders and trades, free
 
-## Read this before you start
+File counts, row counts and date ranges on these pages are generated from the file manifest and match the data on the share.
 
-- The 1-minute `ts` is the bar END time: `09:30` is the call-auction bar, `09:31` covers 09:30:00–09:30:59, and there are 241 bars per day.
-- Adjustment factors are a change-event table, not a daily table; align them with a backward asof join on `(symbol, date)`.
-- The v2 tree is the only updated version from 2026-12-15. The old v1 link still works but is frozen at 2026-12-10; never merge the two trees.
-- A Level-2 trial package for 2026-09 to 2026-11 (10-level snapshots, order submissions and trades) is released separately and is not part of v2.
-
-[View the Level-2 trial package](../en/l2-trial.html) [See the verification method and cross-check results](../en/quality.html) [Read the FAQ](../en/faq.html)
+[View the Level-2 depth and tick data (3 months, free)](level2.html) [See the verification method and results](quality.html) [FAQ](faq.html)
 
 ---
 

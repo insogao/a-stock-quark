@@ -13,6 +13,8 @@ from html.parser import HTMLParser
 
 VOID = {"br", "img", "hr", "input", "meta", "link", "source"}
 SKIP = {"script", "style"}
+# Screen-only helpers that make no sense in a Markdown twin.
+SKIP_CLASSES = {"scroll-hint", "filter-label"}
 BLOCK = {
     "main", "section", "article", "div", "aside", "nav", "header", "footer",
     "p", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td",
@@ -174,7 +176,7 @@ def _facts(node) -> str:
             if g.tag == "span":
                 label = _inline_children(g).strip()
             else:
-                value = _inline(g).strip()
+                value = _inline_children(g).strip()
         if label:
             lines.append(f"- **{label}**: {value}")
     return "\n".join(lines) + "\n\n" if lines else ""
@@ -189,7 +191,7 @@ def _stats(node) -> str:
         for g in c.children:
             if isinstance(g, str):
                 continue
-            text = _inline(g).strip()
+            text = _inline_children(g).strip()
             if g.tag == "span":
                 label = text
             elif g.tag == "b":
@@ -213,7 +215,7 @@ def _chips(node) -> str:
         for g in c.children:
             if isinstance(g, str):
                 continue
-            text = _inline(g).strip()
+            text = _inline_children(g).strip()
             if text:
                 parts.append(f"**{text}**" if g.tag == "b" else text)
         if parts:
@@ -225,7 +227,10 @@ def _render(node, out: list[str]) -> None:
     if isinstance(node, str):
         return
     tag = node.tag
-    if tag in SKIP:
+    if tag in SKIP or tag in ("input", "label", "button"):
+        return
+    if (node.attrs.get("id") == "ds-count"
+            or set((node.attrs.get("class") or "").split()) & SKIP_CLASSES):
         return
     if tag == "#root":
         for c in node.children:

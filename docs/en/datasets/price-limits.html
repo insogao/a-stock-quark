@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China A-share daily price limit data download parquet limit up limit down | a-stock-quark</title>
-<meta name="description" content="Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis.">
+<meta name="description" content="Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-14: 14,383,131 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis.">
 <meta name="keywords" content="China A-share price limits, limit up limit down parquet, daily price limit history, A-share limit bands">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html">
 <link rel="alternate" type="text/markdown" href="price-limits.md">
@@ -14,43 +14,39 @@
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="China A-share daily price limit data download parquet limit up limit down | a-stock-quark">
-<meta property="og:description" content="Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis.">
+<meta property="og:description" content="Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-14: 14,383,131 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis.">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Daily price limits (2011–2026)","description":"Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis.","url":"https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share price limits","limit up limit down parquet","daily price limit history","A-share limit bands"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/price_limits/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"128280529 bytes"}],"temporalCoverage":"2011-01-04/2026-12-10"}</script>
+<script src="../../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Daily price limits (2011–2026)","description":"Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-14: 14,383,131 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis.","url":"https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share price limits","limit up limit down parquet","daily price limit history","A-share limit bands"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2011-01-04/2026-12-14","distribution":[{"@type":"DataDownload","name":"reference/price_limits/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"128361764 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="../../en/index.html">a-stock-quark<span>.</span></a>
-<nav class="nav" aria-label="primary"><a href="../../en/index.html">Home</a><a href="../../en/datasets/index.html" aria-current="page">Datasets</a><a href="../../en/l2-trial.html">L2 trial</a><a href="../../en/quality.html">Data quality</a><a href="../../en/faq.html">FAQ</a><a href="../../en/ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/price-limits.html">中文</a></nav>
+<a class="brand" href="../index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../index.html">Home</a><a href="../datasets/index.html" aria-current="page">Datasets</a><a href="../level2.html">Level-2</a><a href="../quality.html">Data quality</a><a href="../faq.html">FAQ</a><a href="../ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/price-limits.html">中文</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<nav class="crumbs"><a href="../../en/index.html">Home</a> /
-<a href="../../en/datasets/index.html">Datasets</a> / <span>Daily price limits (2011–2026)</span></nav>
+<nav class="crumbs"><a href="../index.html">Home</a> /
+<a href="index.html">Datasets</a> / <span>Daily price limits (2011–2026)</span></nav>
 <p class="kicker">reference/price_limits/&lt;YYYY&gt;.parquet</p>
 <h1>Daily price limits (2011–2026)</h1>
-<p class="answer">Daily price limits (2011–2026) at <code>reference/price_limits/&lt;YYYY&gt;.parquet</code> covers 2011-01-04 to 2026-12-10: 16 files, 14,371,980 rows, 128.3 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
-<p class="lede"><code>reference/price_limits/</code> stores daily price limits by year: 16 files for 2011–2026, one row per daily bar (its row count matches <code>stock/1d</code> row for row). Each row provides the reference previous close, the limit rate, and upper and lower limits, while retaining rule-computed values and <code>limit_basis</code> (<code>official</code> / <code>computed</code> / <code>none</code>) so official and derived prices stay distinguishable.</p>
-<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>14,371,980</b></div><div><span>Size</span><b>128.3 MB</b></div><div><span>Date range</span><b>2011-01-04 .. 2026-12-10</b></div><div><span>File state</span><b>15 sealed / 1 open</b></div></div>
+<p class="answer">Daily price limits (2011–2026) covers 2011-01-04 to 2026-12-14: 16 files, 14,383,131 rows, 128.4 MB. Updated in batches; free download, no registration.</p>
+<p class="lede"><code>reference/price_limits/</code> stores daily price limits by year, matching <code>stock/1d</code> row for row over the trading days it covers. Each row gives the reference previous close, the limit rate, the upper and lower limits and flags for touching or closing at a limit; <code>limit_basis</code> (<code>official</code> / <code>computed</code> / <code>none</code>) separates exchange-published and rule-computed prices.</p>
+<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>14,383,131</b></div><div><span>Size</span><b>128.4 MB</b></div><div><span>Date range</span><b>2011-01-04 .. 2026-12-14</b></div><div><span>Updates</span><b>Updated in batches</b></div><div><span>File status</span><b>15 archived / 1 updating</b></div></div>
 
 <aside class="download-box">
-<p><strong>Download the data</strong></p>
-<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
-<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
-<span class="code-pill">Passcode <b>b9dp</b></span></p>
-<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+<p><strong>Free download</strong></p>
+<p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
-<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>date</td><td>Trading date</td></tr><tr><td><code>ref_prev_close</code></td><td><code>double</code></td><td>CNY</td><td>Reference previous close</td></tr><tr><td><code>limit_rate</code></td><td><code>double</code></td><td>fraction</td><td>0.1 means 10%</td></tr><tr><td><code>limit_up</code></td><td><code>double</code></td><td>CNY</td><td>Limit-up price</td></tr><tr><td><code>limit_down</code></td><td><code>double</code></td><td>CNY</td><td>Limit-down price</td></tr><tr><td><code>limit_up_computed</code></td><td><code>double</code></td><td>CNY</td><td>Rule-computed limit-up</td></tr><tr><td><code>limit_down_computed</code></td><td><code>double</code></td><td>CNY</td><td>Rule-computed limit-down</td></tr><tr><td><code>rule_id</code></td><td><code>string</code></td><td>—</td><td>Applicable rule id</td></tr><tr><td><code>is_st_used</code></td><td><code>bool</code></td><td>—</td><td>Whether ST rules applied</td></tr><tr><td><code>hit_up</code></td><td><code>bool</code></td><td>—</td><td>Touched limit-up</td></tr><tr><td><code>hit_down</code></td><td><code>bool</code></td><td>—</td><td>Touched limit-down</td></tr><tr><td><code>close_at_up</code></td><td><code>bool</code></td><td>—</td><td>Closed at limit-up</td></tr><tr><td><code>close_at_down</code></td><td><code>bool</code></td><td>—</td><td>Closed at limit-down</td></tr><tr><td><code>ref_prev_close_method</code></td><td><code>string</code></td><td>—</td><td>Reference-close method</td></tr><tr><td><code>is_pre_bse_listing</code></td><td><code>bool</code></td><td>—</td><td>Pre-BSE-listing phase</td></tr><tr><td><code>limit_uncertain</code></td><td><code>bool</code></td><td>—</td><td>Limit basis uncertain</td></tr><tr><td><code>limit_basis</code></td><td><code>string</code></td><td>—</td><td><code>official</code> / <code>computed</code> / <code>none</code></td></tr></tbody></table></div>
-<h2>Coverage by year</h2>
-<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Year</th><th scope="col">Files</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">Date range</th></tr></thead><tbody><tr><td>2011</td><td>1</td><td>517,695</td><td>4.5 MB</td><td>2011-01-04 .. 2011-12-30</td></tr><tr><td>2012</td><td>1</td><td>571,411</td><td>4.7 MB</td><td>2012-01-04 .. 2012-12-31</td></tr><tr><td>2013</td><td>1</td><td>569,588</td><td>4.7 MB</td><td>2013-01-04 .. 2013-12-31</td></tr><tr><td>2014</td><td>1</td><td>575,331</td><td>4.9 MB</td><td>2014-01-02 .. 2014-12-31</td></tr><tr><td>2015</td><td>1</td><td>578,398</td><td>5.2 MB</td><td>2015-01-05 .. 2015-12-31</td></tr><tr><td>2016</td><td>1</td><td>655,448</td><td>5.7 MB</td><td>2016-01-04 .. 2016-12-30</td></tr><tr><td>2017</td><td>1</td><td>757,061</td><td>6.6 MB</td><td>2017-01-03 .. 2017-12-29</td></tr><tr><td>2018</td><td>1</td><td>827,873</td><td>7.1 MB</td><td>2018-01-02 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>897,282</td><td>7.7 MB</td><td>2019-01-02 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>966,493</td><td>8.7 MB</td><td>2020-01-02 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>1,086,890</td><td>10.1 MB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>1,180,855</td><td>10.9 MB</td><td>2022-01-04 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>1,273,852</td><td>11.6 MB</td><td>2023-01-03 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>1,313,795</td><td>11.6 MB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>1,333,385</td><td>12.2 MB</td><td>2025-01-02 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>1,266,623</td><td>12.0 MB</td><td>2026-01-05 .. 2026-12-10</td></tr></tbody></table></div>
-<h2>Known caveats</h2>
-<ul class="notes"><li><code>limit_basis</code> separates <code>official</code> exchange values, <code>computed</code> rule values and <code>none</code> (no limit that day); never infer limits from prices.</li><li>Days the exchange marks as unlimited carry no price band instead of a placeholder.</li><li><code>limit_rate</code> is a fraction (0.1 means 10%), not a percentage.</li><li><code>is_st_used</code> records whether ST rules applied; <code>limit_up_computed</code> / <code>limit_down_computed</code> keep the rule values for comparison with official ones.</li><li>For BSE names, <code>is_pre_bse_listing</code> marks rows from the former select-tier phase.</li></ul>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>date</td><td>Trading date</td></tr><tr><td><code>ref_prev_close</code></td><td><code>double</code></td><td>CNY</td><td>Reference previous close</td></tr><tr><td><code>limit_rate</code></td><td><code>double</code></td><td>fraction</td><td>0.1 means 10%</td></tr><tr><td><code>limit_up</code></td><td><code>double</code></td><td>CNY</td><td>Limit-up price</td></tr><tr><td><code>limit_down</code></td><td><code>double</code></td><td>CNY</td><td>Limit-down price</td></tr><tr><td><code>limit_up_computed</code></td><td><code>double</code></td><td>CNY</td><td>Rule-computed limit-up</td></tr><tr><td><code>limit_down_computed</code></td><td><code>double</code></td><td>CNY</td><td>Rule-computed limit-down</td></tr><tr><td><code>rule_id</code></td><td><code>string</code></td><td>—</td><td>Applicable rule id</td></tr><tr><td><code>is_st_used</code></td><td><code>bool</code></td><td>—</td><td>Whether ST rules applied</td></tr><tr><td><code>hit_up</code></td><td><code>bool</code></td><td>—</td><td>Touched limit-up</td></tr><tr><td><code>hit_down</code></td><td><code>bool</code></td><td>—</td><td>Touched limit-down</td></tr><tr><td><code>close_at_up</code></td><td><code>bool</code></td><td>—</td><td>Closed at limit-up</td></tr><tr><td><code>close_at_down</code></td><td><code>bool</code></td><td>—</td><td>Closed at limit-down</td></tr><tr><td><code>ref_prev_close_method</code></td><td><code>string</code></td><td>—</td><td>Reference-close method</td></tr><tr><td><code>is_pre_bse_listing</code></td><td><code>bool</code></td><td>—</td><td>Pre-BSE-listing phase</td></tr><tr><td><code>limit_uncertain</code></td><td><code>bool</code></td><td>—</td><td>Limit basis uncertain</td></tr><tr><td><code>limit_basis</code></td><td><code>string</code></td><td>—</td><td><code>official</code> / <code>computed</code> / <code>none</code></td></tr></tbody></table></div>
 <h2>Read example</h2>
 <pre><code>import polars as pl
 
@@ -59,20 +55,24 @@ one = (lim.filter((pl.col(&quot;symbol&quot;) == &quot;600000.XSHG&quot;)
                   &amp; (pl.col(&quot;date&quot;) &gt;= pl.date(2024, 1, 1)))
           .collect())
 print(one.head())</code></pre>
-<p class="small"><a href="../../en/datasets/index.html">Back to all datasets</a></p>
+<h2>Coverage by year</h2>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">Year</th><th scope="col">Files</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">Date range</th></tr></thead><tbody><tr><td>2011</td><td>1</td><td>517,695</td><td>4.5 MB</td><td>2011-01-04 .. 2011-12-30</td></tr><tr><td>2012</td><td>1</td><td>571,411</td><td>4.7 MB</td><td>2012-01-04 .. 2012-12-31</td></tr><tr><td>2013</td><td>1</td><td>569,588</td><td>4.7 MB</td><td>2013-01-04 .. 2013-12-31</td></tr><tr><td>2014</td><td>1</td><td>575,331</td><td>4.9 MB</td><td>2014-01-02 .. 2014-12-31</td></tr><tr><td>2015</td><td>1</td><td>578,398</td><td>5.2 MB</td><td>2015-01-05 .. 2015-12-31</td></tr><tr><td>2016</td><td>1</td><td>655,448</td><td>5.7 MB</td><td>2016-01-04 .. 2016-12-30</td></tr><tr><td>2017</td><td>1</td><td>757,061</td><td>6.6 MB</td><td>2017-01-03 .. 2017-12-29</td></tr><tr><td>2018</td><td>1</td><td>827,873</td><td>7.1 MB</td><td>2018-01-02 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>897,282</td><td>7.7 MB</td><td>2019-01-02 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>966,493</td><td>8.7 MB</td><td>2020-01-02 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>1,086,890</td><td>10.1 MB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>1,180,855</td><td>10.9 MB</td><td>2022-01-04 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>1,273,852</td><td>11.6 MB</td><td>2023-01-03 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>1,313,795</td><td>11.6 MB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>1,333,385</td><td>12.2 MB</td><td>2025-01-02 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>1,277,774</td><td>12.1 MB</td><td>2026-01-05 .. 2026-12-14</td></tr></tbody></table></div>
+<p class="small"><a href="index.html">Back to all datasets</a></p>
 <h2>Related pages</h2>
 <ul class="links">
-<li><a href="../../en/quality.html">Data quality and verification</a></li>
-<li><a href="../../en/faq.html">FAQ</a></li>
+<li><a href="../quality.html">Data quality and verification</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../level2.html">Level-2</a></li>
 </ul>
 </main>
 <footer class="site-foot"><div class="wrap">
-<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
-<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.220511</code> ·
-<a href="../../en/ai-agents.html">For AI agents</a> ·
-<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
-<a href="../../en/quality.html">Data quality</a> ·
-<a href="../../en/faq.html">FAQ</a> ·
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
+<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: <code>v2.20261215.170508</code> ·
+<a href="../ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
+<a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·
+<a href="../quality.html">Data quality</a> ·
+<a href="../faq.html">FAQ</a> ·
 <a href="../../llms.txt">llms.txt</a></p>
 </div></footer>
 </body>

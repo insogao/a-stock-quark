@@ -1,33 +1,34 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/share-capital.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/share-capital.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Share-capital change events (PIT)
+[Home](../index.html) / [Datasets](index.html) / Share-capital change events (point-in-time)
 
 reference/share_capital.parquet
 
-# Share-capital change events (PIT)
+# Share-capital change events (point-in-time)
 
-Share-capital change events (PIT) at `reference/share_capital.parquet` covers 2008-12-25 to 2026-09-30: 1 files, 394,914 rows, 4.4 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Share-capital change events (point-in-time) covers 2008-12-25 to 2026-09-30: 1 file, 394,914 rows, 4.4 MB. Updated in batches; free download, no registration.
 
-`reference/share_capital.parquet` holds 394,914 share-capital change events from 2008-12-25 to 2026-09-30 (by `ann_date`). It keeps `ann_date` (announcement), `available_date` (first trading day after the announcement) and `change_date` (effective date), with total, float, free-float and restricted shares recorded separately in shares.
+`reference/share_capital.parquet` holds 394,914 share-capital change events. Each keeps `ann_date` (announcement), `available_date` (first trading day after the announcement) and `change_date` (effective date), with total, float, free-float and restricted shares in shares. Filter with `available_date <= t` in a backtest to use only data that was public at the time (point-in-time).
 
-- **Files**: **1**
-- **Rows**: **394,914**
-- **Size**: **4.4 MB**
-- **Date range**: **2008-12-25 .. 2026-09-30**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 394,914
+- **Size**: 4.4 MB
+- **Date range**: 2008-12-25 .. 2026-09-30
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-`ann_date` basis
+By announcement date `ann_date`
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -45,19 +46,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `is_quarter_end_row` | `bool` | — | Quarter-end row flag |
 | `basis` | `string` | — | Row basis |
 
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/share_capital.parquet` | 394,914 | 4.4 MB | sealed |
-
-## Known caveats
-
-- For point-in-time use, filter with `available_date <= t`; do not approximate with the announcement date or a reporting period.
-- `ann_after_change_days` is the announcement date relative to the change date and can be negative; `is_quarter_end_row` flags quarter-end rows.
-- B shares are absent from the event table; use `reference/share_capital_daily/` for market-wide values.
-- Share counts are in shares, not ten-thousands or billions; `basis` records the row source.
-
 ## Read example
 
 ```python
@@ -71,12 +59,19 @@ one = (visible.filter(pl.col("symbol") == "600000.XSHG")
 print(one)
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/share_capital.parquet` | 394,914 | 4.4 MB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

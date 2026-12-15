@@ -1,75 +1,87 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/faq.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/faq.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../en/index.html) / FAQ
+[Home](index.html) / FAQ
 
 # Frequently asked questions
 
-Quick answers: the A-share data is free, public and updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-10, 1,275 files and 41.17 GB in total; download it from the v2 public share on Quark Drive (passcode b9dp); the 1-minute `ts` is the bar END time.
+Quick answers: free, no registration, updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-14, 1,358 files and 41.41 GB in total, and you can download just the part you need; the 1-minute `ts` is the bar END time.
 
-Short answers on downloading, conventions and usage; the dataset pages and the data-quality page carry the detail.
+Short answers on downloading, opening and using the data; column detail lives on the dataset pages and verification on the data-quality page.
+
+### I only need daily bars or the last two years. Can I download just that?
+
+Yes, and that is the recommended way. Open the [Quark Drive share](https://pan.quark.cn/s/751796d2385a?pwd=b9dp), go to `stock/1d/` and tick the years you want; a full year of market-wide daily bars for 2024 is only 23.1 MB. Minute bars live under `stock/1m/<year>/`, split by month, so you can pick single months too.
+
+### What is Parquet? Can I convert it to Excel / CSV?
+
+Parquet is a compressed table format used across data analysis: much smaller than CSV and faster to read. One line of Python opens it: `pd.read_parquet("2024.parquet")`; add `.to_csv("2024.csv", index=False)` to get a CSV for Excel. DuckDB and Polars read it directly too.
 
 ### Where can I download free A-share 1-minute historical data?
 
-From the v2 public share on Quark Drive: https://pan.quark.cn/s/751796d2385a, passcode `b9dp`, no account needed. Minute bars are split by month under `stock/1m/<YYYY>/` and cover 2011-01-04 to 2026-12-10, 3,509,183,692 rows in total.
+Right here: the [public Quark Drive share](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) (the link carries passcode `b9dp`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-14, 3,511,871,083 rows in total.
 
-### Is there free China A-share minute data in Parquet format?
+### Is there free China A-share minute data in Parquet?
 
-Yes. `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet` is Parquet, and 1-minute and daily bars share one 8-column schema (`ts, symbol, open, high, low, close, volume, amount`), so Polars, PyArrow and DuckDB can scan the directory directly.
+Yes. 1-minute and daily bars are both Parquet with the same 8 columns (`ts, symbol, open, high, low, close, volume, amount`), so one loader reads both, and Polars, PyArrow and DuckDB can scan a whole directory at once.
 
-### Is the data completely free?
+### Is it really free?
 
-Yes. It is shared through a public drive link with no account, payment or email required. The site is static HTML with no analytics, external fonts or trackers.
+Yes. The data is free and public; this site needs no registration and collects no email. The site is static HTML with no analytics or trackers.
 
-### Can I use it commercially?
+### How often is it updated?
 
-The data is provided for free research use, and the repository does not yet carry a formal licence (`LICENSE` is TBD). Confirm the permitted scope before commercial use, redistribution or building a paid service on it.
+Stock 1-minute bars, daily bars and adjustment factors are updated after every trading close; index and reference tables are updated in batches. Each table's latest date is shown in the [dataset index](datasets/index.html).
 
-### How often is the A-share data updated?
+### How do I check a download is complete?
 
-After each trading close, around 17:00 CST. No rows are added on non-trading days; the version and date are recorded in `manifest.json` at the share root and in the repository status file.
-
-### How do I verify a download?
-
-Read `manifest.json` at the share root, compare `files[].size`, then compute `sha256`. `sealed` files should never change; `open` files may still be appended that day. If a check fails, retry after a minute or two instead of overwriting immediately.
+`manifest.json` at the share root is the file manifest, with size and SHA256 for every file. Compare the size, then the SHA256; the [AI agent instructions](ai-agents.html) include ready-made verification code.
 
 ### Is the 1-minute `ts` the start or the end of the bar?
 
-The end. `09:30` is the opening call-auction bar, the `09:31` bar covers 09:30:00–09:30:59, and so on through `15:00`, for 241 bars per day. An independent tick aggregation confirmed the rule.
+The end. `09:30` is the opening call-auction bar, the `09:31` bar covers 09:30:00–09:30:59, and so on through `15:00`, for 241 bars per day. An independent tick aggregation confirms the rule.
 
 ### How are adjusted prices computed?
 
-Adjustment factors are a change-event table, not a daily one. Align by backward asof on `(symbol, date)` and carry forward, then compute: backward-adjusted = raw x `adj_factor`; forward-adjusted = raw x f(t) / f(anchor date). Adjustment applies to prices only, not volume or amount.
+Adjustment factors are recorded per ex-rights / ex-dividend event. Read every year's file, match each bar to the latest factor at or before its date (a backward asof join by symbol), then compute: backward-adjusted = raw x `adj_factor`; forward-adjusted = raw x f(t) / f(anchor date). Factor files use `.SH` / `.SZ` / `.BJ`, which map one-to-one to the bar suffixes `.XSHG` / `.XSHE` / `.XBSE`; the [adjustment factor page](datasets/adj-factor.html) has complete runnable code.
 
 ### Does it include delisted stocks?
 
-Yes. The securities master lists 5,957 securities including delisted names. Use `list_date` / `delist_date` to define each lifespan rather than inferring from the first and last bar.
+Yes. The securities master lists 5,957 A-shares including delisted names; `list_date` / `delist_date` give each stock's lifespan.
 
-### Why are some suspended days missing bars?
+### How are suspension days represented?
 
-From 2011 to 2026-09, fully suspended stocks are filled with 241 zero-volume flat bars. From 2026-10 that fill stops; suspensions are in `reference/suspensions.parquet` and gap categories in `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`.
+Up to 2026-09, a stock suspended all day carries 241 zero-volume flat bars; from 2026-10, suspension days are listed in `reference/suspensions.parquet` and minute-bar gaps are classified in `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`.
 
-### What do the symbol suffixes `.XSHG` / `.XSHE` / `.XBSE` mean?
+### What do the suffixes `.XSHG` / `.XSHE` / `.XBSE` mean?
 
-Shanghai, Shenzhen and Beijing exchanges respectively. There are two exceptions: `stock/adj_factor/` keeps the legacy `.SH` / `.SZ` / `.BJ` / `.NQ` suffixes (e.g. `600000.SH`) - map `.SH->.XSHG`, `.SZ->.XSHE`, `.BJ->.XBSE` and drop `.NQ` (no v2 counterpart) before aligning; and index daily/minute file names use `.SH` / `.SZ` / `.CSI`.
+Shanghai, Shenzhen and Beijing exchanges. Adjustment-factor files use `.SH` / `.SZ` / `.BJ` (mapping `.SH→.XSHG`, `.SZ→.XSHE`, `.BJ→.XBSE`), and index file names use `.SH` / `.SZ` / `.CSI`.
 
-### What is the difference between v1 and v2?
+### Where can I download A-share Level-2 depth and tick data?
 
-v2 has been the only updated tree since 2026-12-15: minute bars split by month, daily bars and adjustment factors by year. The v1 link still downloads but is frozen at 2026-12-10. The same trading day should match value for value across both trees; report any mismatch instead of merging them.
-
-### Can I still use data from 2026-10-01 onward?
-
-You can download it, but it is sealed holdout: use it only for evaluation, not for training, tuning or feature selection. Slice with `ts < 2026-10-01` when loading for modelling and open it only for evaluation.
-
-### Where can I download A-share Level-2 tick data?
-
-From the separate trial share: https://pan.quark.cn/s/fb9b51845360, passcode `dZqV`. It covers 2026-09 to 2026-11 (59 trading days) with 10-level snapshots, order submissions and trades; the CSV package includes ETFs and convertible bonds, and a stocks-only Parquet rebuild is available for 2026-11. Prices are x10000 integers and volume is in shares.
+From the [Level-2 share](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (the link carries passcode `dZqV`): 59 trading days from September to November 2026 with 10-level snapshots, order submissions and trades; the CSV set includes ETFs and convertible bonds, and November also has a stocks Parquet set. See the [Level-2 page](level2.html).
 
 ### Are there instructions for AI agents?
 
-Yes. `ai-agents.html` is a step-by-step, copy-pasteable guide: install the official drive skill, log in by QR code, save the share, download from the manifest and verify SHA256, plus which files to fetch for common tasks and pandas / pyarrow loading code.
+Yes. [For AI agents](ai-agents.html) is a step-by-step guide: set up, choose the scope, download and verify with SHA256, plus pandas / pyarrow loading code.
+
+### Where do I report a data issue?
+
+Open an issue on [GitHub Issues](https://github.com/insogao/a-stock-quark/issues) with the file path, symbol and date.
+
+### I saved the old (v1) link before. What now?
+
+The old directory stopped updating on 2026-12-10. Save the link on this site instead, which is updated every trading day, and keep the two directories separate.
+
+**Free download**
+
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
+
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+
+The link already carries passcode b9dp; it fills in automatically
 
 ---
 

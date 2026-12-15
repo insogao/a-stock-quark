@@ -1,41 +1,68 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Adjustment factors (event table)
+[Home](../index.html) / [Datasets](index.html) / Adjustment factors (ex-date events)
 
 stock/adj_factor/<YYYY>.parquet
 
-# Adjustment factors (event table)
+# Adjustment factors (ex-date events)
 
-Adjustment factors (event table) at `stock/adj_factor/<YYYY>.parquet` covers 1900-01-01 to 2026-12-14: 16 files, 58,477 rows, 745.1 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated ex-dates.
+Adjustment factors (ex-date events) covers 1900-01-01 to 2026-12-14: 16 files, 58,477 rows, 745.1 KB. Updated every trading day (new rows on ex-dates); free download, no registration.
 
-`stock/adj_factor/` is a change-event table, not a daily table: a row exists only when a stock's adjustment factor changes on an ex-rights or ex-dividend day. The 2011–2026 set has 16 files and 58,474 rows. Align it to a daily panel with a backward asof join on `(symbol, date)`, then compute backward- or forward-adjusted prices; dates without a new row carry the last change forward.
+Adjustment factors are recorded per ex-rights / ex-dividend event: when a stock goes ex, one row with its cumulative factor is added. One file per year, under 1 MB in total. Read every year and match each bar to the latest factor at or before its date (a backward asof join) to get the factor for any day: backward-adjusted = raw x `adj_factor`; forward-adjusted = raw x f(t) / f(anchor date). Factor files use `.SH` / `.SZ` / `.BJ`, which correspond to `.XSHG` / `.XSHE` / `.XBSE` in the bars; the example below includes the mapping.
 
-- **Files**: **16**
-- **Rows**: **58,477**
-- **Size**: **745.1 KB**
-- **Date range**: **1900-01-01 .. 2026-12-14**
-- **File state**: **15 sealed / 1 open**
+- **Files**: 16
+- **Rows**: 58,477
+- **Size**: 745.1 KB
+- **Date range**: 1900-01-01 .. 2026-12-14
+- **Updates**: Updated every trading day (new rows on ex-dates)
+- **File status**: 15 archived / 1 updating
 
-includes pre-2011 carry-in placeholder rows (`1900-01-01`)
+The 1900-01-01 start comes from opening rows: the 2011 file carries each stock's last pre-2011 factor (mostly 1.0), so a factor is available from the first day of 2011.
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
 | Column | Type | Unit | Notes |
 | --- | --- | --- | --- |
-| `symbol` | `string` | — | 6-digit code + `.SH` / `.SZ` / `.BJ` / `.NQ` (unlike the bar tables) |
-| `date` | `date32` | date | Factor change date (ex-date) |
+| `symbol` | `string` | — | 6-digit code + `.SH` / `.SZ` / `.BJ` (= `.XSHG` / `.XSHE` / `.XBSE` in the bars) |
+| `date` | `date32` | date | Ex-date (factor effective date) |
 | `adj_factor` | `double` | ratio | Cumulative factor, 1.0 on listing day |
+
+## Read example
+
+```python
+import polars as pl
+
+# daily bars for one year
+px = (pl.read_parquet("stock/1d/2024.parquet")
+        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
+        .sort(["symbol", "date"]))
+
+# factors: read ALL years and map .SH/.SZ/.BJ -> .XSHG/.XSHE/.XBSE
+fac = (pl.read_parquet("stock/adj_factor/*.parquet")
+         .filter(~pl.col("symbol").str.ends_with(".NQ"))
+         .with_columns(pl.col("symbol")
+                         .str.replace(r"\.SH$", ".XSHG")
+                         .str.replace(r"\.SZ$", ".XSHE")
+                         .str.replace(r"\.BJ$", ".XBSE"))
+         .sort(["symbol", "date"]))
+
+px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
+        .with_columns(pl.col("adj_factor").fill_null(1.0))
+        .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
+print(px.filter(pl.col("symbol") == "600000.XSHG")
+        .select(["symbol", "date", "close", "adj_factor", "close_hfq"]).tail())
+```
 
 ## Coverage by year
 
@@ -58,44 +85,13 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2025 | 1 | 5,074 | 68.9 KB | 2025-01-03 .. 2025-12-31 |
 | 2026 | 1 | 5,007 | 68.4 KB | 2026-01-05 .. 2026-12-14 |
 
-## Known caveats
-
-- This is an event table: never join it by date directly or interpolate. Use a backward asof join on `(symbol, date)` and carry the last value forward.
-- Backward-adjusted price = raw price x `adj_factor`; forward-adjusted price = raw price x f(t) / f(anchor date). Both are ratios only.
-- Adjustment applies to prices only; volume, amount and turnover ratios are not multiplied.
-- `symbol` uses `.SH` / `.SZ` / `.BJ` / `.NQ` (e.g. `600000.SH`), not the `.XSHG` / `.XSHE` / `.XBSE` of the 1m / 1d bars: this is the only stock table with a different suffix. Map it first (`.SH->.XSHG`, `.SZ->.XSHE`, `.BJ->.XBSE`, drop `.NQ`, which has no v2 counterpart) or join on the 6-digit code.
-- `stock/adj_factor/2011.parquet` carries each stock's last pre-2011 row as carry-in, mostly a 1.0 placeholder dated `1900-01-01`.
-- A stock that never adjusted has no factor row and should be treated as 1.0. The change date is the ex-date, and that day's price is already post-adjustment.
-
-## Read example
-
-```python
-import polars as pl
-
-# Bars use .XSHG/.XSHE/.XBSE, factors use .SH/.SZ/.BJ/.NQ: map suffixes or join on the 6-digit code.
-SUFFIX = dict(SH="XSHG", SZ="XSHE", BJ="XBSE")
-def to_v2_symbol(symbol: str):
-    code, suf = symbol.rsplit(".", 1)
-    return code + "." + SUFFIX[suf] if suf in SUFFIX else None  # .NQ dropped
-px = (pl.read_parquet("stock/1d/2024.parquet")
-        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"),
-                      pl.col("symbol").str.slice(0, 6).alias("code"))
-        .sort(["code", "date"]))
-fac = (pl.read_parquet("stock/adj_factor/2024.parquet")
-         .with_columns(pl.col("symbol").str.slice(0, 6).alias("code"))
-         .sort(["code", "date"]))
-
-px = (px.join_asof(fac, on="date", by="code", strategy="backward")
-        .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
-print(px.select(["symbol", "date", "close", "close_hfq"]).tail())
-```
-
-[Back to all datasets](../../en/datasets/index.html)
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

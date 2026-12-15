@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / 筹码分布（2018–2026）
+[首页](../index.html) / [数据集](index.html) / 筹码分布（2018–2026）
 
 reference/chip_distribution_daily/<YYYY>.parquet
 
 # 筹码分布（2018–2026）
 
-筹码分布（2018–2026）：`reference/chip_distribution_daily/<YYYY>.parquet`，覆盖 2018-01-02 至 2026-12-11，共 9 个文件、9,716,691 行、58.4 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
+筹码分布（2018–2026）：覆盖 2018-01-02 至 2026-12-11，共 9 个文件、9,716,691 行、58.4 MB，批量更新，免费下载，无需注册。
 
-`reference/chip_distribution_daily/` 按年保存每日筹码分布，2018–2026 共 9 个文件、9,716,691 行。一行是一只股票一个交易日，包含历史成本区间、5 / 15 / 50 / 85 / 95 分位成本、加权平均成本和获利比例，适合做持仓成本与套牢盘相关的横截面研究。
+`reference/chip_distribution_daily/` 按年保存每只股票每个交易日的筹码分布：历史成本区间、5 / 15 / 50 / 85 / 95 分位成本、加权平均成本和获利比例，持仓成本、套牢盘、获利盘相关研究直接可用。
 
-- **文件**: **9**
-- **行数**: **9,716,691**
-- **容量**: **58.4 MB**
-- **时间范围**: **2018-01-02 .. 2026-12-11**
-- **文件状态**: **8 sealed / 1 open**
+- **文件**: 9
+- **行数**: 9,716,691
+- **容量**: 58.4 MB
+- **时间范围**: 2018-01-02 .. 2026-12-11
+- **更新频率**: 批量更新
+- **文件状态**: 8 已归档 / 1 更新中
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
@@ -43,6 +44,18 @@ reference/chip_distribution_daily/<YYYY>.parquet
 | `weight_avg` | `double` | 元 | 加权平均成本 |
 | `winner_rate` | `double` | % | 获利比例 |
 
+## 读取示例
+
+```python
+import polars as pl
+
+chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet")
+one = (chip.filter((pl.col("symbol") == "600000.XSHG")
+                  & (pl.col("date") >= pl.date(2024, 12, 1)))
+          .collect())
+print(one.head())
+```
+
 ## 分年覆盖
 
 | 年份 | 文件数 | 行数 | 容量 | 日期范围 |
@@ -57,31 +70,13 @@ reference/chip_distribution_daily/<YYYY>.parquet
 | 2025 | 1 | 1,313,256 | 8.3 MB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 1 | 1,257,854 | 8.9 MB | 2026-01-05 .. 2026-12-11 |
 
-## 已知口径与注意事项
-
-- **321 只代码没有对应的分布行**，即整只股票在该表中没有任何记录，不是空值行；做全市场对齐时需要 inner join 或自行标注缺失。
-- `winner_rate` 是百分数；成本价与加权平均成本单位为元。
-- 数据从 2018 年开始，更早年份不可用。
-- 一行对应一只股票一个交易日，停牌或无分布的日期可能整行缺席。
-
-## 读取示例
-
-```python
-import polars as pl
-
-chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet")
-one = (chip.filter((pl.col("symbol") == "600000.XSHG")
-                  & (pl.col("date") >= pl.date(2024, 12, 1)))
-          .collect())
-print(one.head())
-```
-
-[返回数据集总览](../datasets/index.html)
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 

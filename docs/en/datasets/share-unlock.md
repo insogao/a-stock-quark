@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/share-unlock.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/share-unlock.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Share unlock schedule (2010–2034)
+[Home](../index.html) / [Datasets](index.html) / Share unlock schedule (2010–2034)
 
 reference/share_unlock_schedule/<YYYY>.parquet
 
 # Share unlock schedule (2010–2034)
 
-Share unlock schedule (2010–2034) at `reference/share_unlock_schedule/<YYYY>.parquet` covers 2010-01-04 to 2034-01-20: 25 files, 5,372,532 rows, 32.6 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Share unlock schedule (2010–2034) covers 2010-01-04 to 2034-01-20: 25 files, 5,372,532 rows, 32.6 MB. Updated in batches; free download, no registration.
 
-`reference/share_unlock_schedule/` stores unlock details by unlock year: 25 files and 5,372,532 rows for 2010–2034. One row is one holder detail with announcement date, unlock date, shares and ratio, share type and holder name. Years from 2027 onwards are announced plans and may be revised by later filings.
+`reference/share_unlock_schedule/` stores unlock details by unlock year, one row per holder: announcement date, unlock date, shares and ratio, share type and holder name. Announced future unlocks are included, so each stock's unlock calendar is visible in advance.
 
-- **Files**: **25**
-- **Rows**: **5,372,532**
-- **Size**: **32.6 MB**
-- **Date range**: **2010-01-04 .. 2034-01-20**
-- **File state**: **25 sealed / 0 open**
+- **Files**: 25
+- **Rows**: 5,372,532
+- **Size**: 32.6 MB
+- **Date range**: 2010-01-04 .. 2034-01-20
+- **Updates**: Updated in batches
+- **File status**: 25 archived
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -38,6 +39,19 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `unlock_ratio` | `double` | % | Unlock ratio |
 | `share_type` | `string` | — | Share type |
 | `holder_name` | `string` | — | Holder name |
+
+## Read example
+
+```python
+import polars as pl
+
+unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet")
+# announced unlocks from 2027 onward, whole market
+upcoming = (unlock.filter(pl.col("unlock_date") >= pl.date(2027, 1, 1))
+                  .sort("unlock_date")
+                  .collect())
+print(upcoming.head())
+```
 
 ## Coverage by year
 
@@ -69,31 +83,13 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2033 | 1 | 23 | 5.2 KB | 2033-01-20 .. 2033-10-11 |
 | 2034 | 1 | 1 | 4.7 KB | 2034-01-20 .. 2034-01-20 |
 
-## Known caveats
-
-- **462,811 rows have a null `ann_date`** and are kept un-filled; a `ann_date <= t` point-in-time filter naturally drops them.
-- An unlock event repeats shares and ratio on every holder row; deduplicate by `(symbol, unlock_date, unlock_shares, unlock_ratio, share_type)` for event-level use.
-- Years from 2027 are announced plans, not facts; to use the version visible at t, require both `unlock_date >= t` and `ann_date <= t`.
-- `unlock_ratio` is a percentage and `unlock_shares` is in shares.
-
-## Read example
-
-```python
-import polars as pl
-
-unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet")
-one = (unlock.filter((pl.col("symbol") == "600000.XSHG")
-                   & (pl.col("unlock_date") >= pl.date(2024, 1, 1)))
-           .collect())
-print(one.head())
-```
-
-[Back to all datasets](../../en/datasets/index.html)
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

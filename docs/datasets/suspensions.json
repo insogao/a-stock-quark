@@ -1,16 +1,17 @@
 {
  "id": "suspensions",
  "name": {
-  "zh": "停牌日表（增量期）",
-  "en": "Suspension days (incremental period)"
+  "zh": "停牌日表（2026-10 起）",
+  "en": "Suspension days (from 2026-10)"
  },
  "description": {
-  "zh": "A 股增量期全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与缺口分类表配合使用。",
-  "en": "Full-day suspension records for the incremental period, 2026-10-08 to 2026-12-04, 228 rows, with symbol, date and basis columns."
+  "zh": "A 股全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与分钟线缺口分类表配合使用。",
+  "en": "Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-04: 228 rows with symbol, date and basis, used together with the minute-gap classification."
  },
  "path_pattern": "reference/suspensions.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/suspensions.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/suspensions.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/suspensions.md",
  "columns": [
   {
    "name": "symbol",
@@ -61,26 +62,23 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "date 以字符串存储（YYYY-MM-DD），读取后需要显式转日期。",
-   "只覆盖 2026-10 起的增量期；2011–2026-09 的停牌以 1 分钟线里的零成交平盘 bar 表示。",
-   "只记录全天停牌；盘中临时停牌不在本表。",
-   "basis 当前为 absent_from_bars，表示依据是行情缺失与名单核对。"
+   "date 以字符串 YYYY-MM-DD 存储，读取后用 .str.to_date() 转换。",
+   "2026-09 及以前的停牌以 1 分钟线中的零成交平盘 K 线表示。"
   ],
   "en": [
-   "date is stored as a string (YYYY-MM-DD); cast it explicitly after reading.",
-   "Covers the incremental period from 2026-10 only; 2011–2026-09 suspensions appear as zero-volume flat 1-minute bars.",
-   "Full-day suspensions only; intraday halts are not listed.",
-   "basis is currently absent_from_bars, meaning the flag is based on missing bars checked against the roster."
+   "date is stored as a YYYY-MM-DD string; convert with .str.to_date().",
+   "Suspensions up to 2026-09 appear as zero-volume flat 1-minute bars."
   ]
  },
  "read_example": "import polars as pl\n\nsusp = (pl.read_parquet(\"reference/suspensions.parquet\")\n          .with_columns(pl.col(\"date\").str.to_date()))\nprint(susp.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

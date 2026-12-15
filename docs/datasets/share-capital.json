@@ -1,16 +1,17 @@
 {
  "id": "share-capital",
  "name": {
-  "zh": "股本变更事件（PIT）",
-  "en": "Share-capital change events (PIT)"
+  "zh": "股本变更事件（按公告时点取数）",
+  "en": "Share-capital change events (point-in-time)"
  },
  "description": {
-  "zh": "A 股股本变更事件表，394,914 行，含公告日、可用日与变更日；按 available_date <= t 取当时可见版本，避免未来信息。",
-  "en": "A-share share-capital change events, 394,914 rows, with announcement, available and change dates for point-in-time use via available_date <= t."
+  "zh": "A 股股本变更事件，394,914 行，含公告日、可用日与生效日；用 available_date <= 当天 取当时已公开的股本，回测不引入未来信息。",
+  "en": "A-share share-capital change events, 394,914 rows, with announcement, available and effective dates; filter with available_date <= t to use only what was public at the time."
  },
  "path_pattern": "reference/share_capital.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/share-capital.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-capital.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/share-capital.md",
  "columns": [
   {
    "name": "symbol",
@@ -157,26 +158,27 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "做 PIT 时用 available_date <= t 取当时可见版本，不要用公告日或报告期近似。",
-   "ann_after_change_days 是公告日相对变更日的天数，可为负；is_quarter_end_row 标记季末补录行。",
-   "B 股不在事件表中；需要全口径市值时请用 reference/share_capital_daily/。",
-   "股本单位是股，不是万股或亿元；basis 说明行来源。"
+   "按公告时点取数：用 available_date <= t。",
+   "ann_after_change_days 是公告日相对生效日的天数，可为负；is_quarter_end_row 标记季末行。",
+   "全口径每日股本与市值见 reference/share_capital_daily/。",
+   "股本单位为股；basis 说明行来源。"
   ],
   "en": [
-   "For point-in-time use, filter with available_date <= t; do not approximate with the announcement date or a reporting period.",
-   "ann_after_change_days is the announcement date relative to the change date and can be negative; is_quarter_end_row flags quarter-end rows.",
-   "B shares are absent from the event table; use reference/share_capital_daily/ for market-wide values.",
-   "Share counts are in shares, not ten-thousands or billions; basis records the row source."
+   "Point-in-time: filter with available_date <= t.",
+   "ann_after_change_days is the announcement offset from the change date and can be negative; is_quarter_end_row flags quarter-end rows.",
+   "Daily market-wide share counts and values are in reference/share_capital_daily/.",
+   "Shares are in shares; basis records the row source."
   ]
  },
  "read_example": "import polars as pl\n\ncap = pl.read_parquet(\"reference/share_capital.parquet\")\nt = pl.date(2024, 6, 28)\nvisible = cap.filter(pl.col(\"available_date\") <= t)\none = (visible.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n              .sort(\"available_date\").tail(1))\nprint(one)",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

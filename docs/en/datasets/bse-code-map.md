@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / BSE legacy code map
+[Home](../index.html) / [Datasets](index.html) / BSE legacy code map
 
 reference/bse_code_map.parquet
 
 # BSE legacy code map
 
-BSE legacy code map at `reference/bse_code_map.parquet`: 1 files, 337 rows, 12.8 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+BSE legacy code map has 1 file, 337 rows, 12.8 KB. Updated in batches; free download, no registration.
 
-`reference/bse_code_map.parquet` maps 337 legacy Beijing Stock Exchange codes to current `920xxx` codes. Each row gives the old code and an alternate, the old symbol, the short name, the switch date, a `conflict` flag and the `pair_basis`, so old quotes or positions can be linked to the current `.XBSE` code.
+`reference/bse_code_map.parquet` maps 337 legacy Beijing Stock Exchange codes to current `920xxx` codes. Each row gives the old code and an alternate, the old symbol, the short name, the switch date, a `conflict` flag and the `pair_basis`, so old quotes or positions link straight to the current `.XBSE` code.
 
-- **Files**: **1**
-- **Rows**: **337**
-- **Size**: **12.8 KB**
-- **Date range**: **— (mapping table)**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 337
+- **Size**: 12.8 KB
+- **Date range**: — (mapping table)
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -41,19 +42,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `conflict` | `bool` | — | Conflict flag |
 | `pair_basis` | `string` | — | Pairing basis |
 
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/bse_code_map.parquet` | 337 | 12.8 KB | sealed |
-
-## Known caveats
-
-- `switch_date` can be null because not every pair has a confirmed switch date.
-- `pair_basis` records how a pair was established and `conflict` marks genuine conflicts; do not use conflicting rows directly in backtests.
-- The map resolves codes only; it does not rewrite historical bars, which remain under the original code.
-- `pre_bse_cutoff_date` lives in the securities master and separates the former select-tier phase.
-
 ## Read example
 
 ```python
@@ -63,12 +51,19 @@ bse = pl.read_parquet("reference/bse_code_map.parquet")
 print(bse.filter(pl.col("conflict")).head())
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/bse_code_map.parquet` | 337 | 12.8 KB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

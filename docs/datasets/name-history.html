@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A股 证券简称 变更历史 下载 parquet 股票改名记录 | a-stock-quark</title>
-<meta name="description" content="A 股证券简称变更记录，2010-01-04 至 2026-09-30，9,611 行；每行给出简称与首次 / 末次观测日，并用边界不确定天数标注区间误差。">
+<meta name="description" content="A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。">
 <meta name="keywords" content="A股 股票改名 历史, 证券简称 变更记录 parquet, 股票 曾用名 数据, ST 改名 历史">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/datasets/name-history.html">
 <link rel="alternate" type="text/markdown" href="name-history.md">
@@ -14,61 +14,61 @@
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A股 证券简称 变更历史 下载 parquet 股票改名记录 | a-stock-quark">
-<meta property="og:description" content="A 股证券简称变更记录，2010-01-04 至 2026-09-30，9,611 行；每行给出简称与首次 / 末次观测日，并用边界不确定天数标注区间误差。">
+<meta property="og:description" content="A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/datasets/name-history.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"证券简称变更","description":"A 股证券简称变更记录，2010-01-04 至 2026-09-30，9,611 行；每行给出简称与首次 / 末次观测日，并用边界不确定天数标注区间误差。","url":"https://insogao.github.io/a-stock-quark/datasets/name-history.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股票改名 历史","证券简称 变更记录 parquet","股票 曾用名 数据","ST 改名 历史"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/name_history.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"132385 bytes"}],"temporalCoverage":"2010-01-04/2026-09-30"}</script>
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"证券简称变更","description":"A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。","url":"https://insogao.github.io/a-stock-quark/datasets/name-history.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股票改名 历史","证券简称 变更记录 parquet","股票 曾用名 数据","ST 改名 历史"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2010-01-04/2026-09-30","distribution":[{"@type":"DataDownload","name":"reference/name_history.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"132385 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="../index.html">a-stock-quark<span>.</span></a>
-<nav class="nav" aria-label="primary"><a href="../index.html">首页</a><a href="../datasets/index.html" aria-current="page">数据集</a><a href="../l2-trial.html">L2 试用</a><a href="../quality.html">数据质量</a><a href="../faq.html">常见问题</a><a href="../ai-agents.html">给 AI 助手</a><a class="lang" href="../en/datasets/name-history.html">English</a></nav>
+<nav class="nav" aria-label="primary"><a href="../index.html">首页</a><a href="../datasets/index.html" aria-current="page">数据集</a><a href="../level2.html">Level-2 逐笔</a><a href="../quality.html">数据质量</a><a href="../faq.html">常见问题</a><a href="../ai-agents.html">给 AI 助手</a><a class="lang" href="../en/datasets/name-history.html">English</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumbs"><a href="../index.html">首页</a> /
-<a href="../datasets/index.html">数据集</a> / <span>证券简称变更</span></nav>
+<a href="index.html">数据集</a> / <span>证券简称变更</span></nav>
 <p class="kicker">reference/name_history.parquet</p>
 <h1>证券简称变更</h1>
-<p class="answer">证券简称变更：<code>reference/name_history.parquet</code>，覆盖 2010-01-04 至 2026-09-30，共 1 个文件、9,611 行、132.4 KB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。</p>
-<p class="lede"><code>reference/name_history.parquet</code> 记录证券简称的历史区间：9,611 行，覆盖 2010-01-04 至 2026-09-30。每行是某只证券使用某个简称的观测区间，<code>first_seen</code> / <code>last_seen</code> 是实际观察到该简称的首末日期，<code>boundary_uncertainty_days</code> 说明边界可能提前或延后的天数。</p>
-<div class="facts"><div><span>文件</span><b>1</b></div><div><span>行数</span><b>9,611</b></div><div><span>容量</span><b>132.4 KB</b></div><div><span>时间范围</span><b>2010-01-04 .. 2026-09-30</b></div><div><span>文件状态</span><b>1 sealed / 0 open</b></div></div>
-<p class="small"><code>first_seen</code> .. <code>last_seen</code> 观测区间</p>
+<p class="answer">证券简称变更：覆盖 2010-01-04 至 2026-09-30，共 1 个文件、9,611 行、132.4 KB，批量更新，免费下载，无需注册。</p>
+<p class="lede"><code>reference/name_history.parquet</code> 记录每只证券用过的简称及其使用区间，共 9,611 行。<code>first_seen</code> / <code>last_seen</code> 是该简称首次和末次出现的日期，<code>boundary_uncertainty_days</code> 给出边界的误差天数，适合识别 ST 改名、更名重组等事件。</p>
+<div class="facts"><div><span>文件</span><b>1</b></div><div><span>行数</span><b>9,611</b></div><div><span>容量</span><b>132.4 KB</b></div><div><span>时间范围</span><b>2010-01-04 .. 2026-09-30</b></div><div><span>更新频率</span><b>批量更新</b></div><div><span>文件状态</span><b>1 已归档</b></div></div>
+
 <aside class="download-box">
-<p><strong>下载数据</strong></p>
-<p>夸克网盘公开分享，无需注册。下载后先读根目录的 <code>manifest.json</code>，再按 <code>size</code> 与 <code>sha256</code> 校验。</p>
-<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">打开分享链接</a>
-<span class="code-pill">提取码 <b>b9dp</b></span></p>
-<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+<p><strong>免费下载</strong></p>
+<p>全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
+<p class="dl-hint">链接已含提取码 b9dp，点开自动填入</p>
 </aside>
 <h2>字段与单位</h2>
-<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + 交易所后缀</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>—</td><td>证券简称</td></tr><tr><td><code>first_seen</code></td><td><code>date32</code></td><td>日期</td><td>首次观测到该简称</td></tr><tr><td><code>last_seen</code></td><td><code>date32</code></td><td>日期</td><td>末次观测到该简称</td></tr><tr><td><code>boundary_uncertainty_days</code></td><td><code>int32</code></td><td>天</td><td>区间边界可能误差</td></tr></tbody></table></div>
-<h2>文件与覆盖</h2>
-<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/name_history.parquet</code></td><td>9,611</td><td>132.4 KB</td><td>sealed</td></tr></tbody></table></div>
-<h2>已知口径与注意事项</h2>
-<ul class="notes"><li>区间是观测口径，不是公告口径；边界可能有误差，见 <code>boundary_uncertainty_days</code>。</li><li>只覆盖 2010 年起，更早的简称不在表内。</li><li>一只证券可以有多行；同一日期可能因观测重叠出现边界模糊，做逐日面板时需按日期选取。</li><li>本表不是完整的公司行为历史，只记录简称变化。</li></ul>
+<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + 交易所后缀</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>—</td><td>证券简称</td></tr><tr><td><code>first_seen</code></td><td><code>date32</code></td><td>日期</td><td>首次观测到该简称</td></tr><tr><td><code>last_seen</code></td><td><code>date32</code></td><td>日期</td><td>末次观测到该简称</td></tr><tr><td><code>boundary_uncertainty_days</code></td><td><code>int32</code></td><td>天</td><td>区间边界可能误差</td></tr></tbody></table></div>
 <h2>读取示例</h2>
 <pre><code>import polars as pl
 
 names = pl.read_parquet(&quot;reference/name_history.parquet&quot;)
 one = names.filter(pl.col(&quot;symbol&quot;) == &quot;000001.XSHE&quot;).sort(&quot;first_seen&quot;)
 print(one)</code></pre>
-<p class="small"><a href="../datasets/index.html">返回数据集总览</a></p>
+<h2>文件与覆盖</h2>
+<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/name_history.parquet</code></td><td>9,611</td><td>132.4 KB</td><td>已归档</td></tr></tbody></table></div>
+<p class="small"><a href="index.html">返回数据集总览</a></p>
 <h2>相关页面</h2>
 <ul class="links">
 <li><a href="../quality.html">数据质量与校验</a></li>
 <li><a href="../faq.html">常见问题</a></li>
+<li><a href="../level2.html">Level-2 逐笔</a></li>
 </ul>
 </main>
 <footer class="site-foot"><div class="wrap">
-<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据。所有页面为静态 HTML，无外部脚本、无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: <code>v2.20261214.220511</code> ·
+<p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据，无需注册。所有页面为静态 HTML，无跟踪器。</p>
+<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: <code>v2.20261215.170508</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
-<a href="https://github.com/insogao/a-stock-quark" rel="noopener">仓库</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub 仓库</a> ·
+<a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">反馈数据问题</a> ·
 <a href="../quality.html">数据质量</a> ·
 <a href="../faq.html">常见问题</a> ·
 <a href="../llms.txt">llms.txt</a></p>

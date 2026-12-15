@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / 每日股本与市值
+[首页](../index.html) / [数据集](index.html) / 每日股本与市值
 
 reference/share_capital_daily/<YYYY>.parquet
 
 # 每日股本与市值
 
-每日股本与市值：`reference/share_capital_daily/<YYYY>.parquet`，覆盖 2011-01-04 至 2026-12-10，共 16 个文件、14,173,764 行、179.9 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
+每日股本与市值：覆盖 2011-01-04 至 2026-12-10，共 16 个文件、14,173,764 行、179.9 MB，批量更新，免费下载，无需注册。
 
-`reference/share_capital_daily/` 按年给出每日股本与市值：2011–2026 共 16 个文件、14,173,764 行。一行是一只股票一个交易日，包含总股本、流通股本、自由流通股本、总市值、流通市值和自由流通换手率，适合做市值分组、加权与流动性过滤。
+`reference/share_capital_daily/` 按年给出每只股票每个交易日的股本与市值：总股本、流通股本、自由流通股本、总市值、流通市值和自由流通换手率，市值分组、市值加权和流动性筛选一张表搞定。
 
-- **文件**: **16**
-- **行数**: **14,173,764**
-- **容量**: **179.9 MB**
-- **时间范围**: **2011-01-04 .. 2026-12-10**
-- **文件状态**: **15 sealed / 1 open**
+- **文件**: 16
+- **行数**: 14,173,764
+- **容量**: 179.9 MB
+- **时间范围**: 2011-01-04 .. 2026-12-10
+- **更新频率**: 批量更新
+- **文件状态**: 15 已归档 / 1 更新中
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
@@ -40,6 +41,18 @@ reference/share_capital_daily/<YYYY>.parquet
 | `circ_mv` | `double` | 元 | 流通市值 |
 | `turnover_rate_f` | `double` | % | 自由流通换手率 |
 | `basis` | `string` | — | 行来源，固定 `daily` |
+
+## 读取示例
+
+```python
+import polars as pl
+
+cap = pl.scan_parquet("reference/share_capital_daily/*.parquet")
+one = (cap.filter((pl.col("symbol") == "000001.XSHE")
+                  & (pl.col("date") == pl.date(2024, 6, 28)))
+          .collect())
+print(one)
+```
 
 ## 分年覆盖
 
@@ -62,31 +75,13 @@ reference/share_capital_daily/<YYYY>.parquet
 | 2025 | 1 | 1,313,898 | 17.3 MB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 1 | 1,253,673 | 17.2 MB | 2026-01-05 .. 2026-12-10 |
 
-## 已知口径与注意事项
-
-- `total_shares` / `float_shares` 单位为股，`total_mv` / `circ_mv` 单位为元。
-- `turnover_rate_f` 是自由流通换手率，单位为百分数（1.42 表示 1.42%）。
-- `basis` 固定为 `daily`；B 股与部分无行情证券可能缺席。
-- 市值由当日股本与价格计算，除权日附近可能出现口径跳变，做因子时建议先对齐复权因子。
-
-## 读取示例
-
-```python
-import polars as pl
-
-cap = pl.scan_parquet("reference/share_capital_daily/*.parquet")
-one = (cap.filter((pl.col("symbol") == "000001.XSHE")
-                  & (pl.col("date") == pl.date(2024, 6, 28)))
-          .collect())
-print(one)
-```
-
-[返回数据集总览](../datasets/index.html)
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 

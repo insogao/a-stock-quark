@@ -1,33 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/name-history.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/name-history.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Security short-name history
+[Home](../index.html) / [Datasets](index.html) / Security short-name history
 
 reference/name_history.parquet
 
 # Security short-name history
 
-Security short-name history at `reference/name_history.parquet` covers 2010-01-04 to 2026-09-30: 1 files, 9,611 rows, 132.4 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Security short-name history covers 2010-01-04 to 2026-09-30: 1 file, 9,611 rows, 132.4 KB. Updated in batches; free download, no registration.
 
-`reference/name_history.parquet` records historical short names: 9,611 rows from 2010-01-04 to 2026-09-30. Each row is the observed window in which a security used a given short name; `first_seen` / `last_seen` are the dates the name was actually observed, and `boundary_uncertainty_days` states how many days the true boundary may differ.
+`reference/name_history.parquet` records every short name a security has used and when, 9,611 rows in total. `first_seen` / `last_seen` are the first and last dates the name appeared, and `boundary_uncertainty_days` gives the boundary tolerance, useful for spotting ST renames and restructurings.
 
-- **Files**: **1**
-- **Rows**: **9,611**
-- **Size**: **132.4 KB**
-- **Date range**: **2010-01-04 .. 2026-09-30**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 9,611
+- **Size**: 132.4 KB
+- **Date range**: 2010-01-04 .. 2026-09-30
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-`first_seen` .. `last_seen` observation window
+**Free download**
 
-**Download the data**
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
-
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -39,19 +38,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `last_seen` | `date32` | date | Last date observed |
 | `boundary_uncertainty_days` | `int32` | days | Possible boundary error |
 
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/name_history.parquet` | 9,611 | 132.4 KB | sealed |
-
-## Known caveats
-
-- Windows are observation-based, not announcement-based; boundaries can be off by the days shown in `boundary_uncertainty_days`.
-- Coverage starts in 2010; earlier names are not included.
-- A security can have several rows, and overlapping observations can blur a boundary; pick by date when building a daily panel.
-- This is not a full corporate-action history, only short-name changes.
-
 ## Read example
 
 ```python
@@ -62,12 +48,19 @@ one = names.filter(pl.col("symbol") == "000001.XSHE").sort("first_seen")
 print(one)
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/name_history.parquet` | 9,611 | 132.4 KB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

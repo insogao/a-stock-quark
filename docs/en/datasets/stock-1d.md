@@ -1,44 +1,57 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / A-share daily bars (2011–2026)
+[Home](../index.html) / [Datasets](index.html) / A-share daily bars (2011–2026)
 
 stock/1d/<YYYY>.parquet
 
 # A-share daily bars (2011–2026)
 
-A-share daily bars (2011–2026) at `stock/1d/<YYYY>.parquet` covers 2011-01-04 to 2026-12-14: 16 files, 14,383,131 rows, 253.6 MB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated daily.
+A-share daily bars (2011–2026) covers 2011-01-04 to 2026-12-14: 16 files, 14,383,131 rows, 253.6 MB. Updated every trading day; free download, no registration.
 
-`stock/1d/` stores full-market daily bars by year: 16 files and 14,371,980 rows from 2011-01-04 to 2026-12-10. Daily and 1-minute bars share the same 8-column Arrow schema, so Polars or DuckDB can scan `**/*.parquet` in one pass with no format stitching.
+Daily bars for every A-share, delisted names included, since 2011: one file per year, each around twenty megabytes, so one download is enough to start. Daily and 1-minute bars share the same 8 columns, so one loader reads both; prices are raw and the adjustment factors turn them into adjusted prices.
 
-- **Files**: **16**
-- **Rows**: **14,383,131**
-- **Size**: **253.6 MB**
-- **Date range**: **2011-01-04 .. 2026-12-14**
-- **File state**: **15 sealed / 1 open**
+- **Files**: 16
+- **Rows**: 14,383,131
+- **Size**: 253.6 MB
+- **Date range**: 2011-01-04 .. 2026-12-14
+- **Updates**: Updated every trading day
+- **File status**: 15 archived / 1 updating
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
 | Column | Type | Unit | Notes |
 | --- | --- | --- | --- |
-| `ts` | `int64` | milliseconds | 00:00 UTC of the trading date, in Unix milliseconds |
+| `ts` | `int64` | milliseconds | 00:00 UTC of the trading date in Unix milliseconds; `.dt.date()` gives the date |
 | `symbol` | `string` | — | 6-digit code + `.XSHG` / `.XSHE` / `.XBSE` |
 | `open` | `double` | CNY | Raw, unadjusted price |
 | `high` | `double` | CNY | Raw, unadjusted price |
 | `low` | `double` | CNY | Raw, unadjusted price |
 | `close` | `double` | CNY | Raw, unadjusted price |
-| `volume` | `double` | shares | Converted from lots (x100) |
-| `amount` | `double` | CNY | Converted from thousand yuan (x1000) |
+| `volume` | `double` | shares | Volume in shares |
+| `amount` | `double` | CNY | Turnover in CNY |
+
+## Read example
+
+```python
+import polars as pl
+
+px = pl.read_parquet("stock/1d/2024.parquet")
+one = (px.filter(pl.col("symbol") == "000001.XSHE")
+         .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
+         .select(["date", "open", "high", "low", "close", "volume"]))
+print(one.head())
+```
 
 ## Coverage by year
 
@@ -61,31 +74,13 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | 2025 | 1 | 1,333,385 | 24.1 MB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 1 | 1,277,774 | 23.0 MB | 2026-01-05 .. 2026-12-14 |
 
-## Known caveats
-
-- Daily `ts` is 00:00 UTC of that date in milliseconds; convert with `pl.from_epoch("ts", time_unit="ms").dt.date()`.
-- As with 1-minute bars, prices are raw and unadjusted; apply the cumulative factors from `stock/adj_factor/`.
-- `volume` is in shares and `amount` in CNY, already converted from source units.
-- Do not infer price limits from daily prices; use `reference/price_limits/` and its `limit_basis` column.
-
-## Read example
-
-```python
-import polars as pl
-
-px = pl.read_parquet("stock/1d/2024.parquet")
-one = (px.filter(pl.col("symbol") == "000001.XSHE")
-         .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
-         .select(["date", "open", "high", "low", "close", "volume"]))
-print(one.head())
-```
-
-[Back to all datasets](../../en/datasets/index.html)
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

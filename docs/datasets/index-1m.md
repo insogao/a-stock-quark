@@ -1,44 +1,60 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/index-1m.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/index-1m.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / 宽基指数分钟线（6 个指数）
+[首页](../index.html) / [数据集](index.html) / 宽基指数 1 分钟线（6 个指数）
 
 index/1m/<code>/<YYYY>.parquet
 
-# 宽基指数分钟线（6 个指数）
+# 宽基指数 1 分钟线（6 个指数）
 
-宽基指数分钟线（6 个指数）：`index/1m/<code>/<YYYY>.parquet`，覆盖 2011-01-04 至 2026-11-30，共 82 个文件、4,766,016 行、210.7 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
+宽基指数 1 分钟线（6 个指数）：覆盖 2011-01-04 至 2026-11-30，共 82 个文件、4,766,016 行、210.7 MB，批量更新，免费下载，无需注册。
 
-`index/1m/` 保存 6 个宽基指数的 1 分钟 K 线：上证指数、沪深 300、科创 50、中证 1000、深证成指与创业板指。每个指数一个目录，一年一个 Parquet 文件（`index/1m/<code>/<YYYY>.parquet`），共 82 个文件。列与个股 1 分钟线完全一致，`symbol` 用 `.SH` / `.SZ` 后缀而不是 `.XSHG` / `.XSHE`，因此可以把指数分钟线与个股分钟线放进同一套读取代码。
+上证指数、沪深 300、科创 50、中证 1000、深证成指与创业板指的 1 分钟 K 线，每个指数一个目录、一年一个 Parquet 文件（`index/1m/<code>/<YYYY>.parquet`）。列与个股 1 分钟线完全一致，`ts` 同样是 K 线结束时刻、每天 241 根，同一套读取代码就能把指数和个股分钟线放在一起分析。
 
-- **文件**: **82**
-- **行数**: **4,766,016**
-- **容量**: **210.7 MB**
-- **时间范围**: **2011-01-04 .. 2026-11-30**
-- **文件状态**: **76 sealed / 6 open**
+- **文件**: 82
+- **行数**: 4,766,016
+- **容量**: 210.7 MB
+- **时间范围**: 2011-01-04 .. 2026-11-30
+- **更新频率**: 批量更新
+- **文件状态**: 76 已归档 / 6 更新中
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
 | 列 | 类型 | 单位 | 说明 |
 | --- | --- | --- | --- |
-| `ts` | `int64` | 毫秒 | bar 结束时刻的 Unix 毫秒 |
+| `ts` | `int64` | 毫秒 | K 线**结束**时刻的 Unix 毫秒（UTC 时间轴），每天 241 根 |
 | `symbol` | `string` | — | 指数代码 + `.SH` / `.SZ` |
 | `open` | `double` | 指数点 | 开盘点位 |
 | `high` | `double` | 指数点 | 最高点位 |
 | `low` | `double` | 指数点 | 最低点位 |
 | `close` | `double` | 指数点 | 收盘点位 |
-| `volume` | `double` | 股 | 成交量（股）；`000688.SH` 口径不可用 |
-| `amount` | `double` | 元 | 成交额（元）；`000688.SH` 口径不可用 |
+| `volume` | `double` | 股 | 成交量（股）；科创 50 的量额以 `index/1d` 为准 |
+| `amount` | `double` | 元 | 成交额（元）；科创 50 的量额以 `index/1d` 为准 |
+
+## 读取示例
+
+```python
+import polars as pl
+
+bars = pl.read_parquet("index/1m/000300.SH/2024.parquet")
+hs300 = (bars.with_columns(
+            pl.from_epoch("ts", time_unit="ms")
+              .dt.replace_time_zone("UTC")
+              .dt.convert_time_zone("Asia/Shanghai")
+              .alias("dt"))
+         .select(["dt", "open", "high", "low", "close", "volume"]))
+print(hs300.head())
+```
 
 ## 分年覆盖
 
@@ -61,32 +77,13 @@ index/1m/<code>/<YYYY>.parquet
 | 2025 | 6 | 351,378 | 17.0 MB | 2025-01-02 .. 2025-12-31 |
 | 2026 | 6 | 316,674 | 15.8 MB | 2026-01-05 .. 2026-11-30 |
 
-## 已知口径与注意事项
-
-- `ts` 同样是 bar 结束时刻：`09:30` 是集合竞价 bar，`09:31` 覆盖 09:30:00–09:30:59，全天 241 根（没有 `13:00` 那根）。
-- `open/high/low/close` 是指数点位，不是元；不要当作可交易价格。
-- `000688.SH`（科创 50）的 `volume` / `amount` 与日线不同口径且倍数不固定，**量额请用 `index/1d`**，OHLC 可直接使用。
-- 只有 6 个指数有分钟线；`index/1d` 的 9 个指数里，中证 500、国证 2000 与中证 2000 没有分钟数据。
-- `000688.SH` 从 2021-01-04、`000852.SH` 从 2015-01-05 起才有数据，不能用来向前回补更早的日线。
-
-## 读取示例
-
-```python
-import polars as pl
-
-bars = pl.read_parquet("index/1m/000300.SH/2024.parquet")
-hs300 = (bars.with_columns(
-            pl.from_epoch("ts", time_unit="ms").dt.convert_time_zone("Asia/Shanghai").alias("dt"))
-         .select(["dt", "open", "high", "low", "close", "volume"]))
-print(hs300.head())
-```
-
-[返回数据集总览](../datasets/index.html)
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 

@@ -1,33 +1,34 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/sw-member-2014.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/sw-member-2014.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / 申万行业归属 2014 版
+[首页](../index.html) / [数据集](index.html) / 申万行业归属 2014 版
 
 reference/sw_member_2014.parquet
 
 # 申万行业归属 2014 版
 
-申万行业归属 2014 版：`reference/sw_member_2014.parquet`，覆盖 1990-12-10 至 2021-12-13，共 1 个文件、6,175 行、74.4 KB；免费下载在夸克网盘 v2 分享（提取码 b9dp），已冻结更新。
+申万行业归属 2014 版：覆盖 1990-12-10 至 2021-12-13，共 1 个文件、6,175 行、74.4 KB，历史版本（2021-12 起由 2021 版接替），免费下载，无需注册。
 
-`reference/sw_member_2014.parquet` 是申万 2014 版行业归属表，6,175 行，包含一级到三级行业代码与名称、`in_date` / `out_date` 和 `sw_version`。它覆盖 1990-12-10 至 2021-12-13 的历史归属，`out_date` 为空表示当前仍属该行业。
+`reference/sw_member_2014.parquet` 是申万 2014 版行业归属表，6,175 行，包含一级到三级行业代码与名称、`in_date` / `out_date` 和 `sw_version`，覆盖 2014 版有效期内每只股票的行业归属历史。2021-12-13 起请配合 2021 版使用。
 
-- **文件**: **1**
-- **行数**: **6,175**
-- **容量**: **74.4 KB**
-- **时间范围**: **1990-12-10 .. 2021-12-13**
-- **文件状态**: **1 sealed / 0 open**
+- **文件**: 1
+- **行数**: 6,175
+- **容量**: 74.4 KB
+- **时间范围**: 1990-12-10 .. 2021-12-13
+- **更新频率**: 历史版本（2021-12 起由 2021 版接替）
+- **文件状态**: 1 已归档
 
-`in_date` .. `out_date` 口径
+按 `in_date` .. `out_date` 统计
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
@@ -44,19 +45,6 @@ reference/sw_member_2014.parquet
 | `out_date` | `date32` | 日期 | 移出日期（右端包含） |
 | `sw_version` | `string` | — | 分类版本 |
 
-## 文件与覆盖
-
-| 路径 | 行数 | 容量 | 文件状态 |
-| --- | --- | --- | --- |
-| `reference/sw_member_2014.parquet` | 6,175 | 74.4 KB | sealed |
-
-## 已知口径与注意事项
-
-- 2014 版与 2021 版是两套分类，**不要拼接**；按日期选择其中一版使用。
-- `out_date` 为右端包含；为空表示仍属该行业。
-- 一只股票在同一日期只应有一个三级行业；跨行业变更会表现为多段区间。
-- 行业分类本身会修订，历史归属以表内区间为准。
-
 ## 读取示例
 
 ```python
@@ -67,12 +55,19 @@ one = sw.filter(pl.col("symbol") == "600000.XSHG").sort("in_date")
 print(one)
 ```
 
-[返回数据集总览](../datasets/index.html)
+## 文件与覆盖
+
+| 路径 | 行数 | 容量 | 文件状态 |
+| --- | --- | --- | --- |
+| `reference/sw_member_2014.parquet` | 6,175 | 74.4 KB | 已归档 |
+
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 

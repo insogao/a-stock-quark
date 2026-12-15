@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/suspensions.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/suspensions.md
-> Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: v2.20261214.220511
+> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
 
-[Home](../../en/index.html) / [Datasets](../../en/datasets/index.html) / Suspension days (incremental period)
+[Home](../index.html) / [Datasets](index.html) / Suspension days (from 2026-10)
 
 reference/suspensions.parquet
 
-# Suspension days (incremental period)
+# Suspension days (from 2026-10)
 
-Suspension days (incremental period) at `reference/suspensions.parquet` covers 2026-10-08 to 2026-12-04: 1 files, 228 rows, 3.0 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.
+Suspension days (from 2026-10) covers 2026-10-08 to 2026-12-04: 1 file, 228 rows, 3.0 KB. Updated in batches; free download, no registration.
 
-`reference/suspensions.parquet` records full-day suspensions in the incremental period: 228 rows from 2026-10-08 to 2026-12-04. Its three columns are the security code, the suspension date and the basis for the flag. From 2026-10 the 1-minute feed no longer fabricates zero-volume bars for suspended stocks, so this table is the first reference for telling a suspension apart from a data gap.
+`reference/suspensions.parquet` lists full-day suspensions from 2026-10 in three columns: security code, suspension date and the basis for the flag. Together with the minute-gap classification, every security-day without bars is accounted for.
 
-- **Files**: **1**
-- **Rows**: **228**
-- **Size**: **3.0 KB**
-- **Date range**: **2026-10-08 .. 2026-12-04**
-- **File state**: **1 sealed / 0 open**
+- **Files**: 1
+- **Rows**: 228
+- **Size**: 3.0 KB
+- **Date range**: 2026-10-08 .. 2026-12-04
+- **Updates**: Updated in batches
+- **File status**: 1 archived
 
-**Download the data**
+**Free download**
 
-Public share, no account needed. Read `manifest.json` at the share root first, then verify `size` and `sha256` for each file.
+Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Open the share link](https://pan.quark.cn/s/751796d2385a) Passcode **b9dp**
+[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+The link already carries passcode b9dp; it fills in automatically
 
 ## Columns and units
 
@@ -34,19 +35,6 @@ Public share, no account needed. Read `manifest.json` at the share root first, t
 | `symbol` | `string` | — | 6-digit code + exchange suffix |
 | `date` | `string` | date | Suspension date as a `YYYY-MM-DD` string |
 | `basis` | `string` | — | Basis for the flag |
-
-## File and coverage
-
-| Path | Rows | Size | File state |
-| --- | --- | --- | --- |
-| `reference/suspensions.parquet` | 228 | 3.0 KB | sealed |
-
-## Known caveats
-
-- `date` is stored as a string (`YYYY-MM-DD`); cast it explicitly after reading.
-- Covers the incremental period from 2026-10 only; 2011–2026-09 suspensions appear as zero-volume flat 1-minute bars.
-- Full-day suspensions only; intraday halts are not listed.
-- `basis` is currently `absent_from_bars`, meaning the flag is based on missing bars checked against the roster.
 
 ## Read example
 
@@ -58,12 +46,19 @@ susp = (pl.read_parquet("reference/suspensions.parquet")
 print(susp.head())
 ```
 
-[Back to all datasets](../../en/datasets/index.html)
+## File and coverage
+
+| Path | Rows | Size | File status |
+| --- | --- | --- | --- |
+| `reference/suspensions.parquet` | 228 | 3.0 KB | archived |
+
+[Back to all datasets](index.html)
 
 ## Related pages
 
-- [Data quality and verification](../../en/quality.html)
-- [FAQ](../../en/faq.html)
+- [Data quality and verification](../quality.html)
+- [FAQ](../faq.html)
+- [Level-2](../level2.html)
 
 ---
 

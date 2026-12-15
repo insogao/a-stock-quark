@@ -5,12 +5,13 @@
   "en": "BSE legacy code map"
  },
  "description": {
-  "zh": "北交所旧代码到 920xxx 的映射表，337 对；含旧代码、备选旧代码、旧 symbol、简称、切换日、冲突标记与配对依据。",
-  "en": "Mapping of 337 Beijing Stock Exchange legacy codes to current 920xxx codes, with old symbols, switch dates, conflict flags and pairing basis."
+  "zh": "北交所旧代码到 920xxx 的映射表，337 对；含旧代码、备选旧代码、旧 symbol、简称、切换日与配对依据。",
+  "en": "Mapping of 337 Beijing Stock Exchange legacy codes to current 920xxx codes, with old symbols, switch dates and pairing basis."
  },
  "path_pattern": "reference/bse_code_map.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.md",
  "columns": [
   {
    "name": "symbol",
@@ -133,26 +134,23 @@
   "open": 0
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "switch_date 可能为空：并非每一对都能确定切换日。",
-   "pair_basis 标明配对依据，conflict 为真实冲突标记；冲突行不要直接用于回测。",
-   "映射只解决代码对应，不改变历史行情；旧代码阶段的行情仍按原代码存储。",
-   "pre_bse_cutoff_date 在证券主表中，用于区分原精选层阶段。"
+   "pair_basis 为配对依据，conflict 为冲突标记。",
+   "原精选层阶段的切分日见证券主表的 pre_bse_cutoff_date。"
   ],
   "en": [
-   "switch_date can be null because not every pair has a confirmed switch date.",
-   "pair_basis records how a pair was established and conflict marks genuine conflicts; do not use conflicting rows directly in backtests.",
-   "The map resolves codes only; it does not rewrite historical bars, which remain under the original code.",
-   "pre_bse_cutoff_date lives in the securities master and separates the former select-tier phase."
+   "pair_basis records the pairing basis and conflict flags conflicts.",
+   "The select-tier cutoff is pre_bse_cutoff_date in the securities master."
   ]
  },
  "read_example": "import polars as pl\n\nbse = pl.read_parquet(\"reference/bse_code_map.parquet\")\nprint(bse.filter(pl.col(\"conflict\")).head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

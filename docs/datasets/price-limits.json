@@ -5,12 +5,13 @@
   "en": "Daily price limits (2011–2026)"
  },
  "description": {
-  "zh": "A 股逐日涨跌停价表，2011-01-04 起，每个日线 bar 一行；含官方价、规则计算价与 limit_basis，不用价格反推。",
-  "en": "Daily limit-up and limit-down prices for China A-shares from 2011-01-04, one row per daily bar, with official and rule-computed values plus limit_basis."
+  "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-14，14,383,131 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
+  "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-14: 14,383,131 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
  },
  "path_pattern": "reference/price_limits/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/price-limits.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/price-limits.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/price-limits.md",
  "columns": [
   {
    "name": "symbol",
@@ -231,38 +232,37 @@
  ],
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-10"
+  "end": "2026-12-14"
  },
- "rows": 14371980,
+ "rows": 14383131,
  "files": 16,
- "bytes": 128280529,
+ "bytes": 128361764,
  "state": {
   "sealed": 15,
   "open": 1
  },
  "update": {
-  "zh": "随发布",
-  "en": "Per release"
+  "zh": "批量更新",
+  "en": "Updated in batches"
  },
- "caveats": {
+ "usage_notes": {
   "zh": [
-   "limit_basis 区分 official（交易所公布）、computed（按规则计算）和 none（当日无涨跌停约束）；不要从价格反推。",
-   "交易所标注无涨跌停的交易日不发布价格带，不会用占位价填充。",
-   "limit_rate 是小数（0.1 表示 10%），不是百分数。",
-   "is_st_used 表示计算时是否按 ST 规则；limit_up_computed / limit_down_computed 保留规则值，便于对照官方值。",
-   "北交所 is_pre_bse_listing 标记原精选层阶段的行，回测需按需排除。"
+   "limit_basis：official 交易所公布、computed 按规则计算、none 当日无涨跌停限制。",
+   "limit_rate 为小数（0.1 表示 10%）。",
+   "is_st_used 表示是否按 ST 规则；limit_up_computed / limit_down_computed 为规则计算值。",
+   "北交所 is_pre_bse_listing 标记原精选层阶段的行。"
   ],
   "en": [
-   "limit_basis separates official exchange values, computed rule values and none (no limit that day); never infer limits from prices.",
-   "Days the exchange marks as unlimited carry no price band instead of a placeholder.",
-   "limit_rate is a fraction (0.1 means 10%), not a percentage.",
-   "is_st_used records whether ST rules applied; limit_up_computed / limit_down_computed keep the rule values for comparison with official ones.",
+   "limit_basis: official exchange value, computed rule value, none no limit that day.",
+   "limit_rate is a fraction (0.1 means 10%).",
+   "is_st_used records whether ST rules applied; limit_up_computed / limit_down_computed hold the rule values.",
    "For BSE names, is_pre_bse_listing marks rows from the former select-tier phase."
   ]
  },
  "read_example": "import polars as pl\n\nlim = pl.scan_parquet(\"reference/price_limits/*.parquet\")\none = (lim.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 1, 1)))\n          .collect())\nprint(one.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a",
+  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
+  "share_url": "https://pan.quark.cn/s/751796d2385a",
   "passcode": "b9dp"
  }
 }

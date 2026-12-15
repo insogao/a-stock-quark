@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China A-share suspension days 2026 download parquet | a-stock-quark</title>
-<meta name="description" content="Full-day suspension records for the incremental period, 2026-10-08 to 2026-12-04, 228 rows, with symbol, date and basis columns.">
+<meta name="description" content="Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-04: 228 rows with symbol, date and basis, used together with the minute-gap classification.">
 <meta name="keywords" content="China A-share suspension data, suspension days parquet, stock halt history 2026, A-share bar gaps">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/suspensions.html">
 <link rel="alternate" type="text/markdown" href="suspensions.md">
@@ -14,63 +14,63 @@
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="China A-share suspension days 2026 download parquet | a-stock-quark">
-<meta property="og:description" content="Full-day suspension records for the incremental period, 2026-10-08 to 2026-12-04, 228 rows, with symbol, date and basis columns.">
+<meta property="og:description" content="Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-04: 228 rows with symbol, date and basis, used together with the minute-gap classification.">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/suspensions.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Suspension days (incremental period)","description":"Full-day suspension records for the incremental period, 2026-10-08 to 2026-12-04, 228 rows, with symbol, date and basis columns.","url":"https://insogao.github.io/a-stock-quark/en/datasets/suspensions.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share suspension data","suspension days parquet","stock halt history 2026","A-share bar gaps"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"distribution":[{"@type":"DataDownload","name":"reference/suspensions.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a","encodingFormat":"application/vnd.apache.parquet","contentSize":"2953 bytes"}],"temporalCoverage":"2026-10-08/2026-12-04"}</script>
+<script src="../../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Suspension days (from 2026-10)","description":"Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-04: 228 rows with symbol, date and basis, used together with the minute-gap classification.","url":"https://insogao.github.io/a-stock-quark/en/datasets/suspensions.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share suspension data","suspension days parquet","stock halt history 2026","A-share bar gaps"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2026-10-08/2026-12-04","distribution":[{"@type":"DataDownload","name":"reference/suspensions.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"2953 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="../../en/index.html">a-stock-quark<span>.</span></a>
-<nav class="nav" aria-label="primary"><a href="../../en/index.html">Home</a><a href="../../en/datasets/index.html" aria-current="page">Datasets</a><a href="../../en/l2-trial.html">L2 trial</a><a href="../../en/quality.html">Data quality</a><a href="../../en/faq.html">FAQ</a><a href="../../en/ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/suspensions.html">中文</a></nav>
+<a class="brand" href="../index.html">a-stock-quark<span>.</span></a>
+<nav class="nav" aria-label="primary"><a href="../index.html">Home</a><a href="../datasets/index.html" aria-current="page">Datasets</a><a href="../level2.html">Level-2</a><a href="../quality.html">Data quality</a><a href="../faq.html">FAQ</a><a href="../ai-agents.html">For AI agents</a><a class="lang" href="../../datasets/suspensions.html">中文</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<nav class="crumbs"><a href="../../en/index.html">Home</a> /
-<a href="../../en/datasets/index.html">Datasets</a> / <span>Suspension days (incremental period)</span></nav>
+<nav class="crumbs"><a href="../index.html">Home</a> /
+<a href="index.html">Datasets</a> / <span>Suspension days (from 2026-10)</span></nav>
 <p class="kicker">reference/suspensions.parquet</p>
-<h1>Suspension days (incremental period)</h1>
-<p class="answer">Suspension days (incremental period) at <code>reference/suspensions.parquet</code> covers 2026-10-08 to 2026-12-04: 1 files, 228 rows, 3.0 KB. Free download from the v2 public share on Quark Drive (passcode b9dp); updated per release.</p>
-<p class="lede"><code>reference/suspensions.parquet</code> records full-day suspensions in the incremental period: 228 rows from 2026-10-08 to 2026-12-04. Its three columns are the security code, the suspension date and the basis for the flag. From 2026-10 the 1-minute feed no longer fabricates zero-volume bars for suspended stocks, so this table is the first reference for telling a suspension apart from a data gap.</p>
-<div class="facts"><div><span>Files</span><b>1</b></div><div><span>Rows</span><b>228</b></div><div><span>Size</span><b>3.0 KB</b></div><div><span>Date range</span><b>2026-10-08 .. 2026-12-04</b></div><div><span>File state</span><b>1 sealed / 0 open</b></div></div>
+<h1>Suspension days (from 2026-10)</h1>
+<p class="answer">Suspension days (from 2026-10) covers 2026-10-08 to 2026-12-04: 1 file, 228 rows, 3.0 KB. Updated in batches; free download, no registration.</p>
+<p class="lede"><code>reference/suspensions.parquet</code> lists full-day suspensions from 2026-10 in three columns: security code, suspension date and the basis for the flag. Together with the minute-gap classification, every security-day without bars is accounted for.</p>
+<div class="facts"><div><span>Files</span><b>1</b></div><div><span>Rows</span><b>228</b></div><div><span>Size</span><b>3.0 KB</b></div><div><span>Date range</span><b>2026-10-08 .. 2026-12-04</b></div><div><span>Updates</span><b>Updated in batches</b></div><div><span>File status</span><b>1 archived</b></div></div>
 
 <aside class="download-box">
-<p><strong>Download the data</strong></p>
-<p>Public share, no account needed. Read <code>manifest.json</code> at the share root first, then verify <code>size</code> and <code>sha256</code> for each file.</p>
-<p class="dl-row"><a class="btn" href="https://pan.quark.cn/s/751796d2385a" target="_blank" rel="noopener noreferrer">Open the share link</a>
-<span class="code-pill">Passcode <b>b9dp</b></span></p>
-<p class="small"><code>manifest.json</code> · <code>stock/</code> · <code>index/</code> · <code>reference/</code></p>
+<p><strong>Free download</strong></p>
+<p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
-<div class="table-wrap"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>date</code></td><td><code>string</code></td><td>date</td><td>Suspension date as a <code>YYYY-MM-DD</code> string</td></tr><tr><td><code>basis</code></td><td><code>string</code></td><td>—</td><td>Basis for the flag</td></tr></tbody></table></div>
-<h2>File and coverage</h2>
-<div class="table-wrap"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File state</th></tr></thead><tbody><tr><td><code>reference/suspensions.parquet</code></td><td>228</td><td>3.0 KB</td><td>sealed</td></tr></tbody></table></div>
-<h2>Known caveats</h2>
-<ul class="notes"><li><code>date</code> is stored as a string (<code>YYYY-MM-DD</code>); cast it explicitly after reading.</li><li>Covers the incremental period from 2026-10 only; 2011–2026-09 suspensions appear as zero-volume flat 1-minute bars.</li><li>Full-day suspensions only; intraday halts are not listed.</li><li><code>basis</code> is currently <code>absent_from_bars</code>, meaning the flag is based on missing bars checked against the roster.</li></ul>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>date</code></td><td><code>string</code></td><td>date</td><td>Suspension date as a <code>YYYY-MM-DD</code> string</td></tr><tr><td><code>basis</code></td><td><code>string</code></td><td>—</td><td>Basis for the flag</td></tr></tbody></table></div>
 <h2>Read example</h2>
 <pre><code>import polars as pl
 
 susp = (pl.read_parquet(&quot;reference/suspensions.parquet&quot;)
           .with_columns(pl.col(&quot;date&quot;).str.to_date()))
 print(susp.head())</code></pre>
-<p class="small"><a href="../../en/datasets/index.html">Back to all datasets</a></p>
+<h2>File and coverage</h2>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File status</th></tr></thead><tbody><tr><td><code>reference/suspensions.parquet</code></td><td>228</td><td>3.0 KB</td><td>archived</td></tr></tbody></table></div>
+<p class="small"><a href="index.html">Back to all datasets</a></p>
 <h2>Related pages</h2>
 <ul class="links">
-<li><a href="../../en/quality.html">Data quality and verification</a></li>
-<li><a href="../../en/faq.html">FAQ</a></li>
+<li><a href="../quality.html">Data quality and verification</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../level2.html">Level-2</a></li>
 </ul>
 </main>
 <footer class="site-foot"><div class="wrap">
-<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data. Every page is static HTML with no external scripts and no trackers.</p>
-<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-14 · Data version: <code>v2.20261214.220511</code> ·
-<a href="../../en/ai-agents.html">For AI agents</a> ·
-<a href="https://github.com/insogao/a-stock-quark" rel="noopener">Repository</a> ·
-<a href="../../en/quality.html">Data quality</a> ·
-<a href="../../en/faq.html">FAQ</a> ·
+<p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
+<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: <code>v2.20261215.170508</code> ·
+<a href="../ai-agents.html">For AI agents</a> ·
+<a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
+<a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·
+<a href="../quality.html">Data quality</a> ·
+<a href="../faq.html">FAQ</a> ·
 <a href="../../llms.txt">llms.txt</a></p>
 </div></footer>
 </body>

@@ -1,31 +1,32 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/price-limits.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/price-limits.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-14 · 数据版本: v2.20261214.220511
+> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
 
-[首页](../index.html) / [数据集](../datasets/index.html) / 涨跌停价（2011–2026）
+[首页](../index.html) / [数据集](index.html) / 涨跌停价（2011–2026）
 
 reference/price_limits/<YYYY>.parquet
 
 # 涨跌停价（2011–2026）
 
-涨跌停价（2011–2026）：`reference/price_limits/<YYYY>.parquet`，覆盖 2011-01-04 至 2026-12-10，共 16 个文件、14,371,980 行、128.3 MB；免费下载在夸克网盘 v2 分享（提取码 b9dp），随发布更新。
+涨跌停价（2011–2026）：覆盖 2011-01-04 至 2026-12-14，共 16 个文件、14,383,131 行、128.4 MB，批量更新，免费下载，无需注册。
 
-`reference/price_limits/` 按年保存逐日涨跌停价，2011–2026 共 16 个文件，每个日线 bar 一行（行数与 `stock/1d` 逐行对应）。每行给出前收盘参考价、涨跌停比例、上限与下限，并保留规则计算值与 `limit_basis`（`official` / `computed` / `none`），可以据此区分交易所公布价和按规则推算的价格。
+`reference/price_limits/` 按年保存逐日涨跌停价，在已覆盖的交易日内与 `stock/1d` 逐行一一对应。每行给出参考前收、涨跌停比例、涨停价与跌停价，并标出当日是否触及或收在涨跌停；`limit_basis`（`official` / `computed` / `none`）区分交易所公布价和按规则计算的价格。
 
-- **文件**: **16**
-- **行数**: **14,371,980**
-- **容量**: **128.3 MB**
-- **时间范围**: **2011-01-04 .. 2026-12-10**
-- **文件状态**: **15 sealed / 1 open**
+- **文件**: 16
+- **行数**: 14,383,131
+- **容量**: 128.4 MB
+- **时间范围**: 2011-01-04 .. 2026-12-14
+- **更新频率**: 批量更新
+- **文件状态**: 15 已归档 / 1 更新中
 
-**下载数据**
+**免费下载**
 
-夸克网盘公开分享，无需注册。下载后先读根目录的 `manifest.json`，再按 `size` 与 `sha256` 校验。
+全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。
 
-[打开分享链接](https://pan.quark.cn/s/751796d2385a) 提取码 **b9dp**
+[免费下载 · 一键保存到网盘](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
 
-`manifest.json` · `stock/` · `index/` · `reference/`
+链接已含提取码 b9dp，点开自动填入
 
 ## 字段与单位
 
@@ -50,6 +51,18 @@ reference/price_limits/<YYYY>.parquet
 | `limit_uncertain` | `bool` | — | 涨跌停口径是否不确定 |
 | `limit_basis` | `string` | — | `official` / `computed` / `none` |
 
+## 读取示例
+
+```python
+import polars as pl
+
+lim = pl.scan_parquet("reference/price_limits/*.parquet")
+one = (lim.filter((pl.col("symbol") == "600000.XSHG")
+                  & (pl.col("date") >= pl.date(2024, 1, 1)))
+          .collect())
+print(one.head())
+```
+
 ## 分年覆盖
 
 | 年份 | 文件数 | 行数 | 容量 | 日期范围 |
@@ -69,34 +82,15 @@ reference/price_limits/<YYYY>.parquet
 | 2023 | 1 | 1,273,852 | 11.6 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,313,795 | 11.6 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,333,385 | 12.2 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,266,623 | 12.0 MB | 2026-01-05 .. 2026-12-10 |
+| 2026 | 1 | 1,277,774 | 12.1 MB | 2026-01-05 .. 2026-12-14 |
 
-## 已知口径与注意事项
-
-- `limit_basis` 区分 `official`（交易所公布）、`computed`（按规则计算）和 `none`（当日无涨跌停约束）；不要从价格反推。
-- 交易所标注无涨跌停的交易日不发布价格带，不会用占位价填充。
-- `limit_rate` 是小数（0.1 表示 10%），不是百分数。
-- `is_st_used` 表示计算时是否按 ST 规则；`limit_up_computed` / `limit_down_computed` 保留规则值，便于对照官方值。
-- 北交所 `is_pre_bse_listing` 标记原精选层阶段的行，回测需按需排除。
-
-## 读取示例
-
-```python
-import polars as pl
-
-lim = pl.scan_parquet("reference/price_limits/*.parquet")
-one = (lim.filter((pl.col("symbol") == "600000.XSHG")
-                  & (pl.col("date") >= pl.date(2024, 1, 1)))
-          .collect())
-print(one.head())
-```
-
-[返回数据集总览](../datasets/index.html)
+[返回数据集总览](index.html)
 
 ## 相关页面
 
 - [数据质量与校验](../quality.html)
 - [常见问题](../faq.html)
+- [Level-2 逐笔](../level2.html)
 
 ---
 
