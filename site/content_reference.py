@@ -502,15 +502,15 @@ print(susp.head())""",
     {
         "id": "stock-1m-gaps",
         "kind": "ref",
-        "exact": "reference/stock_1m_gaps_2026-10_to_2026-12.parquet",
-        "path": "reference/stock_1m_gaps_2026-10_to_2026-12.parquet",
+        "exact": "reference/stock_1m_gaps.parquet",
+        "path": "reference/stock_1m_gaps.parquet",
         "coverage": "file",
         "range_hint": ("2026-10-08", "2026-12-07"),
         "zh": {
             "name": "1 分钟线缺口分类（2026-10 起）",
             "seo_title": "A股 分钟线 缺口 分类 停牌 新股 数据 下载",
             "desc": "1 分钟线缺口分类表，{ds_start} 至 {ds_end}，{ds_rows} 行，全部为可解释缺口：停牌、上市前、上市首日与末次出现之后。",
-            "intro": "`reference/stock_1m_gaps_2026-10_to_2026-12.parquet` 对 2026-10 起不足 241 根分钟线的证券-日逐一分类，{ds_rows} 行全部有明确解释：全天停牌、上市前、上市首日与末次出现之后，`bars` 列记录当日实际 K 线根数。",
+            "intro": "`reference/stock_1m_gaps.parquet` 对 2026-10 起不足 241 根分钟线的证券-日逐一分类，{ds_rows} 行全部有明确解释：全天停牌、上市前、上市首日与末次出现之后，`bars` 列记录当日实际 K 线根数。",
             "kw": ["A股 分钟线 缺口", "1m 数据 缺口 分类 parquet",
                    "停牌 新股 首日 分钟线", "数据质量 缺口"],
         },
@@ -518,7 +518,7 @@ print(susp.head())""",
             "name": "1-minute gap classification (from 2026-10)",
             "seo_title": "China A-share 1-minute bar gap classification download parquet",
             "desc": "Classification of 1-minute gaps, {ds_start} to {ds_end}: {ds_rows} rows, every one explained as a suspension, pre-listing, listing day or post-last-seen date.",
-            "intro": "`reference/stock_1m_gaps_2026-10_to_2026-12.parquet` classifies every security-day from 2026-10 with fewer than 241 minute bars. All {ds_rows} rows are explained: full-day suspension, pre-listing, listing day or after the last appearance, and a `bars` column records how many bars the day has.",
+            "intro": "`reference/stock_1m_gaps.parquet` classifies every security-day from 2026-10 with fewer than 241 minute bars. All {ds_rows} rows are explained: full-day suspension, pre-listing, listing day or after the last appearance, and a `bars` column records how many bars the day has.",
             "kw": ["China A-share minute bar gaps", "gap classification parquet",
                    "suspension and IPO first day", "data quality gaps"],
         },
@@ -542,7 +542,7 @@ print(susp.head())""",
         ],
         "example": """import polars as pl
 
-gaps = (pl.read_parquet("reference/stock_1m_gaps_2026-10_to_2026-12.parquet")
+gaps = (pl.read_parquet("reference/stock_1m_gaps.parquet")
           .group_by("classification").len().sort("len", descending=True))
 print(gaps)""",
     },

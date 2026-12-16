@@ -5,8 +5,8 @@
   "en": "A-share daily bars (2011–2026)"
  },
  "description": {
-  "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-14，14,383,131 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
-  "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-14: 14,383,131 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
+  "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-15，14,388,706 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
+  "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-15: 14,388,706 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
  },
  "path_pattern": "stock/1d/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1d.html",
@@ -112,11 +112,11 @@
  ],
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-14"
+  "end": "2026-12-15"
  },
- "rows": 14383131,
+ "rows": 14388706,
  "files": 16,
- "bytes": 253613342,
+ "bytes": 253707597,
  "state": {
   "sealed": 15,
   "open": 1

@@ -1,17 +1,17 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md
-> 数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: v2.20261215.170508
+> 数据更新至: 2026-12-15 · 页面生成于: 2026-12-16 · 数据版本: v2.20261216.180719
 
 [首页](../index.html) / [数据集](index.html) / 1 分钟线缺口分类（2026-10 起）
 
-reference/stock_1m_gaps_2026-10_to_2026-12.parquet
+reference/stock_1m_gaps.parquet
 
 # 1 分钟线缺口分类（2026-10 起）
 
 1 分钟线缺口分类（2026-10 起）：覆盖 2026-10-08 至 2026-12-07，共 1 个文件、492 行、4.6 KB，批量更新，免费下载，无需注册。
 
-`reference/stock_1m_gaps_2026-10_to_2026-12.parquet` 对 2026-10 起不足 241 根分钟线的证券-日逐一分类，492 行全部有明确解释：全天停牌、上市前、上市首日与末次出现之后，`bars` 列记录当日实际 K 线根数。
+`reference/stock_1m_gaps.parquet` 对 2026-10 起不足 241 根分钟线的证券-日逐一分类，492 行全部有明确解释：全天停牌、上市前、上市首日与末次出现之后，`bars` 列记录当日实际 K 线根数。
 
 - **文件**: 1
 - **行数**: 492
@@ -43,7 +43,7 @@ reference/stock_1m_gaps_2026-10_to_2026-12.parquet
 ```python
 import polars as pl
 
-gaps = (pl.read_parquet("reference/stock_1m_gaps_2026-10_to_2026-12.parquet")
+gaps = (pl.read_parquet("reference/stock_1m_gaps.parquet")
           .group_by("classification").len().sort("len", descending=True))
 print(gaps)
 ```
@@ -52,7 +52,7 @@ print(gaps)
 
 | 路径 | 行数 | 容量 | 文件状态 |
 | --- | --- | --- | --- |
-| `reference/stock_1m_gaps_2026-10_to_2026-12.parquet` | 492 | 4.6 KB | 已归档 |
+| `reference/stock_1m_gaps.parquet` | 492 | 4.6 KB | 已归档 |
 
 [返回数据集总览](index.html)
 

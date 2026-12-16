@@ -1,12 +1,12 @@
 # a-stock-quark — full reference
 
-Last updated: data through 2026-12-14; pages generated 2026-12-15; data version v2.20261215.170508.
+Last updated: data through 2026-12-15; pages generated 2026-12-16; data version v2.20261216.180719.
 
 ## Canonical facts
 
 - Free, public China A-share dataset; no registration on this site.
-- 1,358 Parquet files, 41.41 GB, 3,575,556,802 rows.
-- 1-minute and daily bars cover 2011-01-04 to 2026-12-14, 241 one-minute bars per trading day.
+- 1,359 Parquet files, 41.43 GB, 3,576,911,554 rows.
+- 1-minute and daily bars cover 2011-01-04 to 2026-12-15, 241 one-minute bars per trading day.
 - 20 datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over 9 series, index 1-minute bars over 6 series, and 15 reference tables.
 - 5,957 securities including delisted names.
 - Every file is under 48 MB (largest 46.1 MB).
@@ -48,8 +48,8 @@ manifest.json
 ### A-share 1-minute bars (2011–2026)
 
 - Path: `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`
-- Coverage: 2011-01-04 to 2026-12-14
-- Size: 1,158 files, 3,511,871,083 rows, 40.53 GB
+- Coverage: 2011-01-04 to 2026-12-15
+- Size: 1,159 files, 3,513,214,658 rows, 40.55 GB
 - Update: Updated every trading day
 - Page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.md
 
@@ -68,7 +68,7 @@ Usage notes:
 
 - ts is the bar END time: 09:30 is the opening call auction, 09:31 covers 09:30:00–09:30:59, 241 bars per day.
 - volume is in shares and amount in CNY, the Beijing exchange included.
-- Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see reference/suspensions.parquet and reference/stock_1m_gaps_2026-10_to_2026-12.parquet.
+- Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see reference/suspensions.parquet and reference/stock_1m_gaps.parquet.
 - Bars are aggregated from matching snapshots; tick detail is in the Level-2 package.
 
 Read example:
@@ -89,8 +89,8 @@ print(one.head(5))
 ### A-share daily bars (2011–2026)
 
 - Path: `stock/1d/<YYYY>.parquet`
-- Coverage: 2011-01-04 to 2026-12-14
-- Size: 16 files, 14,383,131 rows, 253.6 MB
+- Coverage: 2011-01-04 to 2026-12-15
+- Size: 16 files, 14,388,706 rows, 253.7 MB
 - Update: Updated every trading day
 - Page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.md
 
@@ -127,8 +127,8 @@ print(one.head())
 ### Adjustment factors (ex-date events)
 
 - Path: `stock/adj_factor/<YYYY>.parquet`
-- Coverage: 1900-01-01 to 2026-12-14
-- Size: 16 files, 58,477 rows, 745.1 KB
+- Coverage: 1900-01-01 to 2026-12-15
+- Size: 16 files, 58,486 rows, 745.2 KB
 - Update: Updated every trading day (new rows on ex-dates)
 - Page: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md
 
@@ -174,8 +174,8 @@ print(px.filter(pl.col("symbol") == "600000.XSHG")
 ### Broad-market index daily bars (9 indices)
 
 - Path: `index/1d/<code>.parquet`
-- Coverage: 2005-01-04 to 2026-12-11
-- Size: 9 files, 39,356 rows, 2.2 MB
+- Coverage: 2005-01-04 to 2026-12-15
+- Size: 9 files, 39,374 rows, 2.2 MB
 - Update: Updated in batches
 - Page: https://insogao.github.io/a-stock-quark/en/datasets/index-1d.md
 
@@ -394,8 +394,8 @@ print(one)
 ### Daily price limits (2011–2026)
 
 - Path: `reference/price_limits/<YYYY>.parquet`
-- Coverage: 2011-01-04 to 2026-12-14
-- Size: 16 files, 14,383,131 rows, 128.4 MB
+- Coverage: 2011-01-04 to 2026-12-15
+- Size: 16 files, 14,388,706 rows, 128.4 MB
 - Update: Updated in batches
 - Page: https://insogao.github.io/a-stock-quark/en/datasets/price-limits.md
 
@@ -584,7 +584,7 @@ print(susp.head())
 
 ### 1-minute gap classification (from 2026-10)
 
-- Path: `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`
+- Path: `reference/stock_1m_gaps.parquet`
 - Coverage: 2026-10-08 to 2026-12-07
 - Size: 1 file, 492 rows, 4.6 KB
 - Update: Updated in batches
@@ -608,7 +608,7 @@ Read example:
 ```python
 import polars as pl
 
-gaps = (pl.read_parquet("reference/stock_1m_gaps_2026-10_to_2026-12.parquet")
+gaps = (pl.read_parquet("reference/stock_1m_gaps.parquet")
           .group_by("classification").len().sort("len", descending=True))
 print(gaps)
 ```

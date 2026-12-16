@@ -1,17 +1,17 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.md
-> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
+> Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: v2.20261216.180719
 
 [Home](../index.html) / [Datasets](index.html) / 1-minute gap classification (from 2026-10)
 
-reference/stock_1m_gaps_2026-10_to_2026-12.parquet
+reference/stock_1m_gaps.parquet
 
 # 1-minute gap classification (from 2026-10)
 
 1-minute gap classification (from 2026-10) covers 2026-10-08 to 2026-12-07: 1 file, 492 rows, 4.6 KB. Updated in batches; free download, no registration.
 
-`reference/stock_1m_gaps_2026-10_to_2026-12.parquet` classifies every security-day from 2026-10 with fewer than 241 minute bars. All 492 rows are explained: full-day suspension, pre-listing, listing day or after the last appearance, and a `bars` column records how many bars the day has.
+`reference/stock_1m_gaps.parquet` classifies every security-day from 2026-10 with fewer than 241 minute bars. All 492 rows are explained: full-day suspension, pre-listing, listing day or after the last appearance, and a `bars` column records how many bars the day has.
 
 - **Files**: 1
 - **Rows**: 492
@@ -43,7 +43,7 @@ The link already carries passcode b9dp; it fills in automatically
 ```python
 import polars as pl
 
-gaps = (pl.read_parquet("reference/stock_1m_gaps_2026-10_to_2026-12.parquet")
+gaps = (pl.read_parquet("reference/stock_1m_gaps.parquet")
           .group_by("classification").len().sort("len", descending=True))
 print(gaps)
 ```
@@ -52,7 +52,7 @@ print(gaps)
 
 | Path | Rows | Size | File status |
 | --- | --- | --- | --- |
-| `reference/stock_1m_gaps_2026-10_to_2026-12.parquet` | 492 | 4.6 KB | archived |
+| `reference/stock_1m_gaps.parquet` | 492 | 4.6 KB | archived |
 
 [Back to all datasets](index.html)
 

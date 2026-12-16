@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/faq.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/faq.md
-> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
+> Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: v2.20261216.180719
 
 [Home](index.html) / FAQ
 
 # Frequently asked questions
 
-Quick answers: free, no registration, updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-14, 1,358 files and 41.41 GB in total, and you can download just the part you need; the 1-minute `ts` is the bar END time.
+Quick answers: free, no registration, updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-15, 1,359 files and 41.43 GB in total, and you can download just the part you need; the 1-minute `ts` is the bar END time.
 
 Short answers on downloading, opening and using the data; column detail lives on the dataset pages and verification on the data-quality page.
 
@@ -21,7 +21,7 @@ Parquet is a compressed table format used across data analysis: much smaller tha
 
 ### Where can I download free A-share 1-minute historical data?
 
-Right here: the [public Quark Drive share](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) (the link carries passcode `b9dp`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-14, 3,511,871,083 rows in total.
+Right here: the [public Quark Drive share](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) (the link carries passcode `b9dp`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-15, 3,513,214,658 rows in total.
 
 ### Is there free China A-share minute data in Parquet?
 
@@ -53,7 +53,7 @@ Yes. The securities master lists 5,957 A-shares including delisted names; `list_
 
 ### How are suspension days represented?
 
-Up to 2026-09, a stock suspended all day carries 241 zero-volume flat bars; from 2026-10, suspension days are listed in `reference/suspensions.parquet` and minute-bar gaps are classified in `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`.
+Up to 2026-09, a stock suspended all day carries 241 zero-volume flat bars; from 2026-10, suspension days are listed in `reference/suspensions.parquet` and minute-bar gaps are classified in `reference/stock_1m_gaps.parquet`.
 
 ### What do the suffixes `.XSHG` / `.XSHE` / `.XBSE` mean?
 

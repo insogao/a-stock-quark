@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"1-minute gap classification (from 2026-10)","description":"Classification of 1-minute gaps, 2026-10-08 to 2026-12-07: 492 rows, every one explained as a suspension, pre-listing, listing day or post-last-seen date.","url":"https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share minute bar gaps","gap classification parquet","suspension and IPO first day","data quality gaps"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2026-10-08/2026-12-07","distribution":[{"@type":"DataDownload","name":"reference/stock_1m_gaps_2026-10_to_2026-12.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"4623 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"1-minute gap classification (from 2026-10)","description":"Classification of 1-minute gaps, 2026-10-08 to 2026-12-07: 492 rows, every one explained as a suspension, pre-listing, listing day or post-last-seen date.","url":"https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share minute bar gaps","gap classification parquet","suspension and IPO first day","data quality gaps"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2026-10-08/2026-12-07","distribution":[{"@type":"DataDownload","name":"reference/stock_1m_gaps.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"4623 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,10 +33,10 @@
 <main id="main" class="wrap">
 <nav class="crumbs"><a href="../index.html">Home</a> /
 <a href="index.html">Datasets</a> / <span>1-minute gap classification (from 2026-10)</span></nav>
-<p class="kicker">reference/stock_1m_gaps_2026-10_to_2026-12.parquet</p>
+<p class="kicker">reference/stock_1m_gaps.parquet</p>
 <h1>1-minute gap classification (from 2026-10)</h1>
 <p class="answer">1-minute gap classification (from 2026-10) covers 2026-10-08 to 2026-12-07: 1 file, 492 rows, 4.6 KB. Updated in batches; free download, no registration.</p>
-<p class="lede"><code>reference/stock_1m_gaps_2026-10_to_2026-12.parquet</code> classifies every security-day from 2026-10 with fewer than 241 minute bars. All 492 rows are explained: full-day suspension, pre-listing, listing day or after the last appearance, and a <code>bars</code> column records how many bars the day has.</p>
+<p class="lede"><code>reference/stock_1m_gaps.parquet</code> classifies every security-day from 2026-10 with fewer than 241 minute bars. All 492 rows are explained: full-day suspension, pre-listing, listing day or after the last appearance, and a <code>bars</code> column records how many bars the day has.</p>
 <div class="facts"><div><span>Files</span><b>1</b></div><div><span>Rows</span><b>492</b></div><div><span>Size</span><b>4.6 KB</b></div><div><span>Date range</span><b>2026-10-08 .. 2026-12-07</b></div><div><span>Updates</span><b>Updated in batches</b></div><div><span>File status</span><b>1 archived</b></div></div>
 
 <aside class="download-box">
@@ -50,11 +50,11 @@
 <h2>Read example</h2>
 <pre><code>import polars as pl
 
-gaps = (pl.read_parquet(&quot;reference/stock_1m_gaps_2026-10_to_2026-12.parquet&quot;)
+gaps = (pl.read_parquet(&quot;reference/stock_1m_gaps.parquet&quot;)
           .group_by(&quot;classification&quot;).len().sort(&quot;len&quot;, descending=True))
 print(gaps)</code></pre>
 <h2>File and coverage</h2>
-<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File status</th></tr></thead><tbody><tr><td><code>reference/stock_1m_gaps_2026-10_to_2026-12.parquet</code></td><td>492</td><td>4.6 KB</td><td>archived</td></tr></tbody></table></div>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File status</th></tr></thead><tbody><tr><td><code>reference/stock_1m_gaps.parquet</code></td><td>492</td><td>4.6 KB</td><td>archived</td></tr></tbody></table></div>
 <p class="small"><a href="index.html">Back to all datasets</a></p>
 <h2>Related pages</h2>
 <ul class="links">
@@ -65,7 +65,7 @@ print(gaps)</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: <code>v2.20261215.170508</code> ·
+<p class="meta">Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: <code>v2.20261216.180719</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

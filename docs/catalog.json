@@ -1,17 +1,17 @@
 {
  "schema_version": "1.1",
- "generated": "2026-12-15",
- "data_version": "v2.20261215.170508",
+ "generated": "2026-12-16",
+ "data_version": "v2.20261216.180719",
  "site": "https://insogao.github.io/a-stock-quark/",
  "dataset_count": 20,
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-14"
+  "end": "2026-12-15"
  },
  "totals": {
-  "files": 1358,
-  "rows": 3575556802,
-  "bytes": 41410409338
+  "files": 1359,
+  "rows": 3576911554,
+  "bytes": 41426918693
  },
  "downloads": {
   "main": {
@@ -52,8 +52,8 @@
     "en": "A-share 1-minute bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-14，3,511,871,083 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
-    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-14: 3,511,871,083 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
+    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-15，3,513,214,658 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
+    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-15: 3,513,214,658 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
    },
    "path_pattern": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m.html",
@@ -159,14 +159,14 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
-   "rows": 3511871083,
-   "files": 1158,
-   "bytes": 40532550836,
+   "rows": 3513214658,
+   "files": 1159,
+   "bytes": 40548909734,
    "state": {
     "sealed": 1153,
-    "open": 5
+    "open": 6
    },
    "update": {
     "zh": "每交易日更新",
@@ -176,13 +176,13 @@
     "zh": [
      "ts 是 K 线结束时刻：09:30 为开盘集合竞价，09:31 覆盖 09:30:00–09:30:59，每天 241 根。",
      "volume 单位为股，amount 单位为元，北交所口径相同。",
-     "停牌：2026-09 及以前的全天停牌以 241 根零成交平盘 K 线表示；2026-10 起见 reference/suspensions.parquet 与 reference/stock_1m_gaps_2026-10_to_2026-12.parquet。",
+     "停牌：2026-09 及以前的全天停牌以 241 根零成交平盘 K 线表示；2026-10 起见 reference/suspensions.parquet 与 reference/stock_1m_gaps.parquet。",
      "K 线由撮合成交快照聚合；逐笔明细见 Level-2 数据包。"
     ],
     "en": [
      "ts is the bar END time: 09:30 is the opening call auction, 09:31 covers 09:30:00–09:30:59, 241 bars per day.",
      "volume is in shares and amount in CNY, the Beijing exchange included.",
-     "Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see reference/suspensions.parquet and reference/stock_1m_gaps_2026-10_to_2026-12.parquet.",
+     "Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see reference/suspensions.parquet and reference/stock_1m_gaps.parquet.",
      "Bars are aggregated from matching snapshots; tick detail is in the Level-2 package."
     ]
    },
@@ -200,8 +200,8 @@
     "en": "A-share daily bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-14，14,383,131 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
-    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-14: 14,383,131 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
+    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-15，14,388,706 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
+    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-15: 14,388,706 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
    },
    "path_pattern": "stock/1d/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1d.html",
@@ -307,11 +307,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
-   "rows": 14383131,
+   "rows": 14388706,
    "files": 16,
-   "bytes": 253613342,
+   "bytes": 253707597,
    "state": {
     "sealed": 15,
     "open": 1
@@ -348,8 +348,8 @@
     "en": "Adjustment factors (ex-date events)"
    },
    "description": {
-    "zh": "A 股复权因子，58,477 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
-    "en": "A-share adjustment factors: 58,477 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
+    "zh": "A 股复权因子，58,486 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
+    "en": "A-share adjustment factors: 58,486 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
    },
    "path_pattern": "stock/adj_factor/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/adj-factor.html",
@@ -395,11 +395,11 @@
    ],
    "coverage": {
     "start": "1900-01-01",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
-   "rows": 58477,
+   "rows": 58486,
    "files": 16,
-   "bytes": 745057,
+   "bytes": 745173,
    "state": {
     "sealed": 15,
     "open": 1
@@ -436,8 +436,8 @@
     "en": "Broad-market index daily bars (9 indices)"
    },
    "description": {
-    "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-11，39,356 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
-    "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-11: 39,356 rows, one Parquet file per index, with date + OHLC + volume + turnover."
+    "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-15，39,374 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
+    "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-15: 39,374 rows, one Parquet file per index, with date + OHLC + volume + turnover."
    },
    "path_pattern": "index/1d/<code>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/index-1d.html",
@@ -531,14 +531,14 @@
    ],
    "coverage": {
     "start": "2005-01-04",
-    "end": "2026-12-11"
+    "end": "2026-12-15"
    },
-   "rows": 39356,
+   "rows": 39374,
    "files": 9,
-   "bytes": 2242072,
+   "bytes": 2242969,
    "state": {
-    "sealed": 9,
-    "open": 0
+    "sealed": 0,
+    "open": 9
    },
    "update": {
     "zh": "批量更新",
@@ -1384,8 +1384,8 @@
     "en": "Daily price limits (2011–2026)"
    },
    "description": {
-    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-14，14,383,131 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
-    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-14: 14,383,131 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
+    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-15，14,388,706 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
+    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-15: 14,388,706 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
    },
    "path_pattern": "reference/price_limits/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/price-limits.html",
@@ -1611,11 +1611,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
-   "rows": 14383131,
+   "rows": 14388706,
    "files": 16,
-   "bytes": 128361764,
+   "bytes": 128416953,
    "state": {
     "sealed": 15,
     "open": 1
@@ -2237,7 +2237,7 @@
     "zh": "1 分钟线缺口分类表，2026-10-08 至 2026-12-07，492 行，全部为可解释缺口：停牌、上市前、上市首日与末次出现之后。",
     "en": "Classification of 1-minute gaps, 2026-10-08 to 2026-12-07: 492 rows, every one explained as a suspension, pre-listing, listing day or post-last-seen date."
    },
-   "path_pattern": "reference/stock_1m_gaps_2026-10_to_2026-12.parquet",
+   "path_pattern": "reference/stock_1m_gaps.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html",
    "markdown": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md",
    "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.md",
@@ -2328,7 +2328,7 @@
      "Four categories, with basis recording how each was determined."
     ]
    },
-   "read_example": "import polars as pl\n\ngaps = (pl.read_parquet(\"reference/stock_1m_gaps_2026-10_to_2026-12.parquet\")\n          .group_by(\"classification\").len().sort(\"len\", descending=True))\nprint(gaps)",
+   "read_example": "import polars as pl\n\ngaps = (pl.read_parquet(\"reference/stock_1m_gaps.parquet\")\n          .group_by(\"classification\").len().sort(\"len\", descending=True))\nprint(gaps)",
    "download": {
     "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
     "share_url": "https://pan.quark.cn/s/751796d2385a",

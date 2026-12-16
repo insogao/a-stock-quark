@@ -144,7 +144,7 @@ reference/
   share_capital_daily/<YYYY>.parquet        # 每日股本与市值
   bse_code_map.parquet                      # 北交所新旧代码对照
   suspensions.parquet                       # 停牌日记录
-  stock_1m_gaps_*.parquet                   # 分钟线无交易日说明（停牌、上市前、退市后）
+  stock_1m_gaps.parquet                     # 分钟线无交易日说明（停牌、上市前、退市后）
   sw_member_2014.parquet                    # 申万行业 2014 版
   sw_member_2021.parquet                    # 申万行业 2021 版
   chip_distribution_daily/<YYYY>.parquet    # 每日筹码分布
@@ -212,7 +212,7 @@ print(px.filter(pl.col("symbol") == "600000.XSHG").select("date", "close", "adj_
 
 ### 其他口径
 
-- **停牌**：2026-10 起，全天停牌记在 `reference/suspensions.parquet`，每只股票哪些天没有分钟线、原因是什么（停牌、上市前、退市后）见 `reference/stock_1m_gaps_*.parquet`；在此之前，全天停牌在分钟线里表现为 241 根成交量为 0 的平盘 K 线。
+- **停牌**：2026-10 起，全天停牌记在 `reference/suspensions.parquet`，每只股票哪些天没有分钟线、原因是什么（停牌、上市前、退市后）见 `reference/stock_1m_gaps.parquet`；在此之前，全天停牌在分钟线里表现为 241 根成交量为 0 的平盘 K 线。
 - **涨跌停**：`reference/price_limits/` 给出每日涨跌停价，`limit_basis` 标明来源：`official` 交易所公布、`computed` 按规则计算、`none` 当日不设涨跌幅限制。
 - **北交所**：现行代码为 `920xxx.XBSE`，新旧代码对照见 `reference/bse_code_map.parquet`；`reference/securities_master.parquet` 的 `pre_bse_cutoff_date` 之前，对应该股在原精选层 / 新三板的阶段。
 - **按公告时点取数（防未来函数）**：带 `available_date` 的表用 `available_date <= t`，带 `ann_date` 的表用 `ann_date <= t`，回测只用到当时已经公开的信息。
@@ -268,4 +268,4 @@ print(chip.filter(pl.col("symbol") == "600000.XSHG").collect().tail(3))
 
 如果这份免费、日更的 A 股数据帮你省下了抓数据、洗数据的时间，欢迎点右上角的 ⭐ **Star** 收藏，方便下次找到，也是对每日更新最好的鼓励。
 
-同步脚本以 [MIT License](LICENSE) 开源。
+数据免费开放，欢迎用于学习、研究与策略开发；同步脚本以 [MIT License](LICENSE) 开源。

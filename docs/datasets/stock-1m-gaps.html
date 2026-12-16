@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"1 分钟线缺口分类（2026-10 起）","description":"1 分钟线缺口分类表，2026-10-08 至 2026-12-07，492 行，全部为可解释缺口：停牌、上市前、上市首日与末次出现之后。","url":"https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 分钟线 缺口","1m 数据 缺口 分类 parquet","停牌 新股 首日 分钟线","数据质量 缺口"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2026-10-08/2026-12-07","distribution":[{"@type":"DataDownload","name":"reference/stock_1m_gaps_2026-10_to_2026-12.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"4623 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"1 分钟线缺口分类（2026-10 起）","description":"1 分钟线缺口分类表，2026-10-08 至 2026-12-07，492 行，全部为可解释缺口：停牌、上市前、上市首日与末次出现之后。","url":"https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 分钟线 缺口","1m 数据 缺口 分类 parquet","停牌 新股 首日 分钟线","数据质量 缺口"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2026-10-08/2026-12-07","distribution":[{"@type":"DataDownload","name":"reference/stock_1m_gaps.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"4623 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -33,10 +33,10 @@
 <main id="main" class="wrap">
 <nav class="crumbs"><a href="../index.html">首页</a> /
 <a href="index.html">数据集</a> / <span>1 分钟线缺口分类（2026-10 起）</span></nav>
-<p class="kicker">reference/stock_1m_gaps_2026-10_to_2026-12.parquet</p>
+<p class="kicker">reference/stock_1m_gaps.parquet</p>
 <h1>1 分钟线缺口分类（2026-10 起）</h1>
 <p class="answer">1 分钟线缺口分类（2026-10 起）：覆盖 2026-10-08 至 2026-12-07，共 1 个文件、492 行、4.6 KB，批量更新，免费下载，无需注册。</p>
-<p class="lede"><code>reference/stock_1m_gaps_2026-10_to_2026-12.parquet</code> 对 2026-10 起不足 241 根分钟线的证券-日逐一分类，492 行全部有明确解释：全天停牌、上市前、上市首日与末次出现之后，<code>bars</code> 列记录当日实际 K 线根数。</p>
+<p class="lede"><code>reference/stock_1m_gaps.parquet</code> 对 2026-10 起不足 241 根分钟线的证券-日逐一分类，492 行全部有明确解释：全天停牌、上市前、上市首日与末次出现之后，<code>bars</code> 列记录当日实际 K 线根数。</p>
 <div class="facts"><div><span>文件</span><b>1</b></div><div><span>行数</span><b>492</b></div><div><span>容量</span><b>4.6 KB</b></div><div><span>时间范围</span><b>2026-10-08 .. 2026-12-07</b></div><div><span>更新频率</span><b>批量更新</b></div><div><span>文件状态</span><b>1 已归档</b></div></div>
 
 <aside class="download-box">
@@ -50,11 +50,11 @@
 <h2>读取示例</h2>
 <pre><code>import polars as pl
 
-gaps = (pl.read_parquet(&quot;reference/stock_1m_gaps_2026-10_to_2026-12.parquet&quot;)
+gaps = (pl.read_parquet(&quot;reference/stock_1m_gaps.parquet&quot;)
           .group_by(&quot;classification&quot;).len().sort(&quot;len&quot;, descending=True))
 print(gaps)</code></pre>
 <h2>文件与覆盖</h2>
-<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/stock_1m_gaps_2026-10_to_2026-12.parquet</code></td><td>492</td><td>4.6 KB</td><td>已归档</td></tr></tbody></table></div>
+<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">路径</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">文件状态</th></tr></thead><tbody><tr><td><code>reference/stock_1m_gaps.parquet</code></td><td>492</td><td>4.6 KB</td><td>已归档</td></tr></tbody></table></div>
 <p class="small"><a href="index.html">返回数据集总览</a></p>
 <h2>相关页面</h2>
 <ul class="links">
@@ -65,7 +65,7 @@ print(gaps)</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据，无需注册。所有页面为静态 HTML，无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-14 · 页面生成于: 2026-12-15 · 数据版本: <code>v2.20261215.170508</code> ·
+<p class="meta">数据更新至: 2026-12-15 · 页面生成于: 2026-12-16 · 数据版本: <code>v2.20261216.180719</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub 仓库</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">反馈数据问题</a> ·

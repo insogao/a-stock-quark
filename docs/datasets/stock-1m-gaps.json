@@ -8,7 +8,7 @@
   "zh": "1 分钟线缺口分类表，2026-10-08 至 2026-12-07，492 行，全部为可解释缺口：停牌、上市前、上市首日与末次出现之后。",
   "en": "Classification of 1-minute gaps, 2026-10-08 to 2026-12-07: 492 rows, every one explained as a suspension, pre-listing, listing day or post-last-seen date."
  },
- "path_pattern": "reference/stock_1m_gaps_2026-10_to_2026-12.parquet",
+ "path_pattern": "reference/stock_1m_gaps.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md",
  "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.md",
@@ -99,7 +99,7 @@
    "Four categories, with basis recording how each was determined."
   ]
  },
- "read_example": "import polars as pl\n\ngaps = (pl.read_parquet(\"reference/stock_1m_gaps_2026-10_to_2026-12.parquet\")\n          .group_by(\"classification\").len().sort(\"len\", descending=True))\nprint(gaps)",
+ "read_example": "import polars as pl\n\ngaps = (pl.read_parquet(\"reference/stock_1m_gaps.parquet\")\n          .group_by(\"classification\").len().sort(\"len\", descending=True))\nprint(gaps)",
  "download": {
   "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
   "share_url": "https://pan.quark.cn/s/751796d2385a",

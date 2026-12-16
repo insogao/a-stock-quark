@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.md
-> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
+> Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: v2.20261216.180719
 
 [Home](../index.html) / [Datasets](index.html) / BSE legacy code map
 

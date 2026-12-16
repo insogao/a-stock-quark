@@ -37,13 +37,13 @@ MARKET_DATASETS = [
             "zh": [
                 "`ts` 是 K 线结束时刻：`09:30` 为开盘集合竞价，`09:31` 覆盖 09:30:00–09:30:59，每天 241 根。",
                 "`volume` 单位为股，`amount` 单位为元，北交所口径相同。",
-                "停牌：2026-09 及以前的全天停牌以 241 根零成交平盘 K 线表示；2026-10 起见 `reference/suspensions.parquet` 与 `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`。",
+                "停牌：2026-09 及以前的全天停牌以 241 根零成交平盘 K 线表示；2026-10 起见 `reference/suspensions.parquet` 与 `reference/stock_1m_gaps.parquet`。",
                 "K 线由撮合成交快照聚合；逐笔明细见 Level-2 数据包。",
             ],
             "en": [
                 "`ts` is the bar END time: `09:30` is the opening call auction, `09:31` covers 09:30:00–09:30:59, 241 bars per day.",
                 "`volume` is in shares and `amount` in CNY, the Beijing exchange included.",
-                "Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see `reference/suspensions.parquet` and `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`.",
+                "Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see `reference/suspensions.parquet` and `reference/stock_1m_gaps.parquet`.",
                 "Bars are aggregated from matching snapshots; tick detail is in the Level-2 package.",
             ],
         },

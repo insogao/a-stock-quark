@@ -1,9 +1,9 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/index.md
-> Data through: 2026-12-14 · Page generated: 2026-12-15 · Data version: v2.20261215.170508
+> Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: v2.20261216.180719
 
-Free · no registration · updated every trading day · latest 2026-12-14
+Free · no registration · updated every trading day · latest 2026-12-15
 
 # Every China A-share, 1-minute and daily bars since 2011, free to download
 
@@ -13,10 +13,10 @@ Free · no registration · updated every trading day · latest 2026-12-14
 
 The link already carries passcode b9dp · no registration on this site · split by year and month, take only what you need
 
-- **Date span**: 2011–2026 — 2011-01-04 to 2026-12-14
+- **Date span**: 2011–2026 — 2011-01-04 to 2026-12-15
 - **Stocks**: 5,957 — whole market, delisted included
-- **Total size**: 41.41 GB — 1,358 files, each under 48 MB
-- **Total rows**: 3.58 bn — 3,575,556,802 rows
+- **Total size**: 41.43 GB — 1,359 files, each under 48 MB
+- **Total rows**: 3.58 bn — 3,576,911,554 rows
 - **Datasets**: 20 — 5 quote / index sets + 15 reference tables
 - **Updates**: Every trading day — new data appended after the close
 
@@ -50,9 +50,9 @@ The link already carries passcode b9dp; it fills in automatically
 
 ## What is inside
 
-- **1-minute bars** — 3,511,871,083 rows — since 2011, 241 bars a day, split by month
-- **Daily bars** — 14,383,131 rows — one file per year, same 8 columns as the minute bars
-- **Adjustment factors** — 58,477 ex-date records — for forward and backward adjusted prices
+- **1-minute bars** — 3,513,214,658 rows — since 2011, 241 bars a day, split by month
+- **Daily bars** — 14,388,706 rows — one file per year, same 8 columns as the minute bars
+- **Adjustment factors** — 58,486 ex-date records — for forward and backward adjusted prices
 - **Broad indices** — 9 daily · 6 1-minute — SSE Composite, CSI 300, CSI 1000, ChiNext and more
 - **Reference tables** — 15 tables / 77 files — master, calendar, limits, ST, capital, industry, chips, unlocks, trades
 - **Level-2 depth and ticks** — Sep–Nov 2026 — 10-level snapshots, orders and trades, free
