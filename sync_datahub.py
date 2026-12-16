@@ -1,4 +1,4 @@
-"""End-user incremental sync client for Quark-hosted A-share datahub.
+"""a-stock-quark 增量同步脚本 / Incremental sync client for the a-stock-quark dataset on Quark Drive.
 
 Reads the shared folder's manifest.json via the official Quark CLI, downloads
 only new or changed files strictly under 50 MB, verifies SHA256 with atomic
@@ -211,7 +211,7 @@ def sync_from_manifest(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync Quark-hosted A-share datahub incrementally")
+    parser = argparse.ArgumentParser(description="a-stock-quark 增量同步：只下载新增或更新的文件，并逐个校验 SHA256 / Incremental sync for the a-stock-quark dataset")
     parser.add_argument("--cli", required=True, help="Path to official quark-drive.cjs")
     parser.add_argument("--share-url", required=True,
                         help="Quark public share URL; may include the passcode as ?pwd=XXXX")

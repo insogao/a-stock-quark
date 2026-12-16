@@ -1,29 +1,18 @@
-# Changelog
+# 更新日志
 
-- `2026-12-09` | **Initial Release (v20261209)**
-  - Published unified A-share market data layout (`history/` 2011–2026-09 + `daily/` 2026-10–2026-12-07 rolling `< 48 MB` chunks).
-  - `stock/1m/daily/2026/`: 23 rolling chunks (`2026-10.part-00..08`, `2026-11.part-00..10`, `2026-12.part-00..02`), all `< 48 MB`, 0 real gaps across 43 trading days × 5,582 A-shares.
-  - `stock/1d/daily/2026.parquet`: yearly append covering 43 trading days (`2026-10-08`..`2026-12-07`, 4.30 MB).
-  - Added `reference/suspensions.parquet` (228 full-day suspension records) and `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`.
-  - Verified BSE (`.XBSE`) volume unit conversion (`×100`, lots → shares) against 2026-09 history.
-  - Added AI-native sync guide (`使用方法.md`) and automated daily 17:00 CST update schedule.
-- `2026-12-09` | `v20261209.170047` | 75 files / 42.76 GB (2026-12-09 daily capture published)
-- `2026-12-09` | `v20261209.191826` | 75 files / 42.76 GB
-- `2026-12-09` | `v20261210.005332` | 76 files / 42.78 GB
-- `2026-12-10` | `v20261210.192733` | 98 files / 42.93 GB
-- `2026-12-10` | `v20261210.202221` | 98 files / 42.93 GB
-- `2026-12-10` | `v20261210.204534` | 114 files / 43.11 GB
-- `2026-12-10` | `v20261211.184244` | 116 files / 43.11 GB
-- `2026-12-10` | `v2.20261212.192114` | 1240 files / 41.07 GB
-- `2026-12-10` | `v2.20261214.005535` | 1275 files / 41.17 GB (v2 tree + chip distribution / share unlock / shareholder trades)
-- `2026-12-14` | **文档切换到 v2 发布树**
-  - README 与 `使用方法.md` 改为描述 v2 树：`stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`（月内分片，每片 < 48 MB）、`stock/1d/<YYYY>.parquet`、`stock/adj_factor/<YYYY>.parquet`、`index/1d/<code>.parquet`、`reference/`；分享链接与提取码同步换成 v2。
-  - 字段改为 v2 的 8 列口径（无 `source`、`ingested_at` 列），补上复权因子的使用规则（变更事件表、asof 对齐、后/前复权只取比值、只作用于价格）。
-  - 新增「数据清单」逐表列出时间范围、行数与用途，并附分年覆盖表。
-  - 记录 2026-12-14 新增的三张参考表：筹码分布（2018–2026）、限售解禁（2010–2034，含 462,811 行 `ann_date` 为 null）、股东增减持（2010 年起）。
-  - 明确旧版 v1 链接保留、数据冻结在 `2026-12-10`；`2026-10-01` 及以后的数据只用于留出评估。
-- `2026-12-11` | `v2.20261214.184128` | 1393 files / 41.51 GB
-- `2026-12-14` | `v2.20261214.200103` | 1393 files / 41.51 GB
-- `2026-12-14` | `v2.20261214.200844` | 1393 files / 41.51 GB
-- `2026-12-14` | `v2.20261214.220511` | 1358 files / 41.41 GB
-- `2026-12-15` | `v2.20261215.183422` | 1359 files / 41.43 GB
+## 重要更新
+
+- `2026-12-16` | **说明文档全面改版**
+  - README 重写：一屏看清数据内容、下载入口和读取方法，新增覆盖图与 1 分钟 K 线示例图。
+  - 示例代码全部实测可运行，同步命令改为 Windows / macOS / Linux 通用的一行写法。
+- `2026-12-14` | **目录与参考表全面升级**
+  - 1 分钟线按月拆成 48 MB 以内的小文件，日线与复权因子一年一个文件，按年、按月都能挑着下。
+  - 1 分钟线与日线统一为同样的 8 列格式，补充复权因子的用法说明与示例代码。
+  - 新增三张参考表：每日筹码分布、限售解禁计划、股东增减持记录。
+- `2026-12-09` | **首次公开发布**
+  - 上线沪深北全市场（含退市）2011 年至今的 1 分钟 K 线、日线、复权因子、宽基指数与参考表。
+  - 夸克网盘免费分享，逐文件 SHA256 校验，附带增量同步脚本 [`sync_datahub.py`](sync_datahub.py)，本地 AI 助手可以直接调用。
+
+## 每日数据更新
+
+- `2026-12-15` | 数据更新至 `2026-12-15`

@@ -1,149 +1,199 @@
-# a-stock-quark
+<div align="center">
+
+**简体中文** | [English](https://insogao.github.io/a-stock-quark/en/)
+
+# a-stock-quark · A 股全市场免费量化数据集
+
+**2011 年至今 · 沪深北全市场含退市 · 每天 241 根完整 1 分钟线 + 日线 · Parquet 格式 · 夸克网盘免费下载 · 无需注册 · 每个交易日更新**
+
+<p>
+  <a href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp"><img src="https://img.shields.io/badge/免费下载-夸克网盘直达-0052FF?style=for-the-badge" alt="夸克网盘免费下载"></a>
+  <a href="https://insogao.github.io/a-stock-quark/"><img src="https://img.shields.io/badge/数据网站-字段与覆盖总览-0E8A16?style=for-the-badge" alt="数据网站"></a>
+  <a href="https://github.com/insogao/a-stock-quark/stargazers"><img src="https://img.shields.io/github/stars/insogao/a-stock-quark?style=for-the-badge&color=F59E0B" alt="GitHub Stars"></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/覆盖-沪深北全市场·含退市-2ea44f" alt="全市场含退市">
+  <img src="https://img.shields.io/badge/1分钟线-2011至今·每天241根-2ea44f" alt="2011 年至今完整 1 分钟线">
+  <img src="https://img.shields.io/badge/格式-Parquet·单文件48MB以内-3776AB" alt="Parquet 按需下载">
+  <img src="https://img.shields.io/badge/校验-逐文件SHA256-6366F1" alt="逐文件校验">
+  <img src="https://img.shields.io/badge/同步-本地AI助手一句话同步-0EA5E9" alt="AI 助手同步">
+  <img src="https://img.shields.io/badge/费用-免费·无需注册-success" alt="免费无需注册">
+</p>
+
+<p>
+  <a href="#立即免费获取">下载</a> ·
+  <a href="#为什么选这份数据">亮点</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#网盘目录结构">包含哪些数据</a> ·
+  <a href="#字段说明">字段说明</a> ·
+  <a href="#读取示例">读取示例</a> ·
+  <a href="使用方法.md">AI 同步指南</a>
+</p>
+
+</div>
+
+---
+
+## 立即免费获取
+
+| 资源 | 内容 | 入口 |
+|---|---|---|
+| **A 股主数据集** | 股票 1 分钟线 / 日线、复权因子、宽基指数 1 分钟线 / 日线，以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)（自动填入提取码 `b9dp`） |
+| **数据网站** | 每张表的字段、单位、分年覆盖、校验结果和可运行的读取代码，每天随数据自动刷新 | 👉 [**insogao.github.io/a-stock-quark**](https://insogao.github.io/a-stock-quark/)（[English](https://insogao.github.io/a-stock-quark/en/)） |
+| **附赠 · Level-2 十档与逐笔** | 2026 年 9–11 月全市场十档盘口与逐笔成交，同样免费 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV)（自动填入提取码 `dZqV`） |
 
 <!-- DATA_STATUS_START -->
-![数据更新](https://img.shields.io/badge/数据更新至-2026--12--15-brightgreen)
-
-### 数据状态
-| 指标 | 当前值 |
-|---|---|
-| 最新交易日 | `2026-12-15` |
-| Manifest 版本 | `v2.20261215.183422` |
-| 文件总数 / 总容量 | 1359 个数据文件（41.43 GB） |
-| 最后更新时间（北京时间） | `2026-12-15T18:34:22+08:00` |
+> **数据状态**（每个交易日收盘后自动刷新）：![数据更新至 2026-12-15](https://img.shields.io/badge/数据更新至-2026--12--15-brightgreen) · 最新交易日 `2026-12-15` · 共 `1359` 个文件（`41.43 GB`）· 更新于 `2026-12-15 18:34`（北京时间）
 <!-- DATA_STATUS_END -->
-
-> 本项目完全免费、每日更新，如果对你有帮助，请点个 ⭐ **Star** 支持和鼓励我们持续维护！
-
-> **A 股全市场（含退市）2011 年至今的 1 分钟 K 线与日线 · Parquet · 夸克网盘免费下载 · 无需注册 · 每个交易日更新**
-
-- **一键下载**：<https://pan.quark.cn/s/751796d2385a?pwd=b9dp>（链接已含提取码 `b9dp`，点开自动填入）
-- **数据网站**：<https://insogao.github.io/a-stock-quark/> —— 每个数据集的字段、单位、分年覆盖、可运行的读取代码与校验结果，数字随清单每日自动生成；英文版在 `/en/`
-- **Level-2 十档与逐笔（2026 年 9–11 月，免费）**：<https://pan.quark.cn/s/fb9b51845360?pwd=dZqV>（链接已含提取码 `dZqV`）
 
 ## 为什么选这份数据
 
-- **全市场，含退市**：沪深北全部 A 股，已退市公司一个不少，配齐上市 / 退市日、ST 区间、停牌、涨跌停价，回测避开幸存者偏差；
-- **完整的 1 分钟线**：2011 年至今，每个交易日 241 根，从 `09:30` 开盘集合竞价到 `15:00` 收盘；
-- **每日更新**：每个交易日收盘后追加当天数据，已归档的历史文件不再改动；
-- **逐文件校验**：根目录 `manifest.json` 记录每个文件的大小、行数、日期范围和 SHA256；
-- **按需下载**：全部拆成 48 MB 以内的小文件，按年、按月挑着下；
-- **统一格式**：1 分钟线与日线表格列完全一致（8 列），Polars / DuckDB / pandas 直接读取；
-- **AI 助手可直接同步**：配合夸克网盘官方 Skill 与本仓库的 [`sync_datahub.py`](sync_datahub.py)，只拉变化的文件并校验 SHA256。
+- **全市场，含退市**：沪深北全部 A 股，已退市公司完整保留，配齐上市 / 退市日、ST 区间、停牌、涨跌停价。回测不会只看到"活下来的股票"，避开幸存者偏差（只用现存股票回测会把收益算高）。
+- **完整的 1 分钟线**：2011 年至今，每个交易日 241 根，从 `09:30` 开盘集合竞价到 `15:00` 收盘。
+- **每日更新**：每个交易日收盘后追加当天数据，往年、往月的文件归档后内容不变，增量同步只拉新东西。
+- **逐文件校验**：网盘根目录的文件清单 `manifest.json` 记录每个文件的大小、行数、日期范围和 SHA256 指纹（文件的"数字指纹"，下载后一比对就知道是否完整无损）。
+- **按需下载**：每个文件都在 48 MB 以内，按年、按月挑着下，不用一次拖几十 GB。
+- **统一格式**：1 分钟线与日线列完全一致（8 列），Polars / DuckDB / pandas 直接读。
+- **参考表齐全**：宽基指数、每日股本与市值、申万行业（2014 / 2021 两版）、每日筹码分布、限售解禁计划、股东增减持，带公告日期，回测只用当时已公开的信息。
+- **AI 助手可直接同步**：把仓库链接发给本地 AI 助手，一句话就能按需下载、校验、每天增量更新。
 
-文件数、容量和各表最新日期见上方「数据状态」与[数据集总览](https://insogao.github.io/a-stock-quark/datasets/)。
+<p align="center">
+  <img src="assets/coverage_by_year.png" alt="每年有行情的 A 股数量（含已退市）" width="760">
+</p>
+
+| | 本数据集 | 自己抓取整理 |
+|---|---|---|
+| **费用** | 免费，无需注册 | 自建脚本、处理限流和接口变动 |
+| **1 分钟线** | 2011 年至今，每天 241 根 | 历史长度和完整度取决于来源 |
+| **退市股** | 完整保留，附上市 / 退市日与 ST 区间 | 需要额外收集已退市名单 |
+| **更新** | 每个交易日收盘后自动追加 | 需要自建定时任务和容错 |
+| **格式与校验** | 统一 Parquet，逐文件 SHA256 | 需要自己清洗、对齐、核对 |
 
 ---
 
 ## 快速开始
 
-### 只想先看看：下载 1 个日线文件
+### 30 秒上手：先下 1 个日线文件
 
-在网盘里进入 `stock/1d/`，下载 `2024.parquet`（全市场一整年日线，二十来 MB），`pip install pandas pyarrow` 后：
+打开网盘进入 `stock/1d/`，下载 `2024.parquet`（全市场一整年日线，一个文件），放到当前目录，`pip install pandas pyarrow` 后运行：
 
 ```python
 import pandas as pd
 
 df = pd.read_parquet("2024.parquet")
-print(df[df["symbol"] == "600000.XSHG"].head())
+df["date"] = pd.to_datetime(df["ts"], unit="ms").dt.date   # ts 是毫秒时间戳，转成日期
+cols = ["date", "symbol", "open", "high", "low", "close", "volume", "amount"]
+print(df.loc[df["symbol"] == "600000.XSHG", cols].head().to_string(index=False))
 ```
 
-### 让本地 AI 自动同步
+输出：
 
-把本仓库链接或 [使用方法.md](使用方法.md) 发给你的本地 AI（Claude Code / Codex / OpenCode 等），说一句：
-> “按 `a-stock-quark` 的说明帮我同步行情数据到本地目录。”
+```text
+      date      symbol  open  high  low  close     volume      amount
+2024-01-02 600000.XSHG  6.63  6.65 6.60   6.60 22066700.0 146066304.0
+2024-01-03 600000.XSHG  6.59  6.65 6.59   6.64 18203600.0 120639706.0
+2024-01-04 600000.XSHG  6.64  6.67 6.55   6.62 28885900.0 190580610.0
+2024-01-05 600000.XSHG  6.60  6.76 6.59   6.68 44421300.0 296976886.0
+2024-01-08 600000.XSHG  6.68  6.71 6.56   6.59 37520300.0 247977825.0
+```
 
-完整步骤见网站的 [给 AI 助手](https://insogao.github.io/a-stock-quark/ai-agents.html)：
+### 让本地 AI 助手自动同步
 
-1. **准备环境**：`git clone https://github.com/insogao/a-stock-quark.git`；从 [`quark-clouddrive/quarkclouddrive_offical`](https://github.com/quark-clouddrive/quarkclouddrive_offical) 安装夸克网盘官方 Skill，执行 `login` 扫码授权，再用 `get-user-info` 确认；
-2. **先选范围**：按任务挑路径前缀，例如只要日线 + 复权就选 `stock/1d/`、`stock/adj_factor/`、`reference/trade_calendar.parquet`；
-3. **执行下载**：
+把本仓库链接或 [使用方法.md](使用方法.md) 发给本地 AI 助手（Claude Code / Codex / OpenCode 等），说一句：
 
-   ```bash
-   python sync_datahub.py \
-     --cli "<path/to/quark-drive.cjs>" \
-     --share-url "https://pan.quark.cn/s/751796d2385a?pwd=b9dp" \
-     --local-dir "./a-stock-data" \
-     --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
-   ```
+> "按 `a-stock-quark` 的说明，帮我把日线、复权因子和交易日历同步到 `./a-stock-data`。"
 
-   去掉所有 `--prefix` 即同步全部数据；日常更新重跑同一条命令，脚本只下载新增或变化的文件，并按 `manifest.json` 校验 SHA256（含单元测试 [`test_sync_datahub.py`](test_sync_datahub.py)）。
+AI 会按需下载你要的目录，逐个文件校验 SHA256；之后每个交易日重跑一次，只下载新增和更新的文件。完整步骤见 [使用方法.md](使用方法.md) 或网站的[给 AI 助手](https://insogao.github.io/a-stock-quark/ai-agents.html)页面。
+
+<details>
+<summary>自己在命令行同步（一行命令，Windows / macOS / Linux 通用）</summary>
+
+```bash
+python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/751796d2385a?pwd=b9dp" --local-dir "./a-stock-data" --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
+```
+
+- `--cli` 是夸克网盘官方工具 [`quark-clouddrive/quarkclouddrive_offical`](https://github.com/quark-clouddrive/quarkclouddrive_offical) 的命令行入口 `quark-drive.cjs`，配置方法见 [使用方法.md](使用方法.md)。
+- `--prefix` 可以写多个，只同步这些路径；去掉全部 `--prefix` 就同步全部数据。
+- 日常更新重跑同一条命令即可。
+
+</details>
 
 ---
 
-## 目录结构
+## 网盘目录结构
+
+以下是夸克网盘里的数据目录，全部为 Parquet 文件：
 
 ```text
-README.md                                   # 字段规范与口径说明
-使用方法.md                                  # 给本地 AI 的同步入口指南
-CHANGELOG.md                                # 变更记录
-manifest.json                               # 文件清单：版本 / sha256 / 行数 / 日期范围 / 状态
+manifest.json                               # 文件清单：每个文件的大小、行数、日期范围、SHA256
 stock/
-  1m/<YYYY>/<YYYY-MM>.part-NN.parquet       # 1 分钟线，每个月按体积拆成若干个 < 48 MB 的文件
-  1d/<YYYY>.parquet                         # 日线，一年一份
-  adj_factor/<YYYY>.parquet                 # 复权因子（除权除息事件），一年一份
+  1m/<YYYY>/<YYYY-MM>.part-NN.parquet       # 1 分钟线，每月按体积拆成若干个 48 MB 以内的文件
+  1d/<YYYY>.parquet                         # 日线，一年一个文件
+  adj_factor/<YYYY>.parquet                 # 复权因子（除权除息事件），一年一个文件
 index/
-  1d/<code>.parquet                         # 宽基指数日线，一个指数一份
-  1m/<code>/<YYYY>.parquet                  # 宽基指数 1 分钟线，一个指数一年一份
+  1d/<code>.parquet                         # 宽基指数日线，一个指数一个文件
+  1m/<code>/<YYYY>.parquet                  # 宽基指数 1 分钟线，一个指数一年一个文件
 reference/
   trade_calendar.parquet                    # 交易日历
-  securities_master.parquet                 # 证券主表（含退市）
+  securities_master.parquet                 # 证券主表（含退市）：上市 / 退市日、板块、退市原因
   name_history.parquet                      # 简称变更
   st_history.parquet                        # ST / *ST 区间
-  price_limits/<YYYY>.parquet               # 涨跌停价
-  share_capital.parquet                     # 股本变更事件（按公告时点取数）
+  price_limits/<YYYY>.parquet               # 每日涨跌停价
+  share_capital.parquet                     # 股本变更（带公告日期）
   share_capital_daily/<YYYY>.parquet        # 每日股本与市值
-  bse_code_map.parquet                      # 北交所旧代码映射
-  suspensions.parquet                       # 停牌日（2026-10 起）
-  stock_1m_gaps_2026-10_to_2026-12.parquet  # 1 分钟线缺口分类（2026-10 起）
+  bse_code_map.parquet                      # 北交所新旧代码对照
+  suspensions.parquet                       # 停牌日记录
+  stock_1m_gaps_*.parquet                   # 分钟线无交易日说明（停牌、上市前、退市后）
   sw_member_2014.parquet                    # 申万行业 2014 版
   sw_member_2021.parquet                    # 申万行业 2021 版
-  chip_distribution_daily/<YYYY>.parquet    # 筹码分布
-  share_unlock_schedule/<YYYY>.parquet      # 限售解禁（含已公告的未来计划）
+  chip_distribution_daily/<YYYY>.parquet    # 每日筹码分布
+  share_unlock_schedule/<YYYY>.parquet      # 限售解禁（含已公告的未来解禁计划）
   shareholder_trades.parquet                # 股东增减持
 ```
 
-各表的行数、日期范围与分年覆盖见[数据集总览](https://insogao.github.io/a-stock-quark/datasets/)，每天随清单自动更新。
-
-- 月末收口与往年的文件在清单里标为 `sealed`（已归档，内容固定）；当月分钟线、当年日线 / 复权因子 / 部分参考表标为 `open`（当期仍在追加）。
+各表的行数、日期范围与分年覆盖见[数据集总览](https://insogao.github.io/a-stock-quark/datasets/)，每天随数据自动刷新。
 
 ---
 
-## 字段约定
+## 字段说明
 
 ### 行情：`stock/1m` 与 `stock/1d`（8 列，完全一致）
 
 | 列 | 类型 | 单位 / 说明 |
 |---|---|---|
-| `ts` | int64 | 1 分钟线为 K 线**结束**时刻的 Unix 毫秒（UTC 时间轴，北京时间 = UTC+8）：`09:30` 为开盘集合竞价，`09:31` 覆盖 09:30:00–09:30:59，全天 241 根（至 `15:00`）；日线为当日 00:00 UTC |
-| `symbol` | string | 6 位代码 + 交易所后缀，如 `600000.XSHG`、`000001.XSHE`、`920001.XBSE` |
-| `open` / `high` / `low` / `close` | double | 元（不复权原始价） |
+| `ts` | int64 | Unix 毫秒时间戳（UTC，北京时间 = UTC+8）。1 分钟线是这根 K 线的**结束**时刻：`09:30` 为开盘集合竞价，`09:31` 覆盖 09:30:00–09:30:59，全天 241 根，最后一根 `15:00`。日线为当日 00:00 UTC |
+| `symbol` | string | 6 位代码 + 交易所后缀：`.XSHG` 上交所、`.XSHE` 深交所、`.XBSE` 北交所，如 `600000.XSHG` |
+| `open` / `high` / `low` / `close` | double | 元，不复权原始价 |
 | `volume` | double | 股 |
 | `amount` | double | 元 |
 
-- 排序为 `(symbol, ts)`。
-- 代码后缀：行情与参考表用 `.XSHG`（上交所）/ `.XSHE`（深交所）/ `.XBSE`（北交所）；`stock/adj_factor/` 用 `.SH` / `.SZ` / `.BJ`（映射 `.SH→.XSHG`、`.SZ→.XSHE`、`.BJ→.XBSE`，少量 `.NQ` 行不参与映射）；`index/1d/`、`index/1m/` 用 `.SH` / `.SZ` / `.CSI`。
+- 文件内按 `(symbol, ts)` 排序。
+- 代码后缀：行情和参考表用 `.XSHG` / `.XSHE` / `.XBSE`；复权因子用 `.SH` / `.SZ` / `.BJ`，对应关系 `.SH→.XSHG`、`.SZ→.XSHE`、`.BJ→.XBSE`（另有几行 `.NQ` 新三板阶段的记录，行情里没有对应代码，读取时过滤掉即可）；指数用 `.SH` 上证 / `.SZ` 深证 / `.CSI` 中证。
 
 ### 指数
 
-- `index/1d/<code>.parquet`：`date`(date32) + `open/high/low/close/volume/amount`，点位口径；`volume` 为股、`amount` 为元。
-- `index/1m/<code>/<YYYY>.parquet`：与个股 1 分钟线同一套 8 列，`ts` 同样是 K 线结束时刻。
+- `index/1d/<code>.parquet`：`date`（日期）+ `open/high/low/close/volume/amount`，价格为点位，`volume` 为股、`amount` 为元。
+- `index/1m/<code>/<YYYY>.parquet`：与个股 1 分钟线同样的 8 列，`ts` 同样是 K 线结束时刻。
 
 ### 复权因子：`stock/adj_factor/<YYYY>.parquet`
 
-`symbol`、`date`(date32)、`adj_factor`(double)，按除权除息事件记录：某只股票除权除息当天新增一行累计因子。
+三列：`symbol`、`date`（日期）、`adj_factor`（累计复权因子）。每只股票每次除权除息当天记一行。
 
-1. **读取全部年份**，按股票和日期向前匹配最近一次除权记录（backward asof）；`2011.parquet` 含 1900-01-01 的初始结转行，保证 2011 年起每天都能查到因子；从未除权的股票按 1.0。
-2. **后复权价** = 原始价 × `adj_factor`（历史值固定）；**前复权价** = 原始价 × f(t) / f(锚定日)，每次新除权后整段重算。
+1. **读取全部年份**：每个交易日取"当天或之前最近一次"除权记录的因子（下方代码用 Polars 的 `join_asof` 实现）。`2011.parquet` 里已带上每只股票 2011 年之前的最新因子，所以 2011 年起每天都能直接取到；从未除权除息的股票因子为 `1.0`。
+2. **后复权价** = 原始价 × `adj_factor`，历史值固定不变；**前复权价** = 原始价 × 当日因子 ÷ 基准日因子（基准日一般取最新交易日），每次有新的除权除息时整段重算。
 3. 复权只作用于价格，成交量、成交额、换手率不乘因子。
 
 ```python
+# pip install polars；在数据根目录（例如 ./a-stock-data）下运行
 import polars as pl
 
+# 日线（一年一个文件），ts 转成日期
 px = (pl.read_parquet("stock/1d/2024.parquet")
         .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
         .sort(["symbol", "date"]))
 
-# 读取全部年份的因子，并把 .SH/.SZ/.BJ 映射为 .XSHG/.XSHE/.XBSE
+# 复权因子：读取全部年份，把后缀 .SH/.SZ/.BJ 统一成行情里的 .XSHG/.XSHE/.XBSE
 fac = (pl.read_parquet("stock/adj_factor/*.parquet")
          .filter(~pl.col("symbol").str.ends_with(".NQ"))
          .with_columns(pl.col("symbol")
@@ -152,57 +202,70 @@ fac = (pl.read_parquet("stock/adj_factor/*.parquet")
                          .str.replace(r"\.BJ$", ".XBSE"))
          .sort(["symbol", "date"]))
 
+# 每个交易日匹配"当天或之前最近一次"的因子，算后复权收盘价
+# （新版 Polars 可能提示 Sortedness ... cannot be checked，上面已排好序，可以忽略）
 px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
         .with_columns(pl.col("adj_factor").fill_null(1.0))
         .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
-print(px.filter(pl.col("symbol") == "600000.XSHG").tail())
+print(px.filter(pl.col("symbol") == "600000.XSHG").select("date", "close", "adj_factor", "close_hfq").tail())
 ```
 
 ### 其他口径
 
-- **停牌**：2026-09 及以前的全天停牌以 241 根零成交平盘 K 线表示；2026-10 起记录在 `reference/suspensions.parquet`，分钟线缺口分类见 `reference/stock_1m_gaps_2026-10_to_2026-12.parquet`。
-- **涨跌停**：用 `reference/price_limits/` 与 `limit_basis`（`official` 交易所公布 / `computed` 规则计算 / `none` 当日无限制）。
-- **北交所**：`920xxx.XBSE` 为现行代码，旧代码见 `reference/bse_code_map.parquet`；`pre_bse_cutoff_date` 之前属于原精选层 / 新三板阶段。
-- **按公告时点取数**：带 `available_date` 的表用 `available_date <= t`，带 `ann_date` 的表用 `ann_date <= t`，回测只用到当时已公开的数据。
-- **校验**：下载后先比 `size` 再比 `sha256`（对照 `manifest.json`）。
+- **停牌**：2026-10 起，全天停牌记在 `reference/suspensions.parquet`，每只股票哪些天没有分钟线、原因是什么（停牌、上市前、退市后）见 `reference/stock_1m_gaps_*.parquet`；在此之前，全天停牌在分钟线里表现为 241 根成交量为 0 的平盘 K 线。
+- **涨跌停**：`reference/price_limits/` 给出每日涨跌停价，`limit_basis` 标明来源：`official` 交易所公布、`computed` 按规则计算、`none` 当日不设涨跌幅限制。
+- **北交所**：现行代码为 `920xxx.XBSE`，新旧代码对照见 `reference/bse_code_map.parquet`；`reference/securities_master.parquet` 的 `pre_bse_cutoff_date` 之前，对应该股在原精选层 / 新三板的阶段。
+- **按公告时点取数（防未来函数）**：带 `available_date` 的表用 `available_date <= t`，带 `ann_date` 的表用 `ann_date <= t`，回测只用到当时已经公开的信息。
+- **校验**：下载后先比文件大小，再比 SHA256（对照 `manifest.json`）；同步脚本会自动完成。
 
 ---
 
 ## 读取示例
 
 ```python
+# pip install polars；在数据根目录（例如 ./a-stock-data）下运行
 import polars as pl
 
-# 一个月的 1 分钟线（每个月拆成若干个 part 文件）
-m = pl.read_parquet("stock/1m/2024/2024-03.part-00.parquet")
-bars = (m.filter(pl.col("symbol") == "600000.XSHG")
+# 一个月的 1 分钟线：当月的几个文件一起读，筛出一只股票，ts 转北京时间
+bars = (pl.scan_parquet("stock/1m/2024/2024-03.*.parquet")
+          .filter(pl.col("symbol") == "600000.XSHG")
           .with_columns(pl.from_epoch("ts", time_unit="ms")
                           .dt.replace_time_zone("UTC")
                           .dt.convert_time_zone("Asia/Shanghai")
-                          .alias("bar_end")))          # ts = K 线结束时刻
+                          .alias("bar_end"))        # bar_end = 这根 K 线的结束时刻
+          .collect())
+print(bars.select("bar_end", "open", "high", "low", "close", "volume").head())
+print("2024 年 3 月共", bars.height, "根 1 分钟 K 线")
 
-# 一整年 1 分钟线，按目录扫描
-lf = pl.scan_parquet("stock/1m/2024/*.parquet").filter(pl.col("symbol") == "600000.XSHG")
+# 一整年 1 分钟线：按目录扫描，只把需要的股票读进内存
+year = (pl.scan_parquet("stock/1m/2024/*.parquet")
+          .filter(pl.col("symbol") == "600000.XSHG")
+          .collect())
+print("2024 年全年共", year.height, "根")
 
 # 参考表
-susp = pl.read_parquet("reference/suspensions.parquet")
-chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet")
-unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet")
-trades = pl.read_parquet("reference/shareholder_trades.parquet")
+master = pl.read_parquet("reference/securities_master.parquet")      # 证券主表（含退市）
+chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet")  # 每日筹码分布
+unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet")  # 限售解禁
+trades = pl.read_parquet("reference/shareholder_trades.parquet")       # 股东增减持
+print(master.filter(pl.col("delist_date").is_not_null()).height, "只已退市股票")
+print(chip.filter(pl.col("symbol") == "600000.XSHG").collect().tail(3))
 ```
 
----
+2024 年 3 月有 21 个交易日，上面会读到 21 × 241 = 5061 根。把某一天画出来就是这样：
 
-## 旧版 v1 链接
-
-2026-12-15 前保存过旧版目录的用户：旧版链接 <https://pan.quark.cn/s/301a1f2a943f?pwd=BuuM> 的数据停在 2026-12-10，之后不再追加。请改用上面的新版链接重新同步，不要把新旧两套目录混在一起。
-
----
-
-## 维护日志
-
-完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。数据问题请在 [Issues](https://github.com/insogao/a-stock-quark/issues) 反馈。
+<p align="center">
+  <img src="assets/sample_1m_kline.png" alt="600000.XSHG 2024-10-08 的 241 根 1 分钟 K 线" width="760">
+</p>
 
 ---
 
-> 本项目完全免费、每日更新，如果对你有帮助，请点个 ⭐ **Star** 支持和鼓励我们持续维护！
+## 更新日志与反馈
+
+完整更新记录见 [CHANGELOG.md](CHANGELOG.md)。数据问题欢迎在 [Issues](https://github.com/insogao/a-stock-quark/issues) 反馈。
+
+## 支持本项目
+
+如果这份免费、日更的 A 股数据帮你省下了抓数据、洗数据的时间，欢迎点右上角的 ⭐ **Star** 收藏，方便下次找到，也是对每日更新最好的鼓励。
+
+同步脚本以 [MIT License](LICENSE) 开源。

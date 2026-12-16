@@ -11,7 +11,7 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def test_sync_downloads_new_and_changed_skips_sealed_and_over50mb_preserves_extra(tmp_path: Path) -> None:
+def test_sync_downloads_new_and_changed_skips_unchanged_and_over50mb_preserves_extra(tmp_path: Path) -> None:
     local_root = tmp_path / "local_hub"
     local_root.mkdir()
 
@@ -21,14 +21,14 @@ def test_sync_downloads_new_and_changed_skips_sealed_and_over50mb_preserves_extr
 
     # Pre-existing up-to-date file -> should be skipped
     up_to_date_bytes = b"already-synced-chunk"
-    up_to_date_path = local_root / "stock/1m/daily/2026/2026-10.part-00.parquet"
+    up_to_date_path = local_root / "stock/1m/2026/2026-10.part-00.parquet"
     up_to_date_path.parent.mkdir(parents=True, exist_ok=True)
     up_to_date_path.write_bytes(up_to_date_bytes)
 
-    # Pre-existing stale open chunk -> should be re-downloaded & replaced atomically
-    stale_path = local_root / "stock/1m/daily/2026/2026-12.part-02.parquet"
-    stale_path.write_bytes(b"old-open-chunk")
-    fresh_open_bytes = b"updated-open-chunk-with-new-day"
+    # Pre-existing stale current-month chunk -> should be re-downloaded & replaced atomically
+    stale_path = local_root / "stock/1m/2026/2026-12.part-02.parquet"
+    stale_path.write_bytes(b"old-current-chunk")
+    fresh_current_bytes = b"updated-current-chunk-with-new-day"
 
     # Brand new file -> should be downloaded
     new_bytes = b"new-reference-suspensions"
@@ -37,41 +37,37 @@ def test_sync_downloads_new_and_changed_skips_sealed_and_over50mb_preserves_extr
         "version": "v_test",
         "files": [
             {
-                "path": "stock/1m/daily/2026/2026-10.part-00.parquet",
+                "path": "stock/1m/2026/2026-10.part-00.parquet",
                 "size": len(up_to_date_bytes),
                 "sha256": _sha(up_to_date_bytes),
-                "state": "sealed",
             },
             {
-                "path": "stock/1m/daily/2026/2026-12.part-02.parquet",
-                "size": len(fresh_open_bytes),
-                "sha256": _sha(fresh_open_bytes),
-                "state": "open",
+                "path": "stock/1m/2026/2026-12.part-02.parquet",
+                "size": len(fresh_current_bytes),
+                "sha256": _sha(fresh_current_bytes),
             },
             {
                 "path": "reference/suspensions.parquet",
                 "size": len(new_bytes),
                 "sha256": _sha(new_bytes),
-                "state": "sealed",
             },
             {
-                "path": "stock/1m/history/2025.parquet",
+                "path": "stock/1m/2025/oversized-example.parquet",
                 "size": 4_000_000_000,  # > 50 MB -> must be skipped by auto-sync
                 "sha256": "0" * 64,
-                "state": "sealed",
             },
         ],
     }
 
     remote_blobs = {
-        "fid_open": fresh_open_bytes,
+        "fid_current": fresh_current_bytes,
         "fid_new": new_bytes,
         "fid_hist": b"unused",
     }
     remote_index = {
-        "stock/1m/daily/2026/2026-12.part-02.parquet": {"fid": "fid_open", "size": len(fresh_open_bytes), "updated_at": 1},
+        "stock/1m/2026/2026-12.part-02.parquet": {"fid": "fid_current", "size": len(fresh_current_bytes), "updated_at": 1},
         "reference/suspensions.parquet": {"fid": "fid_new", "size": len(new_bytes), "updated_at": 1},
-        "stock/1m/history/2025.parquet": {"fid": "fid_hist", "size": 4_000_000_000, "updated_at": 1},
+        "stock/1m/2025/oversized-example.parquet": {"fid": "fid_hist", "size": 4_000_000_000, "updated_at": 1},
     }
 
     calls = []
@@ -85,14 +81,14 @@ def test_sync_downloads_new_and_changed_skips_sealed_and_over50mb_preserves_extr
 
     res = sync_from_manifest(local_root, manifest, remote_index, fake_download, retry_delay_s=0)
 
-    assert res["skipped_up_to_date"] == ["stock/1m/daily/2026/2026-10.part-00.parquet"]
+    assert res["skipped_up_to_date"] == ["stock/1m/2026/2026-10.part-00.parquet"]
     assert set(res["downloaded"]) == {
-        "stock/1m/daily/2026/2026-12.part-02.parquet",
+        "stock/1m/2026/2026-12.part-02.parquet",
         "reference/suspensions.parquet",
     }
-    assert res["skipped_over_50mb"] == ["stock/1m/history/2025.parquet"]
+    assert res["skipped_over_50mb"] == ["stock/1m/2025/oversized-example.parquet"]
     assert res["failed_checksum"] == []
-    assert stale_path.read_bytes() == fresh_open_bytes
+    assert stale_path.read_bytes() == fresh_current_bytes
     assert (local_root / "reference/suspensions.parquet").read_bytes() == new_bytes
     assert extra_local.exists() and extra_local.read_text(encoding="utf-8") == "keep me"
 
@@ -101,9 +97,9 @@ def test_sync_retries_on_sha256_mismatch_and_succeeds(tmp_path: Path) -> None:
     good_bytes = b"good-payload"
     manifest = {
         "version": "v_retry",
-        "files": [{"path": "stock/1d/daily/2026.parquet", "size": len(good_bytes), "sha256": _sha(good_bytes)}],
+        "files": [{"path": "stock/1d/2026.parquet", "size": len(good_bytes), "sha256": _sha(good_bytes)}],
     }
-    remote_index = {"stock/1d/daily/2026.parquet": {"fid": "fid_1d", "size": len(good_bytes), "updated_at": 1}}
+    remote_index = {"stock/1d/2026.parquet": {"fid": "fid_1d", "size": len(good_bytes), "updated_at": 1}}
 
     attempts = {"n": 0}
 
@@ -117,9 +113,9 @@ def test_sync_retries_on_sha256_mismatch_and_succeeds(tmp_path: Path) -> None:
 
     res = sync_from_manifest(tmp_path, manifest, remote_index, flaky_download, max_retries=2, retry_delay_s=0)
     assert attempts["n"] == 2
-    assert res["downloaded"] == ["stock/1d/daily/2026.parquet"]
+    assert res["downloaded"] == ["stock/1d/2026.parquet"]
     assert res["failed_checksum"] == []
-    assert (tmp_path / "stock/1d/daily/2026.parquet").read_bytes() == good_bytes
+    assert (tmp_path / "stock/1d/2026.parquet").read_bytes() == good_bytes
 
 
 def test_prefix_limits_sync_to_selected_paths(tmp_path: Path) -> None:
