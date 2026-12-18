@@ -8,6 +8,20 @@
   "zh": "申万 2021 版行业归属，7,766 行；含一至三级行业代码与名称、纳入与移出日期，2021-12-13 起生效。",
   "en": "Shenwan 2021 industry membership, 7,766 rows with level-1 to level-3 codes and names and in/out dates, in force from 2021-12-13."
  },
+ "keywords": {
+  "zh": [
+   "申万 行业分类 2021",
+   "申万 行业 归属 下载",
+   "股票 行业 分类 parquet",
+   "申万 2021 行业 回测"
+  ],
+  "en": [
+   "Shenwan industry classification 2021",
+   "SW industry membership download",
+   "stock industry parquet",
+   "industry taxonomy 2021"
+  ]
+ },
  "path_pattern": "reference/sw_member_2021.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/sw-member-2021.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/sw-member-2021.md",

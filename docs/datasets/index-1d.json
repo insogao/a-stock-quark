@@ -5,8 +5,23 @@
   "en": "Broad-market index daily bars (9 indices)"
  },
  "description": {
-  "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-15，39,374 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
-  "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-15: 39,374 rows, one Parquet file per index, with date + OHLC + volume + turnover."
+  "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-18，39,401 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
+  "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-18: 39,401 rows, one Parquet file per index, with date + OHLC + volume + turnover."
+ },
+ "keywords": {
+  "zh": [
+   "上证指数 历史数据 下载",
+   "沪深300 日线 parquet",
+   "中证1000 中证500 指数数据",
+   "创业板指 科创50 日线",
+   "A股 宽基指数 历史行情"
+  ],
+  "en": [
+   "CSI 300 daily historical data parquet",
+   "SSE Composite history download",
+   "CSI 1000 CSI 500 ChiNext STAR 50 data",
+   "China A-share broad index daily bars"
+  ]
  },
  "path_pattern": "index/1d/<code>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/index-1d.html",
@@ -100,11 +115,11 @@
  ],
  "coverage": {
   "start": "2005-01-04",
-  "end": "2026-12-15"
+  "end": "2026-12-18"
  },
- "rows": 39374,
+ "rows": 39401,
  "files": 9,
- "bytes": 2242969,
+ "bytes": 2244289,
  "state": {
   "sealed": 0,
   "open": 9

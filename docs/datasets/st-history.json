@@ -8,6 +8,20 @@
   "zh": "A 股 ST / *ST 状态区间表，1998-04-28 至 2026-12-09，2,843 段；含公告日、区间依据、区间天数与交易所名单核对天数。",
   "en": "ST / *ST status intervals for China A-shares, 1998-04-28 to 2026-12-09: 2,843 intervals with announcement date, basis, day counts and exchange-list reconciliation."
  },
+ "keywords": {
+  "zh": [
+   "A股 ST股票 历史",
+   "*ST 风险警示 区间 parquet",
+   "ST 摘帽 数据",
+   "A股 特别处理 历史"
+  ],
+  "en": [
+   "China A-share ST history",
+   "*ST status intervals parquet",
+   "special treatment stocks",
+   "ST removal data"
+  ]
+ },
  "path_pattern": "reference/st_history.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/st-history.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/st-history.md",

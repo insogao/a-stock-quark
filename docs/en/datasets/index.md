@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/index.md
-> Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: v2.20261216.180719
+> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
 
 [Home](../index.html) / Datasets
 
 # Datasets
 
-20 datasets: 5 quote / index sets and 15 reference tables, 1,359 files and 41.43 GB in total, with 1-minute and daily bars from 2011-01-04 to 2026-12-15. Free download, no registration.
+20 datasets: 5 quote / index sets and 15 reference tables, 1,360 files and 41.48 GB in total, with 1-minute and daily bars from 2011-01-04 to 2026-12-18. Free download, no registration.
 
 Stock 1-minute bars, daily bars and adjustment factors are updated after every trading close; index and reference tables are updated in batches, with each table's latest date shown below. Every dataset page has column notes, yearly coverage and runnable read code.
 
@@ -27,16 +27,16 @@ Filter datasets (name, path, keyword)
 
 | Dataset | Path | Date range | Rows | Files | Updates | Detail |
 | --- | --- | --- | --- | --- | --- | --- |
-| [A-share 1-minute bars (2011–2026)](stock-1m.html) | `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet` | 2011-01-04 .. 2026-12-15 | 3,513,214,658 | 1,159 | Updated every trading day | [Detail](stock-1m.html) |
-| [A-share daily bars (2011–2026)](stock-1d.html) | `stock/1d/<YYYY>.parquet` | 2011-01-04 .. 2026-12-15 | 14,388,706 | 16 | Updated every trading day | [Detail](stock-1d.html) |
-| [Adjustment factors (ex-date events)](adj-factor.html) | `stock/adj_factor/<YYYY>.parquet` | 1900-01-01 .. 2026-12-15 | 58,486 | 16 | Updated every trading day (new rows on ex-dates) | [Detail](adj-factor.html) |
-| [Broad-market index daily bars (9 indices)](index-1d.html) | `index/1d/<code>.parquet` | 2005-01-04 .. 2026-12-15 | 39,374 | 9 | Updated in batches | [Detail](index-1d.html) |
+| [A-share 1-minute bars (2011–2026)](stock-1m.html) | `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet` | 2011-01-04 .. 2026-12-18 | 3,517,244,419 | 1,160 | Updated every trading day | [Detail](stock-1m.html) |
+| [A-share daily bars (2011–2026)](stock-1d.html) | `stock/1d/<YYYY>.parquet` | 2011-01-04 .. 2026-12-18 | 14,405,427 | 16 | Updated every trading day | [Detail](stock-1d.html) |
+| [Adjustment factors (ex-date events)](adj-factor.html) | `stock/adj_factor/<YYYY>.parquet` | 1900-01-01 .. 2026-12-18 | 58,511 | 16 | Updated every trading day (new rows on ex-dates) | [Detail](adj-factor.html) |
+| [Broad-market index daily bars (9 indices)](index-1d.html) | `index/1d/<code>.parquet` | 2005-01-04 .. 2026-12-18 | 39,401 | 9 | Updated in batches | [Detail](index-1d.html) |
 | [Broad-market index 1-minute bars (6 indices)](index-1m.html) | `index/1m/<code>/<YYYY>.parquet` | 2011-01-04 .. 2026-11-30 | 4,766,016 | 82 | Updated in batches | [Detail](index-1m.html) |
 | [Trading calendar (1990–2027)](trade-calendar.html) | `reference/trade_calendar.parquet` | 1990-12-19 .. 2027-12-31 | 9,040 | 1 | Updated in batches | [Detail](trade-calendar.html) |
 | [Securities master (including delisted)](securities-master.html) | `reference/securities_master.parquet` | 1990-12-10 .. 2026-12-08 | 5,957 | 1 | Updated in batches | [Detail](securities-master.html) |
 | [Security short-name history](name-history.html) | `reference/name_history.parquet` | 2010-01-04 .. 2026-09-30 | 9,611 | 1 | Updated in batches | [Detail](name-history.html) |
 | [ST status intervals](st-history.html) | `reference/st_history.parquet` | 1998-04-28 .. 2026-12-09 | 2,843 | 1 | Updated in batches | [Detail](st-history.html) |
-| [Daily price limits (2011–2026)](price-limits.html) | `reference/price_limits/<YYYY>.parquet` | 2011-01-04 .. 2026-12-15 | 14,388,706 | 16 | Updated in batches | [Detail](price-limits.html) |
+| [Daily price limits (2011–2026)](price-limits.html) | `reference/price_limits/<YYYY>.parquet` | 2011-01-04 .. 2026-12-18 | 14,405,427 | 16 | Updated in batches | [Detail](price-limits.html) |
 | [Share-capital change events (point-in-time)](share-capital.html) | `reference/share_capital.parquet` | 2008-12-25 .. 2026-09-30 | 394,914 | 1 | Updated in batches | [Detail](share-capital.html) |
 | [Daily share capital and market value](share-capital-daily.html) | `reference/share_capital_daily/<YYYY>.parquet` | 2011-01-04 .. 2026-12-10 | 14,173,764 | 16 | Updated in batches | [Detail](share-capital-daily.html) |
 | [BSE legacy code map](bse-code-map.html) | `reference/bse_code_map.parquet` | — (mapping table) | 337 | 1 | Updated in batches | [Detail](bse-code-map.html) |

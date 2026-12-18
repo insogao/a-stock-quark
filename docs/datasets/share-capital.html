@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A 股股本变更历史数据下载：按公告时点取数，避免未来信息（Parquet） | a-stock-quark</title>
 <meta name="description" content="A 股股本变更事件，394,914 行，含公告日、可用日与生效日；用 available_date &lt;= 当天 取当时已公开的股本，回测不引入未来信息。">
-<meta name="keywords" content="A股 股本 数据 下载, 股本变更 事件 parquet, PIT 股本 数据, 流通股本 总股本 历史">
+<meta name="keywords" content="A股 股本 数据 下载, 股本变更 事件 parquet, PIT 股本 数据, 流通股本 总股本 历史, China A-share share capital history, share capital events parquet, point-in-time share count, float shares history">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/datasets/share-capital.html">
 <link rel="alternate" type="text/markdown" href="share-capital.md">
 <link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/share-capital.html">
@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"股本变更事件（按公告时点取数）","description":"A 股股本变更事件，394,914 行，含公告日、可用日与生效日；用 available_date <= 当天 取当时已公开的股本，回测不引入未来信息。","url":"https://insogao.github.io/a-stock-quark/datasets/share-capital.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股本 数据 下载","股本变更 事件 parquet","PIT 股本 数据","流通股本 总股本 历史"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2008-12-25/2026-09-30","distribution":[{"@type":"DataDownload","name":"reference/share_capital.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"4448238 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"股本变更事件（按公告时点取数）","alternateName":"Share-capital change events (point-in-time)","description":"A 股股本变更事件，394,914 行，含公告日、可用日与生效日；用 available_date <= 当天 取当时已公开的股本，回测不引入未来信息。 (Share-capital change events (point-in-time): China A-share share capital history, share capital events parquet, point-in-time share count, float shares history)","inLanguage":"zh-CN","url":"https://insogao.github.io/a-stock-quark/datasets/share-capital.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股本 数据 下载","股本变更 事件 parquet","PIT 股本 数据","流通股本 总股本 历史","China A-share share capital history","share capital events parquet","point-in-time share count","float shares history"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2008-12-25/2026-09-30","distribution":[{"@type":"DataDownload","name":"reference/share_capital.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"4448238 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -68,7 +68,7 @@ print(one)</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据，无需注册。所有页面为静态 HTML，无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-15 · 页面生成于: 2026-12-16 · 数据版本: <code>v2.20261216.180719</code> ·
+<p class="meta">数据更新至: 2026-12-18 · 页面生成于: 2026-12-18 · 数据版本: <code>v2.20261218.170715</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub 仓库</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">反馈数据问题</a> ·

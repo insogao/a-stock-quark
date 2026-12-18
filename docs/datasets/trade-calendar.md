@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/trade-calendar.md
-> 数据更新至: 2026-12-15 · 页面生成于: 2026-12-16 · 数据版本: v2.20261216.180719
+> 数据更新至: 2026-12-18 · 页面生成于: 2026-12-18 · 数据版本: v2.20261218.170715
 
 [首页](../index.html) / [数据集](index.html) / 交易日历（1990–2027）
 

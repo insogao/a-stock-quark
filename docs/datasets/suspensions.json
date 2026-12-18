@@ -8,6 +8,20 @@
   "zh": "A 股全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与分钟线缺口分类表配合使用。",
   "en": "Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-04: 228 rows with symbol, date and basis, used together with the minute-gap classification."
  },
+ "keywords": {
+  "zh": [
+   "A股 停牌 数据 下载",
+   "停牌日 parquet",
+   "股票停牌 历史 2026",
+   "A股 停牌 缺口"
+  ],
+  "en": [
+   "China A-share suspension data",
+   "suspension days parquet",
+   "stock halt history 2026",
+   "A-share bar gaps"
+  ]
+ },
  "path_pattern": "reference/suspensions.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/suspensions.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/suspensions.md",

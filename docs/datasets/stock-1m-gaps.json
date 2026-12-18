@@ -8,6 +8,20 @@
   "zh": "1 分钟线缺口分类表，2026-10-08 至 2026-12-07，492 行，全部为可解释缺口：停牌、上市前、上市首日与末次出现之后。",
   "en": "Classification of 1-minute gaps, 2026-10-08 to 2026-12-07: 492 rows, every one explained as a suspension, pre-listing, listing day or post-last-seen date."
  },
+ "keywords": {
+  "zh": [
+   "A股 分钟线 缺口",
+   "1m 数据 缺口 分类 parquet",
+   "停牌 新股 首日 分钟线",
+   "数据质量 缺口"
+  ],
+  "en": [
+   "China A-share minute bar gaps",
+   "gap classification parquet",
+   "suspension and IPO first day",
+   "data quality gaps"
+  ]
+ },
  "path_pattern": "reference/stock_1m_gaps.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md",

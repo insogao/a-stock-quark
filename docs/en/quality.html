@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China A-share data quality: per-file SHA256 and independent tick cross-checks | a-stock-quark</title>
 <meta name="description" content="How this A-share dataset is verified: per-file SHA256, an independent tick cross-check (daily OHLC 100% equal), minute-versus-daily consistency and the timestamp convention.">
+<meta name="keywords" content="China A-share data quality verification, per-file SHA256 manifest check, independent tick bar cross-check, A-share 1-minute timestamp convention, Parquet market data integrity, A股 数据质量 校验, 逐文件 SHA256 校验, 独立逐笔数据 对照, A股 分钟线 时间戳 口径, 行情数据 准确性 验证">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/quality.html">
 <link rel="alternate" type="text/markdown" href="quality.md">
 <link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/quality.html">
@@ -21,6 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Data quality and verification","alternateName":"数据质量与校验","description":"How this A-share dataset is verified: per-file SHA256, an independent tick cross-check (daily OHLC 100% equal), minute-versus-daily consistency and the timestamp convention.","inLanguage":"en","keywords":["China A-share data quality verification","per-file SHA256 manifest check","independent tick bar cross-check","A-share 1-minute timestamp convention","Parquet market data integrity","A股 数据质量 校验","逐文件 SHA256 校验","独立逐笔数据 对照","A股 分钟线 时间戳 口径","行情数据 准确性 验证"],"url":"https://insogao.github.io/a-stock-quark/en/quality.html"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,14 +33,14 @@
 <main id="main" class="wrap">
 <nav class="crumbs"><a href="index.html">Home</a> / <span>Data quality</span></nav>
 <h1>Data quality and verification</h1>
-<p class="answer">All 1,359 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.</p>
+<p class="answer">All 1,360 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.</p>
 <p class="lede">Numbers, not adjectives: every file has a SHA256, and key fields were re-aggregated from independent tick data and compared value by value. Everything below can be recomputed.</p>
 <div class="facts">
-<div><span>Current data version</span><b><code>v2.20261216.180719</code></b></div>
-<div><span>Files</span><b>1,359</b></div>
-<div><span>Rows</span><b>3,576,911,554</b></div>
-<div><span>Size</span><b>41.43 GB</b></div>
-<div><span>Date range</span><b>2011-01-04 .. 2026-12-15</b></div>
+<div><span>Current data version</span><b><code>v2.20261218.170715</code></b></div>
+<div><span>Files</span><b>1,360</b></div>
+<div><span>Rows</span><b>3,580,974,809</b></div>
+<div><span>Size</span><b>41.48 GB</b></div>
+<div><span>Date range</span><b>2011-01-04 .. 2026-12-18</b></div>
 </div>
 <aside class="download-box">
 <p><strong>Free download</strong></p>
@@ -61,7 +63,7 @@
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: <code>v2.20261216.180719</code> ·
+<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: <code>v2.20261218.170715</code> ·
 <a href="ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

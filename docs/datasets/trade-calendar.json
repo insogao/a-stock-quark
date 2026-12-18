@@ -8,6 +8,21 @@
   "zh": "A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日，含前一个与后一个开市日，回测对齐调仓日一步到位。",
   "en": "China A-share trading calendar, 1990-12-19 to 2027-12-31: 9,040 open days with the previous and next open day, ready for backtest alignment."
  },
+ "keywords": {
+  "zh": [
+   "A股 交易日历 下载",
+   "交易日历 parquet",
+   "回测 调仓日 日历",
+   "A股 历史开市日",
+   "A股 休市安排"
+  ],
+  "en": [
+   "China A-share trading calendar download",
+   "China stock market open days parquet",
+   "backtest rebalance calendar",
+   "SSE SZSE holiday schedule"
+  ]
+ },
  "path_pattern": "reference/trade_calendar.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.md",

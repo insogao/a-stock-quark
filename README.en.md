@@ -1,0 +1,268 @@
+<div align="center">
+
+[简体中文](README.md) | **English** | [Data Portal](https://insogao.github.io/a-stock-quark/en/)
+
+# a-stock-quark · Free Full-Market China A-Share Quant Dataset
+
+**2011–Present · All SSE, SZSE & BSE Stocks (Incl. Delisted) · Complete 241 Bars/Day 1-Minute & Daily OHLCV · Apache Parquet · Free Download · No Registration · Updated Every Trading Day**
+
+<p>
+  <a href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp"><img src="https://img.shields.io/badge/Free_Download-Quark_Drive_Direct-0052FF?style=for-the-badge" alt="Free Download on Quark Drive"></a>
+  <a href="https://insogao.github.io/a-stock-quark/en/"><img src="https://img.shields.io/badge/Data_Portal-Schemas_%26_Coverage-0E8A16?style=for-the-badge" alt="English Data Portal"></a>
+  <a href="https://github.com/insogao/a-stock-quark/stargazers"><img src="https://img.shields.io/github/stars/insogao/a-stock-quark?style=for-the-badge&color=F59E0B" alt="GitHub Stars"></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Universe-SSE_·_SZSE_·_BSE_·_Incl._Delisted-2ea44f" alt="Full Market Including Delisted">
+  <img src="https://img.shields.io/badge/1m_Bars-Since_2011_·_241_Bars%2FDay-2ea44f" alt="Complete 1-Minute Bars Since 2011">
+  <img src="https://img.shields.io/badge/Format-Parquet_·_Under_48MB%2FFile-3776AB" alt="Modular Parquet Files">
+  <img src="https://img.shields.io/badge/Integrity-Per--File_SHA256-6366F1" alt="Per-File SHA256 Verification">
+  <img src="https://img.shields.io/badge/Sync-AI_Agent_Ready-0EA5E9" alt="AI Agent Incremental Sync">
+  <img src="https://img.shields.io/badge/Access-Free_·_No_Registration-success" alt="Free No Registration">
+</p>
+
+<p>
+  <a href="#free-download">Download</a> ·
+  <a href="#why-this-dataset">Highlights</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#directory-layout">What's Included</a> ·
+  <a href="#schema--conventions">Schema</a> ·
+  <a href="#code-examples">Code Examples</a> ·
+  <a href="https://insogao.github.io/a-stock-quark/en/ai-agents.html">AI Agent Sync</a>
+</p>
+
+</div>
+
+---
+
+## Free Download
+
+| Resource | Contents | Access |
+|---|---|---|
+| **Main China A-Share Dataset** | Stock 1-minute & daily OHLCV bars, ex-dividend adjustment factors, broad-market index daily & 1-minute bars, plus reference tables: securities master (incl. delisted), trading calendar, ST/*ST intervals, suspensions, daily price limits, share capital & daily market cap/turnover, Shenwan industries (2014 & 2021), chip distribution, restricted share unlocks, shareholder trades, BSE legacy code map | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) (passcode `b9dp` auto-filled) |
+| **Live Data Portal** | Live file counts, row counts, column schemas, units, yearly coverage tables, verification benchmarks, and runnable code snippets refreshed automatically after every trading close | 👉 [**insogao.github.io/a-stock-quark/en/**](https://insogao.github.io/a-stock-quark/en/) ([简体中文](https://insogao.github.io/a-stock-quark/)) |
+| **Bonus · Level-2 Order Book & Ticks** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), also free | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
+
+> **Live daily status**: Updated automatically after every China A-share trading close. Check the latest trading date, exact file count, and total size on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/), [`data_status.json`](data_status.json), or the status banner in [`README.md`](README.md).
+
+## Why This Dataset
+
+- **Survivorship-bias-free full market**: Every Shanghai (SSE), Shenzhen (SZSE), and Beijing (BSE) A-share, including all delisted companies, paired with listing/delisting dates, ST/*ST intervals, suspensions, and daily price limits so backtests reflect the real historical investable universe.
+- **Complete 1-minute intraday history**: 241 bars every trading day since 2011, from the `09:30` opening call-auction bar through the `15:00` closing bar.
+- **Updated every trading day**: New data is appended after each market close. Archived past years and months stay immutable, so daily incremental sync only pulls the few updated files.
+- **Byte-level SHA256 verification**: `manifest.json` at the share root records the exact byte size, row count, date range, and SHA256 checksum for every file. Independent tick-level re-aggregation checks confirm 100% exact match on daily OHLC and 99.97% exact match on 1-minute closes (full benchmark on the [Data Quality page](https://insogao.github.io/a-stock-quark/en/quality.html)).
+- **Modular on-demand downloads**: Every file is kept under 48 MB and partitioned by year or month — pull a single year of daily bars, one month of 1-minute bars, or the entire archive without downloading unnecessary bulk.
+- **Unified schema for modern quant stacks**: 1-minute and daily stock bars share the exact same 8 columns (`ts, symbol, open, high, low, close, volume, amount`) in Apache Parquet — ready out of the box for **Polars, DuckDB, PyArrow, and pandas**.
+- **Rich point-in-time reference tables**: Broad-market indices, daily share capital & market cap/turnover, Shenwan industry classifications (2014 & 2021 editions), daily chip distribution, restricted share unlock schedules (including announced future unlocks), and shareholder/insider trades — carrying `available_date` / `ann_date` to eliminate look-ahead bias.
+- **Built for AI coding agents**: Hand this repository or [`llms.txt`](https://insogao.github.io/a-stock-quark/llms.txt) to Claude Code, Codex, or OpenCode to selectively sync, verify SHA256 checksums, and keep your local copy up to date automatically.
+
+<p align="center">
+  <img src="assets/coverage_by_year.png" alt="Number of active China A-share stocks per year including delisted companies" width="760">
+</p>
+
+| | a-stock-quark | Building Your Own Pipeline |
+|---|---|---|
+| **Cost & Access** | Free, no registration | Custom scrapers, rate limits, and schema maintenance |
+| **1-Minute Bars** | Since 2011, complete 241 bars/day | History depth and completeness vary widely |
+| **Delisted Stocks** | Fully preserved with listing/delisting dates & ST intervals | Requires assembling historical delisting records separately |
+| **Daily Updates** | Appended automatically after every trading close | Requires running scheduled jobs and retry logic |
+| **Format & Integrity** | Unified Parquet, per-file SHA256 manifest | Requires cleaning, alignment, and custom QA |
+
+---
+
+## Quickstart
+
+### 30-Second Start: Read One Full-Market Daily File
+
+Open the share, navigate to `stock/1d/`, download `2024.parquet` (all China A-share daily bars for 2024 in a single file), place it in your working directory, install `pip install pandas pyarrow`, and run:
+
+```python
+import pandas as pd
+
+df = pd.read_parquet("2024.parquet")
+df["date"] = pd.to_datetime(df["ts"], unit="ms").dt.date   # ts is Unix milliseconds
+cols = ["date", "symbol", "open", "high", "low", "close", "volume", "amount"]
+print(df.loc[df["symbol"] == "600000.XSHG", cols].head().to_string(index=False))
+```
+
+Output:
+
+```text
+      date      symbol  open  high  low  close     volume      amount
+2024-01-02 600000.XSHG  6.63  6.65 6.60   6.60 22066700.0 146066304.0
+2024-01-03 600000.XSHG  6.59  6.65 6.59   6.64 18203600.0 120639706.0
+2024-01-04 600000.XSHG  6.64  6.67 6.55   6.62 28885900.0 190580610.0
+2024-01-05 600000.XSHG  6.60  6.76 6.59   6.68 44421300.0 296976886.0
+2024-01-08 600000.XSHG  6.68  6.71 6.56   6.59 37520300.0 247977825.0
+```
+
+### Automated Incremental Sync with AI Coding Agents
+
+Share this repository URL or the [For AI Agents guide](https://insogao.github.io/a-stock-quark/en/ai-agents.html) (machine-readable entry: [`llms.txt`](https://insogao.github.io/a-stock-quark/llms.txt), [`catalog.json`](https://insogao.github.io/a-stock-quark/catalog.json)) with your local AI assistant (Claude Code, Codex, OpenCode, etc.) and prompt:
+
+> "Follow `a-stock-quark`'s instructions to sync daily bars, adjustment factors, and the trading calendar into `./a-stock-data`."
+
+The agent downloads only your selected prefixes, verifies every file's SHA256 against `manifest.json`, and re-running on future trading days pulls only newly added or updated files. Full step-by-step instructions are in [For AI Agents](https://insogao.github.io/a-stock-quark/en/ai-agents.html) and [使用方法.md](使用方法.md).
+
+<details>
+<summary>Run the CLI sync yourself (one command for Windows / macOS / Linux)</summary>
+
+```bash
+python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/751796d2385a?pwd=b9dp" --local-dir "./a-stock-data" --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
+```
+
+- `--cli` points to `quark-drive.cjs` from the official Quark Drive tool [`quark-clouddrive/quarkclouddrive_offical`](https://github.com/quark-clouddrive/quarkclouddrive_offical); setup details are on the [For AI Agents](https://insogao.github.io/a-stock-quark/en/ai-agents.html) page.
+- Pass multiple `--prefix` arguments to sync only the directories/files you need; omit all `--prefix` flags to sync the entire dataset.
+- Re-run the exact same command after any trading close for incremental daily updates.
+
+</details>
+
+---
+
+## Directory Layout
+
+Every data file on the share is stored in Apache Parquet:
+
+```text
+manifest.json                               # File manifest: size, rows, date range, SHA256 for every file
+stock/
+  1m/<YYYY>/<YYYY-MM>.part-NN.parquet       # 1-minute OHLCV bars, split monthly into < 48 MB parts
+  1d/<YYYY>.parquet                         # Daily OHLCV bars, one file per year
+  adj_factor/<YYYY>.parquet                 # Ex-rights / ex-dividend adjustment factors, one file per year
+index/
+  1d/<code>.parquet                         # Broad-market index daily bars, one file per index
+  1m/<code>/<YYYY>.parquet                  # Broad-market index 1-minute bars, one file per index per year
+reference/
+  trade_calendar.parquet                    # Trading calendar (incl. published future holiday schedule)
+  securities_master.parquet                 # Securities master (incl. delisted): listing/delisting dates, board, reason
+  name_history.parquet                      # Historical short-name changes
+  st_history.parquet                        # ST / *ST risk-warning intervals
+  price_limits/<YYYY>.parquet               # Daily limit-up / limit-down prices
+  share_capital.parquet                     # Share-capital change events (point-in-time with ann_date / available_date)
+  share_capital_daily/<YYYY>.parquet        # Daily share counts, total/float market cap, free-float turnover
+  bse_code_map.parquet                      # Beijing Stock Exchange legacy-to-920xxx code mapping
+  suspensions.parquet                       # Full-day suspension records (from 2026-10)
+  stock_1m_gaps.parquet                     # Minute-bar gap classification (suspensions, pre-listing, IPO day, post-delist)
+  sw_member_2014.parquet                    # Shenwan industry classification (2014 edition)
+  sw_member_2021.parquet                    # Shenwan industry classification (2021 edition)
+  chip_distribution_daily/<YYYY>.parquet    # Daily chip cost distribution & winner rate
+  share_unlock_schedule/<YYYY>.parquet      # Restricted share unlock schedules (incl. announced future unlocks)
+  shareholder_trades.parquet                # Major shareholder & insider increase/decrease filings
+```
+
+Live row counts, date ranges, and year-by-year breakdowns for every table are published on the [Dataset Index](https://insogao.github.io/a-stock-quark/en/datasets/) and refreshed daily.
+
+---
+
+## Schema & Conventions
+
+### Stock Market Bars: `stock/1m` & `stock/1d` (Identical 8 Columns)
+
+| Column | Type | Unit / Convention |
+|---|---|---|
+| `ts` | int64 | Unix timestamp in milliseconds (UTC axis; Beijing Time = UTC+8). For 1-minute bars, `ts` is the bar **END** time: `09:30` is the opening call-auction bar, `09:31` covers `09:30:00–09:30:59`, 241 bars/day through `15:00`. For daily bars, `ts` is `00:00 UTC` of the trading date |
+| `symbol` | string | 6-digit code + exchange suffix: `.XSHG` (Shanghai / SSE), `.XSHE` (Shenzhen / SZSE), `.XBSE` (Beijing / BSE), e.g. `600000.XSHG` |
+| `open` / `high` / `low` / `close` | double | CNY, raw unadjusted price |
+| `volume` | double | Shares |
+| `amount` | double | CNY (turnover) |
+
+- Rows inside each file are sorted by `(symbol, ts)`.
+- **Exchange suffixes**: Stock bars and reference tables use `.XSHG` / `.XSHE` / `.XBSE`; `stock/adj_factor/` uses `.SH` / `.SZ` / `.BJ` (map `.SH → .XSHG`, `.SZ → .XSHE`, `.BJ → .XBSE`; drop the few `.NQ` NEEQ rows that have no A-share bar counterpart); index files use `.SH` (Shanghai), `.SZ` (Shenzhen), and `.CSI` (CSI).
+
+### Broad-Market Indices
+
+- `index/1d/<code>.parquet`: `date` + `open/high/low/close/volume/amount` (SSE Composite `000001.SH`, CSI 300 `000300.SH`, STAR 50 `000688.SH`, CSI 1000 `000852.SH`, CSI 500 `000905.SH`, SZSE Component `399001.SZ`, ChiNext `399006.SZ`, CNI 2000 `399303.SZ`, CSI 2000 `932000.CSI`). Prices are in index points, `volume` in shares, `amount` in CNY.
+- `index/1m/<code>/<YYYY>.parquet`: Exact same 8 columns as stock 1-minute bars, with `ts` as bar END time and 241 bars/day.
+
+### Adjustment Factors: `stock/adj_factor/<YYYY>.parquet`
+
+Three columns: `symbol`, `date`, `adj_factor` (cumulative adjustment factor). Each ex-rights / ex-dividend event adds one row.
+
+1. **Load all years**: Match each trading day to the most recent factor on or before that date (`join_asof(..., strategy="backward")` in Polars). `2011.parquet` includes opening carry-forward rows so every stock has a valid factor from the first day of 2011; stocks with no ex-events default to `1.0`.
+2. **Backward-adjusted price (HFQ)** = `raw_price × adj_factor` (historical series stays fixed). **Forward-adjusted price (QFQ)** = `raw_price × adj_factor(t) / adj_factor(anchor_date)` (recomputed across history whenever a new ex-date occurs).
+3. Apply adjustment factors to prices only — leave `volume`, `amount`, and turnover unadjusted.
+
+```python
+# pip install polars; run from your local data root (e.g. ./a-stock-data)
+import polars as pl
+
+# Load one year of daily bars and derive trading date
+px = (pl.read_parquet("stock/1d/2024.parquet")
+        .with_columns(pl.from_epoch("ts", time_unit="ms").dt.date().alias("date"))
+        .sort(["symbol", "date"]))
+
+# Load ALL years of adjustment factors and map .SH/.SZ/.BJ -> .XSHG/.XSHE/.XBSE
+fac = (pl.read_parquet("stock/adj_factor/*.parquet")
+         .filter(~pl.col("symbol").str.ends_with(".NQ"))
+         .with_columns(pl.col("symbol")
+                         .str.replace(r"\.SH$", ".XSHG")
+                         .str.replace(r"\.SZ$", ".XSHE")
+                         .str.replace(r"\.BJ$", ".XBSE"))
+         .sort(["symbol", "date"]))
+
+# Backward asof-join each bar to its latest ex-date factor to compute backward-adjusted close
+px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
+        .with_columns(pl.col("adj_factor").fill_null(1.0))
+        .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
+print(px.filter(pl.col("symbol") == "600000.XSHG").select("date", "close", "adj_factor", "close_hfq").tail())
+```
+
+### Additional Conventions
+
+- **Suspensions**: From `2026-10` onward, full-day suspensions are stored in `reference/suspensions.parquet`, and every security-day with fewer than 241 minute bars is classified in `reference/stock_1m_gaps.parquet` (suspension, pre-listing, IPO day, post-last-seen). Through `2026-09`, full-day suspensions appear as 241 zero-volume flat minute bars.
+- **Price limits**: `reference/price_limits/` provides daily limit-up / limit-down prices, with `limit_basis` tagging `official` (exchange-published), `computed` (rule-based), or `none` (no daily price limit).
+- **Beijing Stock Exchange (BSE)**: Current symbols use `920xxx.XBSE`. Legacy-to-current code mappings live in `reference/bse_code_map.parquet`, and `pre_bse_cutoff_date` in `reference/securities_master.parquet` separates the former NEEQ select-tier phase.
+- **Point-in-time filtering (no look-ahead bias)**: Filter with `available_date <= t` on tables carrying `available_date`, and `ann_date <= t` on tables carrying `ann_date`, ensuring backtests only consume information publicly available at time `t`.
+- **Integrity verification**: Compare file size and SHA256 against `manifest.json` (`sync_datahub.py` verifies every downloaded file automatically).
+
+---
+
+## Code Examples
+
+```python
+# pip install polars; run from your local data root (e.g. ./a-stock-data)
+import polars as pl
+
+# One month of 1-minute bars: scan all monthly parts, filter one stock, convert ts to Beijing Time
+bars = (pl.scan_parquet("stock/1m/2024/2024-03.*.parquet")
+          .filter(pl.col("symbol") == "600000.XSHG")
+          .with_columns(pl.from_epoch("ts", time_unit="ms")
+                          .dt.replace_time_zone("UTC")
+                          .dt.convert_time_zone("Asia/Shanghai")
+                          .alias("bar_end"))        # bar_end = bar END timestamp
+          .collect())
+print(bars.select("bar_end", "open", "high", "low", "close", "volume").head())
+print("2024-03 total 1-minute bars:", bars.height)
+
+# Full year of 1-minute bars: lazy scan only materializes the requested stock
+year = (pl.scan_parquet("stock/1m/2024/*.parquet")
+          .filter(pl.col("symbol") == "600000.XSHG")
+          .collect())
+print("2024 full-year 1-minute bars:", year.height)
+
+# Reference tables
+master = pl.read_parquet("reference/securities_master.parquet")       # Securities master (incl. delisted)
+chip = pl.scan_parquet("reference/chip_distribution_daily/*.parquet") # Daily chip distribution
+unlock = pl.scan_parquet("reference/share_unlock_schedule/*.parquet") # Restricted share unlock schedules
+trades = pl.read_parquet("reference/shareholder_trades.parquet")      # Shareholder & insider trades
+print("Delisted stocks in master:", master.filter(pl.col("delist_date").is_not_null()).height)
+print(chip.filter(pl.col("symbol") == "600000.XSHG").collect().tail(3))
+```
+
+March 2024 has 21 trading days, returning `21 × 241 = 5,061` bars. Plotting a single trading day produces:
+
+<p align="center">
+  <img src="assets/sample_1m_kline.png" alt="241 1-minute K-line bars for 600000.XSHG on 2024-10-08" width="760">
+</p>
+
+---
+
+## Changelog & Feedback
+
+See [CHANGELOG.md](CHANGELOG.md) for full release notes and daily update logs. Found a data issue or have a suggestion? Please open a [GitHub Issue](https://github.com/insogao/a-stock-quark/issues).
+
+## Support This Project
+
+If this free, daily-updated China A-share dataset saves you hours of data engineering and cleaning, consider giving the repo a ⭐ **Star** so it's easy to find later and helps more quant researchers discover it.
+
+The dataset is freely open for learning, research, and quantitative strategy development; the sync script is open-sourced under the [MIT License](LICENSE).

@@ -8,6 +8,20 @@
   "zh": "A 股限售解禁明细，2010-01-04 至 2034-01-20，5,372,532 行；按解禁日分年，一行一条持有人明细，含公告日、解禁数量与比例，并含已公告的未来解禁计划。",
   "en": "Restricted-share unlock details for China A-shares, 2010-01-04 to 2034-01-20: 5,372,532 rows by unlock year, one row per holder with announcement date, shares and ratio, announced future unlocks included."
  },
+ "keywords": {
+  "zh": [
+   "A股 限售解禁 下载",
+   "解禁 时间表 parquet",
+   "限售股 解禁 比例",
+   "解禁 股东 明细 数据"
+  ],
+  "en": [
+   "China A-share share unlock schedule",
+   "restricted shares parquet",
+   "unlock ratio by holder",
+   "lockup expiry data"
+  ]
+ },
  "path_pattern": "reference/share_unlock_schedule/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.md",
