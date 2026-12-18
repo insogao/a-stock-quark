@@ -1,17 +1,17 @@
 {
  "schema_version": "1.1",
- "generated": "2026-12-16",
- "data_version": "v2.20261216.180719",
+ "generated": "2026-12-18",
+ "data_version": "v2.20261218.170715",
  "site": "https://insogao.github.io/a-stock-quark/",
  "dataset_count": 20,
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-15"
+  "end": "2026-12-18"
  },
  "totals": {
-  "files": 1359,
-  "rows": 3576911554,
-  "bytes": 41426918693
+  "files": 1360,
+  "rows": 3580974809,
+  "bytes": 41475304327
  },
  "downloads": {
   "main": {
@@ -52,8 +52,27 @@
     "en": "A-share 1-minute bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-15，3,513,214,658 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
-    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-15: 3,513,214,658 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
+    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-18，3,517,244,419 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
+    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-18: 3,517,244,419 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
+   },
+   "keywords": {
+    "zh": [
+     "A股 1分钟K线",
+     "A股 1分钟 数据 免费 下载 parquet",
+     "1分钟K线 历史数据 下载",
+     "A股 分钟线",
+     "A股 分钟数据 parquet",
+     "全市场 1m 数据 含退市",
+     "量化 数据集 免费"
+    ],
+    "en": [
+     "free China A-share 1-minute data download",
+     "A-share 1-minute bars parquet",
+     "China A-share minute data download",
+     "1-minute K-line parquet",
+     "free China intraday OHLCV",
+     "survivorship-bias-free 1m bars"
+    ]
    },
    "path_pattern": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m.html",
@@ -159,14 +178,14 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-15"
+    "end": "2026-12-18"
    },
-   "rows": 3513214658,
-   "files": 1159,
-   "bytes": 40548909734,
+   "rows": 3517244419,
+   "files": 1160,
+   "bytes": 40596863321,
    "state": {
     "sealed": 1153,
-    "open": 6
+    "open": 7
    },
    "update": {
     "zh": "每交易日更新",
@@ -200,8 +219,24 @@
     "en": "A-share daily bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-15，14,388,706 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
-    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-15: 14,388,706 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
+    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-18，14,405,427 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
+    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-18: 14,405,427 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
+   },
+   "keywords": {
+    "zh": [
+     "A股 日线 数据 下载",
+     "A股 历史数据 下载 parquet",
+     "股票日线 免费 无需注册",
+     "全市场 日线 含退市",
+     "A股 量化 回测 日线"
+    ],
+    "en": [
+     "free China A-share daily data download",
+     "A-share daily bars parquet",
+     "China stock daily OHLCV",
+     "survivorship-bias-free China stocks",
+     "full market daily bars including delisted"
+    ]
    },
    "path_pattern": "stock/1d/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1d.html",
@@ -307,11 +342,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-15"
+    "end": "2026-12-18"
    },
-   "rows": 14388706,
+   "rows": 14405427,
    "files": 16,
-   "bytes": 253707597,
+   "bytes": 254004344,
    "state": {
     "sealed": 15,
     "open": 1
@@ -348,8 +383,23 @@
     "en": "Adjustment factors (ex-date events)"
    },
    "description": {
-    "zh": "A 股复权因子，58,486 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
-    "en": "A-share adjustment factors: 58,486 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
+    "zh": "A 股复权因子，58,511 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
+    "en": "A-share adjustment factors: 58,511 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
+   },
+   "keywords": {
+    "zh": [
+     "A股 复权因子 下载",
+     "前复权 后复权 计算",
+     "除权除息 数据 parquet",
+     "复权因子 免费",
+     "A股 复权 历史数据"
+    ],
+    "en": [
+     "China A-share adjustment factor download",
+     "forward backward adjusted price A-share",
+     "ex-dividend ex-rights data parquet",
+     "China stock split adjustment factors"
+    ]
    },
    "path_pattern": "stock/adj_factor/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/adj-factor.html",
@@ -364,7 +414,7 @@
       "en": "—"
      },
      "notes": {
-      "zh": "6 位代码 + .SH / .SZ / .BJ（对应行情的 .XSHG / .XSHE / .XBSE）",
+      "zh": "6 位代码 + .SH / .SZ / .BJ（另有少量 .NQ），映射到行情的 .XSHG / .XSHE / .XBSE",
       "en": "6-digit code + .SH / .SZ / .BJ (= .XSHG / .XSHE / .XBSE in the bars)"
      }
     },
@@ -395,11 +445,11 @@
    ],
    "coverage": {
     "start": "1900-01-01",
-    "end": "2026-12-15"
+    "end": "2026-12-18"
    },
-   "rows": 58486,
+   "rows": 58511,
    "files": 16,
-   "bytes": 745173,
+   "bytes": 745511,
    "state": {
     "sealed": 15,
     "open": 1
@@ -436,8 +486,23 @@
     "en": "Broad-market index daily bars (9 indices)"
    },
    "description": {
-    "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-15，39,374 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
-    "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-15: 39,374 rows, one Parquet file per index, with date + OHLC + volume + turnover."
+    "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-18，39,401 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
+    "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-18: 39,401 rows, one Parquet file per index, with date + OHLC + volume + turnover."
+   },
+   "keywords": {
+    "zh": [
+     "上证指数 历史数据 下载",
+     "沪深300 日线 parquet",
+     "中证1000 中证500 指数数据",
+     "创业板指 科创50 日线",
+     "A股 宽基指数 历史行情"
+    ],
+    "en": [
+     "CSI 300 daily historical data parquet",
+     "SSE Composite history download",
+     "CSI 1000 CSI 500 ChiNext STAR 50 data",
+     "China A-share broad index daily bars"
+    ]
    },
    "path_pattern": "index/1d/<code>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/index-1d.html",
@@ -531,11 +596,11 @@
    ],
    "coverage": {
     "start": "2005-01-04",
-    "end": "2026-12-15"
+    "end": "2026-12-18"
    },
-   "rows": 39374,
+   "rows": 39401,
    "files": 9,
-   "bytes": 2242969,
+   "bytes": 2244289,
    "state": {
     "sealed": 0,
     "open": 9
@@ -572,6 +637,21 @@
    "description": {
     "zh": "6 个 A 股宽基指数的 1 分钟 K 线，2011-01-04 至 2026-11-30，4,766,016 行，每个指数一年一个文件，与个股分钟线同一套 8 列。",
     "en": "1-minute bars for 6 China A-share broad indices, 2011-01-04 to 2026-11-30: 4,766,016 rows, one file per index per year, the same 8 columns as the stock minute bars."
+   },
+   "keywords": {
+    "zh": [
+     "上证指数 分钟线 下载",
+     "沪深300 1分钟K线 parquet",
+     "中证1000 创业板指 分钟线",
+     "A股 指数 日内行情",
+     "科创50 1分钟数据"
+    ],
+    "en": [
+     "CSI 300 1-minute bars parquet",
+     "SSE Composite intraday minute data",
+     "ChiNext STAR 50 CSI 1000 minute bars",
+     "China A-share index 1-minute download"
+    ]
    },
    "path_pattern": "index/1m/<code>/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/index-1m.html",
@@ -721,6 +801,21 @@
     "zh": "A 股交易日历，1990-12-19 至 2027-12-31，9,040 个开市日，含前一个与后一个开市日，回测对齐调仓日一步到位。",
     "en": "China A-share trading calendar, 1990-12-19 to 2027-12-31: 9,040 open days with the previous and next open day, ready for backtest alignment."
    },
+   "keywords": {
+    "zh": [
+     "A股 交易日历 下载",
+     "交易日历 parquet",
+     "回测 调仓日 日历",
+     "A股 历史开市日",
+     "A股 休市安排"
+    ],
+    "en": [
+     "China A-share trading calendar download",
+     "China stock market open days parquet",
+     "backtest rebalance calendar",
+     "SSE SZSE holiday schedule"
+    ]
+   },
    "path_pattern": "reference/trade_calendar.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.html",
    "markdown": "https://insogao.github.io/a-stock-quark/datasets/trade-calendar.md",
@@ -816,6 +911,21 @@
    "description": {
     "zh": "A 股证券主表，5,957 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
     "en": "Master table of 5,957 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
+   },
+   "keywords": {
+    "zh": [
+     "A股 股票列表 含退市",
+     "A股 退市股票 历史数据",
+     "证券主表 上市日 退市日 parquet",
+     "无幸存者偏差 股票池",
+     "北交所 证券主表"
+    ],
+    "en": [
+     "China A-share stock list including delisted",
+     "survivorship-bias-free China A-share universe",
+     "A-share listing delisting dates parquet",
+     "China securities master"
+    ]
    },
    "path_pattern": "reference/securities_master.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/securities-master.html",
@@ -1097,6 +1207,20 @@
     "zh": "A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。",
     "en": "Short-name history for China A-shares since 2010: 9,611 rows with first and last seen dates and a boundary-uncertainty field."
    },
+   "keywords": {
+    "zh": [
+     "A股 股票改名 历史",
+     "证券简称 变更记录 parquet",
+     "股票 曾用名 数据",
+     "ST 改名 历史"
+    ],
+    "en": [
+     "China A-share name change history",
+     "stock short name history parquet",
+     "former stock names",
+     "ST name changes"
+    ]
+   },
    "path_pattern": "reference/name_history.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/name-history.html",
    "markdown": "https://insogao.github.io/a-stock-quark/datasets/name-history.md",
@@ -1204,6 +1328,20 @@
    "description": {
     "zh": "A 股 ST / *ST 状态区间表，1998-04-28 至 2026-12-09，2,843 段；含公告日、区间依据、区间天数与交易所名单核对天数。",
     "en": "ST / *ST status intervals for China A-shares, 1998-04-28 to 2026-12-09: 2,843 intervals with announcement date, basis, day counts and exchange-list reconciliation."
+   },
+   "keywords": {
+    "zh": [
+     "A股 ST股票 历史",
+     "*ST 风险警示 区间 parquet",
+     "ST 摘帽 数据",
+     "A股 特别处理 历史"
+    ],
+    "en": [
+     "China A-share ST history",
+     "*ST status intervals parquet",
+     "special treatment stocks",
+     "ST removal data"
+    ]
    },
    "path_pattern": "reference/st_history.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/st-history.html",
@@ -1384,8 +1522,22 @@
     "en": "Daily price limits (2011–2026)"
    },
    "description": {
-    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-15，14,388,706 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
-    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-15: 14,388,706 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
+    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-18，14,405,427 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
+    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-18: 14,405,427 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
+   },
+   "keywords": {
+    "zh": [
+     "A股 涨跌停价 下载",
+     "涨停价 跌停价 parquet",
+     "A股 涨跌停 历史数据",
+     "A股 封板 涨停 回测数据"
+    ],
+    "en": [
+     "China A-share daily price limits download",
+     "limit-up limit-down parquet",
+     "China stock price limit bands history",
+     "A-share daily limit flags"
+    ]
    },
    "path_pattern": "reference/price_limits/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/price-limits.html",
@@ -1611,11 +1763,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-15"
+    "end": "2026-12-18"
    },
-   "rows": 14388706,
+   "rows": 14405427,
    "files": 16,
-   "bytes": 128416953,
+   "bytes": 128550595,
    "state": {
     "sealed": 15,
     "open": 1
@@ -1654,6 +1806,20 @@
    "description": {
     "zh": "A 股股本变更事件，394,914 行，含公告日、可用日与生效日；用 available_date <= 当天 取当时已公开的股本，回测不引入未来信息。",
     "en": "A-share share-capital change events, 394,914 rows, with announcement, available and effective dates; filter with available_date <= t to use only what was public at the time."
+   },
+   "keywords": {
+    "zh": [
+     "A股 股本 数据 下载",
+     "股本变更 事件 parquet",
+     "PIT 股本 数据",
+     "流通股本 总股本 历史"
+    ],
+    "en": [
+     "China A-share share capital history",
+     "share capital events parquet",
+     "point-in-time share count",
+     "float shares history"
+    ]
    },
    "path_pattern": "reference/share_capital.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/share-capital.html",
@@ -1839,6 +2005,20 @@
     "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-10，14,173,764 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
     "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-10: 14,173,764 rows with total/float shares, market caps and free-float turnover."
    },
+   "keywords": {
+    "zh": [
+     "A股 每日市值 数据",
+     "总市值 流通市值 parquet",
+     "A股 换手率 历史",
+     "市值加权 回测 数据"
+    ],
+    "en": [
+     "China A-share daily market cap",
+     "market value parquet",
+     "float shares and turnover",
+     "size factor data"
+    ]
+   },
    "path_pattern": "reference/share_capital_daily/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.html",
    "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md",
@@ -1997,6 +2177,20 @@
     "zh": "北交所旧代码到 920xxx 的映射表，337 对；含旧代码、备选旧代码、旧 symbol、简称、切换日与配对依据。",
     "en": "Mapping of 337 Beijing Stock Exchange legacy codes to current 920xxx codes, with old symbols, switch dates and pairing basis."
    },
+   "keywords": {
+    "zh": [
+     "北交所 代码 映射",
+     "北交所 83 87 转 920 parquet",
+     "北交所 旧代码 迁移",
+     "新三板 北交所 代码对照"
+    ],
+    "en": [
+     "Beijing Stock Exchange legacy code map",
+     "BSE 920xxx code migration parquet",
+     "NEEQ to BSE symbol mapping",
+     "China BSE historical stock codes"
+    ]
+   },
    "path_pattern": "reference/bse_code_map.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.html",
    "markdown": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.md",
@@ -2153,6 +2347,20 @@
     "zh": "A 股全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与分钟线缺口分类表配合使用。",
     "en": "Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-04: 228 rows with symbol, date and basis, used together with the minute-gap classification."
    },
+   "keywords": {
+    "zh": [
+     "A股 停牌 数据 下载",
+     "停牌日 parquet",
+     "股票停牌 历史 2026",
+     "A股 停牌 缺口"
+    ],
+    "en": [
+     "China A-share suspension data",
+     "suspension days parquet",
+     "stock halt history 2026",
+     "A-share bar gaps"
+    ]
+   },
    "path_pattern": "reference/suspensions.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/suspensions.html",
    "markdown": "https://insogao.github.io/a-stock-quark/datasets/suspensions.md",
@@ -2236,6 +2444,20 @@
    "description": {
     "zh": "1 分钟线缺口分类表，2026-10-08 至 2026-12-07，492 行，全部为可解释缺口：停牌、上市前、上市首日与末次出现之后。",
     "en": "Classification of 1-minute gaps, 2026-10-08 to 2026-12-07: 492 rows, every one explained as a suspension, pre-listing, listing day or post-last-seen date."
+   },
+   "keywords": {
+    "zh": [
+     "A股 分钟线 缺口",
+     "1m 数据 缺口 分类 parquet",
+     "停牌 新股 首日 分钟线",
+     "数据质量 缺口"
+    ],
+    "en": [
+     "China A-share minute bar gaps",
+     "gap classification parquet",
+     "suspension and IPO first day",
+     "data quality gaps"
+    ]
    },
    "path_pattern": "reference/stock_1m_gaps.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html",
@@ -2344,6 +2566,20 @@
    "description": {
     "zh": "申万 2014 版行业归属，6,175 行；含一至三级行业代码与名称、纳入与移出日期，覆盖 2014 版有效期内的完整历史。",
     "en": "Shenwan 2014 industry membership, 6,175 rows with level-1 to level-3 codes and names and in/out dates, the full history of the 2014 edition."
+   },
+   "keywords": {
+    "zh": [
+     "申万 行业分类 2014",
+     "股票 行业归属 历史 parquet",
+     "申万 一级 二级 三级 行业",
+     "行业分类 回测 数据"
+    ],
+    "en": [
+     "Shenwan industry classification 2014",
+     "stock industry membership parquet",
+     "SW level 1 2 3 industries",
+     "industry classification backtest"
+    ]
    },
    "path_pattern": "reference/sw_member_2014.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/sw-member-2014.html",
@@ -2512,6 +2748,20 @@
    "description": {
     "zh": "申万 2021 版行业归属，7,766 行；含一至三级行业代码与名称、纳入与移出日期，2021-12-13 起生效。",
     "en": "Shenwan 2021 industry membership, 7,766 rows with level-1 to level-3 codes and names and in/out dates, in force from 2021-12-13."
+   },
+   "keywords": {
+    "zh": [
+     "申万 行业分类 2021",
+     "申万 行业 归属 下载",
+     "股票 行业 分类 parquet",
+     "申万 2021 行业 回测"
+    ],
+    "en": [
+     "Shenwan industry classification 2021",
+     "SW industry membership download",
+     "stock industry parquet",
+     "industry taxonomy 2021"
+    ]
    },
    "path_pattern": "reference/sw_member_2021.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/sw-member-2021.html",
@@ -2682,6 +2932,20 @@
    "description": {
     "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。",
     "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11: 9,716,691 rows with cost percentiles, weighted average cost and winner rate."
+   },
+   "keywords": {
+    "zh": [
+     "A股 筹码分布 下载",
+     "筹码 成本 分位 parquet",
+     "获利比例 数据",
+     "股票 持仓成本 分布"
+    ],
+    "en": [
+     "China A-share chip distribution",
+     "cost percentile parquet",
+     "winner rate data",
+     "holding cost distribution"
+    ]
    },
    "path_pattern": "reference/chip_distribution_daily/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html",
@@ -2863,6 +3127,20 @@
     "zh": "A 股限售解禁明细，2010-01-04 至 2034-01-20，5,372,532 行；按解禁日分年，一行一条持有人明细，含公告日、解禁数量与比例，并含已公告的未来解禁计划。",
     "en": "Restricted-share unlock details for China A-shares, 2010-01-04 to 2034-01-20: 5,372,532 rows by unlock year, one row per holder with announcement date, shares and ratio, announced future unlocks included."
    },
+   "keywords": {
+    "zh": [
+     "A股 限售解禁 下载",
+     "解禁 时间表 parquet",
+     "限售股 解禁 比例",
+     "解禁 股东 明细 数据"
+    ],
+    "en": [
+     "China A-share share unlock schedule",
+     "restricted shares parquet",
+     "unlock ratio by holder",
+     "lockup expiry data"
+    ]
+   },
    "path_pattern": "reference/share_unlock_schedule/<YYYY>.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.html",
    "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-unlock.md",
@@ -2996,6 +3274,20 @@
    "description": {
     "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、增减方向、变动股数、比例与均价。",
     "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10: 355,258 rows with holder type, direction, shares, ratios and average price."
+   },
+   "keywords": {
+    "zh": [
+     "A股 股东增持 减持 数据",
+     "高管 增减持 parquet",
+     "股东 变动 比例 历史",
+     "增持 减持 公告 明细"
+    ],
+    "en": [
+     "China A-share shareholder trades",
+     "insider buying selling parquet",
+     "shareholder ratio changes",
+     "increase decrease filings"
+    ]
    },
    "path_pattern": "reference/shareholder_trades.parquet",
    "url": "https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.html",

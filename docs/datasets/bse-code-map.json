@@ -8,6 +8,20 @@
   "zh": "北交所旧代码到 920xxx 的映射表，337 对；含旧代码、备选旧代码、旧 symbol、简称、切换日与配对依据。",
   "en": "Mapping of 337 Beijing Stock Exchange legacy codes to current 920xxx codes, with old symbols, switch dates and pairing basis."
  },
+ "keywords": {
+  "zh": [
+   "北交所 代码 映射",
+   "北交所 83 87 转 920 parquet",
+   "北交所 旧代码 迁移",
+   "新三板 北交所 代码对照"
+  ],
+  "en": [
+   "Beijing Stock Exchange legacy code map",
+   "BSE 920xxx code migration parquet",
+   "NEEQ to BSE symbol mapping",
+   "China BSE historical stock codes"
+  ]
+ },
  "path_pattern": "reference/bse_code_map.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/bse-code-map.md",

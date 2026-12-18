@@ -8,6 +8,20 @@
   "zh": "A 股股本变更事件，394,914 行，含公告日、可用日与生效日；用 available_date <= 当天 取当时已公开的股本，回测不引入未来信息。",
   "en": "A-share share-capital change events, 394,914 rows, with announcement, available and effective dates; filter with available_date <= t to use only what was public at the time."
  },
+ "keywords": {
+  "zh": [
+   "A股 股本 数据 下载",
+   "股本变更 事件 parquet",
+   "PIT 股本 数据",
+   "流通股本 总股本 历史"
+  ],
+  "en": [
+   "China A-share share capital history",
+   "share capital events parquet",
+   "point-in-time share count",
+   "float shares history"
+  ]
+ },
  "path_pattern": "reference/share_capital.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/share-capital.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/share-capital.md",

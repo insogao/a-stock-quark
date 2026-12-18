@@ -153,6 +153,12 @@ def plain(text: str, keep_urls: bool = False) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def bilingual_kw(zh_kw: list[str], en_kw: list[str], lang: str) -> list[str]:
+    """Merge primary-language keywords first, followed by the other language."""
+    first, second = (zh_kw, en_kw) if lang == "zh" else (en_kw, zh_kw)
+    return list(dict.fromkeys(list(first) + list(second)))
+
+
 def fmt_int(n: int | float | None) -> str:
     return f"{int(n or 0):,}"
 
@@ -297,6 +303,10 @@ def global_tokens(stats: dict, aggs: dict, files: list[dict]) -> dict:
         "ref_files": fmt_int(ref_n), "ref_size": fmt_size(ref_b),
         "idx_files": fmt_int(idx_n), "idx_size": fmt_size(idx_b),
         "sec_count": fmt_int(aggs["securities-master"]["rows"]),
+        "cal_start": aggs["trade-calendar"]["start"] or "",
+        "cal_end": aggs["trade-calendar"]["end"] or "",
+        "cal_rows": fmt_int(aggs["trade-calendar"]["rows"]),
+        "bse_rows": fmt_int(aggs["bse-code-map"]["rows"]),
         "max_mb": fmt_size(max((int(f.get("size") or 0) for f in files), default=0)),
         "m1_rows": fmt_int(m1["rows"]), "m1_files": fmt_int(m1["files"]),
         "m1_gb": fmt_size(m1["bytes"])[:-3],
@@ -483,7 +493,11 @@ def build_dataset_index(aggs: dict, lang: str) -> str:
         meta = ds[lang]
         upd = ds["update"][0 if lang == "zh" else 1]
         rng = f"{a['start']} .. {a['end']}" if a["start"] and a["end"] else u["no_range"]
-        search = " ".join([meta["name"], ds["path"], " ".join(meta["kw"]), ds["id"]]).lower()
+        other = "en" if lang == "zh" else "zh"
+        search = " ".join([
+            meta["name"], ds[other]["name"], ds["path"],
+            " ".join(meta["kw"]), " ".join(ds[other]["kw"]), ds["id"],
+        ]).lower()
         cells = [
             f'<a href="{ds["id"]}.html">{md_inline(meta["name"])}</a>',
             f"<code>{html.escape(ds['path'])}</code>",
@@ -615,16 +629,24 @@ def build_dataset_page(ds: dict, a: dict, lang: str) -> tuple[str, dict]:
 <li><a href="../level2.html">{u['nav_l2']}</a></li>
 </ul>
 </main>"""
+    other = "en" if lang == "zh" else "zh"
+    other_meta = ds[other]
+    combined_kw = bilingual_kw(ds["zh"]["kw"], ds["en"]["kw"], lang)
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": plain(meta["name"]),
-        "description": plain(meta["desc"]),
+        "alternateName": plain(other_meta["name"]),
+        "description": (
+            f"{plain(meta['desc'])} "
+            f"({plain(other_meta['name'])}: {', '.join(other_meta['kw'][:4])})"
+        ),
+        "inLanguage": "zh-CN" if lang == "zh" else "en",
         "url": page_url(("en/" if lang == "en" else "") + f"datasets/{ds['id']}.html"),
         "isAccessibleForFree": True,
         "license": "Free for research and education; no warranty. " + REPO_URL,
         "creator": {"@type": "Organization", "name": "a-stock-quark", "url": REPO_URL},
-        "keywords": meta["kw"],
+        "keywords": combined_kw,
         "spatialCoverage": {"@type": "Place", "name": "China A-share market"},
         "temporalCoverage": (f"{a['start']}/{a['end']}" if a["start"] and a["end"]
                              else f"{_SPAN[0]}/{_SPAN[1]}"),
@@ -764,16 +786,21 @@ def build_l2(lang: str) -> str:
 
 def l2_jsonld(lang: str) -> dict:
     p = L2[lang]
+    other = "en" if lang == "zh" else "zh"
+    op = L2[other]
+    combined_kw = bilingual_kw(L2["zh"]["kw"], L2["en"]["kw"], lang)
     return {
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": plain(p["h1"]),
-        "description": plain(p["desc"]),
+        "alternateName": plain(op["h1"]),
+        "description": f"{plain(p['desc'])} ({plain(op['h1'])}: {', '.join(op['kw'][:4])})",
+        "inLanguage": "zh-CN" if lang == "zh" else "en",
         "url": page_url(("en/" if lang == "en" else "") + "level2.html"),
         "isAccessibleForFree": True,
         "license": "Free for research and education; no warranty. " + REPO_URL,
         "creator": {"@type": "Organization", "name": "a-stock-quark", "url": REPO_URL},
-        "keywords": p["kw"],
+        "keywords": combined_kw,
         "spatialCoverage": {"@type": "Place", "name": "China A-share market"},
         "temporalCoverage": "2026-09-01/2026-11-30",
         "variableMeasured": ["order book depth", "order submissions", "trades"],
@@ -834,12 +861,15 @@ def build_ai_agents(lang: str) -> str:
 
 def ai_agents_jsonld(lang: str) -> dict:
     a = AI_AGENTS[lang]
+    other = "en" if lang == "zh" else "zh"
     return {
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": plain(a["h1"]),
+        "alternateName": plain(AI_AGENTS[other]["h1"]),
         "description": plain(a["desc"]),
         "inLanguage": "zh-CN" if lang == "zh" else "en",
+        "keywords": bilingual_kw(AI_AGENTS["zh"]["kw"], AI_AGENTS["en"]["kw"], lang),
         "totalTime": "PT30M",
         "step": [
             {"@type": "HowToStep", "position": i + 1, "name": plain(s["h"]),
@@ -857,6 +887,7 @@ def catalog_record(ds: dict, a: dict) -> dict:
         "id": ds["id"],
         "name": {"zh": plain(ds["zh"]["name"]), "en": plain(ds["en"]["name"])},
         "description": {"zh": plain(ds["zh"]["desc"]), "en": plain(ds["en"]["desc"])},
+        "keywords": {"zh": ds["zh"]["kw"], "en": ds["en"]["kw"]},
         "path_pattern": ds["path"],
         "url": page_url(f"datasets/{ds['id']}.html"),
         "markdown": page_url(f"datasets/{ds['id']}.md"),
@@ -935,40 +966,63 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
         f"for 2026-09 to 2026-11. Download (passcode included in the link): {SHARE_FULL} ; "
         "updated every trading day.",
         "",
-        "## Start here",
+        f"> 免费公开的 A 股全市场量化数据集（沪深北全市场含退市，无需注册）：共 {fmt_int(stats['files'])} 个 Parquet 文件、"
+        f"{fmt_size(stats['bytes'])}、{fmt_int(stats['rows'])} 行，包含 {stats['start']} 至 {stats['end']} "
+        f"每天 241 根完整 1 分钟 K 线与日线、复权因子、宽基指数与 {tpl['n_ref']} 张参考表（证券主表、交易日历、ST、停牌、涨跌停价、"
+        f"每日股本与市值、申万行业 2014/2021、筹码分布、限售解禁、股东增减持、北交所代码映射），另附 2026 年 9–11 月 "
+        f"Level-2 十档盘口与逐笔成交。网盘直达（自动填码）：{SHARE_FULL} ；每个交易日收盘后更新。",
+        "",
+        "## Start here / 快速入口",
         f"- [Instructions for AI agents (English)]({_BASE}/en/ai-agents.md): set up, choose scope, "
         "download with sync_datahub.py, verify SHA256 and load with pandas.",
-        f"- [Instructions for AI agents (Chinese)]({_BASE}/ai-agents.md)",
-        f"- [All key facts in one file]({_BASE}/llms-full.txt): every dataset, schema, unit, "
-        "coverage and download step.",
-        f"- [Machine-readable catalog]({_BASE}/catalog.json): one JSON record per dataset.",
+        f"- [给 AI 助手的下载说明（中文）]({_BASE}/ai-agents.md): 环境准备、按需同步、SHA256 校验与读取示例。",
+        f"- [All key facts in one file / 全量参考]({_BASE}/llms-full.txt): every dataset, schema, unit, "
+        "coverage and download step (English + 中文).",
+        f"- [Machine-readable catalog / 机器可读目录]({_BASE}/catalog.json): one bilingual JSON record per dataset.",
+        f"- [GitHub README (中文)]({REPO_URL}/blob/main/README.md) · [README.en.md (English)]({REPO_URL}/blob/main/README.en.md)",
         "",
         "## Pages (English)",
     ]
     pages = (
-        ("index.md", "Home"),
-        ("datasets/index.md", "Dataset index"),
-        ("level2.md", "Level-2 depth and ticks"),
-        ("quality.md", "Data quality and verification"),
-        ("faq.md", "FAQ"),
-        ("ai-agents.md", "Instructions for AI agents"),
+        ("index.md", "Home", "首页"),
+        ("datasets/index.md", "Dataset index", "数据集总览"),
+        ("level2.md", "Level-2 depth and ticks", "Level-2 十档盘口与逐笔"),
+        ("quality.md", "Data quality and verification", "数据质量与校验"),
+        ("faq.md", "FAQ", "常见问题"),
+        ("ai-agents.md", "Instructions for AI agents", "给 AI 助手的下载说明"),
     )
-    for rel, label in pages:
-        lines.append(f"- [{label}]({_BASE}/en/{rel})")
-    lines += ["", "## Pages (Chinese)"]
-    for rel, label in pages:
-        lines.append(f"- [{label} (zh)]({_BASE}/{rel})")
+    for rel, en_label, _zh_label in pages:
+        lines.append(f"- [{en_label}]({_BASE}/en/{rel})")
+    lines += ["", "## Pages (Chinese) / 中文页面"]
+    for rel, en_label, zh_label in pages:
+        lines.append(f"- [{zh_label} ({en_label})]({_BASE}/{rel})")
     lines.append("")
-    lines.append("## Datasets (English pages; Chinese at the same path without /en)")
+    lines.append("## Datasets / 数据集 (English at /en/datasets/<id>.md, 中文 at /datasets/<id>.md)")
     for ds in DATASETS:
         a = aggs[ds["id"]]
         rng = f"{a['start']}..{a['end']}" if a["start"] and a["end"] else "mapping table"
         files = "1 file" if a["files"] == 1 else f"{fmt_int(a['files'])} files"
         lines.append(
-            f"- [{plain(ds['en']['name'])}]({_BASE}/en/datasets/{ds['id']}.md) — `{ds['path']}`, "
+            f"- [{plain(ds['en']['name'])} / {plain(ds['zh']['name'])}]({_BASE}/en/datasets/{ds['id']}.md) "
+            f"([中文]({_BASE}/datasets/{ds['id']}.md)) — `{ds['path']}`, "
             f"{rng}, {fmt_int(a['rows'])} rows, {files}, {fmt_size(a['bytes'])}"
         )
     lines += [
+        "",
+        "## Bilingual keywords / 中英检索关键词",
+        "- English: free China A-share 1-minute data download, China A-share daily OHLCV Parquet, "
+        "survivorship-bias-free China stocks including delisted, A-share adjustment factors (forward/backward), "
+        "CSI 300 / CSI 500 / CSI 1000 / SSE Composite / ChiNext / STAR 50 index bars, "
+        "China A-share price limits (limit-up/limit-down), ST/*ST history, trading calendar, suspensions, "
+        "point-in-time share capital & daily market cap/turnover, Shenwan 2014/2021 industry classification, "
+        "chip distribution, restricted share unlock schedule, shareholder insider trades, "
+        "Beijing Stock Exchange (BSE) legacy code map, Level-2 10-level order book & tick data, "
+        "no registration, SHA256 verified, Polars / DuckDB / pandas.",
+        "- 中文：免费 A股 1分钟线 历史数据下载 Parquet、A股 全市场 日线 行情数据（含退市股票、无幸存者偏差）、"
+        "A股 量化 数据集、复权因子（前复权 / 后复权）、宽基指数 1分钟线与日线（上证指数 / 沪深300 / 中证500 / 中证1000 / 创业板指 / 科创50）、"
+        "涨跌停价、ST / *ST 历史区间、交易日历、停牌日、证券主表、每日总市值 流通市值 换手率、按公告时点股本变更（防未来函数）、"
+        "申万行业分类 2014版 2021版、筹码分布、限售解禁时间表、股东增减持、北交所 920 新旧代码映射、"
+        "Level-2 十档盘口 逐笔成交 逐笔委托、无需注册、逐文件 SHA256 校验、每日收盘更新。",
         "",
         "## Machine-readable files",
         f"- [catalog.json]({_BASE}/catalog.json)",
@@ -980,10 +1034,10 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
         lines.append(f"- [{ds['id']}.json]({_BASE}/datasets/{ds['id']}.json)")
     lines += [
         "",
-        "## Downloads",
-        f"- Main dataset (passcode {SHARE_CODE} included in the link): {SHARE_FULL}",
-        f"- Level-2 depth and ticks, 2026-09 to 2026-11 (passcode {L2_SHARE_CODE} included): {L2_SHARE_FULL}",
-        f"- Source repository and sync script: {REPO_URL}",
+        "## Downloads / 免费下载",
+        f"- Main dataset / A 股主数据集 (passcode `{SHARE_CODE}` included): {SHARE_FULL}",
+        f"- Level-2 depth and ticks / Level-2 十档与逐笔, 2026-09 to 2026-11 (passcode `{L2_SHARE_CODE}` included): {L2_SHARE_FULL}",
+        f"- Source repository and sync script / GitHub 仓库与同步脚本: {REPO_URL}",
         "",
         f"Last updated: data through {stats['end']}; pages generated {_BUILT}.",
         "",
@@ -993,7 +1047,7 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
 
 def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
     out = [
-        "# a-stock-quark — full reference",
+        "# a-stock-quark — full reference / 全量中英参考",
         "",
         f"Last updated: data through {stats['end']}; pages generated {_BUILT}; "
         f"data version {_VERSION}.",
@@ -1006,10 +1060,32 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
         f"- 1-minute and daily bars cover {stats['start']} to {stats['end']}, 241 one-minute bars per trading day.",
         f"- {len(DATASETS)} datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over "
         f"{tpl['idx1d_n']} series, index 1-minute bars over {tpl['idx1m_n']} series, and {tpl['n_ref']} reference tables.",
-        f"- {tpl['sec_count']} securities including delisted names.",
+        f"- {tpl['sec_count']} securities including delisted names (survivorship-bias-free universe across SSE, SZSE, and BSE).",
         f"- Every file is under 48 MB (largest {tpl['max_mb']}).",
         f"- Download (passcode {SHARE_CODE} included in the link): {SHARE_FULL}",
-        f"- Source and sync script: {REPO_URL}",
+        f"- Source and sync script: {REPO_URL} (Chinese README: {REPO_URL}/blob/main/README.md ; English README: {REPO_URL}/blob/main/README.en.md)",
+        "",
+        "## 核心事实（中文）",
+        "",
+        "- 免费公开的 A 股全市场量化数据集（沪深北全市场，含已退市股票，避开幸存者偏差），无需注册，每个交易日收盘后更新。",
+        f"- 共 {fmt_int(stats['files'])} 个 Parquet 文件、{fmt_size(stats['bytes'])}、{fmt_int(stats['rows'])} 行，单个文件均小于 48 MB（最大 {tpl['max_mb']}）。",
+        f"- 股票 1 分钟 K 线与日线覆盖 {stats['start']} 至 {stats['end']}，每天 241 根完整分钟线（09:30 开盘集合竞价至 15:00 收盘）。",
+        f"- 共 {len(DATASETS)} 个数据集：股票 1 分钟线、股票日线、复权因子、{tpl['idx1d_n']} 个宽基指数日线、{tpl['idx1m_n']} 个宽基指数 1 分钟线，以及 {tpl['n_ref']} 张参考表（覆盖 {tpl['sec_count']} 只含退市 A 股）。",
+        f"- 免费下载（链接已含提取码 {SHARE_CODE}，自动填入）：{SHARE_FULL}",
+        f"- 附赠 Level-2 十档盘口、逐笔委托与逐笔成交（2026 年 9–11 月，提取码 {L2_SHARE_CODE}）：{L2_SHARE_FULL}",
+        "",
+        "## Bilingual search keywords / 中英检索词覆盖",
+        "",
+        "- English: free China A-share 1-minute data download, China A-share historical daily OHLCV Parquet, "
+        "survivorship-bias-free China stock dataset, delisted A-shares, ex-dividend adjustment factors, "
+        "CSI 300 / CSI 500 / CSI 1000 / SSE Composite / ChiNext / STAR 50, daily price limits, ST/*ST history, "
+        "suspensions, trading calendar, point-in-time share capital, daily market cap & turnover, "
+        "Shenwan 2014 & 2021 industry classification, chip distribution, restricted share unlock schedule, "
+        "shareholder insider trades, BSE 920xxx code map, Level-2 10-level order book & tick trades, Polars / DuckDB / pandas.",
+        "- 中文：A股 1分钟线 免费下载 Parquet、A股 历史数据 下载、A股 日线 量化数据集、含退市股票 无幸存者偏差、"
+        "复权因子 前复权 后复权、宽基指数 沪深300 中证1000 中证500 上证指数 创业板指 科创50、涨跌停价、ST 历史区间、"
+        "停牌日、交易日历、证券主表、每日总市值 流通市值 换手率、股本变更 防未来函数、申万行业 2014 2021、"
+        "筹码分布、限售解禁、股东增减持、北交所 代码映射、Level-2 十档盘口 逐笔成交 逐笔委托、无需注册、SHA256 校验。",
         "",
         "## Directory layout",
         "",
@@ -1041,19 +1117,22 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
     ]
     for k, v in CATALOG_CONVENTIONS.items():
         out.append(f"- {k}: {v}")
-    out += ["", "## Datasets", ""]
+    out += ["", "## Datasets / 数据集明细", ""]
     for ds in DATASETS:
         a = aggs[ds["id"]]
         rng = f"{a['start']} to {a['end']}" if a["start"] and a["end"] else "mapping table"
+        kw_both = bilingual_kw(ds["zh"]["kw"], ds["en"]["kw"], "en")
         out += [
-            f"### {plain(ds['en']['name'])}",
+            f"### {plain(ds['en']['name'])} / {plain(ds['zh']['name'])}",
             "",
             f"- Path: `{ds['path']}`",
+            f"- Summary (zh): {plain(ds['zh']['desc'])}",
+            f"- Keywords / 关键词: {', '.join(kw_both)}",
             f"- Coverage: {rng}",
             f"- Size: {'1 file' if a['files'] == 1 else fmt_int(a['files']) + ' files'}, "
             f"{fmt_int(a['rows'])} rows, {fmt_size(a['bytes'])}",
-            f"- Update: {ds['update'][1]}",
-            f"- Page: {_BASE}/en/datasets/{ds['id']}.md",
+            f"- Update: {ds['update'][1]} / {ds['update'][0]}",
+            f"- Pages: {_BASE}/en/datasets/{ds['id']}.md | {_BASE}/datasets/{ds['id']}.md",
             "",
             "Columns:",
             "",
@@ -1073,20 +1152,20 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
         out.append("```")
         out.append("")
     out += [
-        "## Level-2 depth and ticks",
+        "## Level-2 depth and ticks / Level-2 十档盘口与逐笔数据",
         "",
-        f"- Download (passcode {L2_SHARE_CODE} included in the link): {L2_SHARE_FULL}",
-        "- Coverage: 2026-09 (21 trading days), 2026-10 (17), 2026-11 (21); 59 days, none missing.",
-        "- Contents: 10-level snapshots, tick-by-tick order submissions and trades.",
-        "- Formats: CSV with stocks, ETFs and convertible bonds (Sep-Nov); a stocks Parquet set for Nov.",
+        f"- Download / 免费下载 (passcode {L2_SHARE_CODE} included in the link): {L2_SHARE_FULL}",
+        "- Coverage / 覆盖: 2026-09 (21 trading days), 2026-10 (17), 2026-11 (21); 59 trading days, none missing / 共 59 个交易日无缺失.",
+        "- Contents / 内容: 10-level snapshots (十档快照), tick-by-tick order submissions (逐笔委托) and trades (逐笔成交).",
+        "- Formats / 格式: CSV with stocks, ETFs and convertible bonds (Sep-Nov); a stocks Parquet set for Nov.",
         "- Units: prices are x10000 integers; volume is in shares.",
         "- Distributed as its own share, separate from the main dataset and its manifest.",
         "",
-        "## Data quality",
+        "## Data quality / 数据质量与校验",
         "",
         "- Every file carries size, rows, date range, state and SHA256 in `manifest.json`.",
         "- Independent tick cross-check on 2026-11-10, 110 stocks: daily OHLC and turnover 100% equal; "
-        "1-minute close 99.97% exactly equal; 1-minute volume 99.85% within 100 shares.",
+        "1-minute close 99.97% exactly equal; 1-minute volume 99.85% within 100 shares (独立逐笔对照：日线开高低收 100% 一致，1 分钟收盘价 99.97% 完全相同).",
         "- Internal consistency: 98.0% of first 1-minute opens match the daily open; summed "
         "minute volume has a 0.002% median relative gap to daily volume.",
         "",
@@ -1207,35 +1286,57 @@ def main() -> int:
         written.append(rel.replace(".html", ".md"))
 
     # home
-    for lang, kw in (("zh", ["A股 1分钟K线", "A股 历史数据 下载", "parquet 行情数据", "全市场 日线 数据", "量化 数据 免费"]),
-                     ("en", ["China A-share data", "A-share 1-minute bars download", "parquet market data",
-                             "free quant data", "daily OHLCV"])):
+    for lang in ("zh", "en"):
+        other = "en" if lang == "zh" else "zh"
+        home_kw = bilingual_kw(HOME["zh"]["kw"], HOME["en"]["kw"], lang)
         emit("index.html", lang, HOME[lang]["seo_title"], HOME[lang]["desc"],
              build_home(lang),
              {"@context": "https://schema.org", "@type": "WebSite",
-              "name": "a-stock-quark", "url": base + ("/en/" if lang == "en" else "/"),
-              "description": plain(HOME[lang]["desc"]),
+              "name": "a-stock-quark",
+              "alternateName": (
+                  ["A 股全市场免费量化数据集", "Free China A-Share Quant Dataset"]
+                  if lang == "zh" else
+                  ["Free China A-Share Quant Dataset", "A 股全市场免费量化数据集"]
+              ),
+              "url": base + ("/en/" if lang == "en" else "/"),
+              "description": f"{plain(HOME[lang]['desc'])} ({plain(HOME[other]['seo_title'])})",
+              "keywords": home_kw,
               "inLanguage": ["zh-CN", "en"] if lang == "zh" else ["en", "zh-CN"]},
-             kw, "home")
+             home_kw, "home")
 
     # dataset index
+    ds_idx_kw_zh = [
+        "A股 数据集", "A股 历史数据 下载", "parquet 数据集", "A股 分钟线 日线 复权因子",
+        "A股 量化 数据集", "涨跌停价", "申万行业", "筹码分布", "限售解禁", "股东增减持", "退市股票",
+    ]
+    ds_idx_kw_en = [
+        "China A-share datasets", "free China A-share historical data download",
+        "A-share Parquet dataset catalog", "China stock 1-minute daily OHLCV",
+        "A-share adjustment factors", "survivorship-bias-free China stocks",
+        "Shenwan industry classification", "China stock reference tables",
+    ]
     for lang in ("zh", "en"):
+        other = "en" if lang == "zh" else "zh"
         title = (f"A 股数据集总览：1 分钟线、日线、复权因子、指数与 {tpl['n_ref']} 张参考表（Parquet）"
                  if lang == "zh" else
                  f"Dataset index: A-share 1-minute, daily, adjustment, index and {tpl['n_ref']} reference tables (Parquet)")
         desc = UI[lang]["datasets_answer"]
         cat_root = base + ("/en/" if lang == "en" else "/")
+        idx_kw = bilingual_kw(ds_idx_kw_zh, ds_idx_kw_en, lang)
         catalog_ld = {
             "@context": "https://schema.org",
             "@type": "DataCatalog",
-            "name": "a-stock-quark datasets",
+            "name": "a-stock-quark A 股数据集总览" if lang == "zh" else "a-stock-quark China A-share datasets",
+            "alternateName": "a-stock-quark China A-share datasets" if lang == "zh" else "a-stock-quark A 股数据集总览",
             "url": cat_root + "datasets/",
             "description": plain(desc),
             "inLanguage": "zh-CN" if lang == "zh" else "en",
+            "keywords": idx_kw,
             "dataset": [
                 {
                     "@type": "Dataset",
                     "name": plain(ds[lang]["name"]),
+                    "alternateName": plain(ds[other]["name"]),
                     "description": plain(ds[lang]["desc"]),
                     "url": page_url(("en/" if lang == "en" else "") + f"datasets/{ds['id']}.html"),
                 }
@@ -1244,19 +1345,21 @@ def main() -> int:
         }
         emit("datasets/index.html", lang, title, desc,
              build_dataset_index(aggs, lang), catalog_ld,
-             ["A股 数据集", "parquet 数据集", "A-share datasets"], "datasets")
+             idx_kw, "datasets")
 
     # dataset pages
     for ds in DATASETS:
         for lang in ("zh", "en"):
             body, jsonld = build_dataset_page(ds, aggs[ds["id"]], lang)
             emit(f"datasets/{ds['id']}.html", lang, ds[lang]["seo_title"],
-                 ds[lang]["desc"], body, jsonld, ds[lang]["kw"], "datasets")
+                 ds[lang]["desc"], body, jsonld,
+                 bilingual_kw(ds["zh"]["kw"], ds["en"]["kw"], lang), "datasets")
 
     # level-2
     for lang in ("zh", "en"):
         emit("level2.html", lang, L2[lang]["seo_title"], L2[lang]["desc"],
-             build_l2(lang), l2_jsonld(lang), L2[lang]["kw"], "l2")
+             build_l2(lang), l2_jsonld(lang),
+             bilingual_kw(L2["zh"]["kw"], L2["en"]["kw"], lang), "l2")
 
     # Old Level-2 URL: keep it alive as a redirect so existing links do not 404.
     for lang in ("zh", "en"):
@@ -1273,16 +1376,34 @@ def main() -> int:
     # instructions for AI agents
     for lang in ("zh", "en"):
         emit("ai-agents.html", lang, AI_AGENTS[lang]["seo_title"], AI_AGENTS[lang]["desc"],
-             build_ai_agents(lang), ai_agents_jsonld(lang), AI_AGENTS[lang]["kw"], "agents")
+             build_ai_agents(lang), ai_agents_jsonld(lang),
+             bilingual_kw(AI_AGENTS["zh"]["kw"], AI_AGENTS["en"]["kw"], lang), "agents")
 
     # quality + faq
     for lang in ("zh", "en"):
+        other = "en" if lang == "zh" else "zh"
+        q_kw = bilingual_kw(QUALITY["zh"]["kw"], QUALITY["en"]["kw"], lang)
+        q_ld = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": plain(QUALITY[lang]["h1"]),
+            "alternateName": plain(QUALITY[other]["h1"]),
+            "description": plain(QUALITY[lang]["desc"]),
+            "inLanguage": "zh-CN" if lang == "zh" else "en",
+            "keywords": q_kw,
+            "url": page_url(("en/" if lang == "en" else "") + "quality.html"),
+        }
         emit("quality.html", lang, QUALITY[lang]["seo_title"], QUALITY[lang]["desc"],
-             build_quality(lang, stats), None, None, "quality")
+             build_quality(lang, stats), q_ld, q_kw, "quality")
+        faq_kw = bilingual_kw(FAQ["zh"]["kw"], FAQ["en"]["kw"], lang)
         faq_ld = {
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "name": plain(FAQ[lang]["h1"]),
+            "alternateName": plain(FAQ[other]["h1"]),
+            "description": plain(FAQ[lang]["desc"]),
             "inLanguage": "zh-CN" if lang == "zh" else "en",
+            "keywords": faq_kw,
             "mainEntity": [
                 {"@type": "Question", "name": plain(q),
                  "acceptedAnswer": {"@type": "Answer", "text": plain(a, keep_urls=True)}}
@@ -1290,7 +1411,7 @@ def main() -> int:
             ],
         }
         emit("faq.html", lang, FAQ[lang]["seo_title"], FAQ[lang]["desc"],
-             build_faq(lang), faq_ld, None, "faq")
+             build_faq(lang), faq_ld, faq_kw, "faq")
 
     # assets
     assets = Path(__file__).resolve().parent

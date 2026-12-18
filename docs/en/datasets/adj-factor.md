@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md
-> Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: v2.20261216.180719
+> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
 
 [Home](../index.html) / [Datasets](index.html) / Adjustment factors (ex-date events)
 
@@ -9,14 +9,14 @@ stock/adj_factor/<YYYY>.parquet
 
 # Adjustment factors (ex-date events)
 
-Adjustment factors (ex-date events) covers 1900-01-01 to 2026-12-15: 16 files, 58,486 rows, 745.2 KB. Updated every trading day (new rows on ex-dates); free download, no registration.
+Adjustment factors (ex-date events) covers 1900-01-01 to 2026-12-18: 16 files, 58,511 rows, 745.5 KB. Updated every trading day (new rows on ex-dates); free download, no registration.
 
-Adjustment factors are recorded per ex-rights / ex-dividend event: when a stock goes ex, one row with its cumulative factor is added. One file per year, under 1 MB in total. Read every year and match each bar to the latest factor at or before its date (a backward asof join) to get the factor for any day: backward-adjusted = raw x `adj_factor`; forward-adjusted = raw x f(t) / f(anchor date). Factor files use `.SH` / `.SZ` / `.BJ`, which correspond to `.XSHG` / `.XSHE` / `.XBSE` in the bars; the example below includes the mapping.
+Adjustment factors are recorded per ex-rights / ex-dividend event: when a stock goes ex, one row with its cumulative factor is added. One file per year, under 1 MB in total. Read every year and match each bar to the latest factor at or before its date (a backward asof join) to get the factor for any day: backward-adjusted = raw x `adj_factor`; forward-adjusted = raw x f(t) / f(anchor date). Factor files use `.SH` / `.SZ` / `.BJ` (plus a few `.NQ` rows with no bar counterpart, dropped when mapping), mapped `.SH→.XSHG`, `.SZ→.XSHE`, `.BJ→.XBSE` to the bar suffixes; the example below includes the mapping.
 
 - **Files**: 16
-- **Rows**: 58,486
-- **Size**: 745.2 KB
-- **Date range**: 1900-01-01 .. 2026-12-15
+- **Rows**: 58,511
+- **Size**: 745.5 KB
+- **Date range**: 1900-01-01 .. 2026-12-18
 - **Updates**: Updated every trading day (new rows on ex-dates)
 - **File status**: 15 archived / 1 updating
 
@@ -83,7 +83,7 @@ print(px.filter(pl.col("symbol") == "600000.XSHG")
 | 2023 | 1 | 4,036 | 54.7 KB | 2023-01-06 .. 2023-12-29 |
 | 2024 | 1 | 4,925 | 67.5 KB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 5,074 | 68.9 KB | 2025-01-03 .. 2025-12-31 |
-| 2026 | 1 | 5,016 | 68.5 KB | 2026-01-05 .. 2026-12-15 |
+| 2026 | 1 | 5,041 | 68.8 KB | 2026-01-05 .. 2026-12-18 |
 
 [Back to all datasets](index.html)
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-**简体中文** | [English](https://insogao.github.io/a-stock-quark/en/)
+**简体中文** | [English](README.en.md) | [English Data Portal](https://insogao.github.io/a-stock-quark/en/)
 
 # a-stock-quark · A 股全市场免费量化数据集
 
@@ -28,7 +28,8 @@
   <a href="#网盘目录结构">包含哪些数据</a> ·
   <a href="#字段说明">字段说明</a> ·
   <a href="#读取示例">读取示例</a> ·
-  <a href="使用方法.md">AI 同步指南</a>
+  <a href="使用方法.md">AI 同步指南</a> ·
+  <a href="#english-quick-summary">English Summary</a>
 </p>
 
 </div>
@@ -46,6 +47,17 @@
 <!-- DATA_STATUS_START -->
 > **数据状态**（每个交易日收盘后自动刷新）：![数据更新至 2026-12-18](https://img.shields.io/badge/数据更新至-2026--12--18-brightgreen) · 最新交易日 `2026-12-18` · 共 `1360` 个文件（`41.48 GB`）· 更新于 `2026-12-18 17:07`（北京时间）
 <!-- DATA_STATUS_END -->
+
+## English Quick Summary
+
+**a-stock-quark** is a free, open, survivorship-bias-free **China A-share historical market & reference dataset** in Apache Parquet — **no registration**, updated after every trading close.
+
+- **Full-market coverage (SSE / SZSE / BSE, including delisted stocks)**: Complete **1-minute OHLCV bars** (241 bars/day since 2011, `09:30` opening call auction to `15:00` close), **daily OHLCV bars**, **ex-dividend adjustment factors**, **broad-market indices** (SSE Composite, CSI 300, CSI 500, CSI 1000, CSI 2000, STAR 50, ChiNext, SZSE Component, CNI 2000), and **point-in-time reference tables** (securities master with listing/delisting dates, trading calendar, ST/*ST intervals, daily price limits, suspensions, share capital & daily market cap/turnover, Shenwan 2014/2021 industry classifications, chip distribution, restricted share unlock schedules, shareholder trades, BSE legacy code map).
+- **Modular Parquet & SHA256 verified**: Every file is under 48 MB for selective download by year or month, ready for **Polars, DuckDB, PyArrow, and pandas**, with per-file SHA256 verification via `manifest.json` and incremental sync via [`sync_datahub.py`](sync_datahub.py).
+- **Direct free downloads (passcode pre-filled)**:
+  - **Main A-Share Dataset**: [Open Quark Drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) (passcode `b9dp`)
+  - **Bonus · Level-2 10-Level Order Book & Tick Data (Sep–Nov 2026)**: [Open Quark Drive](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV`)
+- **Full English documentation**: See **[README.en.md](README.en.md)**, the **[English Data Portal](https://insogao.github.io/a-stock-quark/en/)** (live counts, schemas, yearly coverage, code examples), and **[llms.txt](https://insogao.github.io/a-stock-quark/llms.txt)** for AI agents.
 
 ## 为什么选这份数据
 

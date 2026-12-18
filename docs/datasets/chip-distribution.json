@@ -8,6 +8,20 @@
   "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。",
   "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11: 9,716,691 rows with cost percentiles, weighted average cost and winner rate."
  },
+ "keywords": {
+  "zh": [
+   "A股 筹码分布 下载",
+   "筹码 成本 分位 parquet",
+   "获利比例 数据",
+   "股票 持仓成本 分布"
+  ],
+  "en": [
+   "China A-share chip distribution",
+   "cost percentile parquet",
+   "winner rate data",
+   "holding cost distribution"
+  ]
+ },
  "path_pattern": "reference/chip_distribution_daily/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md",

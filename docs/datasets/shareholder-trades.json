@@ -8,6 +8,20 @@
   "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、增减方向、变动股数、比例与均价。",
   "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10: 355,258 rows with holder type, direction, shares, ratios and average price."
  },
+ "keywords": {
+  "zh": [
+   "A股 股东增持 减持 数据",
+   "高管 增减持 parquet",
+   "股东 变动 比例 历史",
+   "增持 减持 公告 明细"
+  ],
+  "en": [
+   "China A-share shareholder trades",
+   "insider buying selling parquet",
+   "shareholder ratio changes",
+   "increase decrease filings"
+  ]
+ },
  "path_pattern": "reference/shareholder_trades.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md",

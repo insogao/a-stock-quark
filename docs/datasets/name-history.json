@@ -8,6 +8,20 @@
   "zh": "A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。",
   "en": "Short-name history for China A-shares since 2010: 9,611 rows with first and last seen dates and a boundary-uncertainty field."
  },
+ "keywords": {
+  "zh": [
+   "A股 股票改名 历史",
+   "证券简称 变更记录 parquet",
+   "股票 曾用名 数据",
+   "ST 改名 历史"
+  ],
+  "en": [
+   "China A-share name change history",
+   "stock short name history parquet",
+   "former stock names",
+   "ST name changes"
+  ]
+ },
  "path_pattern": "reference/name_history.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/name-history.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/name-history.md",

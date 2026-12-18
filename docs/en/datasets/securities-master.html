@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China A-share securities master list, listing and delisting dates parquet | a-stock-quark</title>
 <meta name="description" content="Master table of 5,957 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns.">
-<meta name="keywords" content="China A-share stock list including delisted, securities master parquet, listing and delisting dates, A-share universe">
+<meta name="keywords" content="China A-share stock list including delisted, survivorship-bias-free China A-share universe, A-share listing delisting dates parquet, China securities master, A股 股票列表 含退市, A股 退市股票 历史数据, 证券主表 上市日 退市日 parquet, 无幸存者偏差 股票池, 北交所 证券主表">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html">
 <link rel="alternate" type="text/markdown" href="securities-master.md">
 <link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/datasets/securities-master.html">
@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Securities master (including delisted)","description":"Master table of 5,957 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns.","url":"https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share stock list including delisted","securities master parquet","listing and delisting dates","A-share universe"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1990-12-10/2026-12-08","distribution":[{"@type":"DataDownload","name":"reference/securities_master.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"137478 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Securities master (including delisted)","alternateName":"证券主表（含退市）","description":"Master table of 5,957 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns. (证券主表（含退市）: A股 股票列表 含退市, A股 退市股票 历史数据, 证券主表 上市日 退市日 parquet, 无幸存者偏差 股票池)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share stock list including delisted","survivorship-bias-free China A-share universe","A-share listing delisting dates parquet","China securities master","A股 股票列表 含退市","A股 退市股票 历史数据","证券主表 上市日 退市日 parquet","无幸存者偏差 股票池","北交所 证券主表"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1990-12-10/2026-12-08","distribution":[{"@type":"DataDownload","name":"reference/securities_master.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"137478 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@ print(live.select([&quot;symbol&quot;, &quot;board&quot;, &quot;list_date&quot;]
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-15 · Page generated: 2026-12-16 · Data version: <code>v2.20261216.180719</code> ·
+<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: <code>v2.20261218.170715</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

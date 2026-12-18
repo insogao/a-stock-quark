@@ -8,6 +8,21 @@
   "zh": "6 个 A 股宽基指数的 1 分钟 K 线，2011-01-04 至 2026-11-30，4,766,016 行，每个指数一年一个文件，与个股分钟线同一套 8 列。",
   "en": "1-minute bars for 6 China A-share broad indices, 2011-01-04 to 2026-11-30: 4,766,016 rows, one file per index per year, the same 8 columns as the stock minute bars."
  },
+ "keywords": {
+  "zh": [
+   "上证指数 分钟线 下载",
+   "沪深300 1分钟K线 parquet",
+   "中证1000 创业板指 分钟线",
+   "A股 指数 日内行情",
+   "科创50 1分钟数据"
+  ],
+  "en": [
+   "CSI 300 1-minute bars parquet",
+   "SSE Composite intraday minute data",
+   "ChiNext STAR 50 CSI 1000 minute bars",
+   "China A-share index 1-minute download"
+  ]
+ },
  "path_pattern": "index/1m/<code>/<YYYY>.parquet",
  "url": "https://insogao.github.io/a-stock-quark/datasets/index-1m.html",
  "markdown": "https://insogao.github.io/a-stock-quark/datasets/index-1m.md",
