@@ -43,7 +43,9 @@
 | **Live Data Portal** | Live file counts, row counts, column schemas, units, yearly coverage tables, verification benchmarks, and runnable code snippets refreshed automatically after every trading close | 👉 [**insogao.github.io/a-stock-quark/en/**](https://insogao.github.io/a-stock-quark/en/) ([简体中文](https://insogao.github.io/a-stock-quark/)) |
 | **Bonus · Level-2 Order Book & Ticks** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), also free | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
 
-> **Live daily status**: Updated automatically after every China A-share trading close. Check the latest trading date, exact file count, and total size on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/), [`data_status.json`](data_status.json), or the status banner in [`README.md`](README.md).
+<!-- DATA_STATUS_START -->
+> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-18](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--18-brightgreen) · Market bars **`2011-01-04` to `2026-12-18`** (broad-market index daily bars since `2005-01-04`) · `1360` files (`41.48 GB`) · Last updated **`2026-12-21 17:03`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
+<!-- DATA_STATUS_END -->
 
 ## Why This Dataset
 

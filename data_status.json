@@ -1,5 +1,7 @@
 {
-  "latest_date": "2026-12-19",
+  "first_date": "2011-01-04",
+  "latest_date": "2026-12-18",
+  "index_start_date": "2005-01-04",
   "manifest_version": "v2.20261221.170352",
   "file_count": 1360,
   "total_bytes": 41475829452,
