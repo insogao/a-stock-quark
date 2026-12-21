@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"BSE legacy code map","alternateName":"北交所旧代码映射","description":"Mapping of 337 Beijing Stock Exchange legacy codes to current 920xxx codes, with old symbols, switch dates and pairing basis. (北交所旧代码映射: 北交所 代码 映射, 北交所 83 87 转 920 parquet, 北交所 旧代码 迁移, 新三板 北交所 代码对照)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["Beijing Stock Exchange legacy code map","BSE 920xxx code migration parquet","NEEQ to BSE symbol mapping","China BSE historical stock codes","北交所 代码 映射","北交所 83 87 转 920 parquet","北交所 旧代码 迁移","新三板 北交所 代码对照"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2011-01-04/2026-12-18","distribution":[{"@type":"DataDownload","name":"reference/bse_code_map.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"12780 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"BSE legacy code map","alternateName":"北交所旧代码映射","description":"Mapping of 337 Beijing Stock Exchange legacy codes to current 920xxx codes, with old symbols, switch dates and pairing basis. (北交所旧代码映射: 北交所 代码 映射, 北交所 83 87 转 920 parquet, 北交所 旧代码 迁移, 新三板 北交所 代码对照)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["Beijing Stock Exchange legacy code map","BSE 920xxx code migration parquet","NEEQ to BSE symbol mapping","China BSE historical stock codes","北交所 代码 映射","北交所 83 87 转 920 parquet","北交所 旧代码 迁移","新三板 北交所 代码对照"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2011-01-04/2026-12-18","distribution":[{"@type":"DataDownload","name":"reference/bse_code_map.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"12780 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,8 @@
 <aside class="download-box">
 <p><strong>Free download</strong></p>
 <p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
-<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode D7f8; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
 <p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>Current <code>920xxx.XBSE</code></td></tr><tr><td><code>bse_code</code></td><td><code>string</code></td><td>—</td><td>Current 6-digit code</td></tr><tr><td><code>old_code</code></td><td><code>string</code></td><td>—</td><td>Legacy code</td></tr><tr><td><code>old_code_alt</code></td><td><code>string</code></td><td>—</td><td>Alternate legacy code</td></tr><tr><td><code>old_symbol</code></td><td><code>string</code></td><td>—</td><td>Legacy symbol</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>—</td><td>Short name</td></tr><tr><td><code>switch_date</code></td><td><code>date32</code></td><td>date</td><td>Code switch date</td></tr><tr><td><code>conflict</code></td><td><code>bool</code></td><td>—</td><td>Conflict flag</td></tr><tr><td><code>pair_basis</code></td><td><code>string</code></td><td>—</td><td>Pairing basis</td></tr></tbody></table></div>
@@ -64,7 +64,7 @@ print(bse.filter(pl.col(&quot;conflict&quot;)).head())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: <code>v2.20261218.170715</code> ·
+<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

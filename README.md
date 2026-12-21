@@ -7,7 +7,7 @@
 **2011 年至今 · 沪深北全市场含退市 · 每天 241 根完整 1 分钟线 + 日线 · Parquet 格式 · 夸克网盘免费下载 · 无需注册 · 每个交易日更新**
 
 <p>
-  <a href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp"><img src="https://img.shields.io/badge/免费下载-夸克网盘直达-0052FF?style=for-the-badge" alt="夸克网盘免费下载"></a>
+  <a href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8"><img src="https://img.shields.io/badge/免费下载-夸克网盘直达-0052FF?style=for-the-badge" alt="夸克网盘免费下载"></a>
   <a href="https://insogao.github.io/a-stock-quark/"><img src="https://img.shields.io/badge/数据网站-字段与覆盖总览-0E8A16?style=for-the-badge" alt="数据网站"></a>
   <a href="https://github.com/insogao/a-stock-quark/stargazers"><img src="https://img.shields.io/github/stars/insogao/a-stock-quark?style=for-the-badge&color=F59E0B" alt="GitHub Stars"></a>
 </p>
@@ -40,7 +40,7 @@
 
 | 资源 | 内容 | 入口 |
 |---|---|---|
-| **A 股主数据集** | 股票 1 分钟线 / 日线、复权因子、宽基指数 1 分钟线 / 日线，以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)（自动填入提取码 `b9dp`） |
+| **A 股主数据集** | 股票 1 分钟线 / 日线、复权因子、宽基指数 1 分钟线 / 日线，以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)（自动填入提取码 `D7f8`） |
 | **数据网站** | 每张表的字段、单位、分年覆盖、校验结果和可运行的读取代码，每天随数据自动刷新 | 👉 [**insogao.github.io/a-stock-quark**](https://insogao.github.io/a-stock-quark/)（[English](https://insogao.github.io/a-stock-quark/en/)） |
 | **附赠 · Level-2 十档与逐笔** | 2026 年 9–11 月全市场十档盘口与逐笔成交，同样免费 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV)（自动填入提取码 `dZqV`） |
 
@@ -55,7 +55,7 @@
 - **Full-market coverage (SSE / SZSE / BSE, including delisted stocks)**: Complete **1-minute OHLCV bars** (241 bars/day since 2011, `09:30` opening call auction to `15:00` close), **daily OHLCV bars**, **ex-dividend adjustment factors**, **broad-market indices** (SSE Composite, CSI 300, CSI 500, CSI 1000, CSI 2000, STAR 50, ChiNext, SZSE Component, CNI 2000), and **point-in-time reference tables** (securities master with listing/delisting dates, trading calendar, ST/*ST intervals, daily price limits, suspensions, share capital & daily market cap/turnover, Shenwan 2014/2021 industry classifications, chip distribution, restricted share unlock schedules, shareholder trades, BSE legacy code map).
 - **Modular Parquet & SHA256 verified**: Every file is under 48 MB for selective download by year or month, ready for **Polars, DuckDB, PyArrow, and pandas**, with per-file SHA256 verification via `manifest.json` and incremental sync via [`sync_datahub.py`](sync_datahub.py).
 - **Direct free downloads (passcode pre-filled)**:
-  - **Main A-Share Dataset**: [Open Quark Drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) (passcode `b9dp`)
+  - **Main A-Share Dataset**: [Open Quark Drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (passcode `D7f8`)
   - **Bonus · Level-2 10-Level Order Book & Tick Data (Sep–Nov 2026)**: [Open Quark Drive](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV`)
 - **Full English documentation**: See **[README.en.md](README.en.md)**, the **[English Data Portal](https://insogao.github.io/a-stock-quark/en/)** (live counts, schemas, yearly coverage, code examples), and **[llms.txt](https://insogao.github.io/a-stock-quark/llms.txt)** for AI agents.
 
@@ -122,7 +122,7 @@ AI 会按需下载你要的目录，逐个文件校验 SHA256；之后每个交�
 <summary>自己在命令行同步（一行命令，Windows / macOS / Linux 通用）</summary>
 
 ```bash
-python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/751796d2385a?pwd=b9dp" --local-dir "./a-stock-data" --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
+python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" --local-dir "./a-stock-data" --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
 ```
 
 - `--cli` 是夸克网盘官方工具 [`quark-clouddrive/quarkclouddrive_offical`](https://github.com/quark-clouddrive/quarkclouddrive_offical) 的命令行入口 `quark-drive.cjs`，配置方法见 [使用方法.md](使用方法.md)。

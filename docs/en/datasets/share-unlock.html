@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Share unlock schedule (2010–2034)","alternateName":"限售解禁（2010–2034）","description":"Restricted-share unlock details for China A-shares, 2010-01-04 to 2034-01-20: 5,372,532 rows by unlock year, one row per holder with announcement date, shares and ratio, announced future unlocks included. (限售解禁（2010–2034）: A股 限售解禁 下载, 解禁 时间表 parquet, 限售股 解禁 比例, 解禁 股东 明细 数据)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/share-unlock.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share share unlock schedule","restricted shares parquet","unlock ratio by holder","lockup expiry data","A股 限售解禁 下载","解禁 时间表 parquet","限售股 解禁 比例","解禁 股东 明细 数据"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2010-01-04/2034-01-20","distribution":[{"@type":"DataDownload","name":"reference/share_unlock_schedule/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"32575366 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Share unlock schedule (2010–2034)","alternateName":"限售解禁（2010–2034）","description":"Restricted-share unlock details for China A-shares, 2010-01-04 to 2034-01-20: 5,372,532 rows by unlock year, one row per holder with announcement date, shares and ratio, announced future unlocks included. (限售解禁（2010–2034）: A股 限售解禁 下载, 解禁 时间表 parquet, 限售股 解禁 比例, 解禁 股东 明细 数据)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/share-unlock.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share share unlock schedule","restricted shares parquet","unlock ratio by holder","lockup expiry data","A股 限售解禁 下载","解禁 时间表 parquet","限售股 解禁 比例","解禁 股东 明细 数据"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2010-01-04/2034-01-20","distribution":[{"@type":"DataDownload","name":"reference/share_unlock_schedule/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"32575366 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,8 @@
 <aside class="download-box">
 <p><strong>Free download</strong></p>
 <p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
-<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode D7f8; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
 <p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>ann_date</code></td><td><code>date32</code></td><td>date</td><td>Announcement date, may be null</td></tr><tr><td><code>unlock_date</code></td><td><code>date32</code></td><td>date</td><td>Unlock date</td></tr><tr><td><code>unlock_shares</code></td><td><code>double</code></td><td>shares</td><td>Shares unlocking</td></tr><tr><td><code>unlock_ratio</code></td><td><code>double</code></td><td>%</td><td>Unlock ratio</td></tr><tr><td><code>share_type</code></td><td><code>string</code></td><td>—</td><td>Share type</td></tr><tr><td><code>holder_name</code></td><td><code>string</code></td><td>—</td><td>Holder name</td></tr></tbody></table></div>
@@ -68,7 +68,7 @@ print(upcoming.head())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: <code>v2.20261218.170715</code> ·
+<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

@@ -45,8 +45,8 @@ from mdrender import html_to_md
 # ---------------------------------------------------------------------------
 SITE_URL = "https://insogao.github.io/a-stock-quark"
 
-SHARE_URL = "https://pan.quark.cn/s/751796d2385a"
-SHARE_CODE = "b9dp"
+SHARE_URL = "https://pan.quark.cn/s/363de4ac7e04"
+SHARE_CODE = "D7f8"
 SHARE_FULL = f"{SHARE_URL}?pwd={SHARE_CODE}"
 L2_SHARE_URL = "https://pan.quark.cn/s/fb9b51845360"
 L2_SHARE_CODE = "dZqV"

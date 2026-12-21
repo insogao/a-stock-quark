@@ -160,8 +160,8 @@
  },
  "read_example": "import polars as pl\n\n# one month of minute bars; each month is split into a few part files\nbars = pl.read_parquet(\"stock/1m/2024/2024-03.part-00.parquet\")\none = (bars.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n           .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\")\n                           .dt.replace_time_zone(\"UTC\")\n                           .dt.convert_time_zone(\"Asia/Shanghai\")\n                           .alias(\"bar_end\")))   # ts = bar END time\nprint(one.head(5))",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

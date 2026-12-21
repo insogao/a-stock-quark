@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](../index.html) / [Datasets](index.html) / Daily share capital and market value
 
@@ -9,14 +9,14 @@ reference/share_capital_daily/<YYYY>.parquet
 
 # Daily share capital and market value
 
-Daily share capital and market value covers 2011-01-04 to 2026-12-10: 16 files, 14,173,764 rows, 179.9 MB. Updated in batches; free download, no registration.
+Daily share capital and market value covers 2011-01-04 to 2026-12-18: 16 files, 14,207,230 rows, 180.3 MB. Updated in batches; free download, no registration.
 
 `reference/share_capital_daily/` gives share capital and market value for every stock-day by year: total, float and free-float shares, total and float market cap, and free-float turnover, everything needed for size buckets, cap weighting and liquidity filters in one table.
 
 - **Files**: 16
-- **Rows**: 14,173,764
-- **Size**: 179.9 MB
-- **Date range**: 2011-01-04 .. 2026-12-10
+- **Rows**: 14,207,230
+- **Size**: 180.3 MB
+- **Date range**: 2011-01-04 .. 2026-12-18
 - **Updates**: Updated in batches
 - **File status**: 15 archived / 1 updating
 
@@ -24,9 +24,9 @@ Daily share capital and market value covers 2011-01-04 to 2026-12-10: 16 files, 
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ## Columns and units
 
@@ -73,7 +73,7 @@ print(one)
 | 2023 | 1 | 1,258,734 | 15.7 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,293,893 | 17.1 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,313,898 | 17.3 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,253,673 | 17.2 MB | 2026-01-05 .. 2026-12-10 |
+| 2026 | 1 | 1,287,139 | 17.6 MB | 2026-01-05 .. 2026-12-18 |
 
 [Back to all datasets](index.html)
 

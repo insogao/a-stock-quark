@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/quality.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/quality.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](index.html) / Data quality
 
@@ -11,9 +11,9 @@ All 1,360 files are registered with a SHA256, row count and date range. Against 
 
 Numbers, not adjectives: every file has a SHA256, and key fields were re-aggregated from independent tick data and compared value by value. Everything below can be recomputed.
 
-- **Current data version**: `v2.20261218.170715`
+- **Current data version**: `v2.20261221.170352`
 - **Files**: 1,360
-- **Rows**: 3,580,974,809
+- **Rows**: 3,581,036,790
 - **Size**: 41.48 GB
 - **Date range**: 2011-01-04 .. 2026-12-18
 
@@ -21,9 +21,9 @@ Numbers, not adjectives: every file has a SHA256, and key fields were re-aggrega
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ## 1. Per-file verification
 

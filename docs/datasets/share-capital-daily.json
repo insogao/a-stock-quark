@@ -5,8 +5,8 @@
   "en": "Daily share capital and market value"
  },
  "description": {
-  "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-10，14,173,764 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
-  "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-10: 14,173,764 rows with total/float shares, market caps and free-float turnover."
+  "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-18，14,207,230 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
+  "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-18: 14,207,230 rows with total/float shares, market caps and free-float turnover."
  },
  "keywords": {
   "zh": [
@@ -138,11 +138,11 @@
  ],
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-10"
+  "end": "2026-12-18"
  },
- "rows": 14173764,
+ "rows": 14207230,
  "files": 16,
- "bytes": 179885480,
+ "bytes": 180266987,
  "state": {
   "sealed": 15,
   "open": 1
@@ -165,8 +165,8 @@
  },
  "read_example": "import polars as pl\n\ncap = pl.scan_parquet(\"reference/share_capital_daily/*.parquet\")\none = (cap.filter((pl.col(\"symbol\") == \"000001.XSHE\")\n                  & (pl.col(\"date\") == pl.date(2024, 6, 28)))\n          .collect())\nprint(one)",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

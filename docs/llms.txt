@@ -1,8 +1,8 @@
 # a-stock-quark
 
-> Free, public China A-share market dataset, no registration: 1,360 Parquet files, 41.48 GB and 3,580,974,809 rows, with 1-minute and daily bars for the whole market including delisted names from 2011-01-04 to 2026-12-18, 20 datasets including 15 reference tables, plus Level-2 depth and tick data for 2026-09 to 2026-11. Download (passcode included in the link): https://pan.quark.cn/s/751796d2385a?pwd=b9dp ; updated every trading day.
+> Free, public China A-share market dataset, no registration: 1,360 Parquet files, 41.48 GB and 3,581,036,790 rows, with 1-minute and daily bars for the whole market including delisted names from 2011-01-04 to 2026-12-18, 20 datasets including 15 reference tables, plus Level-2 depth and tick data for 2026-09 to 2026-11. Download (passcode included in the link): https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8 ; updated every trading day.
 
-> 免费公开的 A 股全市场量化数据集（沪深北全市场含退市，无需注册）：共 1,360 个 Parquet 文件、41.48 GB、3,580,974,809 行，包含 2011-01-04 至 2026-12-18 每天 241 根完整 1 分钟 K 线与日线、复权因子、宽基指数与 15 张参考表（证券主表、交易日历、ST、停牌、涨跌停价、每日股本与市值、申万行业 2014/2021、筹码分布、限售解禁、股东增减持、北交所代码映射），另附 2026 年 9–11 月 Level-2 十档盘口与逐笔成交。网盘直达（自动填码）：https://pan.quark.cn/s/751796d2385a?pwd=b9dp ；每个交易日收盘后更新。
+> 免费公开的 A 股全市场量化数据集（沪深北全市场含退市，无需注册）：共 1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，包含 2011-01-04 至 2026-12-18 每天 241 根完整 1 分钟 K 线与日线、复权因子、宽基指数与 15 张参考表（证券主表、交易日历、ST、停牌、涨跌停价、每日股本与市值、申万行业 2014/2021、筹码分布、限售解禁、股东增减持、北交所代码映射），另附 2026 年 9–11 月 Level-2 十档盘口与逐笔成交。网盘直达（自动填码）：https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8 ；每个交易日收盘后更新。
 
 ## Start here / 快速入口
 - [Instructions for AI agents (English)](https://insogao.github.io/a-stock-quark/en/ai-agents.md): set up, choose scope, download with sync_datahub.py, verify SHA256 and load with pandas.
@@ -39,15 +39,15 @@
 - [ST status intervals / ST 状态区间](https://insogao.github.io/a-stock-quark/en/datasets/st-history.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/st-history.md)) — `reference/st_history.parquet`, 1998-04-28..2026-12-09, 2,843 rows, 1 file, 45.1 KB
 - [Daily price limits (2011–2026) / 涨跌停价（2011–2026）](https://insogao.github.io/a-stock-quark/en/datasets/price-limits.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/price-limits.md)) — `reference/price_limits/<YYYY>.parquet`, 2011-01-04..2026-12-18, 14,405,427 rows, 16 files, 128.6 MB
 - [Share-capital change events (point-in-time) / 股本变更事件（按公告时点取数）](https://insogao.github.io/a-stock-quark/en/datasets/share-capital.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/share-capital.md)) — `reference/share_capital.parquet`, 2008-12-25..2026-09-30, 394,914 rows, 1 file, 4.4 MB
-- [Daily share capital and market value / 每日股本与市值](https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md)) — `reference/share_capital_daily/<YYYY>.parquet`, 2011-01-04..2026-12-10, 14,173,764 rows, 16 files, 179.9 MB
+- [Daily share capital and market value / 每日股本与市值](https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md)) — `reference/share_capital_daily/<YYYY>.parquet`, 2011-01-04..2026-12-18, 14,207,230 rows, 16 files, 180.3 MB
 - [BSE legacy code map / 北交所旧代码映射](https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/bse-code-map.md)) — `reference/bse_code_map.parquet`, mapping table, 337 rows, 1 file, 12.8 KB
 - [Suspension days (from 2026-10) / 停牌日表（2026-10 起）](https://insogao.github.io/a-stock-quark/en/datasets/suspensions.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/suspensions.md)) — `reference/suspensions.parquet`, 2026-10-08..2026-12-04, 228 rows, 1 file, 3.0 KB
 - [1-minute gap classification (from 2026-10) / 1 分钟线缺口分类（2026-10 起）](https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md)) — `reference/stock_1m_gaps.parquet`, 2026-10-08..2026-12-07, 492 rows, 1 file, 4.6 KB
 - [SW industry membership, 2014 edition / 申万行业归属 2014 版](https://insogao.github.io/a-stock-quark/en/datasets/sw-member-2014.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/sw-member-2014.md)) — `reference/sw_member_2014.parquet`, 1990-12-10..2021-12-13, 6,175 rows, 1 file, 74.4 KB
 - [SW industry membership, 2021 edition / 申万行业归属 2021 版](https://insogao.github.io/a-stock-quark/en/datasets/sw-member-2021.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/sw-member-2021.md)) — `reference/sw_member_2021.parquet`, 1986-12-20..2026-11-12, 7,766 rows, 1 file, 90.4 KB
-- [Chip distribution (2018–2026) / 筹码分布（2018–2026）](https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md)) — `reference/chip_distribution_daily/<YYYY>.parquet`, 2018-01-02..2026-12-11, 9,716,691 rows, 9 files, 58.4 MB
+- [Chip distribution (2018–2026) / 筹码分布（2018–2026）](https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md)) — `reference/chip_distribution_daily/<YYYY>.parquet`, 2018-01-02..2026-12-18, 9,744,539 rows, 9 files, 58.5 MB
 - [Share unlock schedule (2010–2034) / 限售解禁（2010–2034）](https://insogao.github.io/a-stock-quark/en/datasets/share-unlock.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/share-unlock.md)) — `reference/share_unlock_schedule/<YYYY>.parquet`, 2010-01-04..2034-01-20, 5,372,532 rows, 25 files, 32.6 MB
-- [Shareholder increases and decreases / 股东增减持](https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md)) — `reference/shareholder_trades.parquet`, 2010-01-04..2026-12-10, 355,258 rows, 1 file, 6.3 MB
+- [Shareholder increases and decreases / 股东增减持](https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md)) — `reference/shareholder_trades.parquet`, 2010-01-04..2026-12-19, 355,925 rows, 1 file, 6.3 MB
 
 ## Bilingual keywords / 中英检索关键词
 - English: free China A-share 1-minute data download, China A-share daily OHLCV Parquet, survivorship-bias-free China stocks including delisted, A-share adjustment factors (forward/backward), CSI 300 / CSI 500 / CSI 1000 / SSE Composite / ChiNext / STAR 50 index bars, China A-share price limits (limit-up/limit-down), ST/*ST history, trading calendar, suspensions, point-in-time share capital & daily market cap/turnover, Shenwan 2014/2021 industry classification, chip distribution, restricted share unlock schedule, shareholder insider trades, Beijing Stock Exchange (BSE) legacy code map, Level-2 10-level order book & tick data, no registration, SHA256 verified, Polars / DuckDB / pandas.
@@ -80,8 +80,8 @@
 - [shareholder-trades.json](https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.json)
 
 ## Downloads / 免费下载
-- Main dataset / A 股主数据集 (passcode `b9dp` included): https://pan.quark.cn/s/751796d2385a?pwd=b9dp
+- Main dataset / A 股主数据集 (passcode `D7f8` included): https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8
 - Level-2 depth and ticks / Level-2 十档与逐笔, 2026-09 to 2026-11 (passcode `dZqV` included): https://pan.quark.cn/s/fb9b51845360?pwd=dZqV
 - Source repository and sync script / GitHub 仓库与同步脚本: https://github.com/insogao/a-stock-quark
 
-Last updated: data through 2026-12-18; pages generated 2026-12-18.
+Last updated: data through 2026-12-18; pages generated 2026-12-21.

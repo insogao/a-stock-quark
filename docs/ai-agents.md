@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/ai-agents.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/ai-agents.md
-> 数据更新至: 2026-12-18 · 页面生成于: 2026-12-18 · 数据版本: v2.20261218.170715
+> 数据更新至: 2026-12-18 · 页面生成于: 2026-12-21 · 数据版本: v2.20261221.170352
 
 [首页](index.html) / 给 AI 助手
 
@@ -43,7 +43,7 @@ node --version     # the drive skill's CLI runs on Node.js
 | 日线 + 复权 | `stock/1d/`、`stock/adj_factor/`、`reference/trade_calendar.parquet` | 33 个文件，254.9 MB |
 | 某一年的 1 分钟线 | `stock/1m/2024/`（换成目标年份） | 每年约 1.33 GB–3.97 GB |
 | 全部 1 分钟线 | `stock/1m/` | 1,160 个文件，40.60 GB |
-| 参考表 | `reference/` | 77 个文件，410.8 MB |
+| 参考表 | `reference/` | 77 个文件，411.3 MB |
 | 宽基指数 | `index/1d/`、`index/1m/` | 91 个文件，212.9 MB |
 | 全部数据 | 不加 `--prefix` | 1,360 个文件，41.48 GB |
 
@@ -55,7 +55,7 @@ node --version     # the drive skill's CLI runs on Node.js
 # chosen scope: daily bars + adjustment factors + trading calendar
 python sync_datahub.py \
   --cli "<path/to/quark-drive.cjs>" \
-  --share-url "https://pan.quark.cn/s/751796d2385a?pwd=b9dp" \
+  --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" \
   --local-dir "./a-stock-data" \
   --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
 

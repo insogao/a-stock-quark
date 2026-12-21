@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/faq.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/faq.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](index.html) / FAQ
 
@@ -13,7 +13,7 @@ Short answers on downloading, opening and using the data; column detail lives on
 
 ### I only need daily bars or the last two years. Can I download just that?
 
-Yes, and that is the recommended way. Open the [Quark Drive share](https://pan.quark.cn/s/751796d2385a?pwd=b9dp), go to `stock/1d/` and tick the years you want; a full year of market-wide daily bars for 2024 is only 23.1 MB. Minute bars live under `stock/1m/<year>/`, split by month, so you can pick single months too.
+Yes, and that is the recommended way. Open the [Quark Drive share](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8), go to `stock/1d/` and tick the years you want; a full year of market-wide daily bars for 2024 is only 23.1 MB. Minute bars live under `stock/1m/<year>/`, split by month, so you can pick single months too.
 
 ### What is included in this free China A-share quantitative backtest dataset?
 
@@ -29,7 +29,7 @@ Every file is kept under 48 MB and sorted by `(symbol, ts)`, ideal for lazy scan
 
 ### Where can I download free A-share 1-minute historical data?
 
-Right here: the [public Quark Drive share](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) (the link carries passcode `b9dp`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-18, 3,517,244,419 rows in total.
+Right here: the [public Quark Drive share](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (the link carries passcode `D7f8`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-18, 3,517,244,419 rows in total.
 
 ### Is there free China A-share minute data in Parquet?
 
@@ -107,9 +107,9 @@ The old directory stopped updating on 2026-12-10. Save the link on this site ins
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ---
 

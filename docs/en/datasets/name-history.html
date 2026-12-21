@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Security short-name history","alternateName":"证券简称变更","description":"Short-name history for China A-shares since 2010: 9,611 rows with first and last seen dates and a boundary-uncertainty field. (证券简称变更: A股 股票改名 历史, 证券简称 变更记录 parquet, 股票 曾用名 数据, ST 改名 历史)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/name-history.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share name change history","stock short name history parquet","former stock names","ST name changes","A股 股票改名 历史","证券简称 变更记录 parquet","股票 曾用名 数据","ST 改名 历史"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2010-01-04/2026-09-30","distribution":[{"@type":"DataDownload","name":"reference/name_history.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"132385 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Security short-name history","alternateName":"证券简称变更","description":"Short-name history for China A-shares since 2010: 9,611 rows with first and last seen dates and a boundary-uncertainty field. (证券简称变更: A股 股票改名 历史, 证券简称 变更记录 parquet, 股票 曾用名 数据, ST 改名 历史)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/name-history.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share name change history","stock short name history parquet","former stock names","ST name changes","A股 股票改名 历史","证券简称 变更记录 parquet","股票 曾用名 数据","ST 改名 历史"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2010-01-04/2026-09-30","distribution":[{"@type":"DataDownload","name":"reference/name_history.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"132385 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,8 @@
 <aside class="download-box">
 <p><strong>Free download</strong></p>
 <p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
-<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode D7f8; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
 <p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>—</td><td>Security short name</td></tr><tr><td><code>first_seen</code></td><td><code>date32</code></td><td>date</td><td>First date observed</td></tr><tr><td><code>last_seen</code></td><td><code>date32</code></td><td>date</td><td>Last date observed</td></tr><tr><td><code>boundary_uncertainty_days</code></td><td><code>int32</code></td><td>days</td><td>Possible boundary error</td></tr></tbody></table></div>
@@ -65,7 +65,7 @@ print(one)</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: <code>v2.20261218.170715</code> ·
+<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

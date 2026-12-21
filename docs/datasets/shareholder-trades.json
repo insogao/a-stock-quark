@@ -5,8 +5,8 @@
   "en": "Shareholder increases and decreases"
  },
  "description": {
-  "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、增减方向、变动股数、比例与均价。",
-  "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10: 355,258 rows with holder type, direction, shares, ratios and average price."
+  "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-19，355,925 行；含持有人类型、增减方向、变动股数、比例与均价。",
+  "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-19: 355,925 rows with holder type, direction, shares, ratios and average price."
  },
  "keywords": {
   "zh": [
@@ -162,11 +162,11 @@
  ],
  "coverage": {
   "start": "2010-01-04",
-  "end": "2026-12-10"
+  "end": "2026-12-19"
  },
- "rows": 355258,
+ "rows": 355925,
  "files": 1,
- "bytes": 6313373,
+ "bytes": 6324277,
  "state": {
   "sealed": 1,
   "open": 0
@@ -187,8 +187,8 @@
  },
  "read_example": "import polars as pl\n\ntr = pl.read_parquet(\"reference/shareholder_trades.parquet\")\none = tr.filter(pl.col(\"symbol\") == \"600000.XSHG\").sort(\"ann_date\")\nprint(one.tail())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

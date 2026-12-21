@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"宽基指数 1 分钟线（6 个指数）","alternateName":"Broad-market index 1-minute bars (6 indices)","description":"6 个 A 股宽基指数的 1 分钟 K 线，2011-01-04 至 2026-11-30，4,766,016 行，每个指数一年一个文件，与个股分钟线同一套 8 列。 (Broad-market index 1-minute bars (6 indices): CSI 300 1-minute bars parquet, SSE Composite intraday minute data, ChiNext STAR 50 CSI 1000 minute bars, China A-share index 1-minute download)","inLanguage":"zh-CN","url":"https://insogao.github.io/a-stock-quark/datasets/index-1m.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["上证指数 分钟线 下载","沪深300 1分钟K线 parquet","中证1000 创业板指 分钟线","A股 指数 日内行情","科创50 1分钟数据","CSI 300 1-minute bars parquet","SSE Composite intraday minute data","ChiNext STAR 50 CSI 1000 minute bars","China A-share index 1-minute download"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2011-01-04/2026-11-30","distribution":[{"@type":"DataDownload","name":"index/1m/<code>/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"210689812 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"宽基指数 1 分钟线（6 个指数）","alternateName":"Broad-market index 1-minute bars (6 indices)","description":"6 个 A 股宽基指数的 1 分钟 K 线，2011-01-04 至 2026-11-30，4,766,016 行，每个指数一年一个文件，与个股分钟线同一套 8 列。 (Broad-market index 1-minute bars (6 indices): CSI 300 1-minute bars parquet, SSE Composite intraday minute data, ChiNext STAR 50 CSI 1000 minute bars, China A-share index 1-minute download)","inLanguage":"zh-CN","url":"https://insogao.github.io/a-stock-quark/datasets/index-1m.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["上证指数 分钟线 下载","沪深300 1分钟K线 parquet","中证1000 创业板指 分钟线","A股 指数 日内行情","科创50 1分钟数据","CSI 300 1-minute bars parquet","SSE Composite intraday minute data","ChiNext STAR 50 CSI 1000 minute bars","China A-share index 1-minute download"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2011-01-04/2026-11-30","distribution":[{"@type":"DataDownload","name":"index/1m/<code>/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"210689812 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -42,8 +42,8 @@
 <aside class="download-box">
 <p><strong>免费下载</strong></p>
 <p>全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
-<p class="dl-hint">链接已含提取码 b9dp，点开自动填入</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
+<p class="dl-hint">链接已含提取码 D7f8，点开自动填入</p>
 </aside>
 <h2>字段与单位</h2>
 <p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>ts</code></td><td><code>int64</code></td><td>毫秒</td><td>K 线<strong>结束</strong>时刻的 Unix 毫秒（UTC 时间轴），每天 241 根</td></tr><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>指数代码 + <code>.SH</code> / <code>.SZ</code></td></tr><tr><td><code>open</code></td><td><code>double</code></td><td>指数点</td><td>开盘点位</td></tr><tr><td><code>high</code></td><td><code>double</code></td><td>指数点</td><td>最高点位</td></tr><tr><td><code>low</code></td><td><code>double</code></td><td>指数点</td><td>最低点位</td></tr><tr><td><code>close</code></td><td><code>double</code></td><td>指数点</td><td>收盘点位</td></tr><tr><td><code>volume</code></td><td><code>double</code></td><td>股</td><td>成交量（股）；科创 50 的量额以 <code>index/1d</code> 为准</td></tr><tr><td><code>amount</code></td><td><code>double</code></td><td>元</td><td>成交额（元）；科创 50 的量额以 <code>index/1d</code> 为准</td></tr></tbody></table></div>
@@ -70,7 +70,7 @@ print(hs300.head())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据，无需注册。所有页面为静态 HTML，无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-18 · 页面生成于: 2026-12-18 · 数据版本: <code>v2.20261218.170715</code> ·
+<p class="meta">数据更新至: 2026-12-18 · 页面生成于: 2026-12-21 · 数据版本: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub 仓库</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">反馈数据问题</a> ·

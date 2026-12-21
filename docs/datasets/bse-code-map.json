@@ -163,8 +163,8 @@
  },
  "read_example": "import polars as pl\n\nbse = pl.read_parquet(\"reference/bse_code_map.parquet\")\nprint(bse.filter(pl.col(\"conflict\")).head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

@@ -157,8 +157,8 @@
  },
  "read_example": "import polars as pl\n\npx = pl.read_parquet(\"stock/1d/2024.parquet\")\none = (px.filter(pl.col(\"symbol\") == \"000001.XSHE\")\n         .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\").dt.date().alias(\"date\"))\n         .select([\"date\", \"open\", \"high\", \"low\", \"close\", \"volume\"]))\nprint(one.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

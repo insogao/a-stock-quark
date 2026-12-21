@@ -104,8 +104,8 @@
  },
  "read_example": "import polars as pl\n\ncal = pl.read_parquet(\"reference/trade_calendar.parquet\")\nopen_days = cal.filter(pl.col(\"is_open\"))\nprint(open_days.tail(5))",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

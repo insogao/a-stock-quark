@@ -5,8 +5,8 @@
   "en": "Chip distribution (2018–2026)"
  },
  "description": {
-  "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。",
-  "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11: 9,716,691 rows with cost percentiles, weighted average cost and winner rate."
+  "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-18，9,744,539 行；含成本分位、加权平均成本、历史高低位与获利比例。",
+  "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-18: 9,744,539 rows with cost percentiles, weighted average cost and winner rate."
  },
  "keywords": {
   "zh": [
@@ -162,11 +162,11 @@
  ],
  "coverage": {
   "start": "2018-01-02",
-  "end": "2026-12-11"
+  "end": "2026-12-18"
  },
- "rows": 9716691,
+ "rows": 9744539,
  "files": 9,
- "bytes": 58370127,
+ "bytes": 58502841,
  "state": {
   "sealed": 8,
   "open": 1
@@ -187,8 +187,8 @@
  },
  "read_example": "import polars as pl\n\nchip = pl.scan_parquet(\"reference/chip_distribution_daily/*.parquet\")\none = (chip.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 12, 1)))\n          .collect())\nprint(one.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

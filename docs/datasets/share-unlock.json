@@ -141,8 +141,8 @@
  },
  "read_example": "import polars as pl\n\nunlock = pl.scan_parquet(\"reference/share_unlock_schedule/*.parquet\")\n# announced unlocks from 2027 onward, whole market\nupcoming = (unlock.filter(pl.col(\"unlock_date\") >= pl.date(2027, 1, 1))\n                  .sort(\"unlock_date\")\n                  .collect())\nprint(upcoming.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

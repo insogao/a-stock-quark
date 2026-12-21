@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/index.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](../index.html) / Datasets
 
@@ -15,9 +15,9 @@ Stock 1-minute bars, daily bars and adjustment factors are updated after every t
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ## What is included
 
@@ -38,15 +38,15 @@ Filter datasets (name, path, keyword)
 | [ST status intervals](st-history.html) | `reference/st_history.parquet` | 1998-04-28 .. 2026-12-09 | 2,843 | 1 | Updated in batches | [Detail](st-history.html) |
 | [Daily price limits (2011–2026)](price-limits.html) | `reference/price_limits/<YYYY>.parquet` | 2011-01-04 .. 2026-12-18 | 14,405,427 | 16 | Updated in batches | [Detail](price-limits.html) |
 | [Share-capital change events (point-in-time)](share-capital.html) | `reference/share_capital.parquet` | 2008-12-25 .. 2026-09-30 | 394,914 | 1 | Updated in batches | [Detail](share-capital.html) |
-| [Daily share capital and market value](share-capital-daily.html) | `reference/share_capital_daily/<YYYY>.parquet` | 2011-01-04 .. 2026-12-10 | 14,173,764 | 16 | Updated in batches | [Detail](share-capital-daily.html) |
+| [Daily share capital and market value](share-capital-daily.html) | `reference/share_capital_daily/<YYYY>.parquet` | 2011-01-04 .. 2026-12-18 | 14,207,230 | 16 | Updated in batches | [Detail](share-capital-daily.html) |
 | [BSE legacy code map](bse-code-map.html) | `reference/bse_code_map.parquet` | — (mapping table) | 337 | 1 | Updated in batches | [Detail](bse-code-map.html) |
 | [Suspension days (from 2026-10)](suspensions.html) | `reference/suspensions.parquet` | 2026-10-08 .. 2026-12-04 | 228 | 1 | Updated in batches | [Detail](suspensions.html) |
 | [1-minute gap classification (from 2026-10)](stock-1m-gaps.html) | `reference/stock_1m_gaps.parquet` | 2026-10-08 .. 2026-12-07 | 492 | 1 | Updated in batches | [Detail](stock-1m-gaps.html) |
 | [SW industry membership, 2014 edition](sw-member-2014.html) | `reference/sw_member_2014.parquet` | 1990-12-10 .. 2021-12-13 | 6,175 | 1 | Historical edition (succeeded by the 2021 edition from 2021-12) | [Detail](sw-member-2014.html) |
 | [SW industry membership, 2021 edition](sw-member-2021.html) | `reference/sw_member_2021.parquet` | 1986-12-20 .. 2026-11-12 | 7,766 | 1 | Updated in batches | [Detail](sw-member-2021.html) |
-| [Chip distribution (2018–2026)](chip-distribution.html) | `reference/chip_distribution_daily/<YYYY>.parquet` | 2018-01-02 .. 2026-12-11 | 9,716,691 | 9 | Updated in batches | [Detail](chip-distribution.html) |
+| [Chip distribution (2018–2026)](chip-distribution.html) | `reference/chip_distribution_daily/<YYYY>.parquet` | 2018-01-02 .. 2026-12-18 | 9,744,539 | 9 | Updated in batches | [Detail](chip-distribution.html) |
 | [Share unlock schedule (2010–2034)](share-unlock.html) | `reference/share_unlock_schedule/<YYYY>.parquet` | 2010-01-04 .. 2034-01-20 | 5,372,532 | 25 | Updated in batches | [Detail](share-unlock.html) |
-| [Shareholder increases and decreases](shareholder-trades.html) | `reference/shareholder_trades.parquet` | 2010-01-04 .. 2026-12-10 | 355,258 | 1 | Updated in batches | [Detail](shareholder-trades.html) |
+| [Shareholder increases and decreases](shareholder-trades.html) | `reference/shareholder_trades.parquet` | 2010-01-04 .. 2026-12-19 | 355,925 | 1 | Updated in batches | [Detail](shareholder-trades.html) |
 
 ---
 

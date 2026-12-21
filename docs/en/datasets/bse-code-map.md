@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/bse-code-map.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](../index.html) / [Datasets](index.html) / BSE legacy code map
 
@@ -24,9 +24,9 @@ BSE legacy code map has 1 file, 337 rows, 12.8 KB. Updated in batches; free down
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ## Columns and units
 

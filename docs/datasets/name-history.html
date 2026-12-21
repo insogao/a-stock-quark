@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"证券简称变更","alternateName":"Security short-name history","description":"A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。 (Security short-name history: China A-share name change history, stock short name history parquet, former stock names, ST name changes)","inLanguage":"zh-CN","url":"https://insogao.github.io/a-stock-quark/datasets/name-history.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股票改名 历史","证券简称 变更记录 parquet","股票 曾用名 数据","ST 改名 历史","China A-share name change history","stock short name history parquet","former stock names","ST name changes"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2010-01-04/2026-09-30","distribution":[{"@type":"DataDownload","name":"reference/name_history.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"132385 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"证券简称变更","alternateName":"Security short-name history","description":"A 股证券简称变更记录，9,611 行，2010 年起；每行给出简称与首次 / 末次出现日期，并标注区间边界的误差天数。 (Security short-name history: China A-share name change history, stock short name history parquet, former stock names, ST name changes)","inLanguage":"zh-CN","url":"https://insogao.github.io/a-stock-quark/datasets/name-history.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 股票改名 历史","证券简称 变更记录 parquet","股票 曾用名 数据","ST 改名 历史","China A-share name change history","stock short name history parquet","former stock names","ST name changes"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2010-01-04/2026-09-30","distribution":[{"@type":"DataDownload","name":"reference/name_history.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"132385 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -42,8 +42,8 @@
 <aside class="download-box">
 <p><strong>免费下载</strong></p>
 <p>全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
-<p class="dl-hint">链接已含提取码 b9dp，点开自动填入</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
+<p class="dl-hint">链接已含提取码 D7f8，点开自动填入</p>
 </aside>
 <h2>字段与单位</h2>
 <p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + 交易所后缀</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>—</td><td>证券简称</td></tr><tr><td><code>first_seen</code></td><td><code>date32</code></td><td>日期</td><td>首次观测到该简称</td></tr><tr><td><code>last_seen</code></td><td><code>date32</code></td><td>日期</td><td>末次观测到该简称</td></tr><tr><td><code>boundary_uncertainty_days</code></td><td><code>int32</code></td><td>天</td><td>区间边界可能误差</td></tr></tbody></table></div>
@@ -65,7 +65,7 @@ print(one)</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据，无需注册。所有页面为静态 HTML，无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-18 · 页面生成于: 2026-12-18 · 数据版本: <code>v2.20261218.170715</code> ·
+<p class="meta">数据更新至: 2026-12-18 · 页面生成于: 2026-12-21 · 数据版本: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub 仓库</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">反馈数据问题</a> ·

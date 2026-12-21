@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/index.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 Free · no registration · updated every trading day · latest 2026-12-18
 
@@ -9,14 +9,14 @@ Free · no registration · updated every trading day · latest 2026-12-18
 
 1-minute bars, daily bars, adjustment factors, broad indices and 15 reference tables for all 5,957 Shanghai, Shenzhen and Beijing A-shares, delisted names included. A complete 241 bars per day since 2011, all in Parquet, updated after every trading close, with a SHA256 for every file.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp) [Browse all 20 datasets](datasets/index.html)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) [Browse all 20 datasets](datasets/index.html)
 
-The link already carries passcode b9dp · no registration on this site · split by year and month, take only what you need
+The link already carries passcode D7f8 · no registration on this site · split by year and month, take only what you need
 
 - **Date span**: 2011–2026 — 2011-01-04 to 2026-12-18
 - **Stocks**: 5,957 — whole market, delisted included
 - **Total size**: 41.48 GB — 1,360 files, each under 48 MB
-- **Total rows**: 3.58 bn — 3,580,974,809 rows
+- **Total rows**: 3.58 bn — 3,581,036,790 rows
 - **Datasets**: 20 — 5 quote / index sets + 15 reference tables
 - **Updates**: Every trading day — new data appended after the close
 
@@ -44,9 +44,9 @@ print(df[df["symbol"] == "600000.XSHG"].head())
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ## What is inside
 

@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ai-agents.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/ai-agents.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](index.html) / For AI agents
 
@@ -43,7 +43,7 @@ Pick path prefixes for the task from the table; each one becomes a `--prefix` ar
 | Daily bars + adjustment | `stock/1d/`, `stock/adj_factor/`, `reference/trade_calendar.parquet` | 33 files, 254.9 MB |
 | One year of 1-minute bars | `stock/1m/2024/` (use the target year) | about 1.33 GB–3.97 GB per year |
 | All 1-minute bars | `stock/1m/` | 1,160 files, 40.60 GB |
-| Reference tables | `reference/` | 77 files, 410.8 MB |
+| Reference tables | `reference/` | 77 files, 411.3 MB |
 | Broad indices | `index/1d/`, `index/1m/` | 91 files, 212.9 MB |
 | Everything | no `--prefix` | 1,360 files, 41.48 GB |
 
@@ -55,7 +55,7 @@ Run the sync script. Pass the share link with its passcode as `--share-url` (the
 # chosen scope: daily bars + adjustment factors + trading calendar
 python sync_datahub.py \
   --cli "<path/to/quark-drive.cjs>" \
-  --share-url "https://pan.quark.cn/s/751796d2385a?pwd=b9dp" \
+  --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" \
   --local-dir "./a-stock-data" \
   --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
 

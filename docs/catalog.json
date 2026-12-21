@@ -1,7 +1,7 @@
 {
  "schema_version": "1.1",
- "generated": "2026-12-18",
- "data_version": "v2.20261218.170715",
+ "generated": "2026-12-21",
+ "data_version": "v2.20261221.170352",
  "site": "https://insogao.github.io/a-stock-quark/",
  "dataset_count": 20,
  "coverage": {
@@ -10,14 +10,14 @@
  },
  "totals": {
   "files": 1360,
-  "rows": 3580974809,
-  "bytes": 41475304327
+  "rows": 3581036790,
+  "bytes": 41475829452
  },
  "downloads": {
   "main": {
-   "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-   "share_url": "https://pan.quark.cn/s/751796d2385a",
-   "passcode": "b9dp",
+   "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+   "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+   "passcode": "D7f8",
    "layout": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet, stock/1d/<YYYY>.parquet, stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, index/1m/<code>/<YYYY>.parquet, reference/, manifest.json"
   },
   "level2": {
@@ -207,9 +207,9 @@
    },
    "read_example": "import polars as pl\n\n# one month of minute bars; each month is split into a few part files\nbars = pl.read_parquet(\"stock/1m/2024/2024-03.part-00.parquet\")\none = (bars.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n           .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\")\n                           .dt.replace_time_zone(\"UTC\")\n                           .dt.convert_time_zone(\"Asia/Shanghai\")\n                           .alias(\"bar_end\")))   # ts = bar END time\nprint(one.head(5))",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -371,9 +371,9 @@
    },
    "read_example": "import polars as pl\n\npx = pl.read_parquet(\"stock/1d/2024.parquet\")\none = (px.filter(pl.col(\"symbol\") == \"000001.XSHE\")\n         .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\").dt.date().alias(\"date\"))\n         .select([\"date\", \"open\", \"high\", \"low\", \"close\", \"volume\"]))\nprint(one.head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -474,9 +474,9 @@
    },
    "read_example": "import polars as pl\n\n# daily bars for one year\npx = (pl.read_parquet(\"stock/1d/2024.parquet\")\n        .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\").dt.date().alias(\"date\"))\n        .sort([\"symbol\", \"date\"]))\n\n# factors: read ALL years and map .SH/.SZ/.BJ -> .XSHG/.XSHE/.XBSE\nfac = (pl.read_parquet(\"stock/adj_factor/*.parquet\")\n         .filter(~pl.col(\"symbol\").str.ends_with(\".NQ\"))\n         .with_columns(pl.col(\"symbol\")\n                         .str.replace(r\"\\.SH$\", \".XSHG\")\n                         .str.replace(r\"\\.SZ$\", \".XSHE\")\n                         .str.replace(r\"\\.BJ$\", \".XBSE\"))\n         .sort([\"symbol\", \"date\"]))\n\npx = (px.join_asof(fac, on=\"date\", by=\"symbol\", strategy=\"backward\")\n        .with_columns(pl.col(\"adj_factor\").fill_null(1.0))\n        .with_columns((pl.col(\"close\") * pl.col(\"adj_factor\")).alias(\"close_hfq\")))\nprint(px.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n        .select([\"symbol\", \"date\", \"close\", \"adj_factor\", \"close_hfq\"]).tail())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -623,9 +623,9 @@
    },
    "read_example": "import polars as pl\n\nidx = pl.read_parquet(\"index/1d/000300.SH.parquet\")\nprint(idx.tail(5))",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -786,9 +786,9 @@
    },
    "read_example": "import polars as pl\n\nbars = pl.read_parquet(\"index/1m/000300.SH/2024.parquet\")\nhs300 = (bars.with_columns(\n            pl.from_epoch(\"ts\", time_unit=\"ms\")\n              .dt.replace_time_zone(\"UTC\")\n              .dt.convert_time_zone(\"Asia/Shanghai\")\n              .alias(\"dt\"))\n         .select([\"dt\", \"open\", \"high\", \"low\", \"close\", \"volume\"]))\nprint(hs300.head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -897,9 +897,9 @@
    },
    "read_example": "import polars as pl\n\ncal = pl.read_parquet(\"reference/trade_calendar.parquet\")\nopen_days = cal.filter(pl.col(\"is_open\"))\nprint(open_days.tail(5))",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -1192,9 +1192,9 @@
    },
    "read_example": "import polars as pl\n\nsec = pl.read_parquet(\"reference/securities_master.parquet\")\nlive = sec.filter(pl.col(\"delist_date\").is_null())\nprint(live.select([\"symbol\", \"board\", \"list_date\"]).head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -1314,9 +1314,9 @@
    },
    "read_example": "import polars as pl\n\nnames = pl.read_parquet(\"reference/name_history.parquet\")\none = names.filter(pl.col(\"symbol\") == \"000001.XSHE\").sort(\"first_seen\")\nprint(one)",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -1510,9 +1510,9 @@
    },
    "read_example": "import polars as pl\n\nst = pl.read_parquet(\"reference/st_history.parquet\")\none = st.filter(pl.col(\"symbol\") == \"600234.XSHG\").sort(\"start_date\")\nprint(one)",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -1792,9 +1792,9 @@
    },
    "read_example": "import polars as pl\n\nlim = pl.scan_parquet(\"reference/price_limits/*.parquet\")\none = (lim.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 1, 1)))\n          .collect())\nprint(one.head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -1990,9 +1990,9 @@
    },
    "read_example": "import polars as pl\n\ncap = pl.read_parquet(\"reference/share_capital.parquet\")\nt = pl.date(2024, 6, 28)\nvisible = cap.filter(pl.col(\"available_date\") <= t)\none = (visible.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n              .sort(\"available_date\").tail(1))\nprint(one)",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -2002,8 +2002,8 @@
     "en": "Daily share capital and market value"
    },
    "description": {
-    "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-10，14,173,764 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
-    "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-10: 14,173,764 rows with total/float shares, market caps and free-float turnover."
+    "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-18，14,207,230 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
+    "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-18: 14,207,230 rows with total/float shares, market caps and free-float turnover."
    },
    "keywords": {
     "zh": [
@@ -2135,11 +2135,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-10"
+    "end": "2026-12-18"
    },
-   "rows": 14173764,
+   "rows": 14207230,
    "files": 16,
-   "bytes": 179885480,
+   "bytes": 180266987,
    "state": {
     "sealed": 15,
     "open": 1
@@ -2162,9 +2162,9 @@
    },
    "read_example": "import polars as pl\n\ncap = pl.scan_parquet(\"reference/share_capital_daily/*.parquet\")\none = (cap.filter((pl.col(\"symbol\") == \"000001.XSHE\")\n                  & (pl.col(\"date\") == pl.date(2024, 6, 28)))\n          .collect())\nprint(one)",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -2332,9 +2332,9 @@
    },
    "read_example": "import polars as pl\n\nbse = pl.read_parquet(\"reference/bse_code_map.parquet\")\nprint(bse.filter(pl.col(\"conflict\")).head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -2430,9 +2430,9 @@
    },
    "read_example": "import polars as pl\n\nsusp = (pl.read_parquet(\"reference/suspensions.parquet\")\n          .with_columns(pl.col(\"date\").str.to_date()))\nprint(susp.head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -2552,9 +2552,9 @@
    },
    "read_example": "import polars as pl\n\ngaps = (pl.read_parquet(\"reference/stock_1m_gaps.parquet\")\n          .group_by(\"classification\").len().sort(\"len\", descending=True))\nprint(gaps)",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -2734,9 +2734,9 @@
    },
    "read_example": "import polars as pl\n\nsw = pl.read_parquet(\"reference/sw_member_2014.parquet\")\none = sw.filter(pl.col(\"symbol\") == \"600000.XSHG\").sort(\"in_date\")\nprint(one)",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -2918,9 +2918,9 @@
    },
    "read_example": "import polars as pl\n\nsw = pl.read_parquet(\"reference/sw_member_2021.parquet\")\none = sw.filter(pl.col(\"symbol\") == \"000001.XSHE\").sort(\"in_date\")\nprint(one)",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -2930,8 +2930,8 @@
     "en": "Chip distribution (2018–2026)"
    },
    "description": {
-    "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。",
-    "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-11: 9,716,691 rows with cost percentiles, weighted average cost and winner rate."
+    "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-18，9,744,539 行；含成本分位、加权平均成本、历史高低位与获利比例。",
+    "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-18: 9,744,539 rows with cost percentiles, weighted average cost and winner rate."
    },
    "keywords": {
     "zh": [
@@ -3087,11 +3087,11 @@
    ],
    "coverage": {
     "start": "2018-01-02",
-    "end": "2026-12-11"
+    "end": "2026-12-18"
    },
-   "rows": 9716691,
+   "rows": 9744539,
    "files": 9,
-   "bytes": 58370127,
+   "bytes": 58502841,
    "state": {
     "sealed": 8,
     "open": 1
@@ -3112,9 +3112,9 @@
    },
    "read_example": "import polars as pl\n\nchip = pl.scan_parquet(\"reference/chip_distribution_daily/*.parquet\")\none = (chip.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 12, 1)))\n          .collect())\nprint(one.head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -3260,9 +3260,9 @@
    },
    "read_example": "import polars as pl\n\nunlock = pl.scan_parquet(\"reference/share_unlock_schedule/*.parquet\")\n# announced unlocks from 2027 onward, whole market\nupcoming = (unlock.filter(pl.col(\"unlock_date\") >= pl.date(2027, 1, 1))\n                  .sort(\"unlock_date\")\n                  .collect())\nprint(upcoming.head())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   },
   {
@@ -3272,8 +3272,8 @@
     "en": "Shareholder increases and decreases"
    },
    "description": {
-    "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、增减方向、变动股数、比例与均价。",
-    "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-10: 355,258 rows with holder type, direction, shares, ratios and average price."
+    "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-19，355,925 行；含持有人类型、增减方向、变动股数、比例与均价。",
+    "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-19: 355,925 rows with holder type, direction, shares, ratios and average price."
    },
    "keywords": {
     "zh": [
@@ -3429,11 +3429,11 @@
    ],
    "coverage": {
     "start": "2010-01-04",
-    "end": "2026-12-10"
+    "end": "2026-12-19"
    },
-   "rows": 355258,
+   "rows": 355925,
    "files": 1,
-   "bytes": 6313373,
+   "bytes": 6324277,
    "state": {
     "sealed": 1,
     "open": 0
@@ -3454,9 +3454,9 @@
    },
    "read_example": "import polars as pl\n\ntr = pl.read_parquet(\"reference/shareholder_trades.parquet\")\none = tr.filter(pl.col(\"symbol\") == \"600000.XSHG\").sort(\"ann_date\")\nprint(one.tail())",
    "download": {
-    "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-    "share_url": "https://pan.quark.cn/s/751796d2385a",
-    "passcode": "b9dp"
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
    }
   }
  ]

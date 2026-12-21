@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Trading calendar (1990–2027)","alternateName":"交易日历（1990–2027）","description":"China A-share trading calendar, 1990-12-19 to 2027-12-31: 9,040 open days with the previous and next open day, ready for backtest alignment. (交易日历（1990–2027）: A股 交易日历 下载, 交易日历 parquet, 回测 调仓日 日历, A股 历史开市日)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/trade-calendar.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share trading calendar download","China stock market open days parquet","backtest rebalance calendar","SSE SZSE holiday schedule","A股 交易日历 下载","交易日历 parquet","回测 调仓日 日历","A股 历史开市日","A股 休市安排"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1990-12-19/2027-12-31","distribution":[{"@type":"DataDownload","name":"reference/trade_calendar.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"113718 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Trading calendar (1990–2027)","alternateName":"交易日历（1990–2027）","description":"China A-share trading calendar, 1990-12-19 to 2027-12-31: 9,040 open days with the previous and next open day, ready for backtest alignment. (交易日历（1990–2027）: A股 交易日历 下载, 交易日历 parquet, 回测 调仓日 日历, A股 历史开市日)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/trade-calendar.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share trading calendar download","China stock market open days parquet","backtest rebalance calendar","SSE SZSE holiday schedule","A股 交易日历 下载","交易日历 parquet","回测 调仓日 日历","A股 历史开市日","A股 休市安排"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1990-12-19/2027-12-31","distribution":[{"@type":"DataDownload","name":"reference/trade_calendar.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"113718 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,8 @@
 <aside class="download-box">
 <p><strong>Free download</strong></p>
 <p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
-<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode D7f8; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
 <p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>date</code></td><td><code>date32</code></td><td>date</td><td>Calendar date</td></tr><tr><td><code>is_open</code></td><td><code>bool</code></td><td>—</td><td>Whether the market is open</td></tr><tr><td><code>prev_open</code></td><td><code>date32</code></td><td>date</td><td>Previous open day</td></tr><tr><td><code>next_open</code></td><td><code>date32</code></td><td>date</td><td>Next open day</td></tr></tbody></table></div>
@@ -65,7 +65,7 @@ print(open_days.tail(5))</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: <code>v2.20261218.170715</code> ·
+<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

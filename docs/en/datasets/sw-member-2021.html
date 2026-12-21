@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"SW industry membership, 2021 edition","alternateName":"申万行业归属 2021 版","description":"Shenwan 2021 industry membership, 7,766 rows with level-1 to level-3 codes and names and in/out dates, in force from 2021-12-13. (申万行业归属 2021 版: 申万 行业分类 2021, 申万 行业 归属 下载, 股票 行业 分类 parquet, 申万 2021 行业 回测)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/sw-member-2021.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["Shenwan industry classification 2021","SW industry membership download","stock industry parquet","industry taxonomy 2021","申万 行业分类 2021","申万 行业 归属 下载","股票 行业 分类 parquet","申万 2021 行业 回测"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1986-12-20/2026-11-12","distribution":[{"@type":"DataDownload","name":"reference/sw_member_2021.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"90409 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"SW industry membership, 2021 edition","alternateName":"申万行业归属 2021 版","description":"Shenwan 2021 industry membership, 7,766 rows with level-1 to level-3 codes and names and in/out dates, in force from 2021-12-13. (申万行业归属 2021 版: 申万 行业分类 2021, 申万 行业 归属 下载, 股票 行业 分类 parquet, 申万 2021 行业 回测)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/sw-member-2021.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["Shenwan industry classification 2021","SW industry membership download","stock industry parquet","industry taxonomy 2021","申万 行业分类 2021","申万 行业 归属 下载","股票 行业 分类 parquet","申万 2021 行业 回测"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1986-12-20/2026-11-12","distribution":[{"@type":"DataDownload","name":"reference/sw_member_2021.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"90409 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,8 @@
 <aside class="download-box">
 <p><strong>Free download</strong></p>
 <p>Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
-<p class="dl-hint">The link already carries passcode b9dp; it fills in automatically</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">Free download · save to your drive</a></p>
+<p class="dl-hint">The link already carries passcode D7f8; it fills in automatically</p>
 </aside>
 <h2>Columns and units</h2>
 <p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Unit</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6-digit code + exchange suffix</td></tr><tr><td><code>l1_code</code></td><td><code>string</code></td><td>—</td><td>Level-1 code</td></tr><tr><td><code>l1_name</code></td><td><code>string</code></td><td>—</td><td>Level-1 name</td></tr><tr><td><code>l2_code</code></td><td><code>string</code></td><td>—</td><td>Level-2 code</td></tr><tr><td><code>l2_name</code></td><td><code>string</code></td><td>—</td><td>Level-2 name</td></tr><tr><td><code>l3_code</code></td><td><code>string</code></td><td>—</td><td>Level-3 code</td></tr><tr><td><code>l3_name</code></td><td><code>string</code></td><td>—</td><td>Level-3 name</td></tr><tr><td><code>in_date</code></td><td><code>date32</code></td><td>date</td><td>Membership start</td></tr><tr><td><code>out_date</code></td><td><code>date32</code></td><td>date</td><td>Membership end (inclusive)</td></tr><tr><td><code>sw_version</code></td><td><code>string</code></td><td>—</td><td>Taxonomy version</td></tr></tbody></table></div>
@@ -65,7 +65,7 @@ print(one)</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: <code>v2.20261218.170715</code> ·
+<p class="meta">Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

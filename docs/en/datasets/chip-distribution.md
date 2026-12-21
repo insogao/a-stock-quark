@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](../index.html) / [Datasets](index.html) / Chip distribution (2018–2026)
 
@@ -9,14 +9,14 @@ reference/chip_distribution_daily/<YYYY>.parquet
 
 # Chip distribution (2018–2026)
 
-Chip distribution (2018–2026) covers 2018-01-02 to 2026-12-11: 9 files, 9,716,691 rows, 58.4 MB. Updated in batches; free download, no registration.
+Chip distribution (2018–2026) covers 2018-01-02 to 2026-12-18: 9 files, 9,744,539 rows, 58.5 MB. Updated in batches; free download, no registration.
 
 `reference/chip_distribution_daily/` stores the daily chip distribution for every stock by year: historical cost range, the 5/15/50/85/95 cost percentiles, weighted average cost and winner rate, ready for research on holding cost, trapped and profitable positions.
 
 - **Files**: 9
-- **Rows**: 9,716,691
-- **Size**: 58.4 MB
-- **Date range**: 2018-01-02 .. 2026-12-11
+- **Rows**: 9,744,539
+- **Size**: 58.5 MB
+- **Date range**: 2018-01-02 .. 2026-12-18
 - **Updates**: Updated in batches
 - **File status**: 8 archived / 1 updating
 
@@ -24,9 +24,9 @@ Chip distribution (2018–2026) covers 2018-01-02 to 2026-12-11: 9 files, 9,716,
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ## Columns and units
 
@@ -68,7 +68,7 @@ print(one.head())
 | 2023 | 1 | 1,232,366 | 6.9 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,285,713 | 7.7 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,313,256 | 8.3 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,257,854 | 8.9 MB | 2026-01-05 .. 2026-12-11 |
+| 2026 | 1 | 1,285,702 | 9.1 MB | 2026-01-05 .. 2026-12-18 |
 
 [Back to all datasets](index.html)
 

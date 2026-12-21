@@ -96,8 +96,8 @@
  },
  "read_example": "import polars as pl\n\n# daily bars for one year\npx = (pl.read_parquet(\"stock/1d/2024.parquet\")\n        .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\").dt.date().alias(\"date\"))\n        .sort([\"symbol\", \"date\"]))\n\n# factors: read ALL years and map .SH/.SZ/.BJ -> .XSHG/.XSHE/.XBSE\nfac = (pl.read_parquet(\"stock/adj_factor/*.parquet\")\n         .filter(~pl.col(\"symbol\").str.ends_with(\".NQ\"))\n         .with_columns(pl.col(\"symbol\")\n                         .str.replace(r\"\\.SH$\", \".XSHG\")\n                         .str.replace(r\"\\.SZ$\", \".XSHE\")\n                         .str.replace(r\"\\.BJ$\", \".XBSE\"))\n         .sort([\"symbol\", \"date\"]))\n\npx = (px.join_asof(fac, on=\"date\", by=\"symbol\", strategy=\"backward\")\n        .with_columns(pl.col(\"adj_factor\").fill_null(1.0))\n        .with_columns((pl.col(\"close\") * pl.col(\"adj_factor\")).alias(\"close_hfq\")))\nprint(px.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n        .select([\"symbol\", \"date\", \"close\", \"adj_factor\", \"close_hfq\"]).tail())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

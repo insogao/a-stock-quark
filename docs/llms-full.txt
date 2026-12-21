@@ -1,25 +1,25 @@
 # a-stock-quark — full reference / 全量中英参考
 
-Last updated: data through 2026-12-18; pages generated 2026-12-18; data version v2.20261218.170715.
+Last updated: data through 2026-12-18; pages generated 2026-12-21; data version v2.20261221.170352.
 
 ## Canonical facts
 
 - Free, public China A-share dataset; no registration on this site.
-- 1,360 Parquet files, 41.48 GB, 3,580,974,809 rows.
+- 1,360 Parquet files, 41.48 GB, 3,581,036,790 rows.
 - 1-minute and daily bars cover 2011-01-04 to 2026-12-18, 241 one-minute bars per trading day.
 - 20 datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over 9 series, index 1-minute bars over 6 series, and 15 reference tables.
 - 5,957 securities including delisted names (survivorship-bias-free universe across SSE, SZSE, and BSE).
 - Every file is under 48 MB (largest 48.0 MB).
-- Download (passcode b9dp included in the link): https://pan.quark.cn/s/751796d2385a?pwd=b9dp
+- Download (passcode D7f8 included in the link): https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8
 - Source and sync script: https://github.com/insogao/a-stock-quark (Chinese README: https://github.com/insogao/a-stock-quark/blob/main/README.md ; English README: https://github.com/insogao/a-stock-quark/blob/main/README.en.md)
 
 ## 核心事实（中文）
 
 - 免费公开的 A 股全市场量化数据集（沪深北全市场，含已退市股票，避开幸存者偏差），无需注册，每个交易日收盘后更新。
-- 共 1,360 个 Parquet 文件、41.48 GB、3,580,974,809 行，单个文件均小于 48 MB（最大 48.0 MB）。
+- 共 1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，单个文件均小于 48 MB（最大 48.0 MB）。
 - 股票 1 分钟 K 线与日线覆盖 2011-01-04 至 2026-12-18，每天 241 根完整分钟线（09:30 开盘集合竞价至 15:00 收盘）。
 - 共 20 个数据集：股票 1 分钟线、股票日线、复权因子、9 个宽基指数日线、6 个宽基指数 1 分钟线，以及 15 张参考表（覆盖 5,957 只含退市 A 股）。
-- 免费下载（链接已含提取码 b9dp，自动填入）：https://pan.quark.cn/s/751796d2385a?pwd=b9dp
+- 免费下载（链接已含提取码 D7f8，自动填入）：https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8
 - 附赠 Level-2 十档盘口、逐笔委托与逐笔成交（2026 年 9–11 月，提取码 dZqV）：https://pan.quark.cn/s/fb9b51845360?pwd=dZqV
 
 ## Bilingual search keywords / 中英检索词覆盖
@@ -45,7 +45,7 @@ manifest.json
 2. Install the official Quark Drive skill from https://github.com/quark-clouddrive/quarkclouddrive_offical and locate its `quark-drive.cjs`.
 3. Run the skill's `login` and let the user scan the QR code; confirm with `get-user-info`.
 4. Choose the scope for the task (path prefixes such as `stock/1d/`, `stock/adj_factor/`, `reference/trade_calendar.parquet`); the full dataset is optional.
-5. Run `python sync_datahub.py --cli <path/to/quark-drive.cjs> --share-url "https://pan.quark.cn/s/751796d2385a?pwd=b9dp" --local-dir ./a-stock-data --prefix stock/1d/ ...` (omit --prefix for everything). It downloads only changed files and verifies SHA256.
+5. Run `python sync_datahub.py --cli <path/to/quark-drive.cjs> --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" --local-dir ./a-stock-data --prefix stock/1d/ ...` (omit --prefix for everything). It downloads only changed files and verifies SHA256.
 6. For each file compare `size`, then `sha256`, against `manifest.json`.
 
 ## Conventions
@@ -520,10 +520,10 @@ print(one)
 ### Daily share capital and market value / 每日股本与市值
 
 - Path: `reference/share_capital_daily/<YYYY>.parquet`
-- Summary (zh): A 股每日股本与市值，2011-01-04 至 2026-12-10，14,173,764 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。
+- Summary (zh): A 股每日股本与市值，2011-01-04 至 2026-12-18，14,207,230 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。
 - Keywords / 关键词: China A-share daily market cap, market value parquet, float shares and turnover, size factor data, A股 每日市值 数据, 总市值 流通市值 parquet, A股 换手率 历史, 市值加权 回测 数据
-- Coverage: 2011-01-04 to 2026-12-10
-- Size: 16 files, 14,173,764 rows, 179.9 MB
+- Coverage: 2011-01-04 to 2026-12-18
+- Size: 16 files, 14,207,230 rows, 180.3 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md | https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md
 
@@ -737,10 +737,10 @@ print(one)
 ### Chip distribution (2018–2026) / 筹码分布（2018–2026）
 
 - Path: `reference/chip_distribution_daily/<YYYY>.parquet`
-- Summary (zh): A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。
+- Summary (zh): A 股每日筹码分布，2018-01-02 至 2026-12-18，9,744,539 行；含成本分位、加权平均成本、历史高低位与获利比例。
 - Keywords / 关键词: China A-share chip distribution, cost percentile parquet, winner rate data, holding cost distribution, A股 筹码分布 下载, 筹码 成本 分位 parquet, 获利比例 数据, 股票 持仓成本 分布
-- Coverage: 2018-01-02 to 2026-12-11
-- Size: 9 files, 9,716,691 rows, 58.4 MB
+- Coverage: 2018-01-02 to 2026-12-18
+- Size: 9 files, 9,744,539 rows, 58.5 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md | https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md
 
@@ -817,10 +817,10 @@ print(upcoming.head())
 ### Shareholder increases and decreases / 股东增减持
 
 - Path: `reference/shareholder_trades.parquet`
-- Summary (zh): A 股股东增减持公告明细，2010-01-04 至 2026-12-10，355,258 行；含持有人类型、增减方向、变动股数、比例与均价。
+- Summary (zh): A 股股东增减持公告明细，2010-01-04 至 2026-12-19，355,925 行；含持有人类型、增减方向、变动股数、比例与均价。
 - Keywords / 关键词: China A-share shareholder trades, insider buying selling parquet, shareholder ratio changes, increase decrease filings, A股 股东增持 减持 数据, 高管 增减持 parquet, 股东 变动 比例 历史, 增持 减持 公告 明细
-- Coverage: 2010-01-04 to 2026-12-10
-- Size: 1 file, 355,258 rows, 6.3 MB
+- Coverage: 2010-01-04 to 2026-12-19
+- Size: 1 file, 355,925 rows, 6.3 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md | https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md
 

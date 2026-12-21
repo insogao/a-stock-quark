@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md
-> Data through: 2026-12-18 · Page generated: 2026-12-18 · Data version: v2.20261218.170715
+> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
 
 [Home](../index.html) / [Datasets](index.html) / Shareholder increases and decreases
 
@@ -9,14 +9,14 @@ reference/shareholder_trades.parquet
 
 # Shareholder increases and decreases
 
-Shareholder increases and decreases covers 2010-01-04 to 2026-12-10: 1 file, 355,258 rows, 6.3 MB. Updated in batches; free download, no registration.
+Shareholder increases and decreases covers 2010-01-04 to 2026-12-19: 1 file, 355,925 rows, 6.3 MB. Updated in batches; free download, no registration.
 
-`reference/shareholder_trades.parquet` contains 355,258 shareholder increase/decrease filing details: holder name and type, direction, shares and ratio changed, post-trade holding and ratio, average price and total shares, everything needed to follow major holders and insiders.
+`reference/shareholder_trades.parquet` contains 355,925 shareholder increase/decrease filing details: holder name and type, direction, shares and ratio changed, post-trade holding and ratio, average price and total shares, everything needed to follow major holders and insiders.
 
 - **Files**: 1
-- **Rows**: 355,258
+- **Rows**: 355,925
 - **Size**: 6.3 MB
-- **Date range**: 2010-01-04 .. 2026-12-10
+- **Date range**: 2010-01-04 .. 2026-12-19
 - **Updates**: Updated in batches
 - **File status**: 1 archived
 
@@ -24,9 +24,9 @@ Shareholder increases and decreases covers 2010-01-04 to 2026-12-10: 1 file, 355
 
 Everything is on a public Quark Drive share: free, no registration. Files are split by year and month, so you take only what you need.
 
-[Free download · save to your drive](https://pan.quark.cn/s/751796d2385a?pwd=b9dp)
+[Free download · save to your drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)
 
-The link already carries passcode b9dp; it fills in automatically
+The link already carries passcode D7f8; it fills in automatically
 
 ## Columns and units
 
@@ -58,7 +58,7 @@ print(one.tail())
 
 | Path | Rows | Size | File status |
 | --- | --- | --- | --- |
-| `reference/shareholder_trades.parquet` | 355,258 | 6.3 MB | archived |
+| `reference/shareholder_trades.parquet` | 355,925 | 6.3 MB | archived |
 
 [Back to all datasets](index.html)
 

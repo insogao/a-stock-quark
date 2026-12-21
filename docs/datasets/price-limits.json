@@ -275,8 +275,8 @@
  },
  "read_example": "import polars as pl\n\nlim = pl.scan_parquet(\"reference/price_limits/*.parquet\")\none = (lim.filter((pl.col(\"symbol\") == \"600000.XSHG\")\n                  & (pl.col(\"date\") >= pl.date(2024, 1, 1)))\n          .collect())\nprint(one.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

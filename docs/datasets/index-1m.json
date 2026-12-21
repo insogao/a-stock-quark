@@ -156,8 +156,8 @@
  },
  "read_example": "import polars as pl\n\nbars = pl.read_parquet(\"index/1m/000300.SH/2024.parquet\")\nhs300 = (bars.with_columns(\n            pl.from_epoch(\"ts\", time_unit=\"ms\")\n              .dt.replace_time_zone(\"UTC\")\n              .dt.convert_time_zone(\"Asia/Shanghai\")\n              .alias(\"dt\"))\n         .select([\"dt\", \"open\", \"high\", \"low\", \"close\", \"volume\"]))\nprint(hs300.head())",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

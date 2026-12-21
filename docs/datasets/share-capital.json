@@ -191,8 +191,8 @@
  },
  "read_example": "import polars as pl\n\ncap = pl.read_parquet(\"reference/share_capital.parquet\")\nt = pl.date(2024, 6, 28)\nvisible = cap.filter(pl.col(\"available_date\") <= t)\none = (visible.filter(pl.col(\"symbol\") == \"600000.XSHG\")\n              .sort(\"available_date\").tail(1))\nprint(one)",
  "download": {
-  "url": "https://pan.quark.cn/s/751796d2385a?pwd=b9dp",
-  "share_url": "https://pan.quark.cn/s/751796d2385a",
-  "passcode": "b9dp"
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
  }
 }

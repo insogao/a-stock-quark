@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A股 筹码分布 数据 下载 parquet 成本分布 获利比例 | a-stock-quark</title>
-<meta name="description" content="A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。">
+<meta name="description" content="A 股每日筹码分布，2018-01-02 至 2026-12-18，9,744,539 行；含成本分位、加权平均成本、历史高低位与获利比例。">
 <meta name="keywords" content="A股 筹码分布 下载, 筹码 成本 分位 parquet, 获利比例 数据, 股票 持仓成本 分布, China A-share chip distribution, cost percentile parquet, winner rate data, holding cost distribution">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html">
 <link rel="alternate" type="text/markdown" href="chip-distribution.md">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A股 筹码分布 数据 下载 parquet 成本分布 获利比例 | a-stock-quark">
-<meta property="og:description" content="A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。">
+<meta property="og:description" content="A 股每日筹码分布，2018-01-02 至 2026-12-18，9,744,539 行；含成本分位、加权平均成本、历史高低位与获利比例。">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"筹码分布（2018–2026）","alternateName":"Chip distribution (2018–2026)","description":"A 股每日筹码分布，2018-01-02 至 2026-12-11，9,716,691 行；含成本分位、加权平均成本、历史高低位与获利比例。 (Chip distribution (2018–2026): China A-share chip distribution, cost percentile parquet, winner rate data, holding cost distribution)","inLanguage":"zh-CN","url":"https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 筹码分布 下载","筹码 成本 分位 parquet","获利比例 数据","股票 持仓成本 分布","China A-share chip distribution","cost percentile parquet","winner rate data","holding cost distribution"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2018-01-02/2026-12-11","distribution":[{"@type":"DataDownload","name":"reference/chip_distribution_daily/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/751796d2385a?pwd=b9dp","encodingFormat":"application/vnd.apache.parquet","contentSize":"58370127 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"筹码分布（2018–2026）","alternateName":"Chip distribution (2018–2026)","description":"A 股每日筹码分布，2018-01-02 至 2026-12-18，9,744,539 行；含成本分位、加权平均成本、历史高低位与获利比例。 (Chip distribution (2018–2026): China A-share chip distribution, cost percentile parquet, winner rate data, holding cost distribution)","inLanguage":"zh-CN","url":"https://insogao.github.io/a-stock-quark/datasets/chip-distribution.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["A股 筹码分布 下载","筹码 成本 分位 parquet","获利比例 数据","股票 持仓成本 分布","China A-share chip distribution","cost percentile parquet","winner rate data","holding cost distribution"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"2018-01-02/2026-12-18","distribution":[{"@type":"DataDownload","name":"reference/chip_distribution_daily/<YYYY>.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"58502841 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -35,15 +35,15 @@
 <a href="index.html">数据集</a> / <span>筹码分布（2018–2026）</span></nav>
 <p class="kicker">reference/chip_distribution_daily/&lt;YYYY&gt;.parquet</p>
 <h1>筹码分布（2018–2026）</h1>
-<p class="answer">筹码分布（2018–2026）：覆盖 2018-01-02 至 2026-12-11，共 9 个文件、9,716,691 行、58.4 MB，批量更新，免费下载，无需注册。</p>
+<p class="answer">筹码分布（2018–2026）：覆盖 2018-01-02 至 2026-12-18，共 9 个文件、9,744,539 行、58.5 MB，批量更新，免费下载，无需注册。</p>
 <p class="lede"><code>reference/chip_distribution_daily/</code> 按年保存每只股票每个交易日的筹码分布：历史成本区间、5 / 15 / 50 / 85 / 95 分位成本、加权平均成本和获利比例，持仓成本、套牢盘、获利盘相关研究直接可用。</p>
-<div class="facts"><div><span>文件</span><b>9</b></div><div><span>行数</span><b>9,716,691</b></div><div><span>容量</span><b>58.4 MB</b></div><div><span>时间范围</span><b>2018-01-02 .. 2026-12-11</b></div><div><span>更新频率</span><b>批量更新</b></div><div><span>文件状态</span><b>8 已归档 / 1 更新中</b></div></div>
+<div class="facts"><div><span>文件</span><b>9</b></div><div><span>行数</span><b>9,744,539</b></div><div><span>容量</span><b>58.5 MB</b></div><div><span>时间范围</span><b>2018-01-02 .. 2026-12-18</b></div><div><span>更新频率</span><b>批量更新</b></div><div><span>文件状态</span><b>8 已归档 / 1 更新中</b></div></div>
 
 <aside class="download-box">
 <p><strong>免费下载</strong></p>
 <p>全部数据在夸克网盘公开分享，免费、无需注册。文件按年、按月拆分，想要哪部分就下哪部分。</p>
-<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/751796d2385a?pwd=b9dp" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
-<p class="dl-hint">链接已含提取码 b9dp，点开自动填入</p>
+<p class="dl-row"><a class="btn btn-big" href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" target="_blank" rel="noopener noreferrer">免费下载 · 一键保存到网盘</a></p>
+<p class="dl-hint">链接已含提取码 D7f8，点开自动填入</p>
 </aside>
 <h2>字段与单位</h2>
 <p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="schema"><thead><tr><th scope="col">列</th><th scope="col">类型</th><th scope="col">单位</th><th scope="col">说明</th></tr></thead><tbody><tr><td><code>symbol</code></td><td><code>string</code></td><td>—</td><td>6 位代码 + 交易所后缀</td></tr><tr><td><code>date</code></td><td><code>date32</code></td><td>日期</td><td>交易日</td></tr><tr><td><code>his_low</code></td><td><code>double</code></td><td>元</td><td>历史成本区间下限</td></tr><tr><td><code>his_high</code></td><td><code>double</code></td><td>元</td><td>历史成本区间上限</td></tr><tr><td><code>cost_5pct</code></td><td><code>double</code></td><td>元</td><td>5% 分位成本</td></tr><tr><td><code>cost_15pct</code></td><td><code>double</code></td><td>元</td><td>15% 分位成本</td></tr><tr><td><code>cost_50pct</code></td><td><code>double</code></td><td>元</td><td>50% 分位成本</td></tr><tr><td><code>cost_85pct</code></td><td><code>double</code></td><td>元</td><td>85% 分位成本</td></tr><tr><td><code>cost_95pct</code></td><td><code>double</code></td><td>元</td><td>95% 分位成本</td></tr><tr><td><code>weight_avg</code></td><td><code>double</code></td><td>元</td><td>加权平均成本</td></tr><tr><td><code>winner_rate</code></td><td><code>double</code></td><td>%</td><td>获利比例</td></tr></tbody></table></div>
@@ -56,7 +56,7 @@ one = (chip.filter((pl.col(&quot;symbol&quot;) == &quot;600000.XSHG&quot;)
           .collect())
 print(one.head())</code></pre>
 <h2>分年覆盖</h2>
-<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">年份</th><th scope="col">文件数</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">日期范围</th></tr></thead><tbody><tr><td>2018</td><td>1</td><td>765,169</td><td>4.0 MB</td><td>2018-01-02 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>828,222</td><td>4.3 MB</td><td>2019-01-02 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>893,057</td><td>5.2 MB</td><td>2020-01-02 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>1,011,690</td><td>6.1 MB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>1,129,364</td><td>6.9 MB</td><td>2022-01-04 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>1,232,366</td><td>6.9 MB</td><td>2023-01-03 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>1,285,713</td><td>7.7 MB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>1,313,256</td><td>8.3 MB</td><td>2025-01-02 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>1,257,854</td><td>8.9 MB</td><td>2026-01-05 .. 2026-12-11</td></tr></tbody></table></div>
+<p class="scroll-hint">← 左右滑动查看完整表格 →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">年份</th><th scope="col">文件数</th><th scope="col">行数</th><th scope="col">容量</th><th scope="col">日期范围</th></tr></thead><tbody><tr><td>2018</td><td>1</td><td>765,169</td><td>4.0 MB</td><td>2018-01-02 .. 2018-12-28</td></tr><tr><td>2019</td><td>1</td><td>828,222</td><td>4.3 MB</td><td>2019-01-02 .. 2019-12-31</td></tr><tr><td>2020</td><td>1</td><td>893,057</td><td>5.2 MB</td><td>2020-01-02 .. 2020-12-31</td></tr><tr><td>2021</td><td>1</td><td>1,011,690</td><td>6.1 MB</td><td>2021-01-04 .. 2021-12-31</td></tr><tr><td>2022</td><td>1</td><td>1,129,364</td><td>6.9 MB</td><td>2022-01-04 .. 2022-12-30</td></tr><tr><td>2023</td><td>1</td><td>1,232,366</td><td>6.9 MB</td><td>2023-01-03 .. 2023-12-29</td></tr><tr><td>2024</td><td>1</td><td>1,285,713</td><td>7.7 MB</td><td>2024-01-02 .. 2024-12-31</td></tr><tr><td>2025</td><td>1</td><td>1,313,256</td><td>8.3 MB</td><td>2025-01-02 .. 2025-12-31</td></tr><tr><td>2026</td><td>1</td><td>1,285,702</td><td>9.1 MB</td><td>2026-01-05 .. 2026-12-18</td></tr></tbody></table></div>
 <p class="small"><a href="index.html">返回数据集总览</a></p>
 <h2>相关页面</h2>
 <ul class="links">
@@ -67,7 +67,7 @@ print(one.head())</code></pre>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — 免费公开的 A 股行情与参考数据，无需注册。所有页面为静态 HTML，无跟踪器。</p>
-<p class="meta">数据更新至: 2026-12-18 · 页面生成于: 2026-12-18 · 数据版本: <code>v2.20261218.170715</code> ·
+<p class="meta">数据更新至: 2026-12-18 · 页面生成于: 2026-12-21 · 数据版本: <code>v2.20261221.170352</code> ·
 <a href="../ai-agents.html">给 AI 助手</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub 仓库</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">反馈数据问题</a> ·
