@@ -53,9 +53,9 @@ The link already carries passcode D7f8; it fills in automatically
 - **1-minute bars** — 3,517,244,419 rows — since 2011, 241 bars a day, split by month
 - **Daily bars** — 14,405,427 rows — one file per year, same 8 columns as the minute bars
 - **Adjustment factors** — 58,511 ex-date records — for forward and backward adjusted prices
-- **Broad indices** — 9 daily · 6 1-minute — SSE Composite, CSI 300, CSI 1000, ChiNext and more
+- **Broad indices** — 9 daily · 6 1-minute — SSE Composite, CSI 300, CSI 500, CSI 1000, STAR 50, ChiNext
 - **Reference tables** — 15 tables / 77 files — master, calendar, limits, ST, capital, industry, chips, unlocks, trades
-- **Level-2 depth and ticks** — Sep–Nov 2026 — 10-level snapshots, orders and trades, free
+- **Level-2 order book & ticks** — Sep–Nov 2026 — 10-level snapshots, orders & ticks (CSV incl. ETF & convertible bonds)
 
 File counts, row counts and date ranges on these pages are generated from the file manifest and match the data on the share.
 

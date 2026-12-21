@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | **English** | [Data Portal](https://insogao.github.io/a-stock-quark/en/)
 
-# a-stock-quark · Free Full-Market China A-Share Quant Dataset
+# a-stock-quark · Free Full-Market China A-Share Quant & High-Frequency Dataset
 
-**2011–Present · All SSE, SZSE & BSE Stocks (Incl. Delisted) · Complete 241 Bars/Day 1-Minute & Daily OHLCV · Apache Parquet · Free Download · No Registration · Updated Every Trading Day**
+**2011–Present · SSE, SZSE & BSE (Incl. Delisted) · 1-Min (241 Bars/Day) & Daily OHLCV + Broad Indices · Bonus Level-2 Tick & 10-Level Order Book (CSV incl. ETF & Convertible Bonds) · Offline Parquet · No Registration / API Key · Updated Daily**
 
 <p>
   <a href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8"><img src="https://img.shields.io/badge/Free_Download-Quark_Drive_Direct-0052FF?style=for-the-badge" alt="Free Download on Quark Drive"></a>
@@ -39,9 +39,9 @@
 
 | Resource | Contents | Access |
 |---|---|---|
-| **Main China A-Share Dataset** | Stock 1-minute & daily OHLCV bars, ex-dividend adjustment factors, broad-market index daily & 1-minute bars, plus reference tables: securities master (incl. delisted), trading calendar, ST/*ST intervals, suspensions, daily price limits, share capital & daily market cap/turnover, Shenwan industries (2014 & 2021), chip distribution, restricted share unlocks, shareholder trades, BSE legacy code map | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (passcode `D7f8` auto-filled) |
+| **Main China A-Share Dataset** | Stock 1-minute & daily OHLCV bars, ex-dividend adjustment factors, broad-market indices (SSE Composite, CSI 300, CSI 500, CSI 1000, STAR 50, ChiNext, etc.), plus reference tables (incl. delisted, ST/*ST, suspensions, price limits, market cap/turnover, Shenwan 2014 & 2021, chips, unlocks, shareholder trades, BSE code map) — ready for backtesting | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (passcode `D7f8` auto-filled) |
 | **Live Data Portal** | Live file counts, row counts, column schemas, units, yearly coverage tables, verification benchmarks, and runnable code snippets refreshed automatically after every trading close | 👉 [**insogao.github.io/a-stock-quark/en/**](https://insogao.github.io/a-stock-quark/en/) ([简体中文](https://insogao.github.io/a-stock-quark/)) |
-| **Bonus · Level-2 Order Book & Ticks** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), also free | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
+| **Bonus · Level-2 High-Frequency (10-Level Order Book & Ticks)** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), free offline download | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
 
 <!-- DATA_STATUS_START -->
 > **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-18](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--18-brightgreen) · Market bars **`2011-01-04` to `2026-12-18`** (broad-market index daily bars since `2005-01-04`) · `1360` files (`41.48 GB`) · Last updated **`2026-12-21 17:03`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)

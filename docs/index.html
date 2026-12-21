@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>免费 A 股历史数据下载：2011–2026 1 分钟 K 线与日线（全市场含退市，Parquet） | a-stock-quark</title>
-<meta name="description" content="免费下载 A 股全市场（含退市）1 分钟 K 线、日线、复权因子、宽基指数与 15 张参考表：1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，覆盖 2011-01-04 至 2026-12-18，每个交易日更新，无需注册。">
-<meta name="keywords" content="A股 1分钟K线, A股 1分钟 数据 免费 下载 parquet, A股 历史数据 下载, A股 量化 数据集, 全市场 日线 含退市, 复权因子, 涨跌停价, 申万行业, 筹码分布, 限售解禁, 股东增减持, Level-2 十档盘口 逐笔, free China A-share 1-minute data download, China A-share historical data parquet, free China quant dataset, survivorship-bias-free China stocks, A-share daily OHLCV, A-share adjustment factors, China A-share Level-2 tick data, no registration stock dataset">
+<title>免费 A 股历史行情与高频数据下载：2011–2026 分钟级 K 线、日线与 Level-2 逐笔（免积分，Parquet） | a-stock-quark</title>
+<meta name="description" content="免费免积分、无需 API Key，离线下载 A 股全市场（含退市）分钟级/分时 K 线、日线、复权因子、沪深300/中证500/中证1000/科创50/创业板指数与 15 张参考表（方便回测），另附 Level-2 十档盘口与逐笔 tick 高频数据（CSV 版含 ETF 与可转债）：1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，覆盖 2011-01-04 至 2026-12-18，每个交易日更新。">
+<meta name="keywords" content="A股 1分钟K线, A股 1分钟 数据 免费 下载 parquet, A股 历史行情 下载, A股 分钟级 分时数据, A股 高频数据, tick 逐笔数据, 十档盘口, A股 量化 数据集, 免积分 无需 API Key, 离线下载, 沪深300 中证500 中证1000 科创50 创业板, ETF Level-2 逐笔, 全市场 日线 含退市, 复权因子, 涨跌停价, 申万行业, 筹码分布, 限售解禁, 股东增减持, Level-2 十档盘口 逐笔, free China A-share 1-minute data download, China A-share historical data parquet, China A-share high-frequency data, China A-share tick data, 10-level order book, offline download no API key, CSI 300 CSI 500 CSI 1000 STAR 50 ChiNext, China ETF Level-2 tick CSV, free China quant dataset, A-share daily OHLCV, A-share adjustment factors, China A-share Level-2 tick data, no registration stock dataset">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="alternate" hreflang="zh-CN" href="https://insogao.github.io/a-stock-quark/">
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://insogao.github.io/a-stock-quark/">
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="免费 A 股历史数据下载：2011–2026 1 分钟 K 线与日线（全市场含退市，Parquet） | a-stock-quark">
-<meta property="og:description" content="免费下载 A 股全市场（含退市）1 分钟 K 线、日线、复权因子、宽基指数与 15 张参考表：1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，覆盖 2011-01-04 至 2026-12-18，每个交易日更新，无需注册。">
+<meta property="og:title" content="免费 A 股历史行情与高频数据下载：2011–2026 分钟级 K 线、日线与 Level-2 逐笔（免积分，Parquet） | a-stock-quark">
+<meta property="og:description" content="免费免积分、无需 API Key，离线下载 A 股全市场（含退市）分钟级/分时 K 线、日线、复权因子、沪深300/中证500/中证1000/科创50/创业板指数与 15 张参考表（方便回测），另附 Level-2 十档盘口与逐笔 tick 高频数据（CSV 版含 ETF 与可转债）：1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，覆盖 2011-01-04 至 2026-12-18，每个交易日更新。">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"a-stock-quark","alternateName":["A 股全市场免费量化数据集","Free China A-Share Quant Dataset"],"url":"https://insogao.github.io/a-stock-quark/","description":"免费下载 A 股全市场（含退市）1 分钟 K 线、日线、复权因子、宽基指数与 15 张参考表：1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，覆盖 2011-01-04 至 2026-12-18，每个交易日更新，无需注册。 (Free China A-share historical data: 1-minute and daily bars 2011–2026 (full market incl. delisted, Parquet))","keywords":["A股 1分钟K线","A股 1分钟 数据 免费 下载 parquet","A股 历史数据 下载","A股 量化 数据集","全市场 日线 含退市","复权因子","涨跌停价","申万行业","筹码分布","限售解禁","股东增减持","Level-2 十档盘口 逐笔","free China A-share 1-minute data download","China A-share historical data parquet","free China quant dataset","survivorship-bias-free China stocks","A-share daily OHLCV","A-share adjustment factors","China A-share Level-2 tick data","no registration stock dataset"],"inLanguage":["zh-CN","en"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"a-stock-quark","alternateName":["A 股全市场免费量化数据集","Free China A-Share Quant Dataset"],"url":"https://insogao.github.io/a-stock-quark/","description":"免费免积分、无需 API Key，离线下载 A 股全市场（含退市）分钟级/分时 K 线、日线、复权因子、沪深300/中证500/中证1000/科创50/创业板指数与 15 张参考表（方便回测），另附 Level-2 十档盘口与逐笔 tick 高频数据（CSV 版含 ETF 与可转债）：1,360 个 Parquet 文件、41.48 GB、3,581,036,790 行，覆盖 2011-01-04 至 2026-12-18，每个交易日更新。 (Free China A-share historical & high-frequency data: 1-min, daily & Level-2 tick/order book (2011–2026, Parquet))","keywords":["A股 1分钟K线","A股 1分钟 数据 免费 下载 parquet","A股 历史行情 下载","A股 分钟级 分时数据","A股 高频数据","tick 逐笔数据","十档盘口","A股 量化 数据集","免积分 无需 API Key","离线下载","沪深300 中证500 中证1000 科创50 创业板","ETF Level-2 逐笔","全市场 日线 含退市","复权因子","涨跌停价","申万行业","筹码分布","限售解禁","股东增减持","Level-2 十档盘口 逐笔","free China A-share 1-minute data download","China A-share historical data parquet","China A-share high-frequency data","China A-share tick data","10-level order book","offline download no API key","CSI 300 CSI 500 CSI 1000 STAR 50 ChiNext","China ETF Level-2 tick CSV","free China quant dataset","A-share daily OHLCV","A-share adjustment factors","China A-share Level-2 tick data","no registration stock dataset"],"inLanguage":["zh-CN","en"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -62,7 +62,7 @@ print(df[df[&quot;symbol&quot;] == &quot;600000.XSHG&quot;].head())</code></pre>
 </section>
 <section class="wrap">
 <h2>数据构成</h2>
-<div class="chips"><div class="chip"><b>1 分钟 K 线</b><span>3,517,244,419 行</span><small>2011 年起，每天 241 根，按月拆分</small></div><div class="chip"><b>日线</b><span>14,405,427 行</span><small>一年一个文件，与分钟线同一套 8 列</small></div><div class="chip"><b>复权因子</b><span>58,511 条除权记录</span><small>前复权、后复权都能算</small></div><div class="chip"><b>宽基指数</b><span>9 个日线 · 6 个分钟线</span><small>上证、沪深 300、中证 1000、创业板指等</small></div><div class="chip"><b>参考表</b><span>15 张 / 77 个文件</span><small>主表、日历、涨跌停、ST、股本、行业、筹码、解禁、增减持</small></div><div class="chip"><b>Level-2 十档与逐笔</b><span>2026 年 9–11 月</span><small>十档快照、逐笔委托、逐笔成交，免费下载</small></div></div>
+<div class="chips"><div class="chip"><b>1 分钟 K 线</b><span>3,517,244,419 行</span><small>2011 年起，每天 241 根，按月拆分</small></div><div class="chip"><b>日线</b><span>14,405,427 行</span><small>一年一个文件，与分钟线同一套 8 列</small></div><div class="chip"><b>复权因子</b><span>58,511 条除权记录</span><small>前复权、后复权都能算</small></div><div class="chip"><b>宽基指数</b><span>9 个日线 · 6 个分钟线</span><small>上证、沪深300、中证500、中证1000、科创50、创业板指等</small></div><div class="chip"><b>参考表</b><span>15 张 / 77 个文件</span><small>主表、日历、涨跌停、ST、股本、行业、筹码、解禁、增减持</small></div><div class="chip"><b>Level-2 高频与逐笔</b><span>2026 年 9–11 月</span><small>十档盘口快照、逐笔 tick 委托/成交（CSV 含 ETF 与可转债）</small></div></div>
 <p class="small">页面上的文件数、行数和日期范围都由文件清单自动生成，与网盘里的数据一致。</p>
 </section>
 <section class="wrap cta">

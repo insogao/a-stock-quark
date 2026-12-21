@@ -2,9 +2,9 @@
 
 **简体中文** | [English](README.en.md) | [English Data Portal](https://insogao.github.io/a-stock-quark/en/)
 
-# a-stock-quark · A 股全市场免费量化数据集
+# a-stock-quark · A 股全市场免费量化数据集（历史行情 + 高频逐笔）
 
-**2011 年至今 · 沪深北全市场含退市 · 每天 241 根完整 1 分钟线 + 日线 · Parquet 格式 · 夸克网盘免费下载 · 无需注册 · 每个交易日更新**
+**2011 年至今 · 沪深北全市场含退市 · 分钟级/分时 1 分钟线（241 根/日）+ 日线 + 宽基指数 · 另附 Level-2 十档盘口与逐笔 tick 高频数据（含 ETF 与可转债）· Parquet 离线下载 · 免费免积分 · 无需注册 / API Key · 方便回测 · 每日更新**
 
 <p>
   <a href="https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8"><img src="https://img.shields.io/badge/免费下载-夸克网盘直达-0052FF?style=for-the-badge" alt="夸克网盘免费下载"></a>
@@ -40,9 +40,9 @@
 
 | 资源 | 内容 | 入口 |
 |---|---|---|
-| **A 股主数据集** | 股票 1 分钟线 / 日线、复权因子、宽基指数 1 分钟线 / 日线，以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)（自动填入提取码 `D7f8`） |
+| **A 股主数据集** | 股票分钟级 1 分钟线 / 日线、复权因子、宽基指数（上证、沪深300、中证500、中证1000、科创50、创业板指等），以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持，方便回测 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)（自动填入提取码 `D7f8`） |
 | **数据网站** | 每张表的字段、单位、分年覆盖、校验结果和可运行的读取代码，每天随数据自动刷新 | 👉 [**insogao.github.io/a-stock-quark**](https://insogao.github.io/a-stock-quark/)（[English](https://insogao.github.io/a-stock-quark/en/)） |
-| **附赠 · Level-2 十档与逐笔** | 2026 年 9–11 月全市场十档盘口与逐笔成交，同样免费 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV)（自动填入提取码 `dZqV`） |
+| **附赠 · Level-2 高频数据（十档盘口与逐笔 tick）** | 2026 年 9–11 月全市场十档盘口快照、逐笔委托与逐笔成交（CSV 版含股票、ETF 与可转债），同样免费 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV)（自动填入提取码 `dZqV`） |
 
 <!-- DATA_STATUS_START -->
 > **数据时间范围与状态**（每个交易日收盘后自动刷新）：![数据范围 2011-01-04 至 2026-12-18](https://img.shields.io/badge/数据范围-2011--01--04%20~%202026--12--18-brightgreen) · 行情覆盖 **`2011-01-04` 至 `2026-12-18`**（宽基指数日线自 `2005-01-04` 起） · 共 `1360` 个文件（`41.48 GB`）· 最近更新于 **`2026-12-21 17:03`**（北京时间）
@@ -50,13 +50,13 @@
 
 ## English Quick Summary
 
-**a-stock-quark** is a free, open, survivorship-bias-free **China A-share historical market & reference dataset** in Apache Parquet — **no registration**, updated after every trading close.
+**a-stock-quark** is a free, open **China A-share historical & high-frequency market dataset** in Apache Parquet — **offline download, no registration, no API key**, updated after every trading close and ready for backtesting.
 
 - **Full-market coverage (SSE / SZSE / BSE, including delisted stocks)**: Complete **1-minute OHLCV bars** (241 bars/day since 2011, `09:30` opening call auction to `15:00` close), **daily OHLCV bars**, **ex-dividend adjustment factors**, **broad-market indices** (SSE Composite, CSI 300, CSI 500, CSI 1000, CSI 2000, STAR 50, ChiNext, SZSE Component, CNI 2000), and **point-in-time reference tables** (securities master with listing/delisting dates, trading calendar, ST/*ST intervals, daily price limits, suspensions, share capital & daily market cap/turnover, Shenwan 2014/2021 industry classifications, chip distribution, restricted share unlock schedules, shareholder trades, BSE legacy code map).
 - **Modular Parquet & SHA256 verified**: Every file is under 48 MB for selective download by year or month, ready for **Polars, DuckDB, PyArrow, and pandas**, with per-file SHA256 verification via `manifest.json` and incremental sync via [`sync_datahub.py`](sync_datahub.py).
 - **Direct free downloads (passcode pre-filled)**:
   - **Main A-Share Dataset**: [Open Quark Drive](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (passcode `D7f8`)
-  - **Bonus · Level-2 10-Level Order Book & Tick Data (Sep–Nov 2026)**: [Open Quark Drive](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV`)
+  - **Bonus · Level-2 High-Frequency Data (10-Level Order Book & Tick, Sep–Nov 2026; CSV incl. ETF & convertible bonds)**: [Open Quark Drive](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV`)
 - **Full English documentation**: See **[README.en.md](README.en.md)**, the **[English Data Portal](https://insogao.github.io/a-stock-quark/en/)** (live counts, schemas, yearly coverage, code examples), and **[llms.txt](https://insogao.github.io/a-stock-quark/llms.txt)** for AI agents.
 
 ## 为什么选这份数据
