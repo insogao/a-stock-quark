@@ -44,7 +44,7 @@
 | **Bonus · Level-2 High-Frequency (10-Level Order Book & Ticks)** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), free offline download | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
 
 <!-- DATA_STATUS_START -->
-> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-18](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--18-brightgreen) · Market bars **`2011-01-04` to `2026-12-18`** (broad-market index daily bars since `2005-01-04`) · `1360` files (`41.48 GB`) · Last updated **`2026-12-22 17:02`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
+> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-22](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--22-brightgreen) · Market bars **`2011-01-04` to `2026-12-22`** (broad-market index daily bars since `2005-01-04`) · `1360` files (`41.51 GB`) · Last updated **`2026-12-22 21:00`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
 <!-- DATA_STATUS_END -->
 
 ## Why This Dataset
