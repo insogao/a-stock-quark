@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/quality.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/quality.md
-> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
+> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
 
 [Home](index.html) / Data quality
 
@@ -11,11 +11,11 @@ All 1,360 files are registered with a SHA256, row count and date range. Against 
 
 Numbers, not adjectives: every file has a SHA256, and key fields were re-aggregated from independent tick data and compared value by value. Everything below can be recomputed.
 
-- **Current data version**: `v2.20261221.170352`
+- **Current data version**: `v2.20261222.210026`
 - **Files**: 1,360
-- **Rows**: 3,581,036,790
-- **Size**: 41.48 GB
-- **Date range**: 2011-01-04 .. 2026-12-18
+- **Rows**: 3,583,765,223
+- **Size**: 41.51 GB
+- **Date range**: 2011-01-04 .. 2026-12-22
 
 **Free download**
 

@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/level2.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/level2.md
-> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
+> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
 
 [Home](index.html) / Level-2
 

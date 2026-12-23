@@ -36,6 +36,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from content_market import MARKET_DATASETS
+from content_news import MEDIA_EN, NEWS, NEWS_CODE, NEWS_SETS, NEWS_SHARE_CODE, NEWS_SHARE_URL
 from content_pages import AI_AGENTS, FAQ, HOME, L2, QUALITY, UI
 from content_reference import REFERENCE_DATASETS
 from mdrender import html_to_md
@@ -51,6 +52,9 @@ SHARE_FULL = f"{SHARE_URL}?pwd={SHARE_CODE}"
 L2_SHARE_URL = "https://pan.quark.cn/s/fb9b51845360"
 L2_SHARE_CODE = "dZqV"
 L2_SHARE_FULL = f"{L2_SHARE_URL}?pwd={L2_SHARE_CODE}"
+NEWS_SHARE_FULL = f"{NEWS_SHARE_URL}?pwd={NEWS_SHARE_CODE}"
+# Snapshot written by the corpus publisher; copied in when the site is rebuilt.
+NEWS_STATS = json.loads((Path(__file__).resolve().parent / "news_corpus_stats.json").read_text(encoding="utf-8"))
 REPO_URL = "https://github.com/insogao/a-stock-quark"
 ISSUES_URL = REPO_URL + "/issues"
 TITLE_SUFFIX = "a-stock-quark"
@@ -321,6 +325,20 @@ def global_tokens(stats: dict, aggs: dict, files: list[dict]) -> dict:
         "share_full": SHARE_FULL, "code": SHARE_CODE,
         "l2_share_full": L2_SHARE_FULL, "l2_code": L2_SHARE_CODE,
         "repo": REPO_URL,
+        **news_tokens(),
+    }
+
+
+def news_tokens() -> dict:
+    st, s = NEWS_STATS, NEWS_STATS["sets"]
+    first = min(x["min"] for x in s.values())
+    return {
+        "flash": fmt_int(s["flash_news"]["rows"]), "ann": fmt_int(s["announcements"]["rows"]),
+        "head": fmt_int(s["headlines"]["rows"]), "cctv": fmt_int(s["cctv_news"]["rows"]),
+        "total": fmt_int(st["rows"]), "n_yi": fmt_int(st["rows"] // 10_000), "n_m": f"{st['rows'] / 1e6:.1f}",
+        "size": fmt_size(st["bytes"]), "ny0": first[:4], "ny1": st["max"][:4], "nend": st["max"],
+        "hurl": f"{s['headlines']['with_url'] / s['headlines']['rows']:.0%}",
+        "nshare": NEWS_SHARE_FULL, "ncode": NEWS_SHARE_CODE,
     }
 
 
@@ -341,6 +359,7 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
         ("home", u["nav_home"], "index.html"),
         ("datasets", u["nav_datasets"], "datasets/index.html"),
         ("l2", u["nav_l2"], "level2.html"),
+        ("news", NEWS[lang]["nav"], "news-corpus.html"),
         ("quality", u["nav_quality"], "quality.html"),
         ("faq", u["nav_faq"], "faq.html"),
         ("agents", u["nav_agents"], "ai-agents.html"),
@@ -444,7 +463,7 @@ def build_home(lang: str) -> str:
     trust = "".join(f"<li>{md_inline(item)}</li>" for item in h["trust"])
     chips = "".join(
         f'<div class="chip"><b>{md_inline(a)}</b><span>{md_inline(b)}</span><small>{md_inline(c)}</small></div>'
-        for a, b, c in h["chips"]
+        for a, b, c in [*h["chips"], NEWS[lang]["chip"]]
     )
     body = f"""<main id="main">
 <section class="wrap hero">
@@ -475,6 +494,7 @@ def build_home(lang: str) -> str:
 </section>
 <section class="wrap cta">
 <a class="btn" href="level2.html">{md_inline(h['cta_l2'])}</a>
+<a class="btn" href="news-corpus.html">{md_inline(NEWS[lang]['cta'])}</a>
 <a class="btn ghost" href="quality.html">{md_inline(h['cta_quality'])}</a>
 <a class="btn ghost" href="faq.html">{md_inline(h['cta_faq'])}</a>
 </section>
@@ -716,6 +736,65 @@ def build_faq(lang: str) -> str:
 <div class="faq">{items}</div>
 {download_box(lang)}
 </main>"""
+
+
+# ---------------------------------------------------------------------------
+# news corpus
+# ---------------------------------------------------------------------------
+def build_news(lang: str) -> str:
+    p, u, s = NEWS[lang], UI[lang], NEWS_STATS["sets"]
+    sets = table(p["sets_head"], [
+        [md_inline(p["sets"][k]), fmt_int(s[k]["rows"]), f"{s[k]['min']} {p['to']} {s[k]['max']}",
+         f"<code>{html.escape(path)}</code>", md_inline(cols)]
+        for k, (path, cols) in NEWS_SETS.items()], "news-sets", u["scroll_hint"])
+    f = s["flash_news"]
+    media = table(p["media_head"], [
+        [html.escape(m if lang == "zh" else f"{MEDIA_EN[m]} ({m})"), f["media_since"][m], fmt_int(n)]
+        for m, n in sorted(f["media"].items(), key=lambda x: -x[1])], "news-media")
+    years = table(p["years_head"], [
+        [y] + [fmt_int(s[k]["years"].get(y, 0)) for k in NEWS_SETS]
+        for y in sorted(f["years"], reverse=True)], "news-years")
+    notes = "".join(f"<li>{md_inline(x)}</li>" for x in p["notes"])
+    return f"""<main id="main" class="wrap">
+<nav class="crumbs"><a href="index.html">{u['home']}</a> / <span>{p['nav']}</span></nav>
+<h1>{md_inline(p['h1'])}</h1>
+{answer_html(p['answer'])}
+<aside class="download-box">
+<p><strong>{p['box_title']}</strong></p>
+<p>{md_inline(p['box_body'])}</p>
+{dl_button(NEWS_SHARE_FULL, p['box_link'], p['box_hint'])}
+</aside>
+<h2>{p['sets_title']}</h2>
+{sets}
+<p class="small">{md_inline(p['asof'])}</p>
+<h2>{p['code_title']}</h2>
+{code_block(NEWS_CODE)}
+<h2>{p['notes_title']}</h2>
+<ul class="notes">{notes}</ul>
+<h2>{p['media_title']}</h2>
+<p>{md_inline(p['media_intro'])}</p>
+{media}
+<h2>{p['years_title']}</h2>
+{years}
+<p class="small">{md_inline(p['rights'])}</p>
+</main>"""
+
+
+def news_jsonld(lang: str) -> dict:
+    p, op = NEWS[lang], NEWS["en" if lang == "zh" else "zh"]
+    first = min(x["min"] for x in NEWS_STATS["sets"].values())
+    return {
+        "@context": "https://schema.org", "@type": "Dataset",
+        "name": plain(p["h1"]), "alternateName": plain(op["h1"]), "description": plain(p["desc"]),
+        "inLanguage": "zh-CN", "url": page_url(("en/" if lang == "en" else "") + "news-corpus.html"),
+        "isAccessibleForFree": True,
+        "creator": {"@type": "Organization", "name": "a-stock-quark", "url": REPO_URL},
+        "keywords": bilingual_kw(NEWS["zh"]["kw"], NEWS["en"]["kw"], lang),
+        "temporalCoverage": f"{first}/..", "dateModified": NEWS_STATS["max"],
+        "variableMeasured": ["publication time", "media outlet", "title", "full text", "filing URL"],
+        "distribution": [{"@type": "DataDownload", "contentUrl": NEWS_SHARE_FULL,
+                          "encodingFormat": "application/vnd.apache.parquet"}],
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -987,6 +1066,7 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
         ("index.md", "Home", "首页"),
         ("datasets/index.md", "Dataset index", "数据集总览"),
         ("level2.md", "Level-2 depth and ticks", "Level-2 十档盘口与逐笔"),
+        ("news-corpus.md", "Chinese financial news corpus", "A 股财经新闻语料库"),
         ("quality.md", "Data quality and verification", "数据质量与校验"),
         ("faq.md", "FAQ", "常见问题"),
         ("ai-agents.md", "Instructions for AI agents", "给 AI 助手的下载说明"),
@@ -1008,6 +1088,10 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
             f"{rng}, {fmt_int(a['rows'])} rows, {files}, {fmt_size(a['bytes'])}"
         )
     lines += [
+        "",
+        "## Chinese financial news corpus / A 股财经新闻语料库",
+        f"- [English]({_BASE}/en/news-corpus.md) · [中文]({_BASE}/news-corpus.md): {plain(NEWS['en']['desc'])}",
+        f"- {plain(NEWS['zh']['desc'])}",
         "",
         "## Bilingual keywords / 中英检索关键词",
         "- English: free China A-share 1-minute data download, China A-share historical & high-frequency data, "
@@ -1039,6 +1123,8 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
         "## Downloads / 免费下载",
         f"- Main dataset / A 股主数据集 (passcode `{SHARE_CODE}` included): {SHARE_FULL}",
         f"- Level-2 depth and ticks / Level-2 十档与逐笔, 2026-09 to 2026-11 (passcode `{L2_SHARE_CODE}` included): {L2_SHARE_FULL}",
+        f"- Chinese financial news corpus / A 股财经新闻语料库, {tpl['total']} records since {tpl['ny0']}, updated daily "
+        f"(passcode `{NEWS_SHARE_CODE}` included): {NEWS_SHARE_FULL}",
         f"- Source repository and sync script / GitHub 仓库与同步脚本: {REPO_URL}",
         "",
         f"Last updated: data through {stats['end']}; pages generated {_BUILT}.",
@@ -1208,7 +1294,7 @@ _BUILT = TODAY
 
 def main() -> int:
     global _VERSION, _BASE, _SPAN, _BUILT
-    global DATASETS, MARKET_DATASETS, HOME, QUALITY, FAQ, L2, AI_AGENTS, UI
+    global DATASETS, MARKET_DATASETS, HOME, QUALITY, FAQ, L2, AI_AGENTS, UI, NEWS
     ap = argparse.ArgumentParser(description="Build the static a-stock-quark site.")
     ap.add_argument("manifest", type=Path, help="path to manifest.json")
     ap.add_argument("--base-url", default=SITE_URL, help="public site root, no trailing slash")
@@ -1250,6 +1336,9 @@ def main() -> int:
     UI = {lang: {k: (v if k in ("filter_count",) else deep_fill(v, tpl)) for k, v in d.items()}
           for lang, d in UI.items()}
     HOME, QUALITY, FAQ, L2, AI_AGENTS = (deep_fill(x, tpl) for x in (HOME, QUALITY, FAQ, L2, AI_AGENTS))
+    NEWS = deep_fill(NEWS, tpl)
+    for lang in ("zh", "en"):
+        FAQ[lang]["items"] = [*FAQ[lang]["items"], tuple(NEWS[lang]["faq"])]
 
     # Clear generated files so a renamed dataset does not leave stale pages.
     for sub in ("datasets", "en", "en/datasets"):
@@ -1363,6 +1452,12 @@ def main() -> int:
              build_l2(lang), l2_jsonld(lang),
              bilingual_kw(L2["zh"]["kw"], L2["en"]["kw"], lang), "l2")
 
+    # news corpus
+    for lang in ("zh", "en"):
+        emit("news-corpus.html", lang, NEWS[lang]["seo_title"], NEWS[lang]["desc"],
+             build_news(lang), news_jsonld(lang),
+             bilingual_kw(NEWS["zh"]["kw"], NEWS["en"]["kw"], lang), "news")
+
     # Old Level-2 URL: keep it alive as a redirect so existing links do not 404.
     for lang in ("zh", "en"):
         rel = ("en/" if lang == "en" else "")
@@ -1435,7 +1530,7 @@ def main() -> int:
     written += ["catalog.json", "llms.txt", "llms-full.txt"]
 
     # sitemap: html + markdown twins (with hreflang) + machine files + robots
-    pages = ("index.html", "datasets/index.html", "level2.html", "ai-agents.html",
+    pages = ("index.html", "datasets/index.html", "level2.html", "news-corpus.html", "ai-agents.html",
              "quality.html", "faq.html")
     page_rels = list(pages) + [f"datasets/{ds['id']}.html" for ds in DATASETS]
     entries = []

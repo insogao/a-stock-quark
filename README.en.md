@@ -42,6 +42,7 @@
 | **Main China A-Share Dataset** | Stock 1-minute & daily OHLCV bars, ex-dividend adjustment factors, broad-market indices (SSE Composite, CSI 300, CSI 500, CSI 1000, STAR 50, ChiNext, etc.), plus reference tables (incl. delisted, ST/*ST, suspensions, price limits, market cap/turnover, Shenwan 2014 & 2021, chips, unlocks, shareholder trades, BSE code map) — ready for backtesting | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (passcode `D7f8` auto-filled) |
 | **Live Data Portal** | Live file counts, row counts, column schemas, units, yearly coverage tables, verification benchmarks, and runnable code snippets refreshed automatically after every trading close | 👉 [**insogao.github.io/a-stock-quark/en/**](https://insogao.github.io/a-stock-quark/en/) ([简体中文](https://insogao.github.io/a-stock-quark/)) |
 | **Bonus · Level-2 High-Frequency (10-Level Order Book & Ticks)** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), free offline download | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
+| **Chinese Financial News Corpus** | 14.1 million Chinese records since 2021: full-text newswire flashes, A-share filing titles with PDF links, headlines and CCTV news transcripts. Updated daily; for sentiment analysis, news factors and LLM training | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) (passcode `9J1X` pre-filled) · [Details](https://insogao.github.io/a-stock-quark/en/news-corpus.html) |
 
 <!-- DATA_STATUS_START -->
 > **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-22](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--22-brightgreen) · Market bars **`2011-01-04` to `2026-12-22`** (broad-market index daily bars since `2005-01-04`) · `1360` files (`41.51 GB`) · Last updated **`2026-12-22 21:00`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
@@ -153,6 +154,21 @@ reference/
 ```
 
 Live row counts, date ranges, and year-by-year breakdowns for every table are published on the [Dataset Index](https://insogao.github.io/a-stock-quark/en/datasets/) and refreshed daily.
+
+---
+
+## Chinese Financial News Corpus
+
+A separate share (0.84 GB) that uses the same symbols as the price data. Counts as of 2026-12-22:
+
+| Path | Content | Records | Columns |
+|---|---|---|---|
+| `flash_news/<YYYY>/<YYYY-MM>.parquet` | Newswire flashes, full text, 9 outlets | 7,318,059 | `time` `media` `channel` `title` `content` |
+| `announcements/<YYYY>.parquet` | Company filing titles and PDF links | 4,246,169 | `ann_date` `symbol` `name` `title` `url` |
+| `headlines/<YYYY>.parquet` | News headlines | 2,507,093 | `time` `media` `title` `url` |
+| `cctv_news/<YYYY>.parquet` | CCTV Xinwen Lianbo transcripts | 31,769 | `date` `title` `content` |
+
+All text is Chinese. Outlets start at different dates, so compare counts per outlet. [Download](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) · [Full notes](https://insogao.github.io/a-stock-quark/en/news-corpus.html)
 
 ---
 

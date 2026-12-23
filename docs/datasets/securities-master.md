@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/securities-master.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/securities-master.md
-> 数据更新至: 2026-12-18 · 页面生成于: 2026-12-21 · 数据版本: v2.20261221.170352
+> 数据更新至: 2026-12-22 · 页面生成于: 2026-12-22 · 数据版本: v2.20261222.210026
 
 [首页](../index.html) / [数据集](index.html) / 证券主表（含退市）
 
@@ -9,13 +9,13 @@ reference/securities_master.parquet
 
 # 证券主表（含退市）
 
-证券主表（含退市）：覆盖 1990-12-10 至 2026-12-08，共 1 个文件、5,957 行、137.5 KB，批量更新，免费下载，无需注册。
+证券主表（含退市）：覆盖 1990-12-10 至 2026-12-08，共 1 个文件、5,961 行、150.9 KB，批量更新，免费下载，无需注册。
 
-`reference/securities_master.parquet` 收录 5,957 只 A 股，已退市的公司一个不少。除代码、交易所和板块外，还给出上市日、退市日、首末行情日期、最新简称，以及北交所专用的 `pre_bse_cutoff_date` 与 `neeq_select_date`。做全市场回测时，用它确定股票池和每只股票的存续区间。
+`reference/securities_master.parquet` 收录 5,961 只 A 股，已退市的公司一个不少。除代码、交易所和板块外，还给出上市日、退市日、首末行情日期、最新简称，以及北交所专用的 `pre_bse_cutoff_date` 与 `neeq_select_date`。做全市场回测时，用它确定股票池和每只股票的存续区间。
 
 - **文件**: 1
-- **行数**: 5,957
-- **容量**: 137.5 KB
+- **行数**: 5,961
+- **容量**: 150.9 KB
 - **时间范围**: 1990-12-10 .. 2026-12-08
 - **更新频率**: 批量更新
 - **文件状态**: 1 已归档
@@ -68,7 +68,7 @@ print(live.select(["symbol", "board", "list_date"]).head())
 
 | 路径 | 行数 | 容量 | 文件状态 |
 | --- | --- | --- | --- |
-| `reference/securities_master.parquet` | 5,957 | 137.5 KB | 已归档 |
+| `reference/securities_master.parquet` | 5,961 | 150.9 KB | 已归档 |
 
 [返回数据集总览](index.html)
 

@@ -43,6 +43,7 @@
 | **A 股主数据集** | 股票分钟级 1 分钟线 / 日线、复权因子、宽基指数（上证、沪深300、中证500、中证1000、科创50、创业板指等），以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持，方便回测 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)（自动填入提取码 `D7f8`） |
 | **数据网站** | 每张表的字段、单位、分年覆盖、校验结果和可运行的读取代码，每天随数据自动刷新 | 👉 [**insogao.github.io/a-stock-quark**](https://insogao.github.io/a-stock-quark/)（[English](https://insogao.github.io/a-stock-quark/en/)） |
 | **附赠 · Level-2 高频数据（十档盘口与逐笔 tick）** | 2026 年 9–11 月全市场十档盘口快照、逐笔委托与逐笔成交（CSV 版含股票、ETF 与可转债），同样免费 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV)（自动填入提取码 `dZqV`） |
+| **A 股财经新闻语料库** | 2021 年至今约 1410 万条中文财经文本：快讯（含正文）、上市公司公告标题与 PDF 链接、新闻标题、新闻联播文字稿，每日更新，适合情感分析、舆情因子与大模型训练 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/f7df62152196?pwd=9J1X)（自动填入提取码 `9J1X`）· [字段与说明](https://insogao.github.io/a-stock-quark/news-corpus.html) |
 
 <!-- DATA_STATUS_START -->
 > **数据时间范围与状态**（每个交易日收盘后自动刷新）：![数据范围 2011-01-04 至 2026-12-22](https://img.shields.io/badge/数据范围-2011--01--04%20~%202026--12--22-brightgreen) · 行情覆盖 **`2011-01-04` 至 `2026-12-22`**（宽基指数日线自 `2005-01-04` 起） · 共 `1360` 个文件（`41.51 GB`）· 最近更新于 **`2026-12-22 21:00`**（北京时间）
@@ -165,6 +166,21 @@ reference/
 ```
 
 各表的行数、日期范围与分年覆盖见[数据集总览](https://insogao.github.io/a-stock-quark/datasets/)，每天随数据自动刷新。
+
+---
+
+## A 股财经新闻语料库
+
+独立的一份网盘分享（0.84 GB），与行情数据的代码写法一致，可以直接关联。下面是截至 2026-12-22 的条数：
+
+| 目录 | 内容 | 条数 | 字段 |
+|---|---|---|---|
+| `flash_news/<YYYY>/<YYYY-MM>.parquet` | 财经快讯（含正文，9 家媒体） | 7,318,059 | `time` `media` `channel` `title` `content` |
+| `announcements/<YYYY>.parquet` | 上市公司公告标题与 PDF 链接 | 4,246,169 | `ann_date` `symbol` `name` `title` `url` |
+| `headlines/<YYYY>.parquet` | 新闻标题 | 2,507,093 | `time` `media` `title` `url` |
+| `cctv_news/<YYYY>.parquet` | 新闻联播文字稿 | 31,769 | `date` `title` `content` |
+
+各媒体起始时间不同（5 家从 2024 或 2025 年开始），跨年比较数量时请按媒体统计。[打开网盘](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) · [完整说明](https://insogao.github.io/a-stock-quark/news-corpus.html)
 
 ---
 

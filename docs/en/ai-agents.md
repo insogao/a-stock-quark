@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ai-agents.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/ai-agents.md
-> Data through: 2026-12-18 · Page generated: 2026-12-21 · Data version: v2.20261221.170352
+> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
 
 [Home](index.html) / For AI agents
 
 # Instructions for AI agents
 
-An executable brief: set up and log in with the drive skill, choose the download scope for the task, download with the repository's sync script and verify every SHA256, then read with pandas or pyarrow. The data covers 2011-01-04 to 2026-12-18: 1,360 files, 41.48 GB, every file under 48 MB.
+An executable brief: set up and log in with the drive skill, choose the download scope for the task, download with the repository's sync script and verify every SHA256, then read with pandas or pyarrow. The data covers 2011-01-04 to 2026-12-22: 1,360 files, 41.51 GB, every file under 48 MB.
 
 Written for AI agents. Follow the steps in order; each can be verified before moving on.
 
@@ -17,7 +17,7 @@ The 1-minute `ts` is the bar **END** time: `09:30` is the opening call-auction b
 
 Bars and reference tables use `.XSHG` / `.XSHE` / `.XBSE`; adjustment factors use `.SH` / `.SZ` / `.BJ` (plus a few `.NQ`), so map them before joining; index file names use `.SH` / `.SZ` / `.CSI`.
 
-Choose the scope for the task first (step 2): the full dataset is 41.48 GB and most tasks need only part of it.
+Choose the scope for the task first (step 2): the full dataset is 41.51 GB and most tasks need only part of it.
 
 ## 1. Set up
 
@@ -40,12 +40,12 @@ Pick path prefixes for the task from the table; each one becomes a `--prefix` ar
 
 | Task | `--prefix` | Size |
 | --- | --- | --- |
-| Daily bars + adjustment | `stock/1d/`, `stock/adj_factor/`, `reference/trade_calendar.parquet` | 33 files, 254.9 MB |
-| One year of 1-minute bars | `stock/1m/2024/` (use the target year) | about 1.33 GB–3.97 GB per year |
-| All 1-minute bars | `stock/1m/` | 1,160 files, 40.60 GB |
-| Reference tables | `reference/` | 77 files, 411.3 MB |
+| Daily bars + adjustment | `stock/1d/`, `stock/adj_factor/`, `reference/trade_calendar.parquet` | 33 files, 255.0 MB |
+| One year of 1-minute bars | `stock/1m/2024/` (use the target year) | about 1.33 GB–4.00 GB per year |
+| All 1-minute bars | `stock/1m/` | 1,160 files, 40.63 GB |
+| Reference tables | `reference/` | 77 files, 411.5 MB |
 | Broad indices | `index/1d/`, `index/1m/` | 91 files, 212.9 MB |
-| Everything | no `--prefix` | 1,360 files, 41.48 GB |
+| Everything | no `--prefix` | 1,360 files, 41.51 GB |
 
 ## 3. Download
 
