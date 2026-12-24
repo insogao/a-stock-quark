@@ -45,7 +45,7 @@
 | **Chinese Financial News Corpus** | 14.1 million Chinese records since 2021: full-text newswire flashes, A-share filing titles with PDF links, headlines and CCTV news transcripts. Updated daily; for sentiment analysis, news factors and LLM training | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) (passcode `9J1X` pre-filled) · [Details](https://insogao.github.io/a-stock-quark/en/news-corpus.html) |
 
 <!-- DATA_STATUS_START -->
-> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-23](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--23-brightgreen) · Market bars **`2011-01-04` to `2026-12-23`** (broad-market index daily bars since `2005-01-04`) · `1361` files (`41.52 GB`) · Last updated **`2026-12-24 10:32`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
+> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-23](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--23-brightgreen) · Market bars **`2011-01-04` to `2026-12-23`** (broad-market index daily bars since `2005-01-04`) · `1361` files (`41.52 GB`) · Last updated **`2026-12-24 17:03`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
 <!-- DATA_STATUS_END -->
 
 ## Why This Dataset
