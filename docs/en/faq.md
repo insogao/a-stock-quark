@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/faq.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/faq.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](index.html) / FAQ
 
 # Frequently asked questions
 
-Quick answers: free, no registration, updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-22, 1,360 files and 41.51 GB in total including 15 reference tables and broad indices, and you can download just the part you need; the 1-minute `ts` is the bar END time.
+Quick answers: free, no registration, updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-23, 1,361 files and 41.52 GB in total including 15 reference tables and broad indices, and you can download just the part you need; the 1-minute `ts` is the bar END time.
 
 Short answers on downloading, opening and using the data; column detail lives on the dataset pages and verification on the data-quality page.
 
@@ -17,7 +17,7 @@ Yes, and that is the recommended way. Open the [Quark Drive share](https://pan.q
 
 ### What is included in this free China A-share quantitative backtest dataset?
 
-20 datasets (1,360 Parquet files, 41.51 GB) covering 2011-01-04 to 2026-12-22, free with no registration: full-market Shanghai, Shenzhen, and Beijing A-share 1-minute and daily OHLCV bars (delisted stocks included), ex-dividend adjustment factors, 9 broad-market index daily series and 6 index 1-minute series, plus 15 reference tables (securities master, trading calendar, daily price limits, ST/*ST intervals, suspensions, name history, daily market cap & share capital, point-in-time share capital changes, Shenwan 2014 & 2021 industry classifications, chip distribution, share unlock schedules, shareholder trades, BSE legacy code map, and minute-gap classifications), plus free Sep–Nov 2026 Level-2 order-book and tick data. See the [dataset index](datasets/index.html).
+20 datasets (1,361 Parquet files, 41.52 GB) covering 2011-01-04 to 2026-12-23, free with no registration: full-market Shanghai, Shenzhen, and Beijing A-share 1-minute and daily OHLCV bars (delisted stocks included), ex-dividend adjustment factors, 9 broad-market index daily series and 6 index 1-minute series, plus 15 reference tables (securities master, trading calendar, daily price limits, ST/*ST intervals, suspensions, name history, daily market cap & share capital, point-in-time share capital changes, Shenwan 2014 & 2021 industry classifications, chip distribution, share unlock schedules, shareholder trades, BSE legacy code map, and minute-gap classifications), plus free Sep–Nov 2026 Level-2 order-book and tick data. See the [dataset index](datasets/index.html).
 
 ### What is Parquet? Can I convert it to Excel / CSV?
 
@@ -29,7 +29,7 @@ Every file is kept under 48 MB and sorted by `(symbol, ts)`, ideal for lazy scan
 
 ### Where can I download free A-share 1-minute historical data?
 
-Right here: the [public Quark Drive share](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (the link carries passcode `D7f8`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-22, 3,519,939,281 rows in total.
+Right here: the [public Quark Drive share](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (the link carries passcode `D7f8`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-23, 3,521,282,856 rows in total.
 
 ### Is there free China A-share minute data in Parquet?
 
@@ -45,7 +45,7 @@ Stock 1-minute bars, daily bars and adjustment factors are updated after every t
 
 ### How do I check a download is complete, and how is data accuracy verified?
 
-Two layers of verification: first, `manifest.json` at the share root records exact byte size and SHA256 for all 1,360 files so every download can be checked byte for byte (ready-made code is on the [AI agent page](ai-agents.html)); second, an independent tick-level re-aggregation across 110 stocks confirmed a 100% match on daily OHLC and turnover and a 99.97% exact match on 1-minute closes. Full tables are on the [data quality page](quality.html).
+Two layers of verification: first, `manifest.json` at the share root records exact byte size and SHA256 for all 1,361 files so every download can be checked byte for byte (ready-made code is on the [AI agent page](ai-agents.html)); second, an independent tick-level re-aggregation across 110 stocks confirmed a 100% match on daily OHLC and turnover and a 99.97% exact match on 1-minute closes. Full tables are on the [data quality page](quality.html).
 
 ### Is the 1-minute `ts` the start or the end of the bar, and how many bars per day?
 
@@ -57,7 +57,7 @@ Adjustment factors are recorded per ex-rights / ex-dividend event. Read every ye
 
 ### Does it include delisted stocks to avoid survivorship bias?
 
-Yes — the universe is survivorship-bias-free across Shanghai, Shenzhen, and Beijing A-shares. `reference/securities_master.parquet` lists all 5,961 A-shares including every delisted company with `list_date`, `delist_date`, board, and delisting reason; paired with `st_history.parquet`, `suspensions.parquet`, and `price_limits/`, backtests reconstruct the exact historical tradable universe. See the [securities master page](datasets/securities-master.html).
+Yes — the universe is survivorship-bias-free across Shanghai, Shenzhen, and Beijing A-shares. `reference/securities_master.parquet` lists all 5,962 A-shares including every delisted company with `list_date`, `delist_date`, board, and delisting reason; paired with `st_history.parquet`, `suspensions.parquet`, and `price_limits/`, backtests reconstruct the exact historical tradable universe. See the [securities master page](datasets/securities-master.html).
 
 ### Does the dataset include China broad-market indices like CSI 300, CSI 1000, SSE Composite, and ChiNext?
 
@@ -105,7 +105,7 @@ The old directory stopped updating on 2026-12-10. Save the link on this site ins
 
 ### Is there a free Chinese financial news or filings corpus?
 
-Yes. The [Chinese financial news corpus](news-corpus.html) has 7,318,059 full-text newswire flashes, 4,246,169 filing titles with PDF links, 2,507,093 headlines and 31,769 CCTV news transcripts from 2021 to the present, in Parquet, updated daily. [Download from Quark Drive](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) (the link carries passcode `9J1X`).
+Yes. The [Chinese financial news corpus](news-corpus.html) has 7,323,403 full-text newswire flashes, 4,247,619 filing titles with PDF links, 2,509,667 headlines and 31,793 CCTV news transcripts from 2021 to the present, in Parquet, updated daily. [Download from Quark Drive](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) (the link carries passcode `9J1X`).
 
 **Free download**
 

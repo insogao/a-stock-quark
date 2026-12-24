@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m-gaps.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](../index.html) / [Datasets](index.html) / 1-minute gap classification (from 2026-10)
 

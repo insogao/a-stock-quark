@@ -5,8 +5,8 @@
   "en": "Adjustment factors (ex-date events)"
  },
  "description": {
-  "zh": "A 股复权因子，58,519 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
-  "en": "A-share adjustment factors: 58,519 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
+  "zh": "A 股复权因子，58,529 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
+  "en": "A-share adjustment factors: 58,529 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
  },
  "keywords": {
   "zh": [
@@ -67,11 +67,11 @@
  ],
  "coverage": {
   "start": "1900-01-01",
-  "end": "2026-12-22"
+  "end": "2026-12-23"
  },
- "rows": 58519,
+ "rows": 58529,
  "files": 16,
- "bytes": 745644,
+ "bytes": 745734,
  "state": {
   "sealed": 15,
   "open": 1

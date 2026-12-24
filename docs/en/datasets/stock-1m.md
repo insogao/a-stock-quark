@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](../index.html) / [Datasets](index.html) / A-share 1-minute bars (2011–2026)
 
@@ -9,16 +9,16 @@ stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet
 
 # A-share 1-minute bars (2011–2026)
 
-A-share 1-minute bars (2011–2026) covers 2011-01-04 to 2026-12-22: 1,160 files, 3,519,939,281 rows, 40.63 GB. Updated every trading day; free download, no registration.
+A-share 1-minute bars (2011–2026) covers 2011-01-04 to 2026-12-23: 1,161 files, 3,521,282,856 rows, 40.65 GB. Updated every trading day; free download, no registration.
 
 Every 1-minute bar of every A-share, delisted names included, since 2011: 241 bars per trading day, from the `09:30` opening call-auction bar to the `15:00` closing bar. Each month is split by size into a few small files (each under 48 MB), so you can download exactly the years and months you study. Prices are raw; combine them with the adjustment factors for forward or backward adjusted prices. Suspension days up to 2026-09 appear as zero-volume flat bars; from 2026-10 they are listed in `reference/suspensions.parquet`.
 
-- **Files**: 1,160
-- **Rows**: 3,519,939,281
-- **Size**: 40.63 GB
-- **Date range**: 2011-01-04 .. 2026-12-22
+- **Files**: 1,161
+- **Rows**: 3,521,282,856
+- **Size**: 40.65 GB
+- **Date range**: 2011-01-04 .. 2026-12-23
 - **Updates**: Updated every trading day
-- **File status**: 1,153 archived / 7 updating
+- **File status**: 1,153 archived / 8 updating
 
 **Free download**
 
@@ -75,7 +75,7 @@ print(one.head(5))
 | 2023 | 100 | 306,752,994 | 3.51 GB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 113 | 316,531,328 | 3.69 GB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 125 | 321,744,640 | 3.91 GB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 120 | 316,227,471 | 4.00 GB | 2026-01-05 .. 2026-12-22 |
+| 2026 | 121 | 317,571,046 | 4.02 GB | 2026-01-05 .. 2026-12-23 |
 
 [Back to all datasets](index.html)
 

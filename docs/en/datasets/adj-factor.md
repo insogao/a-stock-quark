@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](../index.html) / [Datasets](index.html) / Adjustment factors (ex-date events)
 
@@ -9,14 +9,14 @@ stock/adj_factor/<YYYY>.parquet
 
 # Adjustment factors (ex-date events)
 
-Adjustment factors (ex-date events) covers 1900-01-01 to 2026-12-22: 16 files, 58,519 rows, 745.6 KB. Updated every trading day (new rows on ex-dates); free download, no registration.
+Adjustment factors (ex-date events) covers 1900-01-01 to 2026-12-23: 16 files, 58,529 rows, 745.7 KB. Updated every trading day (new rows on ex-dates); free download, no registration.
 
 Adjustment factors are recorded per ex-rights / ex-dividend event: when a stock goes ex, one row with its cumulative factor is added. One file per year, under 1 MB in total. Read every year and match each bar to the latest factor at or before its date (a backward asof join) to get the factor for any day: backward-adjusted = raw x `adj_factor`; forward-adjusted = raw x f(t) / f(anchor date). Factor files use `.SH` / `.SZ` / `.BJ` (plus a few `.NQ` rows with no bar counterpart, dropped when mapping), mapped `.SH→.XSHG`, `.SZ→.XSHE`, `.BJ→.XBSE` to the bar suffixes; the example below includes the mapping.
 
 - **Files**: 16
-- **Rows**: 58,519
-- **Size**: 745.6 KB
-- **Date range**: 1900-01-01 .. 2026-12-22
+- **Rows**: 58,529
+- **Size**: 745.7 KB
+- **Date range**: 1900-01-01 .. 2026-12-23
 - **Updates**: Updated every trading day (new rows on ex-dates)
 - **File status**: 15 archived / 1 updating
 
@@ -83,7 +83,7 @@ print(px.filter(pl.col("symbol") == "600000.XSHG")
 | 2023 | 1 | 4,036 | 54.7 KB | 2023-01-06 .. 2023-12-29 |
 | 2024 | 1 | 4,925 | 67.5 KB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 5,074 | 68.9 KB | 2025-01-03 .. 2025-12-31 |
-| 2026 | 1 | 5,049 | 69.0 KB | 2026-01-05 .. 2026-12-22 |
+| 2026 | 1 | 5,059 | 69.1 KB | 2026-01-05 .. 2026-12-23 |
 
 [Back to all datasets](index.html)
 

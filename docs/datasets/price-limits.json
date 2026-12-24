@@ -5,8 +5,8 @@
   "en": "Daily price limits (2011–2026)"
  },
  "description": {
-  "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-22，14,411,002 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
-  "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-22: 14,411,002 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
+  "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-23，14,422,184 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
+  "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-23: 14,422,184 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
  },
  "keywords": {
   "zh": [
@@ -246,11 +246,11 @@
  ],
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-22"
+  "end": "2026-12-23"
  },
- "rows": 14411002,
+ "rows": 14422184,
  "files": 16,
- "bytes": 128608291,
+ "bytes": 128686593,
  "state": {
   "sealed": 15,
   "open": 1

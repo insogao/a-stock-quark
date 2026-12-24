@@ -5,8 +5,8 @@
   "en": "Securities master (including delisted)"
  },
  "description": {
-  "zh": "A 股证券主表，5,961 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
-  "en": "Master table of 5,961 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
+  "zh": "A 股证券主表，5,962 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
+  "en": "Master table of 5,962 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
  },
  "keywords": {
   "zh": [
@@ -261,9 +261,9 @@
   "start": "1990-12-10",
   "end": "2026-12-08"
  },
- "rows": 5961,
+ "rows": 5962,
  "files": 1,
- "bytes": 150876,
+ "bytes": 150913,
  "state": {
   "sealed": 1,
   "open": 0

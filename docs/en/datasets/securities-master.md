@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/securities-master.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](../index.html) / [Datasets](index.html) / Securities master (including delisted)
 
@@ -9,12 +9,12 @@ reference/securities_master.parquet
 
 # Securities master (including delisted)
 
-Securities master (including delisted) covers 1990-12-10 to 2026-12-08: 1 file, 5,961 rows, 150.9 KB. Updated in batches; free download, no registration.
+Securities master (including delisted) covers 1990-12-10 to 2026-12-08: 1 file, 5,962 rows, 150.9 KB. Updated in batches; free download, no registration.
 
-`reference/securities_master.parquet` lists 5,961 A-shares with every delisted name included. Beyond code, exchange and board, it gives listing and delisting dates, first and last bar dates, the latest short name, and the BSE-specific `pre_bse_cutoff_date` and `neeq_select_date`. Use it to define the universe and each stock's lifespan in a full-market backtest.
+`reference/securities_master.parquet` lists 5,962 A-shares with every delisted name included. Beyond code, exchange and board, it gives listing and delisting dates, first and last bar dates, the latest short name, and the BSE-specific `pre_bse_cutoff_date` and `neeq_select_date`. Use it to define the universe and each stock's lifespan in a full-market backtest.
 
 - **Files**: 1
-- **Rows**: 5,961
+- **Rows**: 5,962
 - **Size**: 150.9 KB
 - **Date range**: 1990-12-10 .. 2026-12-08
 - **Updates**: Updated in batches
@@ -68,7 +68,7 @@ print(live.select(["symbol", "board", "list_date"]).head())
 
 | Path | Rows | Size | File status |
 | --- | --- | --- | --- |
-| `reference/securities_master.parquet` | 5,961 | 150.9 KB | archived |
+| `reference/securities_master.parquet` | 5,962 | 150.9 KB | archived |
 
 [Back to all datasets](index.html)
 

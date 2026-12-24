@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](../index.html) / [Datasets](index.html) / Daily share capital and market value
 
@@ -9,14 +9,14 @@ reference/share_capital_daily/<YYYY>.parquet
 
 # Daily share capital and market value
 
-Daily share capital and market value covers 2011-01-04 to 2026-12-22: 16 files, 14,218,380 rows, 180.4 MB. Updated in batches; free download, no registration.
+Daily share capital and market value covers 2011-01-04 to 2026-12-23: 16 files, 14,223,955 rows, 180.5 MB. Updated in batches; free download, no registration.
 
 `reference/share_capital_daily/` gives share capital and market value for every stock-day by year: total, float and free-float shares, total and float market cap, and free-float turnover, everything needed for size buckets, cap weighting and liquidity filters in one table.
 
 - **Files**: 16
-- **Rows**: 14,218,380
-- **Size**: 180.4 MB
-- **Date range**: 2011-01-04 .. 2026-12-22
+- **Rows**: 14,223,955
+- **Size**: 180.5 MB
+- **Date range**: 2011-01-04 .. 2026-12-23
 - **Updates**: Updated in batches
 - **File status**: 15 archived / 1 updating
 
@@ -73,7 +73,7 @@ print(one)
 | 2023 | 1 | 1,258,734 | 15.7 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,293,893 | 17.1 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,313,898 | 17.3 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,298,289 | 17.7 MB | 2026-01-05 .. 2026-12-22 |
+| 2026 | 1 | 1,303,864 | 17.8 MB | 2026-01-05 .. 2026-12-23 |
 
 [Back to all datasets](index.html)
 

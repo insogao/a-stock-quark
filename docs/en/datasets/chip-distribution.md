@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](../index.html) / [Datasets](index.html) / Chip distribution (2018–2026)
 
@@ -9,14 +9,14 @@ reference/chip_distribution_daily/<YYYY>.parquet
 
 # Chip distribution (2018–2026)
 
-Chip distribution (2018–2026) covers 2018-01-02 to 2026-12-21: 9 files, 9,750,133 rows, 58.5 MB. Updated in batches; free download, no registration.
+Chip distribution (2018–2026) covers 2018-01-02 to 2026-12-23: 9 files, 9,761,274 rows, 58.6 MB. Updated in batches; free download, no registration.
 
 `reference/chip_distribution_daily/` stores the daily chip distribution for every stock by year: historical cost range, the 5/15/50/85/95 cost percentiles, weighted average cost and winner rate, ready for research on holding cost, trapped and profitable positions.
 
 - **Files**: 9
-- **Rows**: 9,750,133
-- **Size**: 58.5 MB
-- **Date range**: 2018-01-02 .. 2026-12-21
+- **Rows**: 9,761,274
+- **Size**: 58.6 MB
+- **Date range**: 2018-01-02 .. 2026-12-23
 - **Updates**: Updated in batches
 - **File status**: 8 archived / 1 updating
 
@@ -68,7 +68,7 @@ print(one.head())
 | 2023 | 1 | 1,232,366 | 6.9 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,285,713 | 7.7 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,313,256 | 8.3 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,291,296 | 9.1 MB | 2026-01-05 .. 2026-12-21 |
+| 2026 | 1 | 1,302,437 | 9.2 MB | 2026-01-05 .. 2026-12-23 |
 
 [Back to all datasets](index.html)
 

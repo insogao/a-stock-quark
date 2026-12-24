@@ -1,17 +1,17 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/news-corpus.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/news-corpus.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](index.html) / News corpus
 
 # Chinese financial news corpus: 14.1 million records, free to download
 
-Chinese financial news and A-share company filings from 2021 to the present: 14,103,090 records, 839.4 MB, all in Parquet, free and updated daily. Useful for sentiment analysis, news factors, event studies, LLM training and retrieval-augmented generation (RAG).
+Chinese financial news and A-share company filings from 2021 to the present: 14,112,482 records, 840.1 MB, all in Parquet, free and updated daily. Useful for sentiment analysis, news factors, event studies, LLM training and retrieval-augmented generation (RAG).
 
 **Download the news corpus for free**
 
-The whole corpus is only 839.4 MB. Save all of it, or pick files by year and month.
+The whole corpus is only 840.1 MB. Save all of it, or pick files by year and month.
 
 [Open Quark Drive: news corpus](https://pan.quark.cn/s/f7df62152196?pwd=9J1X)
 
@@ -21,12 +21,12 @@ The link already carries passcode `9J1X` · permanent link · no registration on
 
 | Content | Records | Date range | Files | Columns |
 | --- | --- | --- | --- | --- |
-| Newswire flashes (full text) | 7,318,059 | 2021-01-01 to 2026-12-22 | `flash_news/<YYYY>/<YYYY-MM>.parquet` | `time`, `media`, `channel`, `title`, `content` |
-| Company filings (title + PDF link) | 4,246,169 | 2021-01-01 to 2026-12-22 | `announcements/<YYYY>.parquet` | `ann_date`, `symbol`, `name`, `title`, `url` |
-| News headlines | 2,507,093 | 2021-01-01 to 2026-12-22 | `headlines/<YYYY>.parquet` | `time`, `media`, `title`, `url` |
-| CCTV Xinwen Lianbo transcripts | 31,769 | 2021-01-01 to 2026-12-22 | `cctv_news/<YYYY>.parquet` | `date`, `title`, `content` |
+| Newswire flashes (full text) | 7,323,403 | 2021-01-01 to 2026-12-23 | `flash_news/<YYYY>/<YYYY-MM>.parquet` | `time`, `media`, `channel`, `title`, `content` |
+| Company filings (title + PDF link) | 4,247,619 | 2021-01-01 to 2026-12-23 | `announcements/<YYYY>.parquet` | `ann_date`, `symbol`, `name`, `title`, `url` |
+| News headlines | 2,509,667 | 2021-01-01 to 2026-12-23 | `headlines/<YYYY>.parquet` | `time`, `media`, `title`, `url` |
+| CCTV Xinwen Lianbo transcripts | 31,793 | 2021-01-01 to 2026-12-23 | `cctv_news/<YYYY>.parquet` | `date`, `title`, `content` |
 
-Counts as of 2026-12-22. The files on the share are updated daily; the readme there has the latest counts.
+Counts as of 2026-12-23. The files on the share are updated daily; the readme there has the latest counts.
 
 ## Read it
 
@@ -53,21 +53,21 @@ Outlets start at different dates. Compare counts per outlet: a higher yearly tot
 
 | Outlet | From | Records |
 | --- | --- | --- |
-| Sina Finance (新浪财经) | 2021-01 | 2,649,482 |
-| Tonghuashun (同花顺) | 2021-01 | 1,022,379 |
-| JRJ (金融界) | 2024-03 | 974,043 |
-| Eastmoney (东方财富) | 2021-01 | 965,064 |
-| Yuncaijing (云财经) | 2021-01 | 573,915 |
-| Wallstreetcn (华尔街见闻) | 2024-03 | 491,435 |
-| Phoenix Finance (凤凰财经) | 2024-03 | 293,732 |
-| Yicai (第一财经) | 2025-06 | 190,245 |
-| CLS (财联社) | 2025-02 | 157,764 |
+| Sina Finance (新浪财经) | 2021-01 | 2,651,371 |
+| Tonghuashun (同花顺) | 2021-01 | 1,023,053 |
+| JRJ (金融界) | 2024-03 | 974,779 |
+| Eastmoney (东方财富) | 2021-01 | 965,488 |
+| Yuncaijing (云财经) | 2021-01 | 574,000 |
+| Wallstreetcn (华尔街见闻) | 2024-03 | 492,073 |
+| Phoenix Finance (凤凰财经) | 2024-03 | 294,045 |
+| Yicai (第一财经) | 2025-06 | 190,538 |
+| CLS (财联社) | 2025-02 | 158,056 |
 
 ## Records per year
 
 | Year | Flashes | Filings | Headlines | CCTV news |
 | --- | --- | --- | --- | --- |
-| 2026 | 1,962,340 | 584,652 | 709,275 | 5,261 |
+| 2026 | 1,967,684 | 586,102 | 711,849 | 5,285 |
 | 2025 | 1,653,784 | 695,484 | 358,905 | 5,102 |
 | 2024 | 1,475,876 | 762,361 | 343,464 | 5,173 |
 | 2023 | 726,437 | 779,750 | 311,783 | 5,079 |

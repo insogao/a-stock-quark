@@ -5,8 +5,8 @@
   "en": "Broad-market index daily bars (9 indices)"
  },
  "description": {
-  "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-22，39,419 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
-  "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-22: 39,419 rows, one Parquet file per index, with date + OHLC + volume + turnover."
+  "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-23，39,428 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
+  "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-23: 39,428 rows, one Parquet file per index, with date + OHLC + volume + turnover."
  },
  "keywords": {
   "zh": [
@@ -115,11 +115,11 @@
  ],
  "coverage": {
   "start": "2005-01-04",
-  "end": "2026-12-22"
+  "end": "2026-12-23"
  },
- "rows": 39419,
+ "rows": 39428,
  "files": 9,
- "bytes": 2245188,
+ "bytes": 2246145,
  "state": {
   "sealed": 0,
   "open": 9

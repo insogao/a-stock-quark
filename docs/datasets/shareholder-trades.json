@@ -5,8 +5,8 @@
   "en": "Shareholder increases and decreases"
  },
  "description": {
-  "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-22，355,965 行；含持有人类型、增减方向、变动股数、比例与均价。",
-  "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-22: 355,965 rows with holder type, direction, shares, ratios and average price."
+  "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-23，356,014 行；含持有人类型、增减方向、变动股数、比例与均价。",
+  "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-23: 356,014 rows with holder type, direction, shares, ratios and average price."
  },
  "keywords": {
   "zh": [
@@ -162,11 +162,11 @@
  ],
  "coverage": {
   "start": "2010-01-04",
-  "end": "2026-12-22"
+  "end": "2026-12-23"
  },
- "rows": 355965,
+ "rows": 356014,
  "files": 1,
- "bytes": 6327705,
+ "bytes": 6329805,
  "state": {
   "sealed": 1,
   "open": 0

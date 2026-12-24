@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/stock-1m-gaps.md
-> 数据更新至: 2026-12-22 · 页面生成于: 2026-12-22 · 数据版本: v2.20261222.210026
+> 数据更新至: 2026-12-23 · 页面生成于: 2026-12-24 · 数据版本: v2.20261224.103225
 
 [首页](../index.html) / [数据集](index.html) / 1 分钟线缺口分类（2026-10 起）
 

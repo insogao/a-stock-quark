@@ -1,21 +1,21 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/quality.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/quality.md
-> Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: v2.20261222.210026
+> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
 
 [Home](index.html) / Data quality
 
 # Data quality and verification
 
-All 1,360 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.
+All 1,361 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.
 
 Numbers, not adjectives: every file has a SHA256, and key fields were re-aggregated from independent tick data and compared value by value. Everything below can be recomputed.
 
-- **Current data version**: `v2.20261222.210026`
-- **Files**: 1,360
-- **Rows**: 3,583,765,223
-- **Size**: 41.51 GB
-- **Date range**: 2011-01-04 .. 2026-12-22
+- **Current data version**: `v2.20261224.103225`
+- **Files**: 1,361
+- **Rows**: 3,585,142,340
+- **Size**: 41.52 GB
+- **Date range**: 2011-01-04 .. 2026-12-23
 
 **Free download**
 

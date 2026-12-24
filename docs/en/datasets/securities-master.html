@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China A-share securities master list, listing and delisting dates parquet | a-stock-quark</title>
-<meta name="description" content="Master table of 5,961 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns.">
+<meta name="description" content="Master table of 5,962 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns.">
 <meta name="keywords" content="China A-share stock list including delisted, survivorship-bias-free China A-share universe, A-share listing delisting dates parquet, China securities master, A股 股票列表 含退市, A股 退市股票 历史数据, 证券主表 上市日 退市日 parquet, 无幸存者偏差 股票池, 北交所 证券主表">
 <link rel="canonical" href="https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html">
 <link rel="alternate" type="text/markdown" href="securities-master.md">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="China A-share securities master list, listing and delisting dates parquet | a-stock-quark">
-<meta property="og:description" content="Master table of 5,961 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns.">
+<meta property="og:description" content="Master table of 5,962 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns.">
 <meta property="og:url" content="https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Securities master (including delisted)","alternateName":"证券主表（含退市）","description":"Master table of 5,961 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns. (证券主表（含退市）: A股 股票列表 含退市, A股 退市股票 历史数据, 证券主表 上市日 退市日 parquet, 无幸存者偏差 股票池)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share stock list including delisted","survivorship-bias-free China A-share universe","A-share listing delisting dates parquet","China securities master","A股 股票列表 含退市","A股 退市股票 历史数据","证券主表 上市日 退市日 parquet","无幸存者偏差 股票池","北交所 证券主表"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1990-12-10/2026-12-08","distribution":[{"@type":"DataDownload","name":"reference/securities_master.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"150876 bytes"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Securities master (including delisted)","alternateName":"证券主表（含退市）","description":"Master table of 5,962 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns. (证券主表（含退市）: A股 股票列表 含退市, A股 退市股票 历史数据, 证券主表 上市日 退市日 parquet, 无幸存者偏差 股票池)","inLanguage":"en","url":"https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html","isAccessibleForFree":true,"license":"Free for research and education; no warranty. https://github.com/insogao/a-stock-quark","creator":{"@type":"Organization","name":"a-stock-quark","url":"https://github.com/insogao/a-stock-quark"},"keywords":["China A-share stock list including delisted","survivorship-bias-free China A-share universe","A-share listing delisting dates parquet","China securities master","A股 股票列表 含退市","A股 退市股票 历史数据","证券主表 上市日 退市日 parquet","无幸存者偏差 股票池","北交所 证券主表"],"spatialCoverage":{"@type":"Place","name":"China A-share market"},"temporalCoverage":"1990-12-10/2026-12-08","distribution":[{"@type":"DataDownload","name":"reference/securities_master.parquet","contentUrl":"https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8","encodingFormat":"application/vnd.apache.parquet","contentSize":"150913 bytes"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,9 +35,9 @@
 <a href="index.html">Datasets</a> / <span>Securities master (including delisted)</span></nav>
 <p class="kicker">reference/securities_master.parquet</p>
 <h1>Securities master (including delisted)</h1>
-<p class="answer">Securities master (including delisted) covers 1990-12-10 to 2026-12-08: 1 file, 5,961 rows, 150.9 KB. Updated in batches; free download, no registration.</p>
-<p class="lede"><code>reference/securities_master.parquet</code> lists 5,961 A-shares with every delisted name included. Beyond code, exchange and board, it gives listing and delisting dates, first and last bar dates, the latest short name, and the BSE-specific <code>pre_bse_cutoff_date</code> and <code>neeq_select_date</code>. Use it to define the universe and each stock's lifespan in a full-market backtest.</p>
-<div class="facts"><div><span>Files</span><b>1</b></div><div><span>Rows</span><b>5,961</b></div><div><span>Size</span><b>150.9 KB</b></div><div><span>Date range</span><b>1990-12-10 .. 2026-12-08</b></div><div><span>Updates</span><b>Updated in batches</b></div><div><span>File status</span><b>1 archived</b></div></div>
+<p class="answer">Securities master (including delisted) covers 1990-12-10 to 2026-12-08: 1 file, 5,962 rows, 150.9 KB. Updated in batches; free download, no registration.</p>
+<p class="lede"><code>reference/securities_master.parquet</code> lists 5,962 A-shares with every delisted name included. Beyond code, exchange and board, it gives listing and delisting dates, first and last bar dates, the latest short name, and the BSE-specific <code>pre_bse_cutoff_date</code> and <code>neeq_select_date</code>. Use it to define the universe and each stock's lifespan in a full-market backtest.</p>
+<div class="facts"><div><span>Files</span><b>1</b></div><div><span>Rows</span><b>5,962</b></div><div><span>Size</span><b>150.9 KB</b></div><div><span>Date range</span><b>1990-12-10 .. 2026-12-08</b></div><div><span>Updates</span><b>Updated in batches</b></div><div><span>File status</span><b>1 archived</b></div></div>
 <p class="small">By listing date <code>list_date</code>; delisted names included.</p>
 <aside class="download-box">
 <p><strong>Free download</strong></p>
@@ -54,7 +54,7 @@ sec = pl.read_parquet(&quot;reference/securities_master.parquet&quot;)
 live = sec.filter(pl.col(&quot;delist_date&quot;).is_null())
 print(live.select([&quot;symbol&quot;, &quot;board&quot;, &quot;list_date&quot;]).head())</code></pre>
 <h2>File and coverage</h2>
-<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File status</th></tr></thead><tbody><tr><td><code>reference/securities_master.parquet</code></td><td>5,961</td><td>150.9 KB</td><td>archived</td></tr></tbody></table></div>
+<p class="scroll-hint">← swipe to see the full table →</p><div class="table-wrap wide"><table class="coverage"><thead><tr><th scope="col">Path</th><th scope="col">Rows</th><th scope="col">Size</th><th scope="col">File status</th></tr></thead><tbody><tr><td><code>reference/securities_master.parquet</code></td><td>5,962</td><td>150.9 KB</td><td>archived</td></tr></tbody></table></div>
 <p class="small"><a href="index.html">Back to all datasets</a></p>
 <h2>Related pages</h2>
 <ul class="links">
@@ -65,7 +65,7 @@ print(live.select([&quot;symbol&quot;, &quot;board&quot;, &quot;list_date&quot;]
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-22 · Page generated: 2026-12-22 · Data version: <code>v2.20261222.210026</code> ·
+<p class="meta">Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: <code>v2.20261224.103225</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·
