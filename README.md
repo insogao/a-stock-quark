@@ -45,6 +45,8 @@
 | **附赠 · Level-2 高频数据（十档盘口与逐笔 tick）** | 2026 年 9–11 月全市场十档盘口快照、逐笔委托与逐笔成交（CSV 版含股票、ETF 与可转债），同样免费 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV)（自动填入提取码 `dZqV`） |
 | **A 股财经新闻语料库** | 2021 年至今约 1410 万条中文财经文本：快讯（含正文）、上市公司公告标题与 PDF 链接、新闻标题、新闻联播文字稿，每日更新，适合情感分析、舆情因子与大模型训练 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/f7df62152196?pwd=9J1X)（自动填入提取码 `9J1X`）· [字段与说明](https://insogao.github.io/a-stock-quark/news-corpus.html) |
 
+> 💡 **没找到想要的数据？** [提交数据需求](https://github.com/insogao/a-stock-quark/issues/new?template=1-data-request.yml)，说说想要的品种、频率和时间段；已有相同需求的点个 👍，票数高的优先考虑。
+
 <!-- DATA_STATUS_START -->
 > **数据时间范围与状态**（每个交易日收盘后自动刷新）：![数据范围 2011-01-04 至 2026-12-24](https://img.shields.io/badge/数据范围-2011--01--04%20~%202026--12--24-brightgreen) · 行情覆盖 **`2011-01-04` 至 `2026-12-24`**（宽基指数日线自 `2005-01-04` 起） · 共 `1361` 个文件（`41.54 GB`）· 最近更新于 **`2026-12-24 18:04`**（北京时间）
 <!-- DATA_STATUS_END -->
@@ -290,7 +292,7 @@ print(chip.filter(pl.col("symbol") == "600000.XSHG").collect().tail(3))
 
 ## 更新日志与反馈
 
-完整更新记录见 [CHANGELOG.md](CHANGELOG.md)。数据问题欢迎在 [Issues](https://github.com/insogao/a-stock-quark/issues) 反馈。
+完整更新记录见 [CHANGELOG.md](CHANGELOG.md)。想要新的数据，请[提交数据需求](https://github.com/insogao/a-stock-quark/issues/new?template=1-data-request.yml)；发现数据有误，请[反馈数据问题](https://github.com/insogao/a-stock-quark/issues/new?template=2-data-problem.yml)。
 
 ## 支持本项目
 

@@ -1,0 +1,32 @@
+name: 数据需求 / Data request
+description: 想要哪种数据、哪个品种或哪段时间，告诉我们 / Tell us what data you need
+title: "[数据需求] "
+labels: ["data-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前可以先搜一下已有需求，有相同的直接点 👍，票数高的优先考虑。中文或英文都可以。
+        Please search existing requests first and add a 👍 if yours is already there.
+  - type: textarea
+    id: what
+    attributes:
+      label: 想要什么数据？ / What data do you need?
+      placeholder: 例：ETF 1 分钟线，2020 年至今 / e.g. ETF 1-minute bars since 2020
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 打算怎么用？ / What will you use it for?
+      description: 选填，方便确定字段和口径 / Optional
+  - type: dropdown
+    id: pack
+    attributes:
+      label: 希望怎么下载？ / Preferred packaging
+      description: 选填 / Optional
+      options:
+        - 单独的小包 / A small separate package
+        - 按月打包 / Monthly packages
+        - 放进主数据集一起更新 / Inside the main dataset
+        - 都可以 / No preference

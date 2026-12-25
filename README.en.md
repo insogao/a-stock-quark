@@ -44,6 +44,8 @@
 | **Bonus · Level-2 High-Frequency (10-Level Order Book & Ticks)** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), free offline download | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
 | **Chinese Financial News Corpus** | 14.1 million Chinese records since 2021: full-text newswire flashes, A-share filing titles with PDF links, headlines and CCTV news transcripts. Updated daily; for sentiment analysis, news factors and LLM training | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) (passcode `9J1X` pre-filled) · [Details](https://insogao.github.io/a-stock-quark/en/news-corpus.html) |
 
+> 💡 **Can't find the data you need?** [Request it here](https://github.com/insogao/a-stock-quark/issues/new?template=1-data-request.yml) with the instrument, frequency and date range. If someone has already asked, add a 👍; popular requests are considered first.
+
 <!-- DATA_STATUS_START -->
 > **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-24](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--24-brightgreen) · Market bars **`2011-01-04` to `2026-12-24`** (broad-market index daily bars since `2005-01-04`) · `1361` files (`41.54 GB`) · Last updated **`2026-12-24 18:04`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
 <!-- DATA_STATUS_END -->
@@ -277,7 +279,7 @@ March 2024 has 21 trading days, returning `21 × 241 = 5,061` bars. Plotting a s
 
 ## Changelog & Feedback
 
-See [CHANGELOG.md](CHANGELOG.md) for full release notes and daily update logs. Found a data issue or have a suggestion? Please open a [GitHub Issue](https://github.com/insogao/a-stock-quark/issues).
+See [CHANGELOG.md](CHANGELOG.md) for full release notes and daily update logs. Need more data? [Submit a data request](https://github.com/insogao/a-stock-quark/issues/new?template=1-data-request.yml). Found an error? [Report a data problem](https://github.com/insogao/a-stock-quark/issues/new?template=2-data-problem.yml).
 
 ## Support This Project
 

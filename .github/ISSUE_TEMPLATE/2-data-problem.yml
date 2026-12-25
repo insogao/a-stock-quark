@@ -1,0 +1,17 @@
+name: 数据问题 / Data problem
+description: 数据缺失、数值不对、链接打不开 / Missing or wrong data, broken links
+title: "[数据问题] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 遇到了什么问题？ / What went wrong?
+      placeholder: 例：某只股票某天缺少分钟线 / e.g. minute bars missing for one stock on one day
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: 文件路径、股票代码、日期 / File path, symbol, date
+      placeholder: stock/1d/2024.parquet，600000.XSHG，2024-03-01
