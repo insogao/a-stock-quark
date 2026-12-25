@@ -50,6 +50,20 @@
 > **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-24](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--24-brightgreen) · Market bars **`2011-01-04` to `2026-12-24`** (broad-market index daily bars since `2005-01-04`) · `1361` files (`41.54 GB`) · Last updated **`2026-12-24 18:04`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
 <!-- DATA_STATUS_END -->
 
+## Bi-monthly Packs (for smaller cloud drives)
+
+The main dataset is large. If your Quark Drive is short on space, save only the packs you need: **one separate pack every two months, each with its own link**.
+
+| Pack | Link |
+|---|---|
+| Current | None yet; planned to start after January 1, 2027 |
+
+**Save a pack to your own drive**: give the link to an AI agent that has the Quark Drive skill and ask it to save the link to your drive, or run the command below (requires a one-time QR login). You can also open the link and save it by hand.
+
+```bash
+node "<path/to/quark-drive.cjs>" saveas --url "<pack link>"
+```
+
 ## Why This Dataset
 
 - **Survivorship-bias-free full market**: Every Shanghai (SSE), Shenzhen (SZSE), and Beijing (BSE) A-share, including all delisted companies, paired with listing/delisting dates, ST/*ST intervals, suspensions, and daily price limits so backtests reflect the real historical investable universe.
