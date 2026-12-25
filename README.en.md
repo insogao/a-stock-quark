@@ -47,7 +47,7 @@
 > 💡 **Can't find the data you need?** [Request it here](https://github.com/insogao/a-stock-quark/issues/new?template=1-data-request.yml) with the instrument, frequency and date range. If someone has already asked, add a 👍; popular requests are considered first.
 
 <!-- DATA_STATUS_START -->
-> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-24](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--24-brightgreen) · Market bars **`2011-01-04` to `2026-12-24`** (broad-market index daily bars since `2005-01-04`) · `1361` files (`41.54 GB`) · Last updated **`2026-12-25 17:06`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
+> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-25](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--25-brightgreen) · Market bars **`2011-01-04` to `2026-12-25`** (broad-market index daily bars since `2005-01-04`) · `1362` files (`41.56 GB`) · Last updated **`2026-12-25 18:05`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
 <!-- DATA_STATUS_END -->
 
 ## Bi-monthly Packs (for smaller cloud drives)
