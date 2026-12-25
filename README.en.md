@@ -299,4 +299,4 @@ See [CHANGELOG.md](CHANGELOG.md) for full release notes and daily update logs. N
 
 If this free, daily-updated China A-share dataset saves you hours of data engineering and cleaning, consider giving the repo a ⭐ **Star** so it's easy to find later and helps more quant researchers discover it.
 
-The dataset is freely open for learning, research, and quantitative strategy development; the sync script is open-sourced under the [MIT License](LICENSE).
+The dataset is freely open for learning, research, and quantitative strategy development.
