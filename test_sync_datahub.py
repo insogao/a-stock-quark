@@ -148,7 +148,7 @@ def test_share_url_passcode_and_prefix_pruning() -> None:
     assert split_share_url("https://pan.quark.cn/s/abc?pwd=b9dp") == ("https://pan.quark.cn/s/abc", "b9dp")
     c = QuarkShareClient("cli.cjs", "https://pan.quark.cn/s/abc?pwd=b9dp")
     assert c.share_url == "https://pan.quark.cn/s/abc" and c.passcode == "b9dp"
-    assert c._share_args() == ["share-detail", "--url", "https://pan.quark.cn/s/abc", "--passcode", "b9dp"]
+    assert c._share_args() == ["share-detail", "--url", "https://pan.quark.cn/s/abc?pwd=b9dp", "--passcode", "b9dp"]
     assert QuarkShareClient("cli.cjs", "https://pan.quark.cn/s/abc?pwd=x", passcode="y").passcode == "y"
 
     pre = ("stock/1d/", "reference/trade_calendar.parquet")
@@ -156,3 +156,17 @@ def test_share_url_passcode_and_prefix_pruning() -> None:
     assert dir_may_contain("reference", pre)
     assert not dir_may_contain("stock/1m", pre) and not dir_may_contain("index", pre)
     assert dir_may_contain("anything", ())
+
+
+def test_list_dir_reads_every_page() -> None:
+    from sync_datahub import PAGE_SIZE, QuarkShareClient
+
+    everything = [{"fid": str(i), "filename": f"{i}.parquet"} for i in range(PAGE_SIZE * 2 + 3)]
+    c = QuarkShareClient("cli.cjs", "https://pan.quark.cn/s/abc?pwd=b9dp")
+
+    def fake_run(args: list[str]) -> dict:
+        page = int(args[args.index("--page") + 1])
+        return {"code": 0, "data": {"files": everything[(page - 1) * PAGE_SIZE: page * PAGE_SIZE]}}
+
+    c._run = fake_run
+    assert len(c._list_dir("root")) == len(everything)

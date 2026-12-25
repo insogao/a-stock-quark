@@ -21,6 +21,7 @@ from typing import Callable, Iterable
 from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 MAX_AUTO_DOWNLOAD_BYTES = 50_000_000  # strictly < 50 MB
+PAGE_SIZE = 50  # entries per share-detail page
 
 
 def sha256_file(path: Path) -> str:
@@ -67,23 +68,26 @@ class QuarkShareClient:
         self.prefixes = normalize_prefixes(prefixes)
 
     def _share_args(self) -> list[str]:
-        args = ["share-detail", "--url", self.share_url]
+        # The CLI only honours the passcode for sub-folders when it is part of the URL.
         if self.passcode:
-            args += ["--passcode", self.passcode]
-        return args
+            return ["share-detail", "--url", f"{self.share_url}?pwd={self.passcode}", "--passcode", self.passcode]
+        return ["share-detail", "--url", self.share_url]
 
-    def _run(self, args: list[str]) -> dict:
+    def _run(self, args: list[str], attempts: int = 3) -> dict:
         cmd = ["node", self.cli_path, *args, "--session-id", self.session_id, "--session-input", "sync datahub"]
-        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        lines = [ln.strip() for ln in (proc.stdout or "").splitlines() if ln.strip().startswith("{")]
-        for ln in reversed(lines):
-            try:
-                obj = json.loads(ln)
-                if obj.get("type") == "result":
-                    return obj
-            except json.JSONDecodeError:
-                continue
-        raise RuntimeError(f"Quark CLI returned no result JSON: {proc.stdout[:200]} {proc.stderr[:200]}")
+        for attempt in range(1, attempts + 1):
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            lines = [ln.strip() for ln in (proc.stdout or "").splitlines() if ln.strip().startswith("{")]
+            for ln in reversed(lines):
+                try:
+                    obj = json.loads(ln)
+                    if obj.get("type") == "result":
+                        return obj
+                except json.JSONDecodeError:
+                    continue
+            if attempt < attempts:  # the CLI occasionally exits without printing a result
+                time.sleep(2 * attempt)
+        raise RuntimeError(f"Quark CLI returned no result JSON: {(proc.stdout or '')[:200]} {(proc.stderr or '')[:200]}")
 
     def list_share_tree(self) -> dict[str, dict]:
         """Recursively map relative POSIX paths -> {fid, size, updated_at} in the shared folder."""
@@ -98,11 +102,24 @@ class QuarkShareClient:
         self._walk(root_dir_fid, "", index)
         return index
 
+    def _list_dir(self, pdir_fid: str) -> list[dict]:
+        """All entries of one shared folder; the CLI returns one page at a time."""
+        items: dict[str, dict] = {}
+        page = 1
+        while True:
+            res = self._run([*self._share_args(), "--pdir-fid", pdir_fid,
+                             "--page", str(page), "--size", str(PAGE_SIZE)])
+            if res.get("code") != 0:
+                raise RuntimeError(f"share-detail failed for pdir={pdir_fid} page={page}: {res}")
+            files = res.get("data", {}).get("files", [])
+            before = len(items)
+            items.update((it["fid"], it) for it in files)
+            if len(files) < PAGE_SIZE or len(items) == before:
+                return list(items.values())
+            page += 1
+
     def _walk(self, pdir_fid: str, prefix: str, index: dict[str, dict]) -> None:
-        res = self._run([*self._share_args(), "--pdir-fid", pdir_fid])
-        if res.get("code") != 0:
-            raise RuntimeError(f"share-detail failed for pdir={pdir_fid}: {res}")
-        for it in res.get("data", {}).get("files", []):
+        for it in self._list_dir(pdir_fid):
             rel = f"{prefix}/{it['filename']}" if prefix else it["filename"]
             if it.get("file_type") == "0":
                 if dir_may_contain(rel, self.prefixes):
