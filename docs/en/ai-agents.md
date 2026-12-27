@@ -43,6 +43,10 @@ Pick path prefixes for the task from the table; each one becomes a `--prefix` ar
 | Daily bars + adjustment | `stock/1d/`, `stock/adj_factor/`, `reference/trade_calendar.parquet` | 33 files, 255.3 MB |
 | One year of 1-minute bars | `stock/1m/2024/` (use the target year) | about 1.33 GB–4.05 GB per year |
 | All 1-minute bars | `stock/1m/` | 1,162 files, 40.68 GB |
+| All fundamentals | `fundamental/` | 131 files, 528.2 MB |
+| Statements + daily valuation | `fundamental/financials_pit/`, `fundamental/valuation_daily/` | 48 files, 511.5 MB |
+| Earnings guidance + flash reports | `fundamental/earnings_forecast/`, `fundamental/earnings_express/` | 47 files, 14.5 MB |
+| Dividends | `fundamental/dividends/` | 36 files, 2.2 MB |
 | Reference tables | `reference/` | 77 files, 412.0 MB |
 | Broad indices | `index/1d/`, `index/1m/` | 91 files, 212.9 MB |
 | Everything | no `--prefix` | 1,493 files, 42.09 GB |
@@ -58,6 +62,11 @@ python sync_datahub.py \
   --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" \
   --local-dir "./a-stock-data" \
   --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
+
+# fundamentals only: replace the last line with
+#   --prefix fundamental/
+# statements + daily valuation only:
+#   --prefix fundamental/financials_pit/ --prefix fundamental/valuation_daily/
 
 # everything: run the same command without any --prefix
 ```

@@ -50,8 +50,8 @@ x-default）、`<link rel="alternate" type="text/markdown">` 和 Open Graph 标�
 `FAQPage`，AI 助手页有 `HowTo` JSON-LD。
 
 `robots.txt` 对主流搜索与 AI 爬虫（GPTBot、ClaudeBot、PerplexityBot、Google-Extended、
-CCBot、Bingbot 等）显式 `Allow: /`，`sitemap.xml` 同时列出 HTML、Markdown 副本、
-`catalog.json`、`llms.txt` 与每个数据集的 `.json`。
+CCBot、Bingbot 等）显式 `Allow: /`，`sitemap.xml` 只列正式 HTML 页面（中英两版）；Markdown 副本、
+`catalog.json` 与每个数据集的 `.json` 由 `llms.txt` 和页面的 alternate 链接提供。
 
 Markdown 副本由 `mdrender.py` 从生成的 HTML 正文转换而来，不单独维护，改文案只需要改
 `content_*.py`。

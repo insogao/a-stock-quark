@@ -195,8 +195,8 @@ UI = {
 HOME = {
     "zh": {
         "h1": "A 股全市场 1 分钟 K 线与日线，{start_year} 年至今，免费下载",
-        "seo_title": "免费 A 股历史行情与高频数据下载：{start_year}–{end_year} 分钟级 K 线、日线与 Level-2 逐笔（免积分，Parquet）",
-        "desc": "免费免积分、无需 API Key，离线下载 A 股全市场（含退市）分钟级/分时 K 线、日线、复权因子、沪深300/中证500/中证1000/科创50/创业板指数与 {n_ref} 张参考表（方便回测），另附 Level-2 十档盘口与逐笔 tick 高频数据（CSV 版含 ETF 与可转债）：{files} 个 Parquet 文件、{gb} GB、{rows} 行，覆盖 {start} 至 {end}，每个交易日更新。",
+        "seo_title": "免费 A 股量化数据集：{start_year} 年至今分钟线、历史 PE/PB、财报与 Level-2 逐笔数据",
+        "desc": "免费下载沪深北全市场 A 股历史数据（含退市股票）：{start_year} 年至今 1 分钟线与日线、每日 PE/PB/PS、按公告日对齐的财务报表、业绩预告与分红、复权因子和宽基指数，另附 Level-2 十档盘口与逐笔数据。Parquet 格式，支持 Python、Polars、DuckDB，免注册，每个交易日更新。",
         "kicker": "免费 · 无需注册 · 每个交易日更新 · 最新交易日 {end}",
         "answer": "沪深北全市场 {sec_count} 只 A 股（含已退市）的 1 分钟 K 线、日线、复权因子、宽基指数和 {n_ref} 张参考表，{start_year} 年起每天 241 根完整分钟线，统一 Parquet 格式，每个交易日收盘后更新，每个文件都附 SHA256 校验码。",
         "hero_hint": "链接已含提取码 {code}，点开自动填入 · 本站无需注册 · 按年按月拆分，想要哪部分下哪部分",
@@ -233,7 +233,7 @@ print(df[df["symbol"] == "600000.XSHG"].head())""",
         "cta_quality": "看看校验方法与对照结果",
         "cta_faq": "常见问题",
         "cta_l2": "查看 Level-2 十档与逐笔数据（3 个月，免费）",
-        "kw": ["A股 1分钟K线", "A股 1分钟 数据 免费 下载 parquet", "A股 历史行情 下载",
+        "kw": ["A股 1分钟K线", "A股 历史 PE PB 数据", "A股 历史估值 数据", "A股 财务报表 数据集", "A股 1分钟 数据 免费 下载 parquet", "A股 历史行情 下载",
                "A股 分钟级 分时数据", "A股 高频数据", "tick 逐笔数据", "十档盘口",
                "A股 量化 数据集", "免积分 无需 API Key", "离线下载",
                "沪深300 中证500 中证1000 科创50 创业板", "ETF Level-2 逐笔",
@@ -242,8 +242,8 @@ print(df[df["symbol"] == "600000.XSHG"].head())""",
     },
     "en": {
         "h1": "Every China A-share, 1-minute and daily bars since {start_year}, free to download",
-        "seo_title": "Free China A-share historical & high-frequency data: 1-min, daily & Level-2 tick/order book ({start_year}–{end_year}, Parquet)",
-        "desc": "Free offline download, no registration or API key: full-market China A-share 1-minute & daily bars (incl. delisted, ready for backtesting), adj factors, CSI 300/500/1000, STAR 50, ChiNext indices and {n_ref} reference tables, plus Level-2 10-level order book & tick data (CSV incl. ETF & convertible bonds). {files} Parquet files, {gb} GB, {rows} rows from {start} to {end}, updated daily.",
+        "seo_title": "Free China A-share dataset: 1-minute bars since {start_year}, historical PE/PB, point-in-time financials & Level-2 ticks",
+        "desc": "Free full-market China A-share data incl. delisted stocks: 1-minute and daily bars since {start_year}, daily PE/PB/PS, point-in-time financial statements, earnings guidance, dividends, adjustment factors and indices, plus Level-2 order book and ticks. Parquet for Python, Polars and DuckDB, no registration, updated every trading day.",
         "kicker": "Free · no registration · updated every trading day · latest {end}",
         "answer": "1-minute bars, daily bars, adjustment factors, broad indices and {n_ref} reference tables for all {sec_count} Shanghai, Shenzhen and Beijing A-shares, delisted names included. A complete 241 bars per day since {start_year}, all in Parquet, updated after every trading close, with a SHA256 for every file.",
         "hero_hint": "The link already carries passcode {code} · no registration on this site · split by year and month, take only what you need",
@@ -280,7 +280,7 @@ print(df[df["symbol"] == "600000.XSHG"].head())""",
         "cta_quality": "See the verification method and results",
         "cta_faq": "FAQ",
         "cta_l2": "View the Level-2 depth and tick data (3 months, free)",
-        "kw": ["free China A-share 1-minute data download", "China A-share historical data parquet",
+        "kw": ["free China A-share 1-minute data download", "China A-share fundamental data", "point-in-time financial data China", "China A-share historical data parquet",
                "China A-share high-frequency data", "China A-share tick data", "10-level order book",
                "offline download no API key", "CSI 300 CSI 500 CSI 1000 STAR 50 ChiNext",
                "China ETF Level-2 tick CSV", "free China quant dataset",
@@ -643,6 +643,11 @@ python sync_datahub.py \\
   --local-dir "./a-stock-data" \\
   --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
 
+# fundamentals only: replace the last line with
+#   --prefix fundamental/
+# statements + daily valuation only:
+#   --prefix fundamental/financials_pit/ --prefix fundamental/valuation_daily/
+
 # everything: run the same command without any --prefix"""
 
 _LOAD_CODE = {
@@ -735,6 +740,10 @@ AI_AGENTS = {
              "{daily_pack_files} 个文件，{daily_pack_size}"],
             ["某一年的 1 分钟线", "`stock/1m/2024/`（换成目标年份）", "每年约 {m1_year_min}–{m1_year_max}"],
             ["全部 1 分钟线", "`stock/1m/`", "{m1_files} 个文件，{m1_gb} GB"],
+            ["全部基本面数据", "`fundamental/`", "{fund_files} 个文件，{fund_size}"],
+            ["历史财报与估值", "`fundamental/financials_pit/`、`fundamental/valuation_daily/`", "{finval_files} 个文件，{finval_size}"],
+            ["业绩预告与快报", "`fundamental/earnings_forecast/`、`fundamental/earnings_express/`", "{est_files} 个文件，{est_size}"],
+            ["分红送转", "`fundamental/dividends/`", "{div_files} 个文件，{div_size}"],
             ["参考表", "`reference/`", "{ref_files} 个文件，{ref_size}"],
             ["宽基指数", "`index/1d/`、`index/1m/`", "{idx_files} 个文件，{idx_size}"],
             ["全部数据", "不加 `--prefix`", "{files} 个文件，{gb} GB"],
@@ -817,6 +826,10 @@ AI_AGENTS = {
              "{daily_pack_files} files, {daily_pack_size}"],
             ["One year of 1-minute bars", "`stock/1m/2024/` (use the target year)", "about {m1_year_min}–{m1_year_max} per year"],
             ["All 1-minute bars", "`stock/1m/`", "{m1_files} files, {m1_gb} GB"],
+            ["All fundamentals", "`fundamental/`", "{fund_files} files, {fund_size}"],
+            ["Statements + daily valuation", "`fundamental/financials_pit/`, `fundamental/valuation_daily/`", "{finval_files} files, {finval_size}"],
+            ["Earnings guidance + flash reports", "`fundamental/earnings_forecast/`, `fundamental/earnings_express/`", "{est_files} files, {est_size}"],
+            ["Dividends", "`fundamental/dividends/`", "{div_files} files, {div_size}"],
             ["Reference tables", "`reference/`", "{ref_files} files, {ref_size}"],
             ["Broad indices", "`index/1d/`, `index/1m/`", "{idx_files} files, {idx_size}"],
             ["Everything", "no `--prefix`", "{files} files, {gb} GB"],

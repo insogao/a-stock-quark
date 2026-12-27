@@ -43,6 +43,10 @@ node --version     # the drive skill's CLI runs on Node.js
 | 日线 + 复权 | `stock/1d/`、`stock/adj_factor/`、`reference/trade_calendar.parquet` | 33 个文件，255.3 MB |
 | 某一年的 1 分钟线 | `stock/1m/2024/`（换成目标年份） | 每年约 1.33 GB–4.05 GB |
 | 全部 1 分钟线 | `stock/1m/` | 1,162 个文件，40.68 GB |
+| 全部基本面数据 | `fundamental/` | 131 个文件，528.2 MB |
+| 历史财报与估值 | `fundamental/financials_pit/`、`fundamental/valuation_daily/` | 48 个文件，511.5 MB |
+| 业绩预告与快报 | `fundamental/earnings_forecast/`、`fundamental/earnings_express/` | 47 个文件，14.5 MB |
+| 分红送转 | `fundamental/dividends/` | 36 个文件，2.2 MB |
 | 参考表 | `reference/` | 77 个文件，412.0 MB |
 | 宽基指数 | `index/1d/`、`index/1m/` | 91 个文件，212.9 MB |
 | 全部数据 | 不加 `--prefix` | 1,493 个文件，42.09 GB |
@@ -58,6 +62,11 @@ python sync_datahub.py \
   --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" \
   --local-dir "./a-stock-data" \
   --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
+
+# fundamentals only: replace the last line with
+#   --prefix fundamental/
+# statements + daily valuation only:
+#   --prefix fundamental/financials_pit/ --prefix fundamental/valuation_daily/
 
 # everything: run the same command without any --prefix
 ```

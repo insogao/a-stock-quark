@@ -130,6 +130,12 @@ The agent downloads only your selected prefixes, verifies every file's SHA256 ag
 python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" --local-dir "./a-stock-data" --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
 ```
 
+For statements and daily valuation only, use these prefixes; `--prefix fundamental/` gets every fundamental table:
+
+```bash
+python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" --local-dir "./a-stock-data" --prefix fundamental/financials_pit/ --prefix fundamental/valuation_daily/
+```
+
 - `--cli` points to `quark-drive.cjs` from the official Quark Drive tool [`quark-clouddrive/quarkclouddrive_offical`](https://github.com/quark-clouddrive/quarkclouddrive_offical); setup details are on the [For AI Agents](https://insogao.github.io/a-stock-quark/en/ai-agents.html) page.
 - Pass multiple `--prefix` arguments to sync only the directories/files you need; omit all `--prefix` flags to sync the entire dataset.
 - Re-run the exact same command after any trading close for incremental daily updates.

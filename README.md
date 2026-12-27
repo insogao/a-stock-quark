@@ -147,6 +147,12 @@ AI 会按需下载你要的目录，逐个文件校验 SHA256；之后每个交�
 python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" --local-dir "./a-stock-data" --prefix stock/1d/ --prefix stock/adj_factor/ --prefix reference/trade_calendar.parquet
 ```
 
+只要财报和每日估值，换成下面的路径；写 `--prefix fundamental/` 则包含全部基本面数据：
+
+```bash
+python sync_datahub.py --cli "<path/to/quark-drive.cjs>" --share-url "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8" --local-dir "./a-stock-data" --prefix fundamental/financials_pit/ --prefix fundamental/valuation_daily/
+```
+
 - `--cli` 是夸克网盘官方工具 [`quark-clouddrive/quarkclouddrive_offical`](https://github.com/quark-clouddrive/quarkclouddrive_offical) 的命令行入口 `quark-drive.cjs`，配置方法见 [使用方法.md](使用方法.md)。
 - `--prefix` 可以写多个，只同步这些路径；去掉全部 `--prefix` 就同步全部数据。
 - 日常更新重跑同一条命令即可。

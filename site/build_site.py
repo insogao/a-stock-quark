@@ -295,6 +295,9 @@ def global_tokens(stats: dict, aggs: dict, files: list[dict]) -> dict:
     year_sizes = [g["bytes"] for g in m1["years"].values()] or [0]
     ref_n, ref_b = size_of(["reference/"])
     idx_n, idx_b = size_of(["index/"])
+    fund = {k: size_of([f"fundamental/{t}" for t in tables]) for k, tables in {
+        "fund": ("",), "finval": ("financials_pit/", "valuation_daily/"),
+        "est": ("earnings_forecast/", "earnings_express/"), "div": ("dividends/",)}.items()}
     dp_n, dp_b = size_of(["stock/1d/", "stock/adj_factor/", "reference/trade_calendar.parquet"])
     d2024 = next((f for f in files if f["path"] == "stock/1d/2024.parquet"), {})
     n_market = len(MARKET_DATASETS)
@@ -306,6 +309,8 @@ def global_tokens(stats: dict, aggs: dict, files: list[dict]) -> dict:
         "start_year": stats["start"][:4], "end_year": stats["end"][:4],
         "n": len(DATASETS), "n_market": n_market, "n_ref": len(REFERENCE_DATASETS), "n_fund": len(FUNDAMENTAL_DATASETS),
         "ref_files": fmt_int(ref_n), "ref_size": fmt_size(ref_b),
+        **{f"{k}_files": fmt_int(n) for k, (n, _) in fund.items()},
+        **{f"{k}_size": fmt_size(b) for k, (_, b) in fund.items()},
         "idx_files": fmt_int(idx_n), "idx_size": fmt_size(idx_b),
         "sec_count": fmt_int(aggs["securities-master"]["rows"]),
         "cal_start": aggs["trade-calendar"]["start"] or "",
@@ -1168,12 +1173,12 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
         "- English: free China A-share 1-minute data download, China A-share historical daily OHLCV Parquet, "
         "survivorship-bias-free China stock dataset, delisted A-shares, ex-dividend adjustment factors, "
         "CSI 300 / CSI 500 / CSI 1000 / SSE Composite / ChiNext / STAR 50, daily price limits, ST/*ST history, "
-        "suspensions, trading calendar, point-in-time share capital, daily market cap & turnover, "
+        "suspensions, trading calendar, point-in-time financial statements, historical daily PE / PB / PS, earnings guidance, dividends, point-in-time share capital, daily market cap & turnover, "
         "Shenwan 2014 & 2021 industry classification, chip distribution, restricted share unlock schedule, "
         "shareholder insider trades, BSE 920xxx code map, Level-2 10-level order book & tick trades, Polars / DuckDB / pandas.",
         "- 中文：A股 1分钟线 免费下载 Parquet、A股 历史数据 下载、A股 日线 量化数据集、含退市股票 无幸存者偏差、"
         "复权因子 前复权 后复权、宽基指数 沪深300 中证1000 中证500 上证指数 创业板指 科创50、涨跌停价、ST 历史区间、"
-        "停牌日、交易日历、证券主表、每日总市值 流通市值 换手率、股本变更 防未来函数、申万行业 2014 2021、"
+        "停牌日、交易日历、证券主表、历史 PE PB PS 估值、财务报表 公告日 可用日、业绩预告 业绩快报、分红送转、每日总市值 流通市值 换手率、股本变更 防未来函数、申万行业 2014 2021、"
         "筹码分布、限售解禁、股东增减持、北交所 代码映射、Level-2 十档盘口 逐笔成交 逐笔委托、无需注册、SHA256 校验。",
         "",
         "## Directory layout",
@@ -1196,7 +1201,7 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
         "https://github.com/quark-clouddrive/quarkclouddrive_offical and locate its `quark-drive.cjs`.",
         "3. Run the skill's `login` and let the user scan the QR code; confirm with `get-user-info`.",
         "4. Choose the scope for the task (path prefixes such as `stock/1d/`, `stock/adj_factor/`, "
-        "`reference/trade_calendar.parquet`); the full dataset is optional.",
+        "`reference/trade_calendar.parquet`, or `fundamental/` for statements, daily valuation, earnings guidance and dividends); the full dataset is optional.",
         f"5. Run `python sync_datahub.py --cli <path/to/quark-drive.cjs> --share-url \"{SHARE_FULL}\" "
         "--local-dir ./a-stock-data --prefix stock/1d/ ...` (omit --prefix for everything). "
         "It downloads only changed files and verifies SHA256.",
@@ -1531,30 +1536,23 @@ def main() -> int:
     write_text(out_dir / "llms-full.txt", build_llms_full(aggs, stats, tpl))
     written += ["catalog.json", "llms.txt", "llms-full.txt"]
 
-    # sitemap: html + markdown twins (with hreflang) + machine files + robots
+    # sitemap: canonical HTML pages only. Markdown twins are reachable through llms.txt and
+    # rel=alternate, JSON records through catalog.json.
     pages = ("index.html", "datasets/index.html", "level2.html", "news-corpus.html", "ai-agents.html",
              "quality.html", "faq.html")
     page_rels = list(pages) + [f"datasets/{ds['id']}.html" for ds in DATASETS]
     entries = []
     for zh_rel in page_rels:
-        for ext_rel in (zh_rel, re.sub(r"\.html$", ".md", zh_rel)):
-            zh_url = page_url(ext_rel)
-            en_url = page_url("en/" + ext_rel)
-            for loc in (zh_url, en_url):
-                entries.append(
-                    f"<url><loc>{html.escape(loc)}</loc><lastmod>{built_at}</lastmod>"
-                    f'<xhtml:link rel="alternate" hreflang="zh-CN" href="{html.escape(zh_url)}"/>'
-                    f'<xhtml:link rel="alternate" hreflang="en" href="{html.escape(en_url)}"/>'
-                    f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(zh_url)}"/>'
-                    "</url>"
-                )
-    extra = ["llms.txt", "llms-full.txt", "catalog.json"]
-    extra += [f"datasets/{ds['id']}.json" for ds in DATASETS]
-    for rel in extra:
-        entries.append(
-            f"<url><loc>{html.escape(_BASE + '/' + rel)}</loc>"
-            f"<lastmod>{built_at}</lastmod></url>"
-        )
+        zh_url = page_url(zh_rel)
+        en_url = page_url("en/" + zh_rel)
+        for loc in (zh_url, en_url):
+            entries.append(
+                f"<url><loc>{html.escape(loc)}</loc><lastmod>{built_at}</lastmod>"
+                f'<xhtml:link rel="alternate" hreflang="zh-CN" href="{html.escape(zh_url)}"/>'
+                f'<xhtml:link rel="alternate" hreflang="en" href="{html.escape(en_url)}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(zh_url)}"/>'
+                "</url>"
+            )
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
