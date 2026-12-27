@@ -13,6 +13,8 @@ Free · no registration · updated every trading day · latest 2026-12-25
 
 The link already carries passcode D7f8 · no registration on this site · split by year and month, take only what you need
 
+[github.com/insogao/a-stock-quark](https://github.com/insogao/a-stock-quark) Useful? A star helps others find it.
+
 - **Date span**: 2011–2026 — 2011-01-04 to 2026-12-25
 - **Stocks**: 5,963 — whole market, delisted included
 - **Total size**: 42.09 GB — 1,493 files, each under 48 MB
