@@ -35,6 +35,7 @@ from pathlib import Path
 # absolute paths and would show up in the public scan).
 sys.dont_write_bytecode = True
 
+from content_fundamental import FUNDAMENTAL_DATASETS
 from content_market import MARKET_DATASETS
 from content_news import MEDIA_EN, NEWS, NEWS_CODE, NEWS_SETS, NEWS_SHARE_CODE, NEWS_SHARE_URL
 from content_pages import AI_AGENTS, FAQ, HOME, L2, QUALITY, UI
@@ -62,7 +63,7 @@ TITLE_SUFFIX = "a-stock-quark"
 REDIRECT_OLD = "l2-" + "trial"
 TODAY = date.today().isoformat()
 
-DATASETS = MARKET_DATASETS + REFERENCE_DATASETS
+DATASETS = MARKET_DATASETS + FUNDAMENTAL_DATASETS + REFERENCE_DATASETS
 
 INDEX_NAMES = {
     "000001.SH": ("上证指数", "SSE Composite"),
@@ -303,7 +304,7 @@ def global_tokens(stats: dict, aggs: dict, files: list[dict]) -> dict:
         "rows_bn": f"{stats['rows'] / 1e9:.2f}",
         "start": stats["start"], "end": stats["end"],
         "start_year": stats["start"][:4], "end_year": stats["end"][:4],
-        "n": len(DATASETS), "n_market": n_market, "n_ref": len(DATASETS) - n_market,
+        "n": len(DATASETS), "n_market": n_market, "n_ref": len(REFERENCE_DATASETS), "n_fund": len(FUNDAMENTAL_DATASETS),
         "ref_files": fmt_int(ref_n), "ref_size": fmt_size(ref_b),
         "idx_files": fmt_int(idx_n), "idx_size": fmt_size(idx_b),
         "sec_count": fmt_int(aggs["securities-master"]["rows"]),
@@ -1016,7 +1017,7 @@ def build_catalog(aggs: dict, stats: dict) -> dict:
             "main": {"url": SHARE_FULL, "share_url": SHARE_URL, "passcode": SHARE_CODE,
                      "layout": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet, stock/1d/<YYYY>.parquet, "
                                "stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, "
-                               "index/1m/<code>/<YYYY>.parquet, reference/, manifest.json"},
+                               "index/1m/<code>/<YYYY>.parquet, fundamental/<table>/<YYYY>.parquet, reference/, manifest.json"},
             "level2": {"url": L2_SHARE_FULL, "share_url": L2_SHARE_URL, "passcode": L2_SHARE_CODE,
                        "coverage": "2026-09 to 2026-11, 59 trading days",
                        "formats": "CSV (stocks, ETFs, convertible bonds) and a stocks Parquet set for 2026-11"},
@@ -1041,13 +1042,13 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
         f"> Free, public China A-share market dataset, no registration: {fmt_int(stats['files'])} Parquet files, "
         f"{fmt_size(stats['bytes'])} and {fmt_int(stats['rows'])} rows, with 1-minute and daily bars "
         f"for the whole market including delisted names from {stats['start']} to {stats['end']}, "
-        f"{len(DATASETS)} datasets including {tpl['n_ref']} reference tables, plus Level-2 depth and tick data "
+        f"{len(DATASETS)} datasets including {tpl['n_fund']} fundamental and {tpl['n_ref']} reference tables, plus Level-2 depth and tick data "
         f"for 2026-09 to 2026-11. Download (passcode included in the link): {SHARE_FULL} ; "
         "updated every trading day.",
         "",
         f"> 免费公开的 A 股全市场量化数据集（沪深北全市场含退市，无需注册）：共 {fmt_int(stats['files'])} 个 Parquet 文件、"
         f"{fmt_size(stats['bytes'])}、{fmt_int(stats['rows'])} 行，包含 {stats['start']} 至 {stats['end']} "
-        f"每天 241 根完整 1 分钟 K 线与日线、复权因子、宽基指数与 {tpl['n_ref']} 张参考表（证券主表、交易日历、ST、停牌、涨跌停价、"
+        f"每天 241 根完整 1 分钟 K 线与日线、复权因子、宽基指数、{tpl['n_fund']} 张基本面表与 {tpl['n_ref']} 张参考表（证券主表、交易日历、ST、停牌、涨跌停价、"
         f"每日股本与市值、申万行业 2014/2021、筹码分布、限售解禁、股东增减持、北交所代码映射），另附 2026 年 9–11 月 "
         f"Level-2 十档盘口与逐笔成交。网盘直达（自动填码）：{SHARE_FULL} ；每个交易日收盘后更新。",
         "",
@@ -1147,7 +1148,7 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
         f"{fmt_int(stats['rows'])} rows.",
         f"- 1-minute and daily bars cover {stats['start']} to {stats['end']}, 241 one-minute bars per trading day.",
         f"- {len(DATASETS)} datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over "
-        f"{tpl['idx1d_n']} series, index 1-minute bars over {tpl['idx1m_n']} series, and {tpl['n_ref']} reference tables.",
+        f"{tpl['idx1d_n']} series, index 1-minute bars over {tpl['idx1m_n']} series, and {tpl['n_fund']} fundamental and {tpl['n_ref']} reference tables.",
         f"- {tpl['sec_count']} securities including delisted names (survivorship-bias-free universe across SSE, SZSE, and BSE).",
         f"- Every file is under 48 MB (largest {tpl['max_mb']}).",
         f"- Download (passcode {SHARE_CODE} included in the link): {SHARE_FULL}",
@@ -1158,7 +1159,7 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
         "- 免费公开的 A 股全市场量化数据集（沪深北全市场，含已退市股票，避开幸存者偏差），无需注册，每个交易日收盘后更新。",
         f"- 共 {fmt_int(stats['files'])} 个 Parquet 文件、{fmt_size(stats['bytes'])}、{fmt_int(stats['rows'])} 行，单个文件均小于 48 MB（最大 {tpl['max_mb']}）。",
         f"- 股票 1 分钟 K 线与日线覆盖 {stats['start']} 至 {stats['end']}，每天 241 根完整分钟线（09:30 开盘集合竞价至 15:00 收盘）。",
-        f"- 共 {len(DATASETS)} 个数据集：股票 1 分钟线、股票日线、复权因子、{tpl['idx1d_n']} 个宽基指数日线、{tpl['idx1m_n']} 个宽基指数 1 分钟线，以及 {tpl['n_ref']} 张参考表（覆盖 {tpl['sec_count']} 只含退市 A 股）。",
+        f"- 共 {len(DATASETS)} 个数据集：股票 1 分钟线、股票日线、复权因子、{tpl['idx1d_n']} 个宽基指数日线、{tpl['idx1m_n']} 个宽基指数 1 分钟线，{tpl['n_fund']} 张基本面表（财报、每日估值、业绩预告、业绩快报、分红），以及 {tpl['n_ref']} 张参考表（覆盖 {tpl['sec_count']} 只含退市 A 股）。",
         f"- 免费下载（链接已含提取码 {SHARE_CODE}，自动填入）：{SHARE_FULL}",
         f"- 附赠 Level-2 十档盘口、逐笔委托与逐笔成交（2026 年 9–11 月，提取码 {L2_SHARE_CODE}）：{L2_SHARE_FULL}",
         "",
@@ -1183,6 +1184,7 @@ def build_llms_full(aggs: dict, stats: dict, tpl: dict) -> str:
         "stock/adj_factor/<YYYY>.parquet",
         "index/1d/<code>.parquet",
         "index/1m/<code>/<YYYY>.parquet",
+        "fundamental/<table>/<YYYY>.parquet",
         "reference/…",
         "manifest.json",
         "```",
@@ -1410,7 +1412,7 @@ def main() -> int:
         other = "en" if lang == "zh" else "zh"
         title = (f"A 股数据集总览：1 分钟线、日线、复权因子、指数与 {tpl['n_ref']} 张参考表（Parquet）"
                  if lang == "zh" else
-                 f"Dataset index: A-share 1-minute, daily, adjustment, index and {tpl['n_ref']} reference tables (Parquet)")
+                 f"Dataset index: A-share 1-minute, daily, adjustment, index and {tpl['n_fund']} fundamental and {tpl['n_ref']} reference tables (Parquet)")
         desc = UI[lang]["datasets_answer"]
         cat_root = base + ("/en/" if lang == "en" else "/")
         idx_kw = bilingual_kw(ds_idx_kw_zh, ds_idx_kw_en, lang)

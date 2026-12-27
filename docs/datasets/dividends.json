@@ -1,0 +1,181 @@
+{
+ "id": "dividends",
+ "name": {
+  "zh": "分红送转",
+  "en": "Dividends and share distributions"
+ },
+ "description": {
+  "zh": "A 股分红送转，272,175 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。",
+  "en": "China A-share dividends and share distributions: 272,175 rows by stage, with record, ex and pay dates."
+ },
+ "keywords": {
+  "zh": [
+   "A股 分红 历史数据",
+   "送转 除权日 数据",
+   "股息 数据 parquet"
+  ],
+  "en": [
+   "China A-share dividend history",
+   "ex-dividend dates parquet"
+  ]
+ },
+ "path_pattern": "fundamental/dividends/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/dividends.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/dividends.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/dividends.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "report_period",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "报告期",
+    "en": "Fiscal period end"
+   }
+  },
+  {
+   "name": "announcement_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "公告日",
+    "en": "Announcement date"
+   }
+  },
+  {
+   "name": "available_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "回测可用日：公告后的下一个交易日",
+    "en": "First usable day: next trading day after publication"
+   }
+  },
+  {
+   "name": "version_seq",
+   "type": "int32",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "第几版，0 为首个版本",
+    "en": "Version number, 0 = first"
+   }
+  },
+  {
+   "name": "is_restatement",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否为修订版",
+    "en": "Whether the row is a revision"
+   }
+  },
+  {
+   "name": "progress",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "阶段：预案、股东大会通过、实施等",
+    "en": "Stage, in Chinese"
+   }
+  },
+  {
+   "name": "cash_dividend_pre_tax / _after_tax",
+   "type": "double",
+   "unit": {
+    "zh": "元/股",
+    "en": "CNY/share"
+   },
+   "notes": {
+    "zh": "税前 / 税后每股派息",
+    "en": "Cash per share before / after tax"
+   }
+  },
+  {
+   "name": "share_dividend_per_share",
+   "type": "double",
+   "unit": {
+    "zh": "股",
+    "en": "shares"
+   },
+   "notes": {
+    "zh": "每股送转合计",
+    "en": "Bonus and conversion shares per share"
+   }
+  },
+  {
+   "name": "record_date / ex_date / pay_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "登记日 / 除权日 / 派息日",
+    "en": "Record / ex / pay date"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "1991-02-26",
+  "end": "2026-12-26"
+ },
+ "rows": 272175,
+ "files": 36,
+ "bytes": 2188640,
+ "state": {
+  "sealed": 35,
+  "open": 1
+ },
+ "update": {
+  "zh": "每个交易日更新",
+  "en": "Updated every trading day"
+ },
+ "usage_notes": {
+  "zh": [
+   "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+   "文件按 available_date 的年份存放，读取时把所有年份一起读。",
+   "每股派息和送转比例都是每 1 股的数值。算实际分红时只取 progress 为 实施 的行。"
+  ],
+  "en": [
+   "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+   "Files are split by the year of available_date; read all years together.",
+   "Per-share figures are per 1 share. Use rows with progress = 实施 (implemented) for actual payouts."
+  ]
+ },
+ "read_example": "import polars as pl\n\nd = pl.read_parquet(\"fundamental/dividends/*.parquet\")\npaid = d.filter((pl.col(\"progress\") == \"实施\") & (pl.col(\"symbol\") == \"600519.XSHG\"))\nprint(paid.select(\"report_period\", \"ex_date\", \"cash_dividend_pre_tax\").tail(3))",
+ "download": {
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
+ }
+}

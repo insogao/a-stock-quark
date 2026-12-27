@@ -1,0 +1,269 @@
+{
+ "id": "financials",
+ "name": {
+  "zh": "财务报表与指标（按可用日）",
+  "en": "Financial statements and ratios (point-in-time)"
+ },
+ "description": {
+  "zh": "A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,787 行，保留历次修订，每行标明回测可用日。",
+  "en": "China A-share revenue, profit, balance sheet, cash flow, ROE and ROIC: 354,787 rows, revisions kept, each with its first usable day."
+ },
+ "keywords": {
+  "zh": [
+   "A股 财务数据 下载",
+   "PIT 财务数据",
+   "ROE ROIC 历史数据",
+   "A股 财报 parquet"
+  ],
+  "en": [
+   "China A-share point-in-time fundamentals",
+   "A-share financial statements download",
+   "ROE ROIC history parquet"
+  ]
+ },
+ "path_pattern": "fundamental/financials_pit/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/financials.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/financials.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/financials.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "report_period",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "报告期",
+    "en": "Fiscal period end"
+   }
+  },
+  {
+   "name": "announcement_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "公告日",
+    "en": "Announcement date"
+   }
+  },
+  {
+   "name": "available_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "回测可用日：公告后的下一个交易日",
+    "en": "First usable day: next trading day after publication"
+   }
+  },
+  {
+   "name": "version_seq",
+   "type": "int32",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "第几版，0 为首个版本",
+    "en": "Version number, 0 = first"
+   }
+  },
+  {
+   "name": "is_restatement",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否为修订版",
+    "en": "Whether the row is a revision"
+   }
+  },
+  {
+   "name": "revision_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "本版数字的实际公告日",
+    "en": "Publication date of this version"
+   }
+  },
+  {
+   "name": "total_revenue / revenue",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "营业总收入 / 营业收入",
+    "en": "Total / operating revenue"
+   }
+  },
+  {
+   "name": "net_profit_parent",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "归母净利润（另有 _q 单季、_ttm 滚动四季）",
+    "en": "Net profit to parent (_q quarter, _ttm trailing year)"
+   }
+  },
+  {
+   "name": "net_profit_parent_deducted",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "扣非归母净利润",
+    "en": "Net profit excluding non-recurring items"
+   }
+  },
+  {
+   "name": "total_assets / total_liabilities / equity_parent",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "总资产 / 总负债 / 归母净资产",
+    "en": "Assets / liabilities / parent equity"
+   }
+  },
+  {
+   "name": "cashflow_operating / _investing / _financing",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "经营 / 投资 / 筹资现金流净额",
+    "en": "Operating / investing / financing cash flow"
+   }
+  },
+  {
+   "name": "roe / roe_deducted / roa / roic",
+   "type": "double",
+   "unit": {
+    "zh": "%",
+    "en": "%"
+   },
+   "notes": {
+    "zh": "回报率",
+    "en": "Return ratios"
+   }
+  },
+  {
+   "name": "gross_margin / net_margin / debt_to_assets",
+   "type": "double",
+   "unit": {
+    "zh": "%",
+    "en": "%"
+   },
+   "notes": {
+    "zh": "毛利率 / 净利率 / 资产负债率",
+    "en": "Margins and leverage"
+   }
+  },
+  {
+   "name": "revenue_yoy / net_profit_parent_yoy",
+   "type": "double",
+   "unit": {
+    "zh": "%",
+    "en": "%"
+   },
+   "notes": {
+    "zh": "营收 / 归母净利润同比",
+    "en": "Year-on-year growth"
+   }
+  },
+  {
+   "name": "is_financial",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否银行、保险、证券",
+    "en": "Bank, insurer or broker"
+   }
+  },
+  {
+   "name": "original_overwritten",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "首发数字是否已被覆盖",
+    "en": "First-published figures replaced"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "1995-07-05",
+  "end": "2026-12-16"
+ },
+ "rows": 354787,
+ "files": 32,
+ "bytes": 76425401,
+ "state": {
+  "sealed": 31,
+  "open": 1
+ },
+ "update": {
+  "zh": "每个交易日更新",
+  "en": "Updated every trading day"
+ },
+ "usage_notes": {
+  "zh": [
+   "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+   "文件按 available_date 的年份存放，读取时把所有年份一起读。",
+   "金额单位为元；ROE、利润率、同比为百分数。",
+   "original_overwritten = true 表示首次公布的数字已被更正覆盖，该行是更正后的数字。"
+  ],
+  "en": [
+   "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+   "Files are split by the year of available_date; read all years together.",
+   "Amounts are in CNY; ROE, margins and YoY are percentages.",
+   "original_overwritten = true means the first-published figures were replaced and only the corrected ones survive."
+  ]
+ },
+ "read_example": "import polars as pl\nfrom datetime import date\n\nt = date(2024, 5, 6)\nfin = (pl.scan_parquet(\"fundamental/financials_pit/*.parquet\")\n         .filter(pl.col(\"available_date\") <= t)\n         .sort(\"symbol\", \"report_period\", \"version_seq\")\n         .group_by(\"symbol\", maintain_order=True).last()\n         .collect())\nprint(fin.select(\"symbol\", \"report_period\", \"available_date\", \"roe\").head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
+ }
+}

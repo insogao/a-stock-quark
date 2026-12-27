@@ -1,0 +1,147 @@
+{
+ "id": "valuation-daily",
+ "name": {
+  "zh": "每日估值 PE / PB / PS（2011–2026）",
+  "en": "Daily PE / PB / PS (2011–2026)"
+ },
+ "description": {
+  "zh": "A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-25，14,433,334 行，只用当时已公布的财报计算。",
+  "en": "Daily PE, PB, PS, dividend yield and market cap for China A-shares, 2011-01-04 to 2026-12-25: 14,433,334 rows computed only from reports already published."
+ },
+ "keywords": {
+  "zh": [
+   "A股 历史 PE PB 下载",
+   "每日估值 数据",
+   "A股 市盈率 历史数据",
+   "股息率 历史 parquet"
+  ],
+  "en": [
+   "China A-share PE PB history",
+   "daily valuation data parquet",
+   "A-share dividend yield history"
+  ]
+ },
+ "path_pattern": "fundamental/valuation_daily/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/valuation-daily.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/valuation-daily.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/valuation-daily.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "交易日",
+    "en": "Trading day"
+   }
+  },
+  {
+   "name": "close",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "不复权收盘价",
+    "en": "Raw close"
+   }
+  },
+  {
+   "name": "total_mv",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "总市值",
+    "en": "Total market value"
+   }
+  },
+  {
+   "name": "pe_ttm / pb / ps_ttm",
+   "type": "double",
+   "unit": {
+    "zh": "倍",
+    "en": "x"
+   },
+   "notes": {
+    "zh": "市盈率 / 市净率 / 市销率",
+    "en": "PE / PB / PS"
+   }
+  },
+  {
+   "name": "dividend_yield_ttm",
+   "type": "double",
+   "unit": {
+    "zh": "%",
+    "en": "%"
+   },
+   "notes": {
+    "zh": "近一年股息率",
+    "en": "Trailing dividend yield"
+   }
+  },
+  {
+   "name": "income_report_period / balance_report_period",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "所用利润表 / 资产负债表的报告期",
+    "en": "Fiscal period of the statements used"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2011-01-04",
+  "end": "2026-12-25"
+ },
+ "rows": 14433334,
+ "files": 16,
+ "bytes": 435119419,
+ "state": {
+  "sealed": 15,
+  "open": 1
+ },
+ "update": {
+  "zh": "每个交易日更新",
+  "en": "Updated every trading day"
+ },
+ "usage_notes": {
+  "zh": [
+   "数值用当天收盘价计算，收盘后才可用。",
+   "PE 为负表示亏损；股息率为近一年税前现金分红占市值的百分数。",
+   "2027 年起每半年一个文件。"
+  ],
+  "en": [
+   "Values use the same day's close, so they are known only after the close.",
+   "A negative PE means a loss; dividend yield is trailing-year pre-tax cash dividends as a percentage of market cap.",
+   "Half-year files from 2027."
+  ]
+ },
+ "read_example": "import polars as pl\n\nv = pl.read_parquet(\"fundamental/valuation_daily/2024.parquet\")\nprint(v.filter(pl.col(\"symbol\") == \"600519.XSHG\").tail(3))",
+ "download": {
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "id": "earnings-express",
+ "name": {
+  "zh": "业绩快报",
+  "en": "Preliminary earnings"
+ },
+ "description": {
+  "zh": "A 股业绩快报，28,588 条：正式财报之前公布的营收、利润、净资产，标明回测可用日。",
+  "en": "China A-share preliminary earnings: 28,588 rows published ahead of the full reports."
+ },
+ "keywords": {
+  "zh": [
+   "A股 业绩快报 数据",
+   "业绩快报 parquet"
+  ],
+  "en": [
+   "China A-share preliminary earnings",
+   "earnings flash data parquet"
+  ]
+ },
+ "path_pattern": "fundamental/earnings_express/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/earnings-express.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/earnings-express.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/earnings-express.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "report_period",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "报告期",
+    "en": "Fiscal period end"
+   }
+  },
+  {
+   "name": "announcement_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "公告日",
+    "en": "Announcement date"
+   }
+  },
+  {
+   "name": "available_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "回测可用日：公告后的下一个交易日",
+    "en": "First usable day: next trading day after publication"
+   }
+  },
+  {
+   "name": "version_seq",
+   "type": "int32",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "第几版，0 为首个版本",
+    "en": "Version number, 0 = first"
+   }
+  },
+  {
+   "name": "is_restatement",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否为修订版",
+    "en": "Whether the row is a revision"
+   }
+  },
+  {
+   "name": "revenue / operating_profit / total_profit / net_profit_parent",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "营收 / 营业利润 / 利润总额 / 归母净利润",
+    "en": "Revenue / operating / total / parent net profit"
+   }
+  },
+  {
+   "name": "total_assets / equity_parent",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "总资产 / 归母净资产",
+    "en": "Assets / parent equity"
+   }
+  },
+  {
+   "name": "diluted_eps / diluted_roe / bps",
+   "type": "double",
+   "unit": {
+    "zh": "元、%",
+    "en": "CNY, %"
+   },
+   "notes": {
+    "zh": "每股收益 / ROE / 每股净资产",
+    "en": "EPS / ROE / book value per share"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2005-04-19",
+  "end": "2026-11-06"
+ },
+ "rows": 28588,
+ "files": 22,
+ "bytes": 1397524,
+ "state": {
+  "sealed": 21,
+  "open": 1
+ },
+ "update": {
+  "zh": "每个交易日更新",
+  "en": "Updated every trading day"
+ },
+ "usage_notes": {
+  "zh": [
+   "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+   "文件按 available_date 的年份存放，读取时把所有年份一起读。",
+   "金额单位为元。"
+  ],
+  "en": [
+   "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+   "Files are split by the year of available_date; read all years together.",
+   "Amounts are in CNY."
+  ]
+ },
+ "read_example": "import polars as pl\n\ne = pl.read_parquet(\"fundamental/earnings_express/*.parquet\")\nprint(e.filter(pl.col(\"symbol\") == \"600036.XSHG\").tail(3))",
+ "download": {
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
+ }
+}

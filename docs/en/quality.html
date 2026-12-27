@@ -33,14 +33,14 @@
 <main id="main" class="wrap">
 <nav class="crumbs"><a href="index.html">Home</a> / <span>Data quality</span></nav>
 <h1>Data quality and verification</h1>
-<p class="answer">All 1,361 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.</p>
+<p class="answer">All 1,493 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.</p>
 <p class="lede">Numbers, not adjectives: every file has a SHA256, and key fields were re-aggregated from independent tick data and compared value by value. Everything below can be recomputed.</p>
 <div class="facts">
-<div><span>Current data version</span><b><code>v2.20261224.103225</code></b></div>
-<div><span>Files</span><b>1,361</b></div>
-<div><span>Rows</span><b>3,585,142,340</b></div>
-<div><span>Size</span><b>41.52 GB</b></div>
-<div><span>Date range</span><b>2011-01-04 .. 2026-12-23</b></div>
+<div><span>Current data version</span><b><code>v2.20261227.133734</code></b></div>
+<div><span>Files</span><b>1,493</b></div>
+<div><span>Rows</span><b>3,603,088,876</b></div>
+<div><span>Size</span><b>42.09 GB</b></div>
+<div><span>Date range</span><b>2011-01-04 .. 2026-12-25</b></div>
 </div>
 <aside class="download-box">
 <p><strong>Free download</strong></p>
@@ -59,11 +59,11 @@
 <h2>4. Timestamp convention</h2>
 <p>The 1-minute <code>ts</code> is the bar's <strong>end</strong> time: <code>09:30</code> is the opening call-auction bar, the <code>09:31</code> bar covers 09:30:00–09:30:59, and so on through <code>15:00</code>, for 241 bars per day. The independent check confirms it: a snapshot at time t belongs to bar <code>floor(t / 1m) + 1</code>. The daily <code>ts</code> is 00:00 UTC of that date in milliseconds.</p>
 <h2>5. Change log</h2>
-<ul class="notes"><li><b>2026-12-09</b> — First public release.</li><li><b>2026-12-12</b> — Layout moved to small files split by year and month; per-file size check found 0 missing and 0 mismatched files.</li><li><b>2026-12-14</b> — Added chip distribution, unlock schedule and shareholder-trade tables, plus 1-minute bars for broad indices.</li><li><b>2026-12-15</b> — Site refresh: share links carry the passcode and every number on the pages comes from the file manifest.</li></ul>
+<ul class="notes"><li><b>2026-12-09</b> — First public release.</li><li><b>2026-12-12</b> — Layout moved to small files split by year and month; per-file size check found 0 missing and 0 mismatched files.</li><li><b>2026-12-27</b> — Added fundamentals: statements with revisions kept, daily PE / PB / PS / dividend yield, pre-announcements, preliminary earnings and dividends.</li><li><b>2026-12-14</b> — Added chip distribution, unlock schedule and shareholder-trade tables, plus 1-minute bars for broad indices.</li><li><b>2026-12-15</b> — Site refresh: share links carry the passcode and every number on the pages comes from the file manifest.</li></ul>
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: <code>v2.20261224.103225</code> ·
+<p class="meta">Data through: 2026-12-25 · Page generated: 2026-12-27 · Data version: <code>v2.20261227.133734</code> ·
 <a href="ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

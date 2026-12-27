@@ -1,21 +1,21 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/quality.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/quality.md
-> Data through: 2026-12-23 · Page generated: 2026-12-24 · Data version: v2.20261224.103225
+> Data through: 2026-12-25 · Page generated: 2026-12-27 · Data version: v2.20261227.133734
 
 [Home](index.html) / Data quality
 
 # Data quality and verification
 
-All 1,361 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.
+All 1,493 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.
 
 Numbers, not adjectives: every file has a SHA256, and key fields were re-aggregated from independent tick data and compared value by value. Everything below can be recomputed.
 
-- **Current data version**: `v2.20261224.103225`
-- **Files**: 1,361
-- **Rows**: 3,585,142,340
-- **Size**: 41.52 GB
-- **Date range**: 2011-01-04 .. 2026-12-23
+- **Current data version**: `v2.20261227.133734`
+- **Files**: 1,493
+- **Rows**: 3,603,088,876
+- **Size**: 42.09 GB
+- **Date range**: 2011-01-04 .. 2026-12-25
 
 **Free download**
 
@@ -58,6 +58,7 @@ The 1-minute `ts` is the bar's **end** time: `09:30` is the opening call-auction
 
 - **2026-12-09** — First public release.
 - **2026-12-12** — Layout moved to small files split by year and month; per-file size check found 0 missing and 0 mismatched files.
+- **2026-12-27** — Added fundamentals: statements with revisions kept, daily PE / PB / PS / dividend yield, pre-announcements, preliminary earnings and dividends.
 - **2026-12-14** — Added chip distribution, unlock schedule and shareholder-trade tables, plus 1-minute bars for broad indices.
 - **2026-12-15** — Site refresh: share links carry the passcode and every number on the pages comes from the file manifest.
 

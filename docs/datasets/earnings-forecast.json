@@ -1,0 +1,203 @@
+{
+ "id": "earnings-forecast",
+ "name": {
+  "zh": "业绩预告",
+  "en": "Earnings pre-announcements"
+ },
+ "description": {
+  "zh": "A 股业绩预告，125,769 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。",
+  "en": "China A-share earnings pre-announcements: 125,769 rows with type, profit range and stated reason."
+ },
+ "keywords": {
+  "zh": [
+   "A股 业绩预告 数据",
+   "预增 预减 历史数据",
+   "业绩预告 parquet"
+  ],
+  "en": [
+   "China A-share earnings guidance data",
+   "profit warning history parquet"
+  ]
+ },
+ "path_pattern": "fundamental/earnings_forecast/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/earnings-forecast.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/earnings-forecast.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/earnings-forecast.md",
+ "columns": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + 交易所后缀",
+    "en": "6-digit code + exchange suffix"
+   }
+  },
+  {
+   "name": "report_period",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "报告期",
+    "en": "Fiscal period end"
+   }
+  },
+  {
+   "name": "announcement_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "公告日",
+    "en": "Announcement date"
+   }
+  },
+  {
+   "name": "available_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "回测可用日：公告后的下一个交易日",
+    "en": "First usable day: next trading day after publication"
+   }
+  },
+  {
+   "name": "version_seq",
+   "type": "int32",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "第几版，0 为首个版本",
+    "en": "Version number, 0 = first"
+   }
+  },
+  {
+   "name": "is_restatement",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "是否为修订版",
+    "en": "Whether the row is a revision"
+   }
+  },
+  {
+   "name": "first_announcement_date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "首次预告日",
+    "en": "First announcement date"
+   }
+  },
+  {
+   "name": "forecast_type",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "预增、预减、扭亏等",
+    "en": "Type, in Chinese"
+   }
+  },
+  {
+   "name": "change_pct_min / change_pct_max",
+   "type": "double",
+   "unit": {
+    "zh": "%",
+    "en": "%"
+   },
+   "notes": {
+    "zh": "净利润变动幅度",
+    "en": "Profit change range"
+   }
+  },
+  {
+   "name": "net_profit_min_cny / net_profit_max_cny",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "净利润区间",
+    "en": "Net profit range"
+   }
+  },
+  {
+   "name": "last_year_net_profit_cny",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "去年同期净利润",
+    "en": "Prior-year profit"
+   }
+  },
+  {
+   "name": "summary / change_reason",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "摘要 / 变动原因",
+    "en": "Summary / reason, in Chinese"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2002-04-16",
+  "end": "2026-12-24"
+ },
+ "rows": 125769,
+ "files": 25,
+ "bytes": 13069925,
+ "state": {
+  "sealed": 24,
+  "open": 1
+ },
+ "update": {
+  "zh": "每个交易日更新",
+  "en": "Updated every trading day"
+ },
+ "usage_notes": {
+  "zh": [
+   "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+   "文件按 available_date 的年份存放，读取时把所有年份一起读。"
+  ],
+  "en": [
+   "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+   "Files are split by the year of available_date; read all years together."
+  ]
+ },
+ "read_example": "import polars as pl\n\nf = pl.read_parquet(\"fundamental/earnings_forecast/*.parquet\")\nprint(f.filter(pl.col(\"symbol\") == \"300750.XSHE\").tail(3))",
+ "download": {
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
+ }
+}

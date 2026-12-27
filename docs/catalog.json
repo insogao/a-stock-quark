@@ -1,24 +1,24 @@
 {
  "schema_version": "1.1",
- "generated": "2026-12-24",
- "data_version": "v2.20261224.103225",
+ "generated": "2026-12-27",
+ "data_version": "v2.20261227.133734",
  "site": "https://insogao.github.io/a-stock-quark/",
- "dataset_count": 20,
+ "dataset_count": 25,
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-23"
+  "end": "2026-12-25"
  },
  "totals": {
-  "files": 1361,
-  "rows": 3585142340,
-  "bytes": 41524777412
+  "files": 1493,
+  "rows": 3603088876,
+  "bytes": 42085653230
  },
  "downloads": {
   "main": {
    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
    "passcode": "D7f8",
-   "layout": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet, stock/1d/<YYYY>.parquet, stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, index/1m/<code>/<YYYY>.parquet, reference/, manifest.json"
+   "layout": "stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet, stock/1d/<YYYY>.parquet, stock/adj_factor/<YYYY>.parquet, index/1d/<code>.parquet, index/1m/<code>/<YYYY>.parquet, fundamental/<table>/<YYYY>.parquet, reference/, manifest.json"
   },
   "level2": {
    "url": "https://pan.quark.cn/s/fb9b51845360?pwd=dZqV",
@@ -52,8 +52,8 @@
     "en": "A-share 1-minute bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-23，3,521,282,856 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
-    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-23: 3,521,282,856 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
+    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-25，3,523,970,006 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
+    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-25: 3,523,970,006 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
    },
    "keywords": {
     "zh": [
@@ -178,14 +178,14 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-23"
+    "end": "2026-12-25"
    },
-   "rows": 3521282856,
-   "files": 1161,
-   "bytes": 40645089192,
+   "rows": 3523970006,
+   "files": 1162,
+   "bytes": 40677286588,
    "state": {
     "sealed": 1153,
-    "open": 8
+    "open": 9
    },
    "update": {
     "zh": "每交易日更新",
@@ -219,8 +219,8 @@
     "en": "A-share daily bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-23，14,422,184 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
-    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-23: 14,422,184 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
+    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-25，14,433,334 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
+    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-25: 14,433,334 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
    },
    "keywords": {
     "zh": [
@@ -342,11 +342,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-23"
+    "end": "2026-12-25"
    },
-   "rows": 14422184,
+   "rows": 14433334,
    "files": 16,
-   "bytes": 254270467,
+   "bytes": 254442739,
    "state": {
     "sealed": 15,
     "open": 1
@@ -383,8 +383,8 @@
     "en": "Adjustment factors (ex-date events)"
    },
    "description": {
-    "zh": "A 股复权因子，58,529 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
-    "en": "A-share adjustment factors: 58,529 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
+    "zh": "A 股复权因子，58,543 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。",
+    "en": "A-share adjustment factors: 58,543 ex-rights / ex-dividend records, one Parquet file per year. Read every year, match each bar to its latest factor, and compute forward or backward adjusted prices."
    },
    "keywords": {
     "zh": [
@@ -445,11 +445,11 @@
    ],
    "coverage": {
     "start": "1900-01-01",
-    "end": "2026-12-23"
+    "end": "2026-12-25"
    },
-   "rows": 58529,
+   "rows": 58543,
    "files": 16,
-   "bytes": 745734,
+   "bytes": 745914,
    "state": {
     "sealed": 15,
     "open": 1
@@ -486,8 +486,8 @@
     "en": "Broad-market index daily bars (9 indices)"
    },
    "description": {
-    "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-23，39,428 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
-    "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-23: 39,428 rows, one Parquet file per index, with date + OHLC + volume + turnover."
+    "zh": "9 个 A 股宽基指数日线，2005-01-04 至 2026-12-25，39,446 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。",
+    "en": "Daily bars for 9 China A-share broad indices, 2005-01-04 to 2026-12-25: 39,446 rows, one Parquet file per index, with date + OHLC + volume + turnover."
    },
    "keywords": {
     "zh": [
@@ -596,11 +596,11 @@
    ],
    "coverage": {
     "start": "2005-01-04",
-    "end": "2026-12-23"
+    "end": "2026-12-25"
    },
-   "rows": 39428,
+   "rows": 39446,
    "files": 9,
-   "bytes": 2246145,
+   "bytes": 2247051,
    "state": {
     "sealed": 0,
     "open": 9
@@ -792,6 +792,974 @@
    }
   },
   {
+   "id": "financials",
+   "name": {
+    "zh": "财务报表与指标（按可用日）",
+    "en": "Financial statements and ratios (point-in-time)"
+   },
+   "description": {
+    "zh": "A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,787 行，保留历次修订，每行标明回测可用日。",
+    "en": "China A-share revenue, profit, balance sheet, cash flow, ROE and ROIC: 354,787 rows, revisions kept, each with its first usable day."
+   },
+   "keywords": {
+    "zh": [
+     "A股 财务数据 下载",
+     "PIT 财务数据",
+     "ROE ROIC 历史数据",
+     "A股 财报 parquet"
+    ],
+    "en": [
+     "China A-share point-in-time fundamentals",
+     "A-share financial statements download",
+     "ROE ROIC history parquet"
+    ]
+   },
+   "path_pattern": "fundamental/financials_pit/<YYYY>.parquet",
+   "url": "https://insogao.github.io/a-stock-quark/datasets/financials.html",
+   "markdown": "https://insogao.github.io/a-stock-quark/datasets/financials.md",
+   "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/financials.md",
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "6 位代码 + 交易所后缀",
+      "en": "6-digit code + exchange suffix"
+     }
+    },
+    {
+     "name": "report_period",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "报告期",
+      "en": "Fiscal period end"
+     }
+    },
+    {
+     "name": "announcement_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "公告日",
+      "en": "Announcement date"
+     }
+    },
+    {
+     "name": "available_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "回测可用日：公告后的下一个交易日",
+      "en": "First usable day: next trading day after publication"
+     }
+    },
+    {
+     "name": "version_seq",
+     "type": "int32",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "第几版，0 为首个版本",
+      "en": "Version number, 0 = first"
+     }
+    },
+    {
+     "name": "is_restatement",
+     "type": "bool",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "是否为修订版",
+      "en": "Whether the row is a revision"
+     }
+    },
+    {
+     "name": "revision_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "本版数字的实际公告日",
+      "en": "Publication date of this version"
+     }
+    },
+    {
+     "name": "total_revenue / revenue",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "营业总收入 / 营业收入",
+      "en": "Total / operating revenue"
+     }
+    },
+    {
+     "name": "net_profit_parent",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "归母净利润（另有 _q 单季、_ttm 滚动四季）",
+      "en": "Net profit to parent (_q quarter, _ttm trailing year)"
+     }
+    },
+    {
+     "name": "net_profit_parent_deducted",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "扣非归母净利润",
+      "en": "Net profit excluding non-recurring items"
+     }
+    },
+    {
+     "name": "total_assets / total_liabilities / equity_parent",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "总资产 / 总负债 / 归母净资产",
+      "en": "Assets / liabilities / parent equity"
+     }
+    },
+    {
+     "name": "cashflow_operating / _investing / _financing",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "经营 / 投资 / 筹资现金流净额",
+      "en": "Operating / investing / financing cash flow"
+     }
+    },
+    {
+     "name": "roe / roe_deducted / roa / roic",
+     "type": "double",
+     "unit": {
+      "zh": "%",
+      "en": "%"
+     },
+     "notes": {
+      "zh": "回报率",
+      "en": "Return ratios"
+     }
+    },
+    {
+     "name": "gross_margin / net_margin / debt_to_assets",
+     "type": "double",
+     "unit": {
+      "zh": "%",
+      "en": "%"
+     },
+     "notes": {
+      "zh": "毛利率 / 净利率 / 资产负债率",
+      "en": "Margins and leverage"
+     }
+    },
+    {
+     "name": "revenue_yoy / net_profit_parent_yoy",
+     "type": "double",
+     "unit": {
+      "zh": "%",
+      "en": "%"
+     },
+     "notes": {
+      "zh": "营收 / 归母净利润同比",
+      "en": "Year-on-year growth"
+     }
+    },
+    {
+     "name": "is_financial",
+     "type": "bool",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "是否银行、保险、证券",
+      "en": "Bank, insurer or broker"
+     }
+    },
+    {
+     "name": "original_overwritten",
+     "type": "bool",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "首发数字是否已被覆盖",
+      "en": "First-published figures replaced"
+     }
+    }
+   ],
+   "coverage": {
+    "start": "1995-07-05",
+    "end": "2026-12-16"
+   },
+   "rows": 354787,
+   "files": 32,
+   "bytes": 76425401,
+   "state": {
+    "sealed": 31,
+    "open": 1
+   },
+   "update": {
+    "zh": "每个交易日更新",
+    "en": "Updated every trading day"
+   },
+   "usage_notes": {
+    "zh": [
+     "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+     "文件按 available_date 的年份存放，读取时把所有年份一起读。",
+     "金额单位为元；ROE、利润率、同比为百分数。",
+     "original_overwritten = true 表示首次公布的数字已被更正覆盖，该行是更正后的数字。"
+    ],
+    "en": [
+     "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+     "Files are split by the year of available_date; read all years together.",
+     "Amounts are in CNY; ROE, margins and YoY are percentages.",
+     "original_overwritten = true means the first-published figures were replaced and only the corrected ones survive."
+    ]
+   },
+   "read_example": "import polars as pl\nfrom datetime import date\n\nt = date(2024, 5, 6)\nfin = (pl.scan_parquet(\"fundamental/financials_pit/*.parquet\")\n         .filter(pl.col(\"available_date\") <= t)\n         .sort(\"symbol\", \"report_period\", \"version_seq\")\n         .group_by(\"symbol\", maintain_order=True).last()\n         .collect())\nprint(fin.select(\"symbol\", \"report_period\", \"available_date\", \"roe\").head())",
+   "download": {
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
+   }
+  },
+  {
+   "id": "valuation-daily",
+   "name": {
+    "zh": "每日估值 PE / PB / PS（2011–2026）",
+    "en": "Daily PE / PB / PS (2011–2026)"
+   },
+   "description": {
+    "zh": "A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-25，14,433,334 行，只用当时已公布的财报计算。",
+    "en": "Daily PE, PB, PS, dividend yield and market cap for China A-shares, 2011-01-04 to 2026-12-25: 14,433,334 rows computed only from reports already published."
+   },
+   "keywords": {
+    "zh": [
+     "A股 历史 PE PB 下载",
+     "每日估值 数据",
+     "A股 市盈率 历史数据",
+     "股息率 历史 parquet"
+    ],
+    "en": [
+     "China A-share PE PB history",
+     "daily valuation data parquet",
+     "A-share dividend yield history"
+    ]
+   },
+   "path_pattern": "fundamental/valuation_daily/<YYYY>.parquet",
+   "url": "https://insogao.github.io/a-stock-quark/datasets/valuation-daily.html",
+   "markdown": "https://insogao.github.io/a-stock-quark/datasets/valuation-daily.md",
+   "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/valuation-daily.md",
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "6 位代码 + 交易所后缀",
+      "en": "6-digit code + exchange suffix"
+     }
+    },
+    {
+     "name": "date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "交易日",
+      "en": "Trading day"
+     }
+    },
+    {
+     "name": "close",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "不复权收盘价",
+      "en": "Raw close"
+     }
+    },
+    {
+     "name": "total_mv",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "总市值",
+      "en": "Total market value"
+     }
+    },
+    {
+     "name": "pe_ttm / pb / ps_ttm",
+     "type": "double",
+     "unit": {
+      "zh": "倍",
+      "en": "x"
+     },
+     "notes": {
+      "zh": "市盈率 / 市净率 / 市销率",
+      "en": "PE / PB / PS"
+     }
+    },
+    {
+     "name": "dividend_yield_ttm",
+     "type": "double",
+     "unit": {
+      "zh": "%",
+      "en": "%"
+     },
+     "notes": {
+      "zh": "近一年股息率",
+      "en": "Trailing dividend yield"
+     }
+    },
+    {
+     "name": "income_report_period / balance_report_period",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "所用利润表 / 资产负债表的报告期",
+      "en": "Fiscal period of the statements used"
+     }
+    }
+   ],
+   "coverage": {
+    "start": "2011-01-04",
+    "end": "2026-12-25"
+   },
+   "rows": 14433334,
+   "files": 16,
+   "bytes": 435119419,
+   "state": {
+    "sealed": 15,
+    "open": 1
+   },
+   "update": {
+    "zh": "每个交易日更新",
+    "en": "Updated every trading day"
+   },
+   "usage_notes": {
+    "zh": [
+     "数值用当天收盘价计算，收盘后才可用。",
+     "PE 为负表示亏损；股息率为近一年税前现金分红占市值的百分数。",
+     "2027 年起每半年一个文件。"
+    ],
+    "en": [
+     "Values use the same day's close, so they are known only after the close.",
+     "A negative PE means a loss; dividend yield is trailing-year pre-tax cash dividends as a percentage of market cap.",
+     "Half-year files from 2027."
+    ]
+   },
+   "read_example": "import polars as pl\n\nv = pl.read_parquet(\"fundamental/valuation_daily/2024.parquet\")\nprint(v.filter(pl.col(\"symbol\") == \"600519.XSHG\").tail(3))",
+   "download": {
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
+   }
+  },
+  {
+   "id": "earnings-forecast",
+   "name": {
+    "zh": "业绩预告",
+    "en": "Earnings pre-announcements"
+   },
+   "description": {
+    "zh": "A 股业绩预告，125,769 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。",
+    "en": "China A-share earnings pre-announcements: 125,769 rows with type, profit range and stated reason."
+   },
+   "keywords": {
+    "zh": [
+     "A股 业绩预告 数据",
+     "预增 预减 历史数据",
+     "业绩预告 parquet"
+    ],
+    "en": [
+     "China A-share earnings guidance data",
+     "profit warning history parquet"
+    ]
+   },
+   "path_pattern": "fundamental/earnings_forecast/<YYYY>.parquet",
+   "url": "https://insogao.github.io/a-stock-quark/datasets/earnings-forecast.html",
+   "markdown": "https://insogao.github.io/a-stock-quark/datasets/earnings-forecast.md",
+   "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/earnings-forecast.md",
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "6 位代码 + 交易所后缀",
+      "en": "6-digit code + exchange suffix"
+     }
+    },
+    {
+     "name": "report_period",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "报告期",
+      "en": "Fiscal period end"
+     }
+    },
+    {
+     "name": "announcement_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "公告日",
+      "en": "Announcement date"
+     }
+    },
+    {
+     "name": "available_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "回测可用日：公告后的下一个交易日",
+      "en": "First usable day: next trading day after publication"
+     }
+    },
+    {
+     "name": "version_seq",
+     "type": "int32",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "第几版，0 为首个版本",
+      "en": "Version number, 0 = first"
+     }
+    },
+    {
+     "name": "is_restatement",
+     "type": "bool",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "是否为修订版",
+      "en": "Whether the row is a revision"
+     }
+    },
+    {
+     "name": "first_announcement_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "首次预告日",
+      "en": "First announcement date"
+     }
+    },
+    {
+     "name": "forecast_type",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "预增、预减、扭亏等",
+      "en": "Type, in Chinese"
+     }
+    },
+    {
+     "name": "change_pct_min / change_pct_max",
+     "type": "double",
+     "unit": {
+      "zh": "%",
+      "en": "%"
+     },
+     "notes": {
+      "zh": "净利润变动幅度",
+      "en": "Profit change range"
+     }
+    },
+    {
+     "name": "net_profit_min_cny / net_profit_max_cny",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "净利润区间",
+      "en": "Net profit range"
+     }
+    },
+    {
+     "name": "last_year_net_profit_cny",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "去年同期净利润",
+      "en": "Prior-year profit"
+     }
+    },
+    {
+     "name": "summary / change_reason",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "摘要 / 变动原因",
+      "en": "Summary / reason, in Chinese"
+     }
+    }
+   ],
+   "coverage": {
+    "start": "2002-04-16",
+    "end": "2026-12-24"
+   },
+   "rows": 125769,
+   "files": 25,
+   "bytes": 13069925,
+   "state": {
+    "sealed": 24,
+    "open": 1
+   },
+   "update": {
+    "zh": "每个交易日更新",
+    "en": "Updated every trading day"
+   },
+   "usage_notes": {
+    "zh": [
+     "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+     "文件按 available_date 的年份存放，读取时把所有年份一起读。"
+    ],
+    "en": [
+     "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+     "Files are split by the year of available_date; read all years together."
+    ]
+   },
+   "read_example": "import polars as pl\n\nf = pl.read_parquet(\"fundamental/earnings_forecast/*.parquet\")\nprint(f.filter(pl.col(\"symbol\") == \"300750.XSHE\").tail(3))",
+   "download": {
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
+   }
+  },
+  {
+   "id": "earnings-express",
+   "name": {
+    "zh": "业绩快报",
+    "en": "Preliminary earnings"
+   },
+   "description": {
+    "zh": "A 股业绩快报，28,588 条：正式财报之前公布的营收、利润、净资产，标明回测可用日。",
+    "en": "China A-share preliminary earnings: 28,588 rows published ahead of the full reports."
+   },
+   "keywords": {
+    "zh": [
+     "A股 业绩快报 数据",
+     "业绩快报 parquet"
+    ],
+    "en": [
+     "China A-share preliminary earnings",
+     "earnings flash data parquet"
+    ]
+   },
+   "path_pattern": "fundamental/earnings_express/<YYYY>.parquet",
+   "url": "https://insogao.github.io/a-stock-quark/datasets/earnings-express.html",
+   "markdown": "https://insogao.github.io/a-stock-quark/datasets/earnings-express.md",
+   "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/earnings-express.md",
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "6 位代码 + 交易所后缀",
+      "en": "6-digit code + exchange suffix"
+     }
+    },
+    {
+     "name": "report_period",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "报告期",
+      "en": "Fiscal period end"
+     }
+    },
+    {
+     "name": "announcement_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "公告日",
+      "en": "Announcement date"
+     }
+    },
+    {
+     "name": "available_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "回测可用日：公告后的下一个交易日",
+      "en": "First usable day: next trading day after publication"
+     }
+    },
+    {
+     "name": "version_seq",
+     "type": "int32",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "第几版，0 为首个版本",
+      "en": "Version number, 0 = first"
+     }
+    },
+    {
+     "name": "is_restatement",
+     "type": "bool",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "是否为修订版",
+      "en": "Whether the row is a revision"
+     }
+    },
+    {
+     "name": "revenue / operating_profit / total_profit / net_profit_parent",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "营收 / 营业利润 / 利润总额 / 归母净利润",
+      "en": "Revenue / operating / total / parent net profit"
+     }
+    },
+    {
+     "name": "total_assets / equity_parent",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "总资产 / 归母净资产",
+      "en": "Assets / parent equity"
+     }
+    },
+    {
+     "name": "diluted_eps / diluted_roe / bps",
+     "type": "double",
+     "unit": {
+      "zh": "元、%",
+      "en": "CNY, %"
+     },
+     "notes": {
+      "zh": "每股收益 / ROE / 每股净资产",
+      "en": "EPS / ROE / book value per share"
+     }
+    }
+   ],
+   "coverage": {
+    "start": "2005-04-19",
+    "end": "2026-11-06"
+   },
+   "rows": 28588,
+   "files": 22,
+   "bytes": 1397524,
+   "state": {
+    "sealed": 21,
+    "open": 1
+   },
+   "update": {
+    "zh": "每个交易日更新",
+    "en": "Updated every trading day"
+   },
+   "usage_notes": {
+    "zh": [
+     "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+     "文件按 available_date 的年份存放，读取时把所有年份一起读。",
+     "金额单位为元。"
+    ],
+    "en": [
+     "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+     "Files are split by the year of available_date; read all years together.",
+     "Amounts are in CNY."
+    ]
+   },
+   "read_example": "import polars as pl\n\ne = pl.read_parquet(\"fundamental/earnings_express/*.parquet\")\nprint(e.filter(pl.col(\"symbol\") == \"600036.XSHG\").tail(3))",
+   "download": {
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
+   }
+  },
+  {
+   "id": "dividends",
+   "name": {
+    "zh": "分红送转",
+    "en": "Dividends and share distributions"
+   },
+   "description": {
+    "zh": "A 股分红送转，272,175 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。",
+    "en": "China A-share dividends and share distributions: 272,175 rows by stage, with record, ex and pay dates."
+   },
+   "keywords": {
+    "zh": [
+     "A股 分红 历史数据",
+     "送转 除权日 数据",
+     "股息 数据 parquet"
+    ],
+    "en": [
+     "China A-share dividend history",
+     "ex-dividend dates parquet"
+    ]
+   },
+   "path_pattern": "fundamental/dividends/<YYYY>.parquet",
+   "url": "https://insogao.github.io/a-stock-quark/datasets/dividends.html",
+   "markdown": "https://insogao.github.io/a-stock-quark/datasets/dividends.md",
+   "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/dividends.md",
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "6 位代码 + 交易所后缀",
+      "en": "6-digit code + exchange suffix"
+     }
+    },
+    {
+     "name": "report_period",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "报告期",
+      "en": "Fiscal period end"
+     }
+    },
+    {
+     "name": "announcement_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "公告日",
+      "en": "Announcement date"
+     }
+    },
+    {
+     "name": "available_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "回测可用日：公告后的下一个交易日",
+      "en": "First usable day: next trading day after publication"
+     }
+    },
+    {
+     "name": "version_seq",
+     "type": "int32",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "第几版，0 为首个版本",
+      "en": "Version number, 0 = first"
+     }
+    },
+    {
+     "name": "is_restatement",
+     "type": "bool",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "是否为修订版",
+      "en": "Whether the row is a revision"
+     }
+    },
+    {
+     "name": "progress",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "阶段：预案、股东大会通过、实施等",
+      "en": "Stage, in Chinese"
+     }
+    },
+    {
+     "name": "cash_dividend_pre_tax / _after_tax",
+     "type": "double",
+     "unit": {
+      "zh": "元/股",
+      "en": "CNY/share"
+     },
+     "notes": {
+      "zh": "税前 / 税后每股派息",
+      "en": "Cash per share before / after tax"
+     }
+    },
+    {
+     "name": "share_dividend_per_share",
+     "type": "double",
+     "unit": {
+      "zh": "股",
+      "en": "shares"
+     },
+     "notes": {
+      "zh": "每股送转合计",
+      "en": "Bonus and conversion shares per share"
+     }
+    },
+    {
+     "name": "record_date / ex_date / pay_date",
+     "type": "date32",
+     "unit": {
+      "zh": "日期",
+      "en": "date"
+     },
+     "notes": {
+      "zh": "登记日 / 除权日 / 派息日",
+      "en": "Record / ex / pay date"
+     }
+    }
+   ],
+   "coverage": {
+    "start": "1991-02-26",
+    "end": "2026-12-26"
+   },
+   "rows": 272175,
+   "files": 36,
+   "bytes": 2188640,
+   "state": {
+    "sealed": 35,
+    "open": 1
+   },
+   "update": {
+    "zh": "每个交易日更新",
+    "en": "Updated every trading day"
+   },
+   "usage_notes": {
+    "zh": [
+     "回测按 available_date <= t 取数；它是公告后的下一个交易日。源数据只有公告日期，没有几点几分。",
+     "文件按 available_date 的年份存放，读取时把所有年份一起读。",
+     "每股派息和送转比例都是每 1 股的数值。算实际分红时只取 progress 为 实施 的行。"
+    ],
+    "en": [
+     "Filter with available_date <= t in backtests; it is the next trading day after publication. Only the publication day is known, not the time.",
+     "Files are split by the year of available_date; read all years together.",
+     "Per-share figures are per 1 share. Use rows with progress = 实施 (implemented) for actual payouts."
+    ]
+   },
+   "read_example": "import polars as pl\n\nd = pl.read_parquet(\"fundamental/dividends/*.parquet\")\npaid = d.filter((pl.col(\"progress\") == \"实施\") & (pl.col(\"symbol\") == \"600519.XSHG\"))\nprint(paid.select(\"report_period\", \"ex_date\", \"cash_dividend_pre_tax\").tail(3))",
+   "download": {
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
+   }
+  },
+  {
    "id": "trade-calendar",
    "name": {
     "zh": "交易日历（1990–2027）",
@@ -909,8 +1877,8 @@
     "en": "Securities master (including delisted)"
    },
    "description": {
-    "zh": "A 股证券主表，5,962 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
-    "en": "Master table of 5,962 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
+    "zh": "A 股证券主表，5,963 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
+    "en": "Master table of 5,963 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
    },
    "keywords": {
     "zh": [
@@ -1165,9 +2133,9 @@
     "start": "1990-12-10",
     "end": "2026-12-08"
    },
-   "rows": 5962,
+   "rows": 5963,
    "files": 1,
-   "bytes": 150913,
+   "bytes": 150934,
    "state": {
     "sealed": 1,
     "open": 0
@@ -1522,8 +2490,8 @@
     "en": "Daily price limits (2011–2026)"
    },
    "description": {
-    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-23，14,422,184 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
-    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-23: 14,422,184 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
+    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-25，14,433,334 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
+    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-25: 14,433,334 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
    },
    "keywords": {
     "zh": [
@@ -1763,11 +2731,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-23"
+    "end": "2026-12-25"
    },
-   "rows": 14422184,
+   "rows": 14433334,
    "files": 16,
-   "bytes": 128686593,
+   "bytes": 128787499,
    "state": {
     "sealed": 15,
     "open": 1
@@ -2002,8 +2970,8 @@
     "en": "Daily share capital and market value"
    },
    "description": {
-    "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-23，14,223,955 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
-    "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-23: 14,223,955 rows with total/float shares, market caps and free-float turnover."
+    "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-25，14,235,105 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
+    "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-25: 14,235,105 rows with total/float shares, market caps and free-float turnover."
    },
    "keywords": {
     "zh": [
@@ -2135,11 +3103,11 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-23"
+    "end": "2026-12-25"
    },
-   "rows": 14223955,
+   "rows": 14235105,
    "files": 16,
-   "bytes": 180462777,
+   "bytes": 180595751,
    "state": {
     "sealed": 15,
     "open": 1
@@ -2930,8 +3898,8 @@
     "en": "Chip distribution (2018–2026)"
    },
    "description": {
-    "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-23，9,761,274 行；含成本分位、加权平均成本、历史高低位与获利比例。",
-    "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-23: 9,761,274 rows with cost percentiles, weighted average cost and winner rate."
+    "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-25，9,772,413 行；含成本分位、加权平均成本、历史高低位与获利比例。",
+    "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-25: 9,772,413 rows with cost percentiles, weighted average cost and winner rate."
    },
    "keywords": {
     "zh": [
@@ -3087,11 +4055,11 @@
    ],
    "coverage": {
     "start": "2018-01-02",
-    "end": "2026-12-23"
+    "end": "2026-12-25"
    },
-   "rows": 9761274,
+   "rows": 9772413,
    "files": 9,
-   "bytes": 58605977,
+   "bytes": 58674463,
    "state": {
     "sealed": 8,
     "open": 1
@@ -3272,8 +4240,8 @@
     "en": "Shareholder increases and decreases"
    },
    "description": {
-    "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-23，356,014 行；含持有人类型、增减方向、变动股数、比例与均价。",
-    "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-23: 356,014 rows with holder type, direction, shares, ratios and average price."
+    "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-26，356,125 行；含持有人类型、增减方向、变动股数、比例与均价。",
+    "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-26: 356,125 rows with holder type, direction, shares, ratios and average price."
    },
    "keywords": {
     "zh": [
@@ -3429,11 +4397,11 @@
    ],
    "coverage": {
     "start": "2010-01-04",
-    "end": "2026-12-23"
+    "end": "2026-12-26"
    },
-   "rows": 356014,
+   "rows": 356125,
    "files": 1,
-   "bytes": 6329805,
+   "bytes": 6331573,
    "state": {
     "sealed": 1,
     "open": 0
