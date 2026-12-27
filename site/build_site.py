@@ -36,6 +36,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from content_fundamental import FUNDAMENTAL_DATASETS
+import research
 from content_market import MARKET_DATASETS
 from content_news import MEDIA_EN, NEWS, NEWS_CODE, NEWS_SETS, NEWS_SHARE_CODE, NEWS_SHARE_URL
 from content_pages import AI_AGENTS, FAQ, HOME, L2, QUALITY, UI
@@ -361,7 +362,7 @@ GH_ICON = ('<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><
 
 def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
                jsonld: dict | None = None, keywords: list[str] | None = None,
-               current: str = "") -> str:
+               current: str = "", zh_only: bool = False, image: str = "") -> str:
     u = UI[lang]
     prefix = rel_prefix(zh_rel, lang)
     lr = lang_root(zh_rel)
@@ -374,6 +375,7 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
         ("datasets", u["nav_datasets"], "datasets/index.html"),
         ("l2", u["nav_l2"], "level2.html"),
         ("news", NEWS[lang]["nav"], "news-corpus.html"),
+        *([("research", "A 股实测", "research/index.html")] if lang == "zh" and research.load() else []),
         ("quality", u["nav_quality"], "quality.html"),
         ("faq", u["nav_faq"], "faq.html"),
         ("agents", u["nav_agents"], "ai-agents.html"),
@@ -385,6 +387,14 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
         for key, label, href in nav
     )
     switch = (f"{prefix}en/{zh_rel}" if lang == "zh" else f"{prefix}{zh_rel}")
+    if zh_only:
+        switch = f"{prefix}en/index.html"
+    hreflang = "" if zh_only else (
+        f'<link rel="alternate" hreflang="zh-CN" href="{zh_url}">\n'
+        f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{zh_url}">\n')
+    og_img = (f'<meta property="og:image" content="{image}">\n<meta name="twitter:image" content="{image}">\n'
+              if image else "")
     full_title = title if title.endswith(TITLE_SUFFIX) else f"{title} | {TITLE_SUFFIX}"
     kw = ""
     if keywords:
@@ -403,17 +413,14 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
 <meta name="description" content="{html.escape(plain(desc), quote=True)}">
 {kw}<link rel="canonical" href="{canonical}">
 <link rel="alternate" type="text/markdown" href="{md_name}">
-<link rel="alternate" hreflang="zh-CN" href="{zh_url}">
-<link rel="alternate" hreflang="en" href="{en_url}">
-<link rel="alternate" hreflang="x-default" href="{zh_url}">
-<meta property="og:site_name" content="a-stock-quark">
+{hreflang}<meta property="og:site_name" content="a-stock-quark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{html.escape(full_title, quote=True)}">
 <meta property="og:description" content="{html.escape(plain(desc), quote=True)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="{'zh_CN' if lang == 'zh' else 'en_US'}">
 <meta property="og:locale:alternate" content="{'en_US' if lang == 'zh' else 'zh_CN'}">
-<meta name="twitter:card" content="summary">
+{og_img}<meta name="twitter:card" content="{"summary_large_image" if image else "summary"}">
 <meta name="theme-color" content="#0b4f5c">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 <script src="{prefix}assets/site.js" defer></script>
@@ -1475,6 +1482,24 @@ def main() -> int:
              build_news(lang), news_jsonld(lang),
              bilingual_kw(NEWS["zh"]["kw"], NEWS["en"]["kw"], lang), "news")
 
+    # research articles (Chinese only; sources in <repo>/research)
+    arts = research.load()
+    if arts:
+        shell = lambda rel, title, desc, body, ld=None, image="": write_text(out_dir / rel, page_shell(
+            lang="zh", zh_rel=rel, title=title, desc=desc, body=body, jsonld=ld, current="research", zh_only=True, image=image))
+        shell("research/index.html", "A 股实测：股民常说的话，拿 15 年数据跑一遍", "动量、低价股、高股息、涨停、解禁，用公开数据和代码在 A 股上逐个验证。",
+              research.index(arts, md_inline), image=f"{base}/research/{arts[0]['cover']}")
+        write_text(out_dir / "research/index.md", "# A 股实测\n\n" + "".join(f"- [{a['title']}]({a['slug']}.md)：{a['desc']}\n" for a in arts))
+        for a in arts:
+            img = f"{base}/research/{a['cover']}"
+            shell(f"research/{a['slug']}.html", a["title"], a["desc"], research.article(a, md_inline, SHARE_FULL, REPO_URL, GH_ICON),
+                  {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
+                   "datePublished": a["date"], "image": img, "inLanguage": "zh-CN", "url": page_url(f"research/{a['slug']}.html"),
+                   "citation": a["paper_url"]}, img)
+            write_text(out_dir / f"research/{a['slug']}.md", f"# {a['title']}\n\n{a['body']}\n\n论文：[{a['paper']}]({a['paper_url']})\n\n代码：{REPO_URL}/blob/main/research/{a['script']}\n")
+        for f in research.ROOT.glob("*.png"):
+            (out_dir / "research" / f.name).write_bytes(f.read_bytes())
+
     # Old Level-2 URL: keep it alive as a redirect so existing links do not 404.
     for lang in ("zh", "en"):
         rel = ("en/" if lang == "en" else "")
@@ -1563,6 +1588,8 @@ def main() -> int:
                 f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(zh_url)}"/>'
                 "</url>"
             )
+    for rel in (["research/index.html"] + [f"research/{a['slug']}.html" for a in arts] if arts else []):
+        entries.append(f"<url><loc>{html.escape(page_url(rel))}</loc><lastmod>{built_at}</lastmod></url>")
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
