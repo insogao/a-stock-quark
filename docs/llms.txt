@@ -28,6 +28,7 @@
 - [数据质量与校验 (Data quality and verification)](https://insogao.github.io/a-stock-quark/quality.md)
 - [常见问题 (FAQ)](https://insogao.github.io/a-stock-quark/faq.md)
 - [给 AI 助手的下载说明 (Instructions for AI agents)](https://insogao.github.io/a-stock-quark/ai-agents.md)
+- [量化策略论文库 (Quant paper library, Chinese notes)](https://insogao.github.io/a-stock-quark/papers.md): 3,501 篇量化金融论文，配中文标题和一句话内容，按因子、动量、盘口、机器学习、组合等 14 类分好。342 篇用 A 股数据，932 篇附 PDF，夸克网盘免费下载。
 
 ## Datasets / 数据集 (English at /en/datasets/<id>.md, 中文 at /datasets/<id>.md)
 - [A-share 1-minute bars (2011–2026) / A 股 1 分钟 K 线（2011–2026）](https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.md) ([中文](https://insogao.github.io/a-stock-quark/datasets/stock-1m.md)) — `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`, 2011-01-04..2026-12-25, 3,523,970,006 rows, 1,162 files, 40.68 GB
@@ -99,6 +100,7 @@
 - Main dataset / A 股主数据集 (passcode `D7f8` included): https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8
 - Level-2 depth and ticks / Level-2 十档与逐笔, 2026-09 to 2026-11 (passcode `dZqV` included): https://pan.quark.cn/s/fb9b51845360?pwd=dZqV
 - Chinese financial news corpus / A 股财经新闻语料库, 14,112,482 records since 2021, updated daily (passcode `9J1X` included): https://pan.quark.cn/s/f7df62152196?pwd=9J1X
+- Quant paper library with Chinese notes / 量化策略论文库 (passcode `NuRa` included): https://pan.quark.cn/s/3b972942aeda?pwd=NuRa
 - Source repository and sync script / GitHub 仓库与同步脚本: https://github.com/insogao/a-stock-quark
 
 Last updated: data through 2026-12-25; pages generated 2026-12-27.

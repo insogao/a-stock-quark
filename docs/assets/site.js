@@ -29,6 +29,48 @@
     apply();
   }
 
+  // Paper library: the page ships the A-share list; the full list loads from papers.json.
+  var tools = document.querySelector(".paper-tools");
+  if (tools && window.fetch) {
+    fetch(tools.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (d) {
+      var $ = function (id) { return document.getElementById(id); };
+      var list = $("pl"), more = $("pm"), hits = [], shown = 0;
+      var el = function (tag, text) { var n = document.createElement(tag); n.textContent = text; return n; };
+      var draw = function () {
+        hits.slice(shown, shown + 50).forEach(function (p) {
+          var li = document.createElement("li"), a = el("a", p[1]);
+          a.href = "https://arxiv.org/abs/" + p[0];
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.title = p[2];
+          li.appendChild(a);
+          li.appendChild(el("span", p[3]));
+          li.appendChild(el("small", d.topics[p[5]] + " · " + p[4] + (p[6] & 8 ? " · 附 PDF" : "")));
+          list.appendChild(li);
+        });
+        shown = Math.min(shown + 50, hits.length);
+        more.hidden = shown >= hits.length;
+      };
+      var run = function () {
+        var words = $("pq").value.trim().toLowerCase().split(/\s+/), topic = $("pt").value;
+        var need = ($("pa").checked ? 1 : 0) + ($("pd").checked ? 2 : 0) + ($("pp").checked ? 8 : 0);
+        hits = d.papers.filter(function (p) {
+          if ((p[6] & need) !== need || (topic !== "" && p[5] !== +topic)) return false;
+          var t = (p[1] + " " + p[2] + " " + p[3] + " " + p[0]).toLowerCase();
+          return words.every(function (w) { return t.indexOf(w) !== -1; });
+        });
+        list.textContent = "";
+        shown = 0;
+        $("pc").textContent = "共 " + hits.length + " 篇" + (hits.length ? "" : "，换个词或去掉几个勾选试试");
+        draw();
+      };
+      ["pq", "pt", "pa", "pd", "pp"].forEach(function (id) { $(id).addEventListener("input", run); });
+      more.addEventListener("click", draw);
+      tools.hidden = false;
+      run();
+    }).catch(function () {});
+  }
+
   // Copy buttons on every code block.
   var zh = (document.documentElement.lang || "").indexOf("zh") === 0;
   var labels = zh ? ["复制", "已复制"] : ["Copy", "Copied"];

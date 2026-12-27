@@ -36,6 +36,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from content_fundamental import FUNDAMENTAL_DATASETS
+import papers
 import research
 from content_market import MARKET_DATASETS
 from content_news import MEDIA_EN, NEWS, NEWS_CODE, NEWS_SETS, NEWS_SHARE_CODE, NEWS_SHARE_URL
@@ -375,6 +376,7 @@ def page_shell(*, lang: str, zh_rel: str, title: str, desc: str, body: str,
         ("datasets", u["nav_datasets"], "datasets/index.html"),
         ("l2", u["nav_l2"], "level2.html"),
         ("news", NEWS[lang]["nav"], "news-corpus.html"),
+        *([("papers", "论文库", "papers.html")] if lang == "zh" else []),
         *([("research", "A 股实测", "research/index.html")] if lang == "zh" and research.load() else []),
         ("quality", u["nav_quality"], "quality.html"),
         ("faq", u["nav_faq"], "faq.html"),
@@ -485,7 +487,7 @@ def build_home(lang: str) -> str:
     trust = "".join(f"<li>{md_inline(item)}</li>" for item in h["trust"])
     chips = "".join(
         f'<div class="chip"><b>{md_inline(a)}</b><span>{md_inline(b)}</span><small>{md_inline(c)}</small></div>'
-        for a, b, c in [*h["chips"], NEWS[lang]["chip"]]
+        for a, b, c in [*h["chips"], NEWS[lang]["chip"], *([("量化策略论文库", f"{papers.S['n']:,} 篇", "中文标题和一句话内容，部分附 PDF")] if lang == "zh" else [])]
     )
     body = f"""<main id="main">
 <section class="wrap hero">
@@ -518,6 +520,7 @@ def build_home(lang: str) -> str:
 <section class="wrap cta">
 <a class="btn" href="level2.html">{md_inline(h['cta_l2'])}</a>
 <a class="btn" href="news-corpus.html">{md_inline(NEWS[lang]['cta'])}</a>
+{'<a class="btn" href="papers.html">查量化论文（中文目录）</a>' if lang == "zh" else ""}
 <a class="btn ghost" href="quality.html">{md_inline(h['cta_quality'])}</a>
 <a class="btn ghost" href="faq.html">{md_inline(h['cta_faq'])}</a>
 </section>
@@ -1099,6 +1102,7 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
     lines += ["", "## Pages (Chinese) / 中文页面"]
     for rel, en_label, zh_label in pages:
         lines.append(f"- [{zh_label} ({en_label})]({_BASE}/{rel})")
+    lines.append(f"- [量化策略论文库 (Quant paper library, Chinese notes)]({_BASE}/papers.md): {papers.DESC}")
     lines.append("")
     lines.append("## Datasets / 数据集 (English at /en/datasets/<id>.md, 中文 at /datasets/<id>.md)")
     for ds in DATASETS:
@@ -1148,6 +1152,7 @@ def build_llms(aggs: dict, stats: dict, tpl: dict) -> str:
         f"- Level-2 depth and ticks / Level-2 十档与逐笔, 2026-09 to 2026-11 (passcode `{L2_SHARE_CODE}` included): {L2_SHARE_FULL}",
         f"- Chinese financial news corpus / A 股财经新闻语料库, {tpl['total']} records since {tpl['ny0']}, updated daily "
         f"(passcode `{NEWS_SHARE_CODE}` included): {NEWS_SHARE_FULL}",
+        f"- Quant paper library with Chinese notes / 量化策略论文库 (passcode `{papers.SHARE_CODE}` included): {papers.SHARE_FULL}",
         f"- Source repository and sync script / GitHub 仓库与同步脚本: {REPO_URL}",
         "",
         f"Last updated: data through {stats['end']}; pages generated {_BUILT}.",
@@ -1482,6 +1487,16 @@ def main() -> int:
              build_news(lang), news_jsonld(lang),
              bilingual_kw(NEWS["zh"]["kw"], NEWS["en"]["kw"], lang), "news")
 
+    # paper library (Chinese only)
+    write_text(out_dir / "papers.html", page_shell(
+        lang="zh", zh_rel="papers.html", title=papers.TITLE, desc=papers.DESC, keywords=papers.KW, current="papers", zh_only=True,
+        body=papers.body(dl_button(papers.SHARE_FULL, "打开夸克网盘：量化策略论文库", f"链接已含提取码 `{papers.SHARE_CODE}`，点开自动填入 · 永久有效")),
+        jsonld={"@context": "https://schema.org", "@type": "Dataset", "name": "量化策略论文库", "description": papers.DESC,
+                "url": page_url("papers.html"), "inLanguage": "zh-CN", "isAccessibleForFree": True, "keywords": papers.KW,
+                "creator": {"@type": "Organization", "name": "a-stock-quark", "url": REPO_URL}}))
+    write_text(out_dir / "papers.md", papers.markdown())
+    papers.write_json(out_dir / "papers.json")
+
     # research articles (Chinese only; sources in <repo>/research)
     arts = research.load()
     if arts:
@@ -1588,7 +1603,7 @@ def main() -> int:
                 f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(zh_url)}"/>'
                 "</url>"
             )
-    for rel in (["research/index.html"] + [f"research/{a['slug']}.html" for a in arts] if arts else []):
+    for rel in ["papers.html"] + (["research/index.html"] + [f"research/{a['slug']}.html" for a in arts] if arts else []):
         entries.append(f"<url><loc>{html.escape(page_url(rel))}</loc><lastmod>{built_at}</lastmod></url>")
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
