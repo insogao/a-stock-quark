@@ -40,9 +40,9 @@
 
 | 资源 | 内容 | 入口 |
 |---|---|---|
-| **A 股主数据集** | 股票分钟级 1 分钟线 / 日线、复权因子、宽基指数（上证、沪深300、中证500、中证1000、科创50、创业板指等），以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持，方便回测 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)（自动填入提取码 `D7f8`） |
+| **A 股主数据集** | 股票分钟级 1 分钟线 / 日线、复权因子、宽基指数（上证、沪深300、中证500、中证1000、科创50、创业板指等），以及证券主表（含退市）、ST、停牌、涨跌停价、每日股本与市值、申万行业、筹码分布、限售解禁、股东增减持，**新增按公告日对齐的财报、每日 PE/PB/PS、业绩预告快报与分红**，方便回测 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8)（自动填入提取码 `D7f8`） |
 | **数据网站** | 每张表的字段、单位、分年覆盖、校验结果和可运行的读取代码，每天随数据自动刷新 | 👉 [**insogao.github.io/a-stock-quark**](https://insogao.github.io/a-stock-quark/)（[English](https://insogao.github.io/a-stock-quark/en/)） |
-| **月度包** | 每两个月单独发一个包、一个独立链接，适合网盘空间不够的用户 | 暂无，计划 2027 年 1 月 1 日之后开启 · [说明与转存方法](#月度包网盘空间不够的用户看这里) |
+| **月度包** | 每两个月单独发一个包、一个独立链接，适合网盘空间不够的用户 | 第一个包（2027 年 1–2 月）1 月首个交易日后开放 · [说明与转存方法](#月度包网盘空间不够的用户看这里) |
 | **附赠 · Level-2 高频数据（十档盘口与逐笔 tick）** | 2026 年 9–11 月全市场十档盘口快照、逐笔委托与逐笔成交（CSV 版含股票、ETF 与可转债），同样免费 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV)（自动填入提取码 `dZqV`） |
 | **A 股财经新闻语料库** | 2021 年至今约 1410 万条中文财经文本：快讯（含正文）、上市公司公告标题与 PDF 链接、新闻标题、新闻联播文字稿，每日更新，适合情感分析、舆情因子与大模型训练 | 👉 [**打开夸克网盘**](https://pan.quark.cn/s/f7df62152196?pwd=9J1X)（自动填入提取码 `9J1X`）· [字段与说明](https://insogao.github.io/a-stock-quark/news-corpus.html) |
 
@@ -54,11 +54,11 @@
 
 ## 月度包（网盘空间不够的用户看这里）
 
-主数据集体积较大，网盘空间不够时可以只存月度包：**每两个月单独发一个包，每个包一个独立链接**，体积小，按需转存。
+主数据集体积较大，网盘空间不够时可以只存月度包：**每两个月单独发一个包，每个包一个独立链接**，体积小，按需转存。每个包只放这两个月的行情和基本面数据，单个文件都在 48 MB 以内，方便 AI 助手自动下载；两个月结束后内容固定，再开下一个包。完整历史仍在主数据集，链接不变，每日更新。
 
 | 月度包 | 网盘地址 |
 |---|---|
-| 当前 | 暂无，计划 2027 年 1 月 1 日之后开启 |
+| 2027 年 1–2 月 | 2027 年 1 月首个交易日后开放，之后每个交易日更新 |
 
 最新的月度包地址以 [GitHub 仓库](https://github.com/insogao/a-stock-quark#月度包网盘空间不够的用户看这里)为准。
 
@@ -184,9 +184,58 @@ reference/
   chip_distribution_daily/<YYYY>.parquet    # 每日筹码分布
   share_unlock_schedule/<YYYY>.parquet      # 限售解禁（含已公告的未来解禁计划）
   shareholder_trades.parquet                # 股东增减持
+fundamental/
+  financials_pit/<YYYY>.parquet             # 财务数据（三大报表核心科目 + 指标），按可用日分年，保留历次修订
+  valuation_daily/<YYYY>.parquet            # 每日估值：PE / PB / PS / 股息率 / 总市值（2027 年起每半年一个文件）
+  earnings_forecast/<YYYY>.parquet          # 业绩预告
+  earnings_express/<YYYY>.parquet           # 业绩快报
+  dividends/<YYYY>.parquet                  # 分红送转：预案、股东大会、实施各一行
 ```
 
 各表的行数、日期范围与分年覆盖见[数据集总览](https://insogao.github.io/a-stock-quark/datasets/)，每天随数据自动刷新。
+
+---
+
+## 基本面数据：财报、估值、预告、分红
+
+放在主数据集的 `fundamental/` 目录，不用另外找链接。**每条记录都标了哪天才能用**，回测时不会提前看到还没公布的财报。
+
+| 目录 | 内容 | 起始 | 规模 |
+|---|---|---|---|
+| `financials_pit/` | 营收、利润、扣非、资产负债、现金流、ROE、ROIC、毛利率、净利率、同比，另有单季值和滚动四季（TTM） | 1995 年 | 约 35 万条 |
+| `valuation_daily/` | 每只股票每天的 PE、PB、PS、股息率、总市值 | 2011 年 | 约 1,440 万条 |
+| `earnings_forecast/` | 业绩预告：预增 / 预减 / 扭亏等类型、利润区间、变动原因 | 2002 年 | 约 12.5 万条 |
+| `earnings_express/` | 业绩快报：正式财报之前的营收、利润、净资产 | 2005 年 | 约 2.8 万条 |
+| `dividends/` | 分红送转：预案、股东大会通过、实施，含登记日、除权日、派息日 | 1991 年 | 约 27 万条 |
+
+**时间字段怎么看**
+
+| 字段 | 含义 |
+|---|---|
+| `report_period` | 报告期，如 `2026-09-30` |
+| `announcement_date` | 公告日（精确到日，没有几点几分） |
+| `revision_date` | 这一版数字的实际公告日，修订过的财报会晚于 `announcement_date` |
+| `available_date` | **回测可用日**：公告后的下一个交易日 |
+| `is_restatement` / `version_seq` | 是否为修订版 / 第几版（0 是首个版本） |
+| `original_overwritten` | 首次公布的数字已被后来的更正覆盖，这一行是更正后的数字（约占 1.7%） |
+
+回测时取某天能看到的最新财报：
+
+```python
+import polars as pl
+from datetime import date
+
+t = date(2024, 5, 6)
+fin = (pl.scan_parquet("fundamental/financials_pit/*.parquet")
+         .filter(pl.col("available_date") <= t)
+         .sort("symbol", "report_period", "version_seq")
+         .group_by("symbol", maintain_order=True).last()
+         .collect())
+print(fin.select("symbol", "report_period", "available_date", "roe", "net_profit_parent_yoy").head())
+```
+
+- 金额单位是元，ROE、毛利率、同比、股息率是百分数（`12.3` 就是 12.3%）。PE 为负表示亏损。
+- 财报按**可用日**分年存放：一份老财报今年被修订，新版本会写进今年的文件，往年的文件不变。读取时把所有年份一起读。
 
 ---
 

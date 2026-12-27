@@ -52,11 +52,11 @@
 
 ## Bi-monthly Packs (for smaller cloud drives)
 
-The main dataset is large. If your Quark Drive is short on space, save only the packs you need: **one separate pack every two months, each with its own link**.
+The main dataset is large. If your Quark Drive is short on space, save only the packs you need: **one separate pack every two months, each with its own link**. A pack holds only those two months of market and fundamental data, in files under 48 MB; once the two months end it is frozen and the next pack starts. Full history stays in the main dataset at the same link, updated daily.
 
 | Pack | Link |
 |---|---|
-| Current | None yet; planned to start after January 1, 2027 |
+| Jan–Feb 2027 | Opens after the first trading day of January 2027, then updated every trading day |
 
 **Save a pack to your own drive**: give the link to an AI agent that has the Quark Drive skill and ask it to save the link to your drive, or run the command below (requires a one-time QR login). You can also open the link and save it by hand.
 
@@ -167,9 +167,36 @@ reference/
   chip_distribution_daily/<YYYY>.parquet    # Daily chip cost distribution & winner rate
   share_unlock_schedule/<YYYY>.parquet      # Restricted share unlock schedules (incl. announced future unlocks)
   shareholder_trades.parquet                # Major shareholder & insider increase/decrease filings
+fundamental/
+  financials_pit/<YYYY>.parquet             # Financial statements & ratios, split by usable date, revisions kept
+  valuation_daily/<YYYY>.parquet            # Daily PE / PB / PS / dividend yield / market cap (half-year files from 2027)
+  earnings_forecast/<YYYY>.parquet          # Earnings pre-announcements
+  earnings_express/<YYYY>.parquet           # Preliminary earnings reports
+  dividends/<YYYY>.parquet                  # Dividends & share distributions, one row per stage
 ```
 
 Live row counts, date ranges, and year-by-year breakdowns for every table are published on the [Dataset Index](https://insogao.github.io/a-stock-quark/en/datasets/) and refreshed daily.
+
+---
+
+## Fundamentals: Statements, Valuation, Guidance, Dividends
+
+In the `fundamental/` folder of the main dataset, same link. **Every record says when it became usable**, so a backtest never sees a report before it was published.
+
+| Folder | Content | From | Size |
+|---|---|---|---|
+| `financials_pit/` | Revenue, profit, balance sheet, cash flow, ROE, ROIC, margins, YoY growth, single-quarter and trailing-twelve-month values | 1995 | ~350k rows |
+| `valuation_daily/` | Daily PE, PB, PS, dividend yield and market cap per stock | 2011 | ~14.4M rows |
+| `earnings_forecast/` | Earnings pre-announcements: type, profit range, stated reason | 2002 | ~125k rows |
+| `earnings_express/` | Preliminary earnings published ahead of the full report | 2005 | ~28k rows |
+| `dividends/` | Dividends and share distributions: proposal, approval, implementation, with record / ex / pay dates | 1991 | ~270k rows |
+
+- `report_period`: fiscal period end. `announcement_date`: publication day (no time of day). `revision_date`: publication day of this version's figures.
+- `available_date`: **first usable day in a backtest**, the next trading day after publication. Filter with `available_date <= t`.
+- `is_restatement` / `version_seq`: whether the row is a revision / its version number (0 = first).
+- `original_overwritten`: the first-published figures were later replaced and only the corrected ones survive (about 1.7% of rows).
+- Amounts are in CNY; ROE, margins, YoY and dividend yield are percentages. A negative PE means a loss.
+- Files are split by **usable date**, not by fiscal period: a revision published this year goes into this year's file and older files stay unchanged. Read all years together.
 
 ---
 
