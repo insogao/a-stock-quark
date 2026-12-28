@@ -532,8 +532,8 @@ L2 = {
             "十档 = 申买 1–10 档与申卖 1–10 档，各档带价格、数量与委托笔数。",
             "自行聚合分钟线时，时刻 t 的快照归入第 floor(t / 1m) + 1 根，与常规数据包每天 241 根的口径一致。",
             "逐笔表保留交易所原始时间与序号，未做预聚合或重采样。",
-            "ETF 的 `IOPV` 只有部分日期有值，其余日期全天为 0，请当作缺失处理。用户核对过的 8 只 ETF：10 月 8、15、30 日有值，9 月 8、30 日和 11 月 3、26 日全天为 0。",
-            "据用户反馈，2026-10-28 的 CSV 包缺 510050、510300、510500、159915、159920 五只 ETF，正在向数据源头核对。",
+            "ETF 的 `IOPV` 只有部分日期有值，其余日期全天为 0，请当作缺失处理（货币 ETF 和部分债券 ETF 在有值的日期也是 0）。用户核对过的 8 只 ETF：10 月 8、15、30 日有值，9 月 8、30 日和 11 月 3、26 日全天为 0。",
+            "2026-10-28 的 CSV 包缺 30 只 ETF（当天有成交的共 1,715 只），股票不缺。缺的是：159516、159629、159633、159845、159915、159918、159920、159923、159928、159930、510050、510300、510310、510330、510500、510580、511380、511820、512100、512500、513120、513310、515880、516720、560010、563360、588000、588080、588170、588200。",
             "部分日期里沪市 ETF 的后缀写成了 `.SZ`（如 11 月 3 日的 510300），匹配时请只用前 6 位代码。",
         ],
         "months": [
@@ -590,8 +590,8 @@ L2 = {
             "10 levels means bid 1–10 and ask 1–10, each with price, size and order count.",
             "To build minute bars, a snapshot at time t belongs to bar floor(t / 1m) + 1, matching the 241-bar convention of the main dataset.",
             "Tick tables keep exchange time and sequence as recorded, with no pre-aggregation or resampling.",
-            "ETF `IOPV` is filled on some dates only and is 0 all day on the others; treat 0 as missing. For the 8 ETFs a user checked, it is present on Oct 8, 15 and 30, and 0 on Sep 8, Sep 30, Nov 3 and Nov 26.",
-            "A user reports that the 2026-10-28 CSV archive lacks five ETFs (510050, 510300, 510500, 159915, 159920); we are checking with the source.",
+            "ETF `IOPV` is filled on some dates only and is 0 all day on the others; treat 0 as missing (money-market and some bond ETFs are 0 even on good dates). For the 8 ETFs a user checked, it is present on Oct 8, 15 and 30, and 0 on Sep 8, Sep 30, Nov 3 and Nov 26.",
+            "The 2026-10-28 CSV archive lacks 30 of the 1,715 ETFs traded that day; no stocks are missing. Missing: 159516, 159629, 159633, 159845, 159915, 159918, 159920, 159923, 159928, 159930, 510050, 510300, 510310, 510330, 510500, 510580, 511380, 511820, 512100, 512500, 513120, 513310, 515880, 516720, 560010, 563360, 588000, 588080, 588170, 588200.",
             "On some dates Shanghai ETFs carry a `.SZ` suffix (e.g. 510300 on Nov 3); match on the 6-digit code.",
         ],
         "months": [

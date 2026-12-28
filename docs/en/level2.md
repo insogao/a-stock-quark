@@ -63,8 +63,8 @@ Every code, every trading day, carries three record types:
 - 10 levels means bid 1–10 and ask 1–10, each with price, size and order count.
 - To build minute bars, a snapshot at time t belongs to bar floor(t / 1m) + 1, matching the 241-bar convention of the main dataset.
 - Tick tables keep exchange time and sequence as recorded, with no pre-aggregation or resampling.
-- ETF `IOPV` is filled on some dates only and is 0 all day on the others; treat 0 as missing. For the 8 ETFs a user checked, it is present on Oct 8, 15 and 30, and 0 on Sep 8, Sep 30, Nov 3 and Nov 26.
-- A user reports that the 2026-10-28 CSV archive lacks five ETFs (510050, 510300, 510500, 159915, 159920); we are checking with the source.
+- ETF `IOPV` is filled on some dates only and is 0 all day on the others; treat 0 as missing (money-market and some bond ETFs are 0 even on good dates). For the 8 ETFs a user checked, it is present on Oct 8, 15 and 30, and 0 on Sep 8, Sep 30, Nov 3 and Nov 26.
+- The 2026-10-28 CSV archive lacks 30 of the 1,715 ETFs traded that day; no stocks are missing. Missing: 159516, 159629, 159633, 159845, 159915, 159918, 159920, 159923, 159928, 159930, 510050, 510300, 510310, 510330, 510500, 510580, 511380, 511820, 512100, 512500, 513120, 513310, 515880, 516720, 560010, 563360, 588000, 588080, 588170, 588200.
 - On some dates Shanghai ETFs carry a `.SZ` suffix (e.g. 510300 on Nov 3); match on the 6-digit code.
 
 ## Independent cross-check
