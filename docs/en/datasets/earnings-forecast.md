@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/earnings-forecast.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/earnings-forecast.md
-> Data through: 2026-12-25 · Page generated: 2026-12-27 · Data version: v2.20261227.133734
+> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
 
 [Home](../index.html) / [Datasets](index.html) / Earnings pre-announcements
 
@@ -11,7 +11,7 @@ fundamental/earnings_forecast/<YYYY>.parquet
 
 Earnings pre-announcements covers 2002-04-16 to 2026-12-24: 25 files, 125,769 rows, 13.1 MB. Updated every trading day; free download, no registration.
 
-`fundamental/earnings_forecast/` holds 125,769 earnings pre-announcements with type, net profit range, change range, prior-year profit and the company's stated reason; corrected versions are kept.
+`fundamental/earnings_forecast/` holds 125,769 earnings pre-announcements with type, net profit range, change range, prior-year profit and the company's stated reason; later corrections are kept as numbered versions (most complete from 2013 onward).
 
 - **Files**: 25
 - **Rows**: 125,769

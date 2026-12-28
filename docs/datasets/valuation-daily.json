@@ -5,8 +5,8 @@
   "en": "Daily PE / PB / PS (2011–2026)"
  },
  "description": {
-  "zh": "A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-25，14,433,334 行，只用当时已公布的财报计算。",
-  "en": "Daily PE, PB, PS, dividend yield and market cap for China A-shares, 2011-01-04 to 2026-12-25: 14,433,334 rows computed only from reports already published."
+  "zh": "A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-28，14,438,909 行，只用当时已公布的财报计算。",
+  "en": "Daily PE, PB, PS, dividend yield and market cap for China A-shares, 2011-01-04 to 2026-12-28: 14,438,909 rows computed only from reports already published."
  },
  "keywords": {
   "zh": [
@@ -113,11 +113,11 @@
  ],
  "coverage": {
   "start": "2011-01-04",
-  "end": "2026-12-25"
+  "end": "2026-12-28"
  },
- "rows": 14433334,
+ "rows": 14438909,
  "files": 16,
- "bytes": 435119419,
+ "bytes": 435310129,
  "state": {
   "sealed": 15,
   "open": 1

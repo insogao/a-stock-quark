@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/earnings-forecast.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/earnings-forecast.md
-> 数据更新至: 2026-12-25 · 页面生成于: 2026-12-27 · 数据版本: v2.20261227.133734
+> 数据更新至: 2026-12-28 · 页面生成于: 2026-12-28 · 数据版本: v2.20261228.180438
 
 [首页](../index.html) / [数据集](index.html) / 业绩预告
 
@@ -11,7 +11,7 @@ fundamental/earnings_forecast/<YYYY>.parquet
 
 业绩预告：覆盖 2002-04-16 至 2026-12-24，共 25 个文件、125,769 行、13.1 MB，每个交易日更新，免费下载，无需注册。
 
-`fundamental/earnings_forecast/` 收录 125,769 条业绩预告：预增、预减、扭亏等类型，净利润区间、变动幅度、去年同期利润和公司说明的原因，更正过的预告各版都保留。
+`fundamental/earnings_forecast/` 收录 125,769 条业绩预告：预增、预减、扭亏等类型，净利润区间、变动幅度、去年同期利润和公司说明的原因，后来更正过的预告按版本编号分行保留（2013 年起较完整）。
 
 - **文件**: 25
 - **行数**: 125,769

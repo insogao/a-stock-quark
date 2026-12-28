@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md
-> Data through: 2026-12-25 · Page generated: 2026-12-27 · Data version: v2.20261227.133734
+> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
 
 [Home](../index.html) / [Datasets](index.html) / Shareholder increases and decreases
 
@@ -9,14 +9,14 @@ reference/shareholder_trades.parquet
 
 # Shareholder increases and decreases
 
-Shareholder increases and decreases covers 2010-01-04 to 2026-12-26: 1 file, 356,125 rows, 6.3 MB. Updated in batches; free download, no registration.
+Shareholder increases and decreases covers 2010-01-04 to 2026-12-28: 1 file, 356,133 rows, 6.3 MB. Updated in batches; free download, no registration.
 
-`reference/shareholder_trades.parquet` contains 356,125 shareholder increase/decrease filing details: holder name and type, direction, shares and ratio changed, post-trade holding and ratio, average price and total shares, everything needed to follow major holders and insiders.
+`reference/shareholder_trades.parquet` contains 356,133 shareholder increase/decrease filing details: holder name and type, direction, shares and ratio changed, post-trade holding and ratio, average price and total shares, everything needed to follow major holders and insiders.
 
 - **Files**: 1
-- **Rows**: 356,125
+- **Rows**: 356,133
 - **Size**: 6.3 MB
-- **Date range**: 2010-01-04 .. 2026-12-26
+- **Date range**: 2010-01-04 .. 2026-12-28
 - **Updates**: Updated in batches
 - **File status**: 1 archived
 
@@ -58,7 +58,7 @@ print(one.tail())
 
 | Path | Rows | Size | File status |
 | --- | --- | --- | --- |
-| `reference/shareholder_trades.parquet` | 356,125 | 6.3 MB | archived |
+| `reference/shareholder_trades.parquet` | 356,133 | 6.3 MB | archived |
 
 [Back to all datasets](index.html)
 

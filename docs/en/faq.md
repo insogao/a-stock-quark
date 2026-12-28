@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/faq.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/faq.md
-> Data through: 2026-12-25 · Page generated: 2026-12-27 · Data version: v2.20261227.133734
+> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
 
 [Home](index.html) / FAQ
 
 # Frequently asked questions
 
-Quick answers: free, no registration, updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-25, 1,493 files and 42.09 GB in total including 15 reference tables and broad indices, and you can download just the part you need; the 1-minute `ts` is the bar END time.
+Quick answers: free, no registration, updated every trading day; 1-minute and daily bars cover 2011-01-04 to 2026-12-28, 1,493 files and 42.10 GB in total including 15 reference tables and broad indices, and you can download just the part you need; the 1-minute `ts` is the bar END time.
 
 Short answers on downloading, opening and using the data; column detail lives on the dataset pages and verification on the data-quality page.
 
@@ -17,7 +17,7 @@ Yes, and that is the recommended way. Open the [Quark Drive share](https://pan.q
 
 ### What is included in this free China A-share quantitative backtest dataset?
 
-25 datasets (1,493 Parquet files, 42.09 GB) covering 2011-01-04 to 2026-12-25, free with no registration: full-market Shanghai, Shenzhen, and Beijing A-share 1-minute and daily OHLCV bars (delisted stocks included), ex-dividend adjustment factors, 9 broad-market index daily series and 6 index 1-minute series, plus 15 reference tables (securities master, trading calendar, daily price limits, ST/*ST intervals, suspensions, name history, daily market cap & share capital, point-in-time share capital changes, Shenwan 2014 & 2021 industry classifications, chip distribution, share unlock schedules, shareholder trades, BSE legacy code map, and minute-gap classifications), plus free Sep–Nov 2026 Level-2 order-book and tick data. See the [dataset index](datasets/index.html).
+25 datasets (1,493 Parquet files, 42.10 GB) covering 2011-01-04 to 2026-12-28, free with no registration: full-market Shanghai, Shenzhen, and Beijing A-share 1-minute and daily OHLCV bars (delisted stocks included), ex-dividend adjustment factors, 9 broad-market index daily series and 6 index 1-minute series, plus 15 reference tables (securities master, trading calendar, daily price limits, ST/*ST intervals, suspensions, name history, daily market cap & share capital, point-in-time share capital changes, Shenwan 2014 & 2021 industry classifications, chip distribution, share unlock schedules, shareholder trades, BSE legacy code map, and minute-gap classifications), plus free Sep–Nov 2026 Level-2 order-book and tick data. See the [dataset index](datasets/index.html).
 
 ### What is Parquet? Can I convert it to Excel / CSV?
 
@@ -29,7 +29,7 @@ Every file is kept under 48 MB and sorted by `(symbol, ts)`, ideal for lazy scan
 
 ### Where can I download free A-share 1-minute historical data?
 
-Right here: the [public Quark Drive share](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (the link carries passcode `D7f8`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-25, 3,523,970,006 rows in total.
+Right here: the [public Quark Drive share](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (the link carries passcode `D7f8`), no registration. Minute bars are under `stock/1m/<year>/` and cover 2011-01-04 to 2026-12-28, 3,525,313,581 rows in total.
 
 ### Is there free China A-share minute data in Parquet?
 

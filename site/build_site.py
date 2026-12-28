@@ -719,6 +719,7 @@ def build_quality(lang: str, stats: dict) -> str:
     changelog = "".join(
         f'<li><b>{html.escape(d)}</b> — {md_inline(text)}</li>' for d, text in q["changelog_items"]
     )
+    tips = "".join(f"<li>{md_inline(t)}</li>" for t in q["tips_items"])
     return f"""<main id="main" class="wrap">
 <nav class="crumbs"><a href="index.html">{u['home']}</a> / <span>{u['nav_quality']}</span></nav>
 <h1>{q['h1']}</h1>
@@ -742,6 +743,8 @@ def build_quality(lang: str, stats: dict) -> str:
 {internal_html}
 <h2>{s['ts']}</h2>
 <p>{md_inline(s['ts_body'])}</p>
+<h2>{s['tips']}</h2>
+<ul class="notes">{tips}</ul>
 <h2>{s['changelog']}</h2>
 <ul class="notes">{changelog}</ul>
 </main>"""

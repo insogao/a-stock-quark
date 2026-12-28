@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md
-> 数据更新至: 2026-12-25 · 页面生成于: 2026-12-27 · 数据版本: v2.20261227.133734
+> 数据更新至: 2026-12-28 · 页面生成于: 2026-12-28 · 数据版本: v2.20261228.180438
 
 [首页](../index.html) / [数据集](index.html) / 股东增减持
 
@@ -9,14 +9,14 @@ reference/shareholder_trades.parquet
 
 # 股东增减持
 
-股东增减持：覆盖 2010-01-04 至 2026-12-26，共 1 个文件、356,125 行、6.3 MB，批量更新，免费下载，无需注册。
+股东增减持：覆盖 2010-01-04 至 2026-12-28，共 1 个文件、356,133 行、6.3 MB，批量更新，免费下载，无需注册。
 
-`reference/shareholder_trades.parquet` 收录 356,125 条股东增减持公告明细：持有人名称与类型、增持或减持方向、变动股数与比例、变动后持股与比例、均价和总股本，研究大股东与高管动向一表即得。
+`reference/shareholder_trades.parquet` 收录 356,133 条股东增减持公告明细：持有人名称与类型、增持或减持方向、变动股数与比例、变动后持股与比例、均价和总股本，研究大股东与高管动向一表即得。
 
 - **文件**: 1
-- **行数**: 356,125
+- **行数**: 356,133
 - **容量**: 6.3 MB
-- **时间范围**: 2010-01-04 .. 2026-12-26
+- **时间范围**: 2010-01-04 .. 2026-12-28
 - **更新频率**: 批量更新
 - **文件状态**: 1 已归档
 
@@ -58,7 +58,7 @@ print(one.tail())
 
 | 路径 | 行数 | 容量 | 文件状态 |
 | --- | --- | --- | --- |
-| `reference/shareholder_trades.parquet` | 356,125 | 6.3 MB | 已归档 |
+| `reference/shareholder_trades.parquet` | 356,133 | 6.3 MB | 已归档 |
 
 [返回数据集总览](index.html)
 

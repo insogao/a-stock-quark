@@ -1,9 +1,9 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/ -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/index.md
-> Data through: 2026-12-25 · Page generated: 2026-12-27 · Data version: v2.20261227.133734
+> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
 
-Free · no registration · updated every trading day · latest 2026-12-25
+Free · no registration · updated every trading day · latest 2026-12-28
 
 # Every China A-share, 1-minute and daily bars since 2011, free to download
 
@@ -15,10 +15,10 @@ The link already carries passcode D7f8 · no registration on this site · split 
 
 [github.com/insogao/a-stock-quark](https://github.com/insogao/a-stock-quark) Useful? A star helps others find it.
 
-- **Date span**: 2011–2026 — 2011-01-04 to 2026-12-25
+- **Date span**: 2011–2026 — 2011-01-04 to 2026-12-28
 - **Stocks**: 5,963 — whole market, delisted included
-- **Total size**: 42.09 GB — 1,493 files, each under 48 MB
-- **Total rows**: 3.60 bn — 3,603,088,876 rows
+- **Total size**: 42.10 GB — 1,493 files, each under 48 MB
+- **Total rows**: 3.60 bn — 3,604,454,774 rows
 - **Datasets**: 25 — 5 quote / index sets + 5 fundamental + 15 reference tables
 - **Updates**: Every trading day — new data appended after the close
 
@@ -52,9 +52,9 @@ The link already carries passcode D7f8; it fills in automatically
 
 ## What is inside
 
-- **1-minute bars** — 3,523,970,006 rows — since 2011, 241 bars a day, split by month
-- **Daily bars** — 14,433,334 rows — one file per year, same 8 columns as the minute bars
-- **Adjustment factors** — 58,543 ex-date records — for forward and backward adjusted prices
+- **1-minute bars** — 3,525,313,581 rows — since 2011, 241 bars a day, split by month
+- **Daily bars** — 14,438,909 rows — one file per year, same 8 columns as the minute bars
+- **Adjustment factors** — 58,549 ex-date records — for forward and backward adjusted prices
 - **Broad indices** — 9 daily · 6 1-minute — SSE Composite, CSI 300, CSI 500, CSI 1000, STAR 50, ChiNext
 - **Fundamentals** — 5 tables — statements, daily PE/PB/PS, guidance, preliminary earnings, dividends, point-in-time
 - **Reference tables** — 15 tables / 77 files — master, calendar, limits, ST, capital, industry, chips, unlocks, trades

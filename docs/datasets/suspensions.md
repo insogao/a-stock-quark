@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/suspensions.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/suspensions.md
-> 数据更新至: 2026-12-25 · 页面生成于: 2026-12-27 · 数据版本: v2.20261227.133734
+> 数据更新至: 2026-12-28 · 页面生成于: 2026-12-28 · 数据版本: v2.20261228.180438
 
 [首页](../index.html) / [数据集](index.html) / 停牌日表（2026-10 起）
 

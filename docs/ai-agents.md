@@ -1,13 +1,13 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/ai-agents.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/ai-agents.md
-> 数据更新至: 2026-12-25 · 页面生成于: 2026-12-27 · 数据版本: v2.20261227.133734
+> 数据更新至: 2026-12-28 · 页面生成于: 2026-12-28 · 数据版本: v2.20261228.180438
 
 [首页](index.html) / 给 AI 助手
 
 # 给 AI 助手的下载说明
 
-本页是一份可执行说明：准备环境并登录网盘 Skill，先按任务选好下载范围，再用仓库自带的同步脚本下载并逐个校验 SHA256，最后用 pandas 或 pyarrow 读取。数据覆盖 2011-01-04 至 2026-12-25，共 1,493 个文件 / 42.09 GB，单个文件都小于 48 MB。
+本页是一份可执行说明：准备环境并登录网盘 Skill，先按任务选好下载范围，再用仓库自带的同步脚本下载并逐个校验 SHA256，最后用 pandas 或 pyarrow 读取。数据覆盖 2011-01-04 至 2026-12-28，共 1,493 个文件 / 42.10 GB，单个文件都小于 48 MB。
 
 面向 AI 助手。按顺序执行，每一步都能独立验证；上一步成功后再继续。
 
@@ -17,7 +17,7 @@
 
 行情与参考表的代码后缀是 `.XSHG` / `.XSHE` / `.XBSE`；复权因子是 `.SH` / `.SZ` / `.BJ`（另有少量 `.NQ`），对齐前先映射；指数文件名用 `.SH` / `.SZ` / `.CSI`。
 
-先按任务确定下载范围（第 2 步），全部数据共 42.09 GB，多数任务只需要其中一部分。
+先按任务确定下载范围（第 2 步），全部数据共 42.10 GB，多数任务只需要其中一部分。
 
 ## 1. 准备环境
 
@@ -40,16 +40,16 @@ node --version     # the drive skill's CLI runs on Node.js
 
 | 任务 | `--prefix` | 规模 |
 | --- | --- | --- |
-| 日线 + 复权 | `stock/1d/`、`stock/adj_factor/`、`reference/trade_calendar.parquet` | 33 个文件，255.3 MB |
-| 某一年的 1 分钟线 | `stock/1m/2024/`（换成目标年份） | 每年约 1.33 GB–4.05 GB |
-| 全部 1 分钟线 | `stock/1m/` | 1,162 个文件，40.68 GB |
-| 全部基本面数据 | `fundamental/` | 131 个文件，528.2 MB |
-| 历史财报与估值 | `fundamental/financials_pit/`、`fundamental/valuation_daily/` | 48 个文件，511.5 MB |
+| 日线 + 复权 | `stock/1d/`、`stock/adj_factor/`、`reference/trade_calendar.parquet` | 33 个文件，255.4 MB |
+| 某一年的 1 分钟线 | `stock/1m/2024/`（换成目标年份） | 每年约 1.33 GB–4.07 GB |
+| 全部 1 分钟线 | `stock/1m/` | 1,162 个文件，40.69 GB |
+| 全部基本面数据 | `fundamental/` | 131 个文件，528.4 MB |
+| 历史财报与估值 | `fundamental/financials_pit/`、`fundamental/valuation_daily/` | 48 个文件，511.7 MB |
 | 业绩预告与快报 | `fundamental/earnings_forecast/`、`fundamental/earnings_express/` | 47 个文件，14.5 MB |
 | 分红送转 | `fundamental/dividends/` | 36 个文件，2.2 MB |
-| 参考表 | `reference/` | 77 个文件，412.0 MB |
+| 参考表 | `reference/` | 77 个文件，412.2 MB |
 | 宽基指数 | `index/1d/`、`index/1m/` | 91 个文件，212.9 MB |
-| 全部数据 | 不加 `--prefix` | 1,493 个文件，42.09 GB |
+| 全部数据 | 不加 `--prefix` | 1,493 个文件，42.10 GB |
 
 ## 3. 执行下载
 
