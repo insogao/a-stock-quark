@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/suspensions.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/suspensions.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](../index.html) / [Datasets](index.html) / Suspension days (from 2026-10)
 
@@ -9,14 +9,14 @@ reference/suspensions.parquet
 
 # Suspension days (from 2026-10)
 
-Suspension days (from 2026-10) covers 2026-10-08 to 2026-12-04: 1 file, 228 rows, 3.0 KB. Updated in batches; free download, no registration.
+Suspension days (from 2026-10) covers 2026-10-08 to 2026-12-31: 1 file, 441 rows, 2.5 KB. Updated in batches; free download, no registration.
 
 `reference/suspensions.parquet` lists full-day suspensions from 2026-10 in three columns: security code, suspension date and the basis for the flag. Together with the minute-gap classification, every security-day without bars is accounted for.
 
 - **Files**: 1
-- **Rows**: 228
-- **Size**: 3.0 KB
-- **Date range**: 2026-10-08 .. 2026-12-04
+- **Rows**: 441
+- **Size**: 2.5 KB
+- **Date range**: 2026-10-08 .. 2026-12-31
 - **Updates**: Updated in batches
 - **File status**: 1 archived
 
@@ -50,7 +50,7 @@ print(susp.head())
 
 | Path | Rows | Size | File status |
 | --- | --- | --- | --- |
-| `reference/suspensions.parquet` | 228 | 3.0 KB | archived |
+| `reference/suspensions.parquet` | 441 | 2.5 KB | archived |
 
 [Back to all datasets](index.html)
 

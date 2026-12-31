@@ -5,8 +5,8 @@
   "en": "Earnings pre-announcements"
  },
  "description": {
-  "zh": "A 股业绩预告，125,769 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。",
-  "en": "China A-share earnings pre-announcements: 125,769 rows with type, profit range and stated reason."
+  "zh": "A 股业绩预告，125,770 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。",
+  "en": "China A-share earnings pre-announcements: 125,770 rows with type, profit range and stated reason."
  },
  "keywords": {
   "zh": [
@@ -171,11 +171,11 @@
  ],
  "coverage": {
   "start": "2002-04-16",
-  "end": "2026-12-24"
+  "end": "2026-12-30"
  },
- "rows": 125769,
+ "rows": 125770,
  "files": 25,
- "bytes": 13069925,
+ "bytes": 13070277,
  "state": {
   "sealed": 24,
   "open": 1

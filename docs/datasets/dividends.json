@@ -5,8 +5,8 @@
   "en": "Dividends and share distributions"
  },
  "description": {
-  "zh": "A 股分红送转，272,175 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。",
-  "en": "China A-share dividends and share distributions: 272,175 rows by stage, with record, ex and pay dates."
+  "zh": "A 股分红送转，272,194 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。",
+  "en": "China A-share dividends and share distributions: 272,194 rows by stage, with record, ex and pay dates."
  },
  "keywords": {
   "zh": [
@@ -147,14 +147,14 @@
  ],
  "coverage": {
   "start": "1991-02-26",
-  "end": "2026-12-26"
+  "end": "2026-12-31"
  },
- "rows": 272175,
- "files": 36,
- "bytes": 2188640,
+ "rows": 272194,
+ "files": 37,
+ "bytes": 2195173,
  "state": {
   "sealed": 35,
-  "open": 1
+  "open": 2
  },
  "update": {
   "zh": "每个交易日更新",

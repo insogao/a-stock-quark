@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/level2.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/level2.md
-> 数据更新至: 2026-12-28 · 页面生成于: 2026-12-28 · 数据版本: v2.20261228.180438
+> 数据更新至: 2026-12-31 · 页面生成于: 2026-12-31 · 数据版本: v2.20261231.180040
 
 [首页](index.html) / Level-2 逐笔
 

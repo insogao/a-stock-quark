@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/st-history.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/st-history.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](../index.html) / [Datasets](index.html) / ST status intervals
 
@@ -9,14 +9,14 @@ reference/st_history.parquet
 
 # ST status intervals
 
-ST status intervals covers 1998-04-28 to 2026-12-09: 1 file, 2,843 rows, 45.1 KB. Updated in batches; free download, no registration.
+ST status intervals covers 1998-04-28 to 2026-12-24: 1 file, 2,847 rows, 45.1 KB. Updated in batches; free download, no registration.
 
-`reference/st_history.parquet` holds 2,843 ST / *ST status intervals from 1998-04-28 to 2026-12-09. Each interval carries `st_type`, start and end dates, the announcement date, the change reason and the interval basis; `st_days_exchange_list` counts the days the interval appears in the exchange list, a direct completeness check.
+`reference/st_history.parquet` holds 2,847 ST / *ST status intervals from 1998-04-28 to 2026-12-24. Each interval carries `st_type`, start and end dates, the announcement date, the change reason and the interval basis; `st_days_exchange_list` counts the days the interval appears in the exchange list, a direct completeness check.
 
 - **Files**: 1
-- **Rows**: 2,843
+- **Rows**: 2,847
 - **Size**: 45.1 KB
-- **Date range**: 1998-04-28 .. 2026-12-09
+- **Date range**: 1998-04-28 .. 2026-12-24
 - **Updates**: Updated in batches
 - **File status**: 1 archived
 
@@ -58,7 +58,7 @@ print(one)
 
 | Path | Rows | Size | File status |
 | --- | --- | --- | --- |
-| `reference/st_history.parquet` | 2,843 | 45.1 KB | archived |
+| `reference/st_history.parquet` | 2,847 | 45.1 KB | archived |
 
 [Back to all datasets](index.html)
 

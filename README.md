@@ -172,6 +172,7 @@ stock/
   1m/<YYYY>/<YYYY-MM>.part-NN.parquet       # 1 分钟线，每月按体积拆成若干个 48 MB 以内的文件
   1d/<YYYY>.parquet                         # 日线，一年一个文件
   adj_factor/<YYYY>.parquet                 # 复权因子（除权除息事件），一年一个文件
+  auction_open/<YYYY>.parquet               # 开盘集合竞价：成交价、成交量、成交额（2025 年起）
 index/
   1d/<code>.parquet                         # 宽基指数日线，一个指数一个文件
   1m/<code>/<YYYY>.parquet                  # 宽基指数 1 分钟线，一个指数一年一个文件

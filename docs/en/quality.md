@@ -1,21 +1,21 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/quality.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/quality.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](index.html) / Data quality
 
 # Data quality and verification
 
-All 1,493 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.
+All 1,498 files are registered with a SHA256, row count and date range. Against independent tick data, 110 stocks show a 100% match on daily open/high/low/close and turnover, and a 99.97% exact match on 1-minute closes.
 
 Numbers, not adjectives: every file has a SHA256, and key fields were re-aggregated from independent tick data and compared value by value. Everything below can be recomputed.
 
-- **Current data version**: `v2.20261228.180438`
-- **Files**: 1,493
-- **Rows**: 3,604,454,774
-- **Size**: 42.10 GB
-- **Date range**: 2011-01-04 .. 2026-12-28
+- **Current data version**: `v2.20261231.180040`
+- **Files**: 1,498
+- **Rows**: 3,611,160,852
+- **Size**: 42.17 GB
+- **Date range**: 2011-01-04 .. 2026-12-31
 
 **Free download**
 
@@ -56,7 +56,7 @@ The 1-minute `ts` is the bar's **end** time: `09:30` is the opening call-auction
 
 ## 5. Minute-bar usage tips
 
-- **Opening-auction volume**: from 2026 the `09:30` bar is the pure call auction and can be used directly. Through 2025, for some stocks this bar also includes the first moments of continuous trading (more common in Shenzhen from April 2021, less so in Shanghai), so do not treat it as pure auction volume. The open price and full-day totals are unaffected.
+- **Opening-auction volume**: from 2026 the `09:30` bar is the pure call auction and can be used directly. Through 2025, for some stocks this bar also includes the first moments of continuous trading (more common in Shenzhen from April 2021, less so in Shanghai), so do not treat it as pure auction volume; from 2025-01-16 use the [opening call auction table](datasets/auction-open.html). The open price and full-day totals are unaffected.
 - **STAR Market volume**: from April 2021 through 2025, each minute's volume is rounded down to whole lots, so the daily sum is about 0.5% below the daily bar; turnover matches. Use the daily bars when you need exact full-day volume.
 - **Shanghai closing price**: before 20 August 2018 the daily close is the weighted average price under the rules of the time, while the last minute bar shows the last trade, so the two can differ slightly.
 - **B shares**: early years have no minute bars and incomplete daily bars; the dataset is built for A-share research.

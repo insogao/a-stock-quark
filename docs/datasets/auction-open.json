@@ -1,0 +1,137 @@
+{
+ "id": "auction-open",
+ "name": {
+  "zh": "开盘集合竞价（2025–2026）",
+  "en": "Opening call auction (2025–2026)"
+ },
+ "description": {
+  "zh": "沪深北每只股票每天的开盘集合竞价结果：成交价、成交量、成交额。2025-01-16 至 2026-12-31，2,595,503 行，一年一个 Parquet 文件，免费下载，每个交易日更新。",
+  "en": "Opening call-auction price, volume and turnover for every Shanghai, Shenzhen and Beijing stock, 2025-01-16 to 2026-12-31: 2,595,503 rows, one Parquet file per year, free, updated every trading day."
+ },
+ "keywords": {
+  "zh": [
+   "A股 集合竞价 数据 下载",
+   "开盘集合竞价 成交量 历史数据",
+   "竞价成交额 parquet",
+   "集合竞价 量化 回测",
+   "A股 竞价 数据 免费"
+  ],
+  "en": [
+   "China A-share call auction data",
+   "opening auction volume history",
+   "A-share opening auction parquet",
+   "free call auction data download"
+  ]
+ },
+ "path_pattern": "stock/auction_open/<YYYY>.parquet",
+ "url": "https://insogao.github.io/a-stock-quark/datasets/auction-open.html",
+ "markdown": "https://insogao.github.io/a-stock-quark/datasets/auction-open.md",
+ "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/auction-open.md",
+ "columns": [
+  {
+   "name": "date",
+   "type": "date32",
+   "unit": {
+    "zh": "日期",
+    "en": "date"
+   },
+   "notes": {
+    "zh": "交易日",
+    "en": "Trading date"
+   }
+  },
+  {
+   "name": "symbol",
+   "type": "string",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "6 位代码 + .XSHG / .XSHE / .XBSE",
+    "en": "6-digit code + .XSHG / .XSHE / .XBSE"
+   }
+  },
+  {
+   "name": "price",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "竞价成交价；竞价没有成交时为空",
+    "en": "Auction price; empty if there was no auction trade"
+   }
+  },
+  {
+   "name": "volume",
+   "type": "int64",
+   "unit": {
+    "zh": "股",
+    "en": "shares"
+   },
+   "notes": {
+    "zh": "竞价成交量；竞价没有成交时为 0",
+    "en": "Auction volume; 0 if there was no auction trade"
+   }
+  },
+  {
+   "name": "amount",
+   "type": "double",
+   "unit": {
+    "zh": "元",
+    "en": "CNY"
+   },
+   "notes": {
+    "zh": "竞价成交额",
+    "en": "Auction turnover"
+   }
+  },
+  {
+   "name": "at_open_price",
+   "type": "bool",
+   "unit": {
+    "zh": "—",
+    "en": "—"
+   },
+   "notes": {
+    "zh": "成交额是否等于开盘价 × 成交量，绝大多数为“是”",
+    "en": "Whether turnover equals open price x volume; true for nearly all rows"
+   }
+  }
+ ],
+ "coverage": {
+  "start": "2025-01-16",
+  "end": "2026-12-31"
+ },
+ "rows": 2595503,
+ "files": 2,
+ "bytes": 22321749,
+ "state": {
+  "sealed": 1,
+  "open": 1
+ },
+ "update": {
+  "zh": "每交易日更新",
+  "en": "Updated every trading day"
+ },
+ "usage_notes": {
+  "zh": [
+   "竞价没有成交的股票，成交量为 0，价格为空。全天停牌的股票当天没有记录。",
+   "2025 年的 09:30 分钟线混有开盘后的成交，做竞价研究请用这张表。",
+   "北交所缺 2025 年 9 月 8 日和 10 月 31 日两天。"
+  ],
+  "en": [
+   "If a stock had no auction trade, volume is 0 and price is empty. Stocks suspended all day have no row.",
+   "The 2025 09:30 minute bars also contain trades made just after the open; use this table for auction research.",
+   "The Beijing exchange is missing 2025-09-08 and 2025-10-31."
+  ]
+ },
+ "read_example": "import polars as pl\n\nauc = pl.read_parquet(\"stock/auction_open/2025.parquet\")\nday = (auc.filter(pl.col(\"date\") == pl.date(2025, 5, 30))\n          .sort(\"amount\", descending=True))\nprint(day.head())",
+ "download": {
+  "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+  "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+  "passcode": "D7f8"
+ }
+}

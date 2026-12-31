@@ -155,6 +155,7 @@ stock/
   1m/<YYYY>/<YYYY-MM>.part-NN.parquet       # 1-minute OHLCV bars, split monthly into < 48 MB parts
   1d/<YYYY>.parquet                         # Daily OHLCV bars, one file per year
   adj_factor/<YYYY>.parquet                 # Ex-rights / ex-dividend adjustment factors, one file per year
+  auction_open/<YYYY>.parquet               # Opening call auction: price, volume, turnover (from 2025)
 index/
   1d/<code>.parquet                         # Broad-market index daily bars, one file per index
   1m/<code>/<YYYY>.parquet                  # Broad-market index 1-minute bars, one file per index per year

@@ -36,13 +36,13 @@ MARKET_DATASETS = [
         },
         "notes": {
             "zh": [
-                "`ts` 是 K 线结束时刻：`09:30` 为开盘集合竞价，`09:31` 覆盖 09:30:00–09:30:59，每天 241 根。要用集合竞价成交量做研究，请先看[分钟线使用提示](../quality.html)。",
+                "`ts` 是 K 线结束时刻：`09:30` 为开盘集合竞价，`09:31` 覆盖 09:30:00–09:30:59，每天 241 根。要用集合竞价成交量做研究，请先看[分钟线使用提示](../quality.html)；2025 年起可直接用[开盘集合竞价表](auction-open.html)。",
                 "`volume` 单位为股，`amount` 单位为元，北交所口径相同。",
                 "停牌：2026-09 及以前的全天停牌以 241 根零成交平盘 K 线表示；2026-10 起见 `reference/suspensions.parquet` 与 `reference/stock_1m_gaps.parquet`。",
                 "K 线由撮合成交快照聚合；逐笔明细见 Level-2 数据包。",
             ],
             "en": [
-                "`ts` is the bar END time: `09:30` is the opening call auction, `09:31` covers 09:30:00–09:30:59, 241 bars per day. Before using call-auction volume in research, see the [minute-bar usage tips](../quality.html).",
+                "`ts` is the bar END time: `09:30` is the opening call auction, `09:31` covers 09:30:00–09:30:59, 241 bars per day. Before using call-auction volume in research, see the [minute-bar usage tips](../quality.html); from 2025 you can use the [opening call auction table](auction-open.html).",
                 "`volume` is in shares and `amount` in CNY, the Beijing exchange included.",
                 "Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see `reference/suspensions.parquet` and `reference/stock_1m_gaps.parquet`.",
                 "Bars are aggregated from matching snapshots; tick detail is in the Level-2 package.",
@@ -197,6 +197,62 @@ px = (px.join_asof(fac, on="date", by="symbol", strategy="backward")
         .with_columns((pl.col("close") * pl.col("adj_factor")).alias("close_hfq")))
 print(px.filter(pl.col("symbol") == "600000.XSHG")
         .select(["symbol", "date", "close", "adj_factor", "close_hfq"]).tail())""",
+    },
+    {
+        "id": "auction-open",
+        "kind": "quote",
+        "prefix": "stock/auction_open/",
+        "path": "stock/auction_open/<YYYY>.parquet",
+        "coverage": "years",
+        "update": ("每交易日更新", "Updated every trading day"),
+        "range_note": {
+            "zh": "全天停牌的股票当天没有记录。北交所缺 2025 年 9 月 8 日和 10 月 31 日两天。",
+            "en": "Stocks suspended all day have no row. The Beijing exchange is missing 2025-09-08 and 2025-10-31.",
+        },
+        "zh": {
+            "name": "开盘集合竞价（{ds_y0}–{ds_y1}）",
+            "seo_title": "A 股开盘集合竞价数据免费下载：竞价成交价、成交量、成交额（Parquet）",
+            "desc": "沪深北每只股票每天的开盘集合竞价结果：成交价、成交量、成交额。{ds_start} 至 {ds_end}，{ds_rows} 行，一年一个 Parquet 文件，免费下载，每个交易日更新。",
+            "intro": "沪深北每只股票每天的开盘竞价结果：成交价、成交量、成交额。2025 年 1 月 16 日起，每个交易日更新，一年一个文件。2025 年的 `09:30` 分钟线混有开盘后的成交，做竞价研究请用这张表。",
+            "kw": ["A股 集合竞价 数据 下载", "开盘集合竞价 成交量 历史数据", "竞价成交额 parquet",
+                   "集合竞价 量化 回测", "A股 竞价 数据 免费"],
+        },
+        "en": {
+            "name": "Opening call auction ({ds_y0}–{ds_y1})",
+            "seo_title": "Free China A-share opening call auction data: price, volume, turnover (Parquet)",
+            "desc": "Opening call-auction price, volume and turnover for every Shanghai, Shenzhen and Beijing stock, {ds_start} to {ds_end}: {ds_rows} rows, one Parquet file per year, free, updated every trading day.",
+            "intro": "The opening call-auction result of every Shanghai, Shenzhen and Beijing stock on every trading day: matched price, volume and turnover. It starts on 2025-01-16, is updated every trading day and comes as one file per year. The 2025 `09:30` minute bars also contain trades made just after the open, so use this table for auction research.",
+            "kw": ["China A-share call auction data", "opening auction volume history",
+                   "A-share opening auction parquet", "free call auction data download"],
+        },
+        "notes": {
+            "zh": [
+                "竞价没有成交的股票，成交量为 0，价格为空。全天停牌的股票当天没有记录。",
+                "2025 年的 `09:30` 分钟线混有开盘后的成交，做竞价研究请用这张表。",
+                "北交所缺 2025 年 9 月 8 日和 10 月 31 日两天。",
+            ],
+            "en": [
+                "If a stock had no auction trade, volume is 0 and price is empty. Stocks suspended all day have no row.",
+                "The 2025 `09:30` minute bars also contain trades made just after the open; use this table for auction research.",
+                "The Beijing exchange is missing 2025-09-08 and 2025-10-31.",
+            ],
+        },
+        "schema": [
+            S("date", "date32", "日期", "交易日", "date", "Trading date"),
+            S("symbol", "string", "—", "6 位代码 + `.XSHG` / `.XSHE` / `.XBSE`",
+              "—", "6-digit code + `.XSHG` / `.XSHE` / `.XBSE`"),
+            S("price", "double", "元", "竞价成交价；竞价没有成交时为空", "CNY", "Auction price; empty if there was no auction trade"),
+            S("volume", "int64", "股", "竞价成交量；竞价没有成交时为 0", "shares", "Auction volume; 0 if there was no auction trade"),
+            S("amount", "double", "元", "竞价成交额", "CNY", "Auction turnover"),
+            S("at_open_price", "bool", "—", "成交额是否等于开盘价 × 成交量，绝大多数为“是”",
+              "—", "Whether turnover equals open price x volume; true for nearly all rows"),
+        ],
+        "example": """import polars as pl
+
+auc = pl.read_parquet("stock/auction_open/2025.parquet")
+day = (auc.filter(pl.col("date") == pl.date(2025, 5, 30))
+          .sort("amount", descending=True))
+print(day.head())""",
     },
     {
         "id": "index-1d",

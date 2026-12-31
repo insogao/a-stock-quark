@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/earnings-forecast.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/earnings-forecast.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](../index.html) / [Datasets](index.html) / Earnings pre-announcements
 
@@ -9,14 +9,14 @@ fundamental/earnings_forecast/<YYYY>.parquet
 
 # Earnings pre-announcements
 
-Earnings pre-announcements covers 2002-04-16 to 2026-12-24: 25 files, 125,769 rows, 13.1 MB. Updated every trading day; free download, no registration.
+Earnings pre-announcements covers 2002-04-16 to 2026-12-30: 25 files, 125,770 rows, 13.1 MB. Updated every trading day; free download, no registration.
 
-`fundamental/earnings_forecast/` holds 125,769 earnings pre-announcements with type, net profit range, change range, prior-year profit and the company's stated reason; later corrections are kept as numbered versions (most complete from 2013 onward).
+`fundamental/earnings_forecast/` holds 125,770 earnings pre-announcements with type, net profit range, change range, prior-year profit and the company's stated reason; later corrections are kept as numbered versions (most complete from 2013 onward).
 
 - **Files**: 25
-- **Rows**: 125,769
+- **Rows**: 125,770
 - **Size**: 13.1 MB
-- **Date range**: 2002-04-16 .. 2026-12-24
+- **Date range**: 2002-04-16 .. 2026-12-30
 - **Updates**: Updated every trading day
 - **File status**: 24 archived / 1 updating
 
@@ -82,7 +82,7 @@ print(f.filter(pl.col("symbol") == "300750.XSHE").tail(3))
 | 2023 | 1 | 5,410 | 1.1 MB | 2022-12-30 .. 2023-12-28 |
 | 2024 | 1 | 5,122 | 1.1 MB | 2023-12-29 .. 2024-12-26 |
 | 2025 | 1 | 4,981 | 1.1 MB | 2024-12-31 .. 2025-12-29 |
-| 2026 | 1 | 5,477 | 1.2 MB | 2025-12-31 .. 2026-12-24 |
+| 2026 | 1 | 5,478 | 1.2 MB | 2025-12-31 .. 2026-12-30 |
 
 [Back to all datasets](index.html)
 

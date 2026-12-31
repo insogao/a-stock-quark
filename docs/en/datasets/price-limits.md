@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/price-limits.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/price-limits.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](../index.html) / [Datasets](index.html) / Daily price limits (2011–2026)
 
@@ -9,14 +9,14 @@ reference/price_limits/<YYYY>.parquet
 
 # Daily price limits (2011–2026)
 
-Daily price limits (2011–2026) covers 2011-01-04 to 2026-12-28: 16 files, 14,438,909 rows, 128.8 MB. Updated in batches; free download, no registration.
+Daily price limits (2011–2026) covers 2011-01-04 to 2026-12-31: 16 files, 14,455,640 rows, 129.0 MB. Updated in batches; free download, no registration.
 
 `reference/price_limits/` stores daily price limits by year, matching `stock/1d` row for row over the trading days it covers. Each row gives the reference previous close, the limit rate, the upper and lower limits and flags for touching or closing at a limit; `limit_basis` (`official` / `computed` / `none`) separates exchange-published and rule-computed prices.
 
 - **Files**: 16
-- **Rows**: 14,438,909
-- **Size**: 128.8 MB
-- **Date range**: 2011-01-04 .. 2026-12-28
+- **Rows**: 14,455,640
+- **Size**: 129.0 MB
+- **Date range**: 2011-01-04 .. 2026-12-31
 - **Updates**: Updated in batches
 - **File status**: 15 archived / 1 updating
 
@@ -82,7 +82,7 @@ print(one.head())
 | 2023 | 1 | 1,273,852 | 11.6 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,313,795 | 11.6 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,333,385 | 12.2 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,333,552 | 12.6 MB | 2026-01-05 .. 2026-12-28 |
+| 2026 | 1 | 1,350,283 | 12.7 MB | 2026-01-05 .. 2026-12-31 |
 
 [Back to all datasets](index.html)
 

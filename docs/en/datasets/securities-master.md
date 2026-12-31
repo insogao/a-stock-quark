@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/securities-master.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](../index.html) / [Datasets](index.html) / Securities master (including delisted)
 

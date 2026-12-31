@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/valuation-daily.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/valuation-daily.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](../index.html) / [Datasets](index.html) / Daily PE / PB / PS (2011–2026)
 
@@ -9,14 +9,14 @@ fundamental/valuation_daily/<YYYY>.parquet
 
 # Daily PE / PB / PS (2011–2026)
 
-Daily PE / PB / PS (2011–2026) covers 2011-01-04 to 2026-12-28: 16 files, 14,438,909 rows, 435.3 MB. Updated every trading day; free download, no registration.
+Daily PE / PB / PS (2011–2026) covers 2011-01-04 to 2026-12-31: 16 files, 14,455,640 rows, 435.8 MB. Updated every trading day; free download, no registration.
 
-`fundamental/valuation_daily/` gives PE (TTM), PB, PS (TTM), dividend yield and market cap per stock and trading day: 14,438,909 rows. A report counts from the next trading day after publication, and the fiscal period used is stated.
+`fundamental/valuation_daily/` gives PE (TTM), PB, PS (TTM), dividend yield and market cap per stock and trading day: 14,455,640 rows. A report counts from the next trading day after publication, and the fiscal period used is stated.
 
 - **Files**: 16
-- **Rows**: 14,438,909
-- **Size**: 435.3 MB
-- **Date range**: 2011-01-04 .. 2026-12-28
+- **Rows**: 14,455,640
+- **Size**: 435.8 MB
+- **Date range**: 2011-01-04 .. 2026-12-31
 - **Updates**: Updated every trading day
 - **File status**: 15 archived / 1 updating
 
@@ -68,7 +68,7 @@ print(v.filter(pl.col("symbol") == "600519.XSHG").tail(3))
 | 2023 | 1 | 1,273,852 | 37.2 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,313,795 | 40.5 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,333,385 | 41.2 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,333,552 | 43.0 MB | 2026-01-05 .. 2026-12-28 |
+| 2026 | 1 | 1,350,283 | 43.5 MB | 2026-01-05 .. 2026-12-31 |
 
 [Back to all datasets](index.html)
 

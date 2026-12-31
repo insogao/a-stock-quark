@@ -1,13 +1,13 @@
 # a-stock-quark — full reference / 全量中英参考
 
-Last updated: data through 2026-12-28; pages generated 2026-12-28; data version v2.20261228.180438.
+Last updated: data through 2026-12-31; pages generated 2026-12-31; data version v2.20261231.180040.
 
 ## Canonical facts
 
 - Free, public China A-share dataset; no registration on this site.
-- 1,493 Parquet files, 42.10 GB, 3,604,454,774 rows.
-- 1-minute and daily bars cover 2011-01-04 to 2026-12-28, 241 one-minute bars per trading day.
-- 25 datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over 9 series, index 1-minute bars over 6 series, and 5 fundamental and 15 reference tables.
+- 1,498 Parquet files, 42.17 GB, 3,611,160,852 rows.
+- 1-minute and daily bars cover 2011-01-04 to 2026-12-31, 241 one-minute bars per trading day.
+- 26 datasets: 1-minute bars, daily bars, adjustment factors, index daily bars over 9 series, index 1-minute bars over 6 series, and 5 fundamental and 15 reference tables.
 - 5,963 securities including delisted names (survivorship-bias-free universe across SSE, SZSE, and BSE).
 - Every file is under 48 MB (largest 48.0 MB).
 - Download (passcode D7f8 included in the link): https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8
@@ -16,9 +16,9 @@ Last updated: data through 2026-12-28; pages generated 2026-12-28; data version 
 ## 核心事实（中文）
 
 - 免费公开的 A 股全市场量化数据集（沪深北全市场，含已退市股票，避开幸存者偏差），无需注册，每个交易日收盘后更新。
-- 共 1,493 个 Parquet 文件、42.10 GB、3,604,454,774 行，单个文件均小于 48 MB（最大 48.0 MB）。
-- 股票 1 分钟 K 线与日线覆盖 2011-01-04 至 2026-12-28，每天 241 根完整分钟线（09:30 开盘集合竞价至 15:00 收盘）。
-- 共 25 个数据集：股票 1 分钟线、股票日线、复权因子、9 个宽基指数日线、6 个宽基指数 1 分钟线，5 张基本面表（财报、每日估值、业绩预告、业绩快报、分红），以及 15 张参考表（覆盖 5,963 只含退市 A 股）。
+- 共 1,498 个 Parquet 文件、42.17 GB、3,611,160,852 行，单个文件均小于 48 MB（最大 48.0 MB）。
+- 股票 1 分钟 K 线与日线覆盖 2011-01-04 至 2026-12-31，每天 241 根完整分钟线（09:30 开盘集合竞价至 15:00 收盘）。
+- 共 26 个数据集：股票 1 分钟线、股票日线、复权因子、9 个宽基指数日线、6 个宽基指数 1 分钟线，5 张基本面表（财报、每日估值、业绩预告、业绩快报、分红），以及 15 张参考表（覆盖 5,963 只含退市 A 股）。
 - 免费下载（链接已含提取码 D7f8，自动填入）：https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8
 - 附赠 Level-2 十档盘口、逐笔委托与逐笔成交（2026 年 9–11 月，提取码 dZqV）：https://pan.quark.cn/s/fb9b51845360?pwd=dZqV
 
@@ -63,10 +63,10 @@ manifest.json
 ### A-share 1-minute bars (2011–2026) / A 股 1 分钟 K 线（2011–2026）
 
 - Path: `stock/1m/<YYYY>/<YYYY-MM>.part-NN.parquet`
-- Summary (zh): A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-28，3,525,313,581 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。
+- Summary (zh): A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-31，3,529,345,752 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。
 - Keywords / 关键词: free China A-share 1-minute data download, A-share 1-minute bars parquet, China A-share minute data download, 1-minute K-line parquet, free China intraday OHLCV, survivorship-bias-free 1m bars, A股 1分钟K线, A股 1分钟 数据 免费 下载 parquet, 1分钟K线 历史数据 下载, A股 分钟线, A股 分钟数据 parquet, 全市场 1m 数据 含退市, 量化 数据集 免费
-- Coverage: 2011-01-04 to 2026-12-28
-- Size: 1,162 files, 3,525,313,581 rows, 40.69 GB
+- Coverage: 2011-01-04 to 2026-12-31
+- Size: 1,164 files, 3,529,345,752 rows, 40.74 GB
 - Update: Updated every trading day / 每交易日更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/stock-1m.md | https://insogao.github.io/a-stock-quark/datasets/stock-1m.md
 
@@ -83,7 +83,7 @@ Columns:
 
 Usage notes:
 
-- ts is the bar END time: 09:30 is the opening call auction, 09:31 covers 09:30:00–09:30:59, 241 bars per day. Before using call-auction volume in research, see the minute-bar usage tips.
+- ts is the bar END time: 09:30 is the opening call auction, 09:31 covers 09:30:00–09:30:59, 241 bars per day. Before using call-auction volume in research, see the minute-bar usage tips; from 2025 you can use the opening call auction table.
 - volume is in shares and amount in CNY, the Beijing exchange included.
 - Suspensions: up to 2026-09 a full-day suspension is 241 zero-volume flat bars; from 2026-10 see reference/suspensions.parquet and reference/stock_1m_gaps.parquet.
 - Bars are aggregated from matching snapshots; tick detail is in the Level-2 package.
@@ -106,10 +106,10 @@ print(one.head(5))
 ### A-share daily bars (2011–2026) / A 股日线（2011–2026）
 
 - Path: `stock/1d/<YYYY>.parquet`
-- Summary (zh): A 股全市场（含退市）日线，2011-01-04 至 2026-12-28，14,438,909 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。
+- Summary (zh): A 股全市场（含退市）日线，2011-01-04 至 2026-12-31，14,455,640 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。
 - Keywords / 关键词: free China A-share daily data download, A-share daily bars parquet, China stock daily OHLCV, survivorship-bias-free China stocks, full market daily bars including delisted, A股 日线 数据 下载, A股 历史数据 下载 parquet, 股票日线 免费 无需注册, 全市场 日线 含退市, A股 量化 回测 日线
-- Coverage: 2011-01-04 to 2026-12-28
-- Size: 16 files, 14,438,909 rows, 254.6 MB
+- Coverage: 2011-01-04 to 2026-12-31
+- Size: 16 files, 14,455,640 rows, 254.9 MB
 - Update: Updated every trading day / 每交易日更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.md | https://insogao.github.io/a-stock-quark/datasets/stock-1d.md
 
@@ -146,10 +146,10 @@ print(one.head())
 ### Adjustment factors (ex-date events) / 复权因子（除权除息事件）
 
 - Path: `stock/adj_factor/<YYYY>.parquet`
-- Summary (zh): A 股复权因子，58,549 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。
+- Summary (zh): A 股复权因子，58,558 条除权除息记录，一年一个 Parquet 文件；读取全部年份后按股票向前匹配最近一次除权记录，即可算出前复权、后复权价。
 - Keywords / 关键词: China A-share adjustment factor download, forward backward adjusted price A-share, ex-dividend ex-rights data parquet, China stock split adjustment factors, A股 复权因子 下载, 前复权 后复权 计算, 除权除息 数据 parquet, 复权因子 免费, A股 复权 历史数据
-- Coverage: 1900-01-01 to 2026-12-28
-- Size: 16 files, 58,549 rows, 746.0 KB
+- Coverage: 1900-01-01 to 2026-12-31
+- Size: 16 files, 58,558 rows, 746.1 KB
 - Update: Updated every trading day (new rows on ex-dates) / 每交易日更新（有除权除息时新增记录）
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md | https://insogao.github.io/a-stock-quark/datasets/adj-factor.md
 
@@ -192,13 +192,49 @@ print(px.filter(pl.col("symbol") == "600000.XSHG")
         .select(["symbol", "date", "close", "adj_factor", "close_hfq"]).tail())
 ```
 
+### Opening call auction (2025–2026) / 开盘集合竞价（2025–2026）
+
+- Path: `stock/auction_open/<YYYY>.parquet`
+- Summary (zh): 沪深北每只股票每天的开盘集合竞价结果：成交价、成交量、成交额。2025-01-16 至 2026-12-31，2,595,503 行，一年一个 Parquet 文件，免费下载，每个交易日更新。
+- Keywords / 关键词: China A-share call auction data, opening auction volume history, A-share opening auction parquet, free call auction data download, A股 集合竞价 数据 下载, 开盘集合竞价 成交量 历史数据, 竞价成交额 parquet, 集合竞价 量化 回测, A股 竞价 数据 免费
+- Coverage: 2025-01-16 to 2026-12-31
+- Size: 2 files, 2,595,503 rows, 22.3 MB
+- Update: Updated every trading day / 每交易日更新
+- Pages: https://insogao.github.io/a-stock-quark/en/datasets/auction-open.md | https://insogao.github.io/a-stock-quark/datasets/auction-open.md
+
+Columns:
+
+- `date` (date32, date): Trading date
+- `symbol` (string, —): 6-digit code + .XSHG / .XSHE / .XBSE
+- `price` (double, CNY): Auction price; empty if there was no auction trade
+- `volume` (int64, shares): Auction volume; 0 if there was no auction trade
+- `amount` (double, CNY): Auction turnover
+- `at_open_price` (bool, —): Whether turnover equals open price x volume; true for nearly all rows
+
+Usage notes:
+
+- If a stock had no auction trade, volume is 0 and price is empty. Stocks suspended all day have no row.
+- The 2025 09:30 minute bars also contain trades made just after the open; use this table for auction research.
+- The Beijing exchange is missing 2025-09-08 and 2025-10-31.
+
+Read example:
+
+```python
+import polars as pl
+
+auc = pl.read_parquet("stock/auction_open/2025.parquet")
+day = (auc.filter(pl.col("date") == pl.date(2025, 5, 30))
+          .sort("amount", descending=True))
+print(day.head())
+```
+
 ### Broad-market index daily bars (9 indices) / 宽基指数日线（9 个指数）
 
 - Path: `index/1d/<code>.parquet`
-- Summary (zh): 9 个 A 股宽基指数日线，2005-01-04 至 2026-12-28，39,455 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。
+- Summary (zh): 9 个 A 股宽基指数日线，2005-01-04 至 2026-12-31，39,482 行，一个指数一个 Parquet 文件；列为 date + 开高低收 + 成交量 + 成交额。
 - Keywords / 关键词: CSI 300 daily historical data parquet, SSE Composite history download, CSI 1000 CSI 500 ChiNext STAR 50 data, China A-share broad index daily bars, 上证指数 历史数据 下载, 沪深300 日线 parquet, 中证1000 中证500 指数数据, 创业板指 科创50 日线, A股 宽基指数 历史行情
-- Coverage: 2005-01-04 to 2026-12-28
-- Size: 9 files, 39,455 rows, 2.2 MB
+- Coverage: 2005-01-04 to 2026-12-31
+- Size: 9 files, 39,482 rows, 2.2 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/index-1d.md | https://insogao.github.io/a-stock-quark/datasets/index-1d.md
 
@@ -273,10 +309,10 @@ print(hs300.head())
 ### Financial statements and ratios (point-in-time) / 财务报表与指标（按可用日）
 
 - Path: `fundamental/financials_pit/<YYYY>.parquet`
-- Summary (zh): A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,787 行，保留历次修订，每行标明回测可用日。
+- Summary (zh): A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,812 行，保留历次修订，每行标明回测可用日。
 - Keywords / 关键词: China A-share point-in-time fundamentals, A-share financial statements download, ROE ROIC history parquet, A股 财务数据 下载, PIT 财务数据, ROE ROIC 历史数据, A股 财报 parquet
 - Coverage: 1995-07-05 to 2026-12-16
-- Size: 32 files, 354,787 rows, 76.4 MB
+- Size: 32 files, 354,812 rows, 76.4 MB
 - Update: Updated every trading day / 每个交易日更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/financials.md | https://insogao.github.io/a-stock-quark/datasets/financials.md
 
@@ -325,10 +361,10 @@ print(fin.select("symbol", "report_period", "available_date", "roe").head())
 ### Daily PE / PB / PS (2011–2026) / 每日估值 PE / PB / PS（2011–2026）
 
 - Path: `fundamental/valuation_daily/<YYYY>.parquet`
-- Summary (zh): A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-28，14,438,909 行，只用当时已公布的财报计算。
+- Summary (zh): A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-31，14,455,640 行，只用当时已公布的财报计算。
 - Keywords / 关键词: China A-share PE PB history, daily valuation data parquet, A-share dividend yield history, A股 历史 PE PB 下载, 每日估值 数据, A股 市盈率 历史数据, 股息率 历史 parquet
-- Coverage: 2011-01-04 to 2026-12-28
-- Size: 16 files, 14,438,909 rows, 435.3 MB
+- Coverage: 2011-01-04 to 2026-12-31
+- Size: 16 files, 14,455,640 rows, 435.8 MB
 - Update: Updated every trading day / 每个交易日更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/valuation-daily.md | https://insogao.github.io/a-stock-quark/datasets/valuation-daily.md
 
@@ -360,10 +396,10 @@ print(v.filter(pl.col("symbol") == "600519.XSHG").tail(3))
 ### Earnings pre-announcements / 业绩预告
 
 - Path: `fundamental/earnings_forecast/<YYYY>.parquet`
-- Summary (zh): A 股业绩预告，125,769 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。
+- Summary (zh): A 股业绩预告，125,770 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。
 - Keywords / 关键词: China A-share earnings guidance data, profit warning history parquet, A股 业绩预告 数据, 预增 预减 历史数据, 业绩预告 parquet
-- Coverage: 2002-04-16 to 2026-12-24
-- Size: 25 files, 125,769 rows, 13.1 MB
+- Coverage: 2002-04-16 to 2026-12-30
+- Size: 25 files, 125,770 rows, 13.1 MB
 - Update: Updated every trading day / 每个交易日更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/earnings-forecast.md | https://insogao.github.io/a-stock-quark/datasets/earnings-forecast.md
 
@@ -436,10 +472,10 @@ print(e.filter(pl.col("symbol") == "600036.XSHG").tail(3))
 ### Dividends and share distributions / 分红送转
 
 - Path: `fundamental/dividends/<YYYY>.parquet`
-- Summary (zh): A 股分红送转，272,175 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。
+- Summary (zh): A 股分红送转，272,194 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。
 - Keywords / 关键词: China A-share dividend history, ex-dividend dates parquet, A股 分红 历史数据, 送转 除权日 数据, 股息 数据 parquet
-- Coverage: 1991-02-26 to 2026-12-26
-- Size: 36 files, 272,175 rows, 2.2 MB
+- Coverage: 1991-02-26 to 2026-12-31
+- Size: 37 files, 272,194 rows, 2.2 MB
 - Update: Updated every trading day / 每个交易日更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/dividends.md | https://insogao.github.io/a-stock-quark/datasets/dividends.md
 
@@ -589,10 +625,10 @@ print(one)
 ### ST status intervals / ST 状态区间
 
 - Path: `reference/st_history.parquet`
-- Summary (zh): A 股 ST / *ST 状态区间表，1998-04-28 至 2026-12-09，2,843 段；含公告日、区间依据、区间天数与交易所名单核对天数。
+- Summary (zh): A 股 ST / *ST 状态区间表，1998-04-28 至 2026-12-24，2,847 段；含公告日、区间依据、区间天数与交易所名单核对天数。
 - Keywords / 关键词: China A-share ST history, *ST status intervals parquet, special treatment stocks, ST removal data, A股 ST股票 历史, *ST 风险警示 区间 parquet, ST 摘帽 数据, A股 特别处理 历史
-- Coverage: 1998-04-28 to 2026-12-09
-- Size: 1 file, 2,843 rows, 45.1 KB
+- Coverage: 1998-04-28 to 2026-12-24
+- Size: 1 file, 2,847 rows, 45.1 KB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/st-history.md | https://insogao.github.io/a-stock-quark/datasets/st-history.md
 
@@ -629,10 +665,10 @@ print(one)
 ### Daily price limits (2011–2026) / 涨跌停价（2011–2026）
 
 - Path: `reference/price_limits/<YYYY>.parquet`
-- Summary (zh): A 股逐日涨跌停价，2011-01-04 至 2026-12-28，14,438,909 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。
+- Summary (zh): A 股逐日涨跌停价，2011-01-04 至 2026-12-31，14,455,640 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。
 - Keywords / 关键词: China A-share daily price limits download, limit-up limit-down parquet, China stock price limit bands history, A-share daily limit flags, A股 涨跌停价 下载, 涨停价 跌停价 parquet, A股 涨跌停 历史数据, A股 封板 涨停 回测数据
-- Coverage: 2011-01-04 to 2026-12-28
-- Size: 16 files, 14,438,909 rows, 128.8 MB
+- Coverage: 2011-01-04 to 2026-12-31
+- Size: 16 files, 14,455,640 rows, 129.0 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/price-limits.md | https://insogao.github.io/a-stock-quark/datasets/price-limits.md
 
@@ -723,10 +759,10 @@ print(one)
 ### Daily share capital and market value / 每日股本与市值
 
 - Path: `reference/share_capital_daily/<YYYY>.parquet`
-- Summary (zh): A 股每日股本与市值，2011-01-04 至 2026-12-28，14,240,680 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。
+- Summary (zh): A 股每日股本与市值，2011-01-04 至 2026-12-30，14,251,833 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。
 - Keywords / 关键词: China A-share daily market cap, market value parquet, float shares and turnover, size factor data, A股 每日市值 数据, 总市值 流通市值 parquet, A股 换手率 历史, 市值加权 回测 数据
-- Coverage: 2011-01-04 to 2026-12-28
-- Size: 16 files, 14,240,680 rows, 180.7 MB
+- Coverage: 2011-01-04 to 2026-12-30
+- Size: 16 files, 14,251,833 rows, 180.8 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/share-capital-daily.md | https://insogao.github.io/a-stock-quark/datasets/share-capital-daily.md
 
@@ -799,10 +835,10 @@ print(bse.filter(pl.col("conflict")).head())
 ### Suspension days (from 2026-10) / 停牌日表（2026-10 起）
 
 - Path: `reference/suspensions.parquet`
-- Summary (zh): A 股全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与分钟线缺口分类表配合使用。
+- Summary (zh): A 股全天停牌日表，2026-10-08 至 2026-12-31，441 行；列为 symbol、date、basis，与分钟线缺口分类表配合使用。
 - Keywords / 关键词: China A-share suspension data, suspension days parquet, stock halt history 2026, A-share bar gaps, A股 停牌 数据 下载, 停牌日 parquet, 股票停牌 历史 2026, A股 停牌 缺口
-- Coverage: 2026-10-08 to 2026-12-04
-- Size: 1 file, 228 rows, 3.0 KB
+- Coverage: 2026-10-08 to 2026-12-31
+- Size: 1 file, 441 rows, 2.5 KB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/suspensions.md | https://insogao.github.io/a-stock-quark/datasets/suspensions.md
 
@@ -940,10 +976,10 @@ print(one)
 ### Chip distribution (2018–2026) / 筹码分布（2018–2026）
 
 - Path: `reference/chip_distribution_daily/<YYYY>.parquet`
-- Summary (zh): A 股每日筹码分布，2018-01-02 至 2026-12-25，9,772,413 行；含成本分位、加权平均成本、历史高低位与获利比例。
+- Summary (zh): A 股每日筹码分布，2018-01-02 至 2026-12-30，9,789,123 行；含成本分位、加权平均成本、历史高低位与获利比例。
 - Keywords / 关键词: China A-share chip distribution, cost percentile parquet, winner rate data, holding cost distribution, A股 筹码分布 下载, 筹码 成本 分位 parquet, 获利比例 数据, 股票 持仓成本 分布
-- Coverage: 2018-01-02 to 2026-12-25
-- Size: 9 files, 9,772,413 rows, 58.7 MB
+- Coverage: 2018-01-02 to 2026-12-30
+- Size: 9 files, 9,789,123 rows, 58.8 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/chip-distribution.md | https://insogao.github.io/a-stock-quark/datasets/chip-distribution.md
 
@@ -1020,10 +1056,10 @@ print(upcoming.head())
 ### Shareholder increases and decreases / 股东增减持
 
 - Path: `reference/shareholder_trades.parquet`
-- Summary (zh): A 股股东增减持公告明细，2010-01-04 至 2026-12-28，356,133 行；含持有人类型、增减方向、变动股数、比例与均价。
+- Summary (zh): A 股股东增减持公告明细，2010-01-04 至 2026-12-30，356,183 行；含持有人类型、增减方向、变动股数、比例与均价。
 - Keywords / 关键词: China A-share shareholder trades, insider buying selling parquet, shareholder ratio changes, increase decrease filings, A股 股东增持 减持 数据, 高管 增减持 parquet, 股东 变动 比例 历史, 增持 减持 公告 明细
-- Coverage: 2010-01-04 to 2026-12-28
-- Size: 1 file, 356,133 rows, 6.3 MB
+- Coverage: 2010-01-04 to 2026-12-30
+- Size: 1 file, 356,183 rows, 6.3 MB
 - Update: Updated in batches / 批量更新
 - Pages: https://insogao.github.io/a-stock-quark/en/datasets/shareholder-trades.md | https://insogao.github.io/a-stock-quark/datasets/shareholder-trades.md
 

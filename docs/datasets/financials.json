@@ -5,8 +5,8 @@
   "en": "Financial statements and ratios (point-in-time)"
  },
  "description": {
-  "zh": "A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,787 行，保留历次修订，每行标明回测可用日。",
-  "en": "China A-share revenue, profit, balance sheet, cash flow, ROE and ROIC: 354,787 rows, revisions kept, each with its first usable day."
+  "zh": "A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,812 行，保留历次修订，每行标明回测可用日。",
+  "en": "China A-share revenue, profit, balance sheet, cash flow, ROE and ROIC: 354,812 rows, revisions kept, each with its first usable day."
  },
  "keywords": {
   "zh": [
@@ -235,9 +235,9 @@
   "start": "1995-07-05",
   "end": "2026-12-16"
  },
- "rows": 354787,
+ "rows": 354812,
  "files": 32,
- "bytes": 76425401,
+ "bytes": 76429831,
  "state": {
   "sealed": 31,
   "open": 1

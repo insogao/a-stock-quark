@@ -311,7 +311,7 @@ QUALITY = {
             "changelog": "6. 更新记录",
         },
         "tips_items": [
-            "**开盘集合竞价量**：2026 年起，`09:30` 这根就是纯集合竞价，可以直接使用。2025 年及以前，部分股票的这一根还包含开盘后最初一小段成交（深市 2021 年 4 月起较多，沪市较少），不建议当作纯竞价量。开盘价和全天合计不受影响。",
+            "**开盘集合竞价量**：2026 年起，`09:30` 这根就是纯集合竞价，可以直接使用。2025 年及以前，部分股票的这一根还包含开盘后最初一小段成交（深市 2021 年 4 月起较多，沪市较少），不建议当作纯竞价量；2025 年 1 月 16 日起请用[开盘集合竞价表](datasets/auction-open.html)。开盘价和全天合计不受影响。",
             "**科创板成交量**：2021 年 4 月至 2025 年，分钟成交量逐根按手向下取整，全天合计会比日线少约 0.5%；成交额一致。需要精确的全天成交量时，请用日线。",
             "**上交所收盘价**：2018 年 8 月 20 日以前，日线收盘价按当时规则取加权均价，分钟线最后一根取最后一笔成交价，两者可能略有差异。",
             "**B 股**：早年没有分钟线，日线也不完整，研究请以 A 股为主。",
@@ -359,7 +359,7 @@ QUALITY = {
             "changelog": "6. Change log",
         },
         "tips_items": [
-            "**Opening-auction volume**: from 2026 the `09:30` bar is the pure call auction and can be used directly. Through 2025, for some stocks this bar also includes the first moments of continuous trading (more common in Shenzhen from April 2021, less so in Shanghai), so do not treat it as pure auction volume. The open price and full-day totals are unaffected.",
+            "**Opening-auction volume**: from 2026 the `09:30` bar is the pure call auction and can be used directly. Through 2025, for some stocks this bar also includes the first moments of continuous trading (more common in Shenzhen from April 2021, less so in Shanghai), so do not treat it as pure auction volume; from 2025-01-16 use the [opening call auction table](datasets/auction-open.html). The open price and full-day totals are unaffected.",
             "**STAR Market volume**: from April 2021 through 2025, each minute's volume is rounded down to whole lots, so the daily sum is about 0.5% below the daily bar; turnover matches. Use the daily bars when you need exact full-day volume.",
             "**Shanghai closing price**: before 20 August 2018 the daily close is the weighted average price under the rules of the time, while the last minute bar shows the last trade, so the two can differ slightly.",
             "**B shares**: early years have no minute bars and incomplete daily bars; the dataset is built for A-share research.",

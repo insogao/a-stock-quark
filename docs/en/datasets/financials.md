@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/financials.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/financials.md
-> Data through: 2026-12-28 · Page generated: 2026-12-28 · Data version: v2.20261228.180438
+> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
 
 [Home](../index.html) / [Datasets](index.html) / Financial statements and ratios (point-in-time)
 
@@ -9,12 +9,12 @@ fundamental/financials_pit/<YYYY>.parquet
 
 # Financial statements and ratios (point-in-time)
 
-Financial statements and ratios (point-in-time) covers 1995-07-05 to 2026-12-16: 32 files, 354,787 rows, 76.4 MB. Updated every trading day; free download, no registration.
+Financial statements and ratios (point-in-time) covers 1995-07-05 to 2026-12-16: 32 files, 354,812 rows, 76.4 MB. Updated every trading day; free download, no registration.
 
-`fundamental/financials_pit/` holds core statement items, common ratios, YoY growth, single-quarter and trailing-twelve-month values: 354,787 rows. Every row carries its announcement date and first usable day, and each revision is kept as its own row.
+`fundamental/financials_pit/` holds core statement items, common ratios, YoY growth, single-quarter and trailing-twelve-month values: 354,812 rows. Every row carries its announcement date and first usable day, and each revision is kept as its own row.
 
 - **Files**: 32
-- **Rows**: 354,787
+- **Rows**: 354,812
 - **Size**: 76.4 MB
 - **Date range**: 1995-07-05 .. 2026-12-16
 - **Updates**: Updated every trading day
@@ -100,7 +100,7 @@ print(fin.select("symbol", "report_period", "available_date", "roe").head())
 | 2023 | 1 | 23,071 | 5.2 MB | 2018-04-13 .. 2023-12-28 |
 | 2024 | 1 | 22,702 | 5.2 MB | 2018-04-26 .. 2024-12-30 |
 | 2025 | 1 | 23,491 | 5.3 MB | 2018-08-30 .. 2025-12-30 |
-| 2026 | 1 | 24,531 | 5.5 MB | 2015-03-31 .. 2026-12-16 |
+| 2026 | 1 | 24,556 | 5.5 MB | 2015-03-31 .. 2026-12-16 |
 
 [Back to all datasets](index.html)
 

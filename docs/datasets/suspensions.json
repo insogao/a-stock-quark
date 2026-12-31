@@ -5,8 +5,8 @@
   "en": "Suspension days (from 2026-10)"
  },
  "description": {
-  "zh": "A 股全天停牌日表，2026-10-08 至 2026-12-04，228 行；列为 symbol、date、basis，与分钟线缺口分类表配合使用。",
-  "en": "Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-04: 228 rows with symbol, date and basis, used together with the minute-gap classification."
+  "zh": "A 股全天停牌日表，2026-10-08 至 2026-12-31，441 行；列为 symbol、date、basis，与分钟线缺口分类表配合使用。",
+  "en": "Full-day suspension days for China A-shares, 2026-10-08 to 2026-12-31: 441 rows with symbol, date and basis, used together with the minute-gap classification."
  },
  "keywords": {
   "zh": [
@@ -66,11 +66,11 @@
  ],
  "coverage": {
   "start": "2026-10-08",
-  "end": "2026-12-04"
+  "end": "2026-12-31"
  },
- "rows": 228,
+ "rows": 441,
  "files": 1,
- "bytes": 2953,
+ "bytes": 2515,
  "state": {
   "sealed": 1,
   "open": 0
