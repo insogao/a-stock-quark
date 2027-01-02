@@ -133,8 +133,8 @@
  "files": 82,
  "bytes": 210689812,
  "state": {
-  "sealed": 76,
-  "open": 6
+  "sealed": 82,
+  "open": 0
  },
  "update": {
   "zh": "批量更新",

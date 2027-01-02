@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/securities-master.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/securities-master.md
-> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
+> Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: v2.20270102.190320
 
 [Home](../index.html) / [Datasets](index.html) / Securities master (including delisted)
 
@@ -9,13 +9,13 @@ reference/securities_master.parquet
 
 # Securities master (including delisted)
 
-Securities master (including delisted) covers 1990-12-10 to 2026-12-08: 1 file, 5,963 rows, 150.9 KB. Updated in batches; free download, no registration.
+Securities master (including delisted) covers 1990-12-10 to 2026-12-08: 1 file, 5,965 rows, 151.0 KB. Updated in batches; free download, no registration.
 
-`reference/securities_master.parquet` lists 5,963 A-shares with every delisted name included. Beyond code, exchange and board, it gives listing and delisting dates, first and last bar dates, the latest short name, and the BSE-specific `pre_bse_cutoff_date` and `neeq_select_date`. Use it to define the universe and each stock's lifespan in a full-market backtest.
+`reference/securities_master.parquet` lists 5,965 A-shares with every delisted name included. Beyond code, exchange and board, it gives listing and delisting dates, first and last bar dates, the latest short name, and the BSE-specific `pre_bse_cutoff_date` and `neeq_select_date`. Use it to define the universe and each stock's lifespan in a full-market backtest.
 
 - **Files**: 1
-- **Rows**: 5,963
-- **Size**: 150.9 KB
+- **Rows**: 5,965
+- **Size**: 151.0 KB
 - **Date range**: 1990-12-10 .. 2026-12-08
 - **Updates**: Updated in batches
 - **File status**: 1 archived
@@ -68,7 +68,7 @@ print(live.select(["symbol", "board", "list_date"]).head())
 
 | Path | Rows | Size | File status |
 | --- | --- | --- | --- |
-| `reference/securities_master.parquet` | 5,963 | 150.9 KB | archived |
+| `reference/securities_master.parquet` | 5,965 | 151.0 KB | archived |
 
 [Back to all datasets](index.html)
 

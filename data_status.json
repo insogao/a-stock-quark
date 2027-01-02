@@ -2,9 +2,9 @@
   "first_date": "2011-01-04",
   "latest_date": "2026-12-31",
   "index_start_date": "2005-01-04",
-  "manifest_version": "v2.20261231.191400",
-  "file_count": 1498,
-  "total_bytes": 42173052950,
-  "updated_at": "2026-12-31T19:14:00+08:00",
-  "manifest_sha256": "9462819ca26c99374f4be85dc19da688402c32e64c1ae8b706211bd1118eef85"
+  "manifest_version": "v2.20270102.190320",
+  "file_count": 1734,
+  "total_bytes": 44771631648,
+  "updated_at": "2027-01-02T19:03:20+08:00",
+  "manifest_sha256": "8f39a436385be8928d2f132d9469feff418e81b435ae14d98eca20212c6eefdd"
 }

@@ -140,8 +140,8 @@
  "files": 22,
  "bytes": 1397524,
  "state": {
-  "sealed": 21,
-  "open": 1
+  "sealed": 22,
+  "open": 0
  },
  "update": {
   "zh": "每个交易日更新",

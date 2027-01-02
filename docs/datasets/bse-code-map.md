@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/bse-code-map.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/bse-code-map.md
-> 数据更新至: 2026-12-31 · 页面生成于: 2026-12-31 · 数据版本: v2.20261231.180040
+> 数据更新至: 2026-12-31 · 页面生成于: 2027-01-02 · 数据版本: v2.20270102.190320
 
 [首页](../index.html) / [数据集](index.html) / 北交所旧代码映射
 

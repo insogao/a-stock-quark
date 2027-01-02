@@ -5,8 +5,8 @@
   "en": "A-share 1-minute bars (2011–2026)"
  },
  "description": {
-  "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-31，3,529,345,752 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
-  "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-31: 3,529,345,752 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
+  "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-31，3,529,346,234 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
+  "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-31: 3,529,346,234 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
  },
  "keywords": {
   "zh": [
@@ -133,12 +133,12 @@
   "start": "2011-01-04",
   "end": "2026-12-31"
  },
- "rows": 3529345752,
+ "rows": 3529346234,
  "files": 1164,
- "bytes": 40740576177,
+ "bytes": 40740610459,
  "state": {
-  "sealed": 1153,
-  "open": 11
+  "sealed": 1164,
+  "open": 0
  },
  "update": {
   "zh": "每交易日更新",

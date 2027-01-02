@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/stock-1d.md
-> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
+> Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: v2.20270102.190320
 
 [Home](../index.html) / [Datasets](index.html) / A-share daily bars (2011–2026)
 
@@ -9,16 +9,16 @@ stock/1d/<YYYY>.parquet
 
 # A-share daily bars (2011–2026)
 
-A-share daily bars (2011–2026) covers 2011-01-04 to 2026-12-31: 16 files, 14,455,640 rows, 254.9 MB. Updated every trading day; free download, no registration.
+A-share daily bars (2011–2026) covers 2011-01-04 to 2026-12-31: 16 files, 14,455,642 rows, 254.9 MB. Updated every trading day; free download, no registration.
 
 Daily bars for every A-share, delisted names included, since 2011: one file per year, each around twenty megabytes, so one download is enough to start. Daily and 1-minute bars share the same 8 columns, so one loader reads both; prices are raw and the adjustment factors turn them into adjusted prices.
 
 - **Files**: 16
-- **Rows**: 14,455,640
+- **Rows**: 14,455,642
 - **Size**: 254.9 MB
 - **Date range**: 2011-01-04 .. 2026-12-31
 - **Updates**: Updated every trading day
-- **File status**: 15 archived / 1 updating
+- **File status**: 16 archived
 
 **Free download**
 
@@ -72,7 +72,7 @@ print(one.head())
 | 2023 | 1 | 1,273,852 | 22.4 MB | 2023-01-03 .. 2023-12-29 |
 | 2024 | 1 | 1,313,795 | 23.1 MB | 2024-01-02 .. 2024-12-31 |
 | 2025 | 1 | 1,333,385 | 24.1 MB | 2025-01-02 .. 2025-12-31 |
-| 2026 | 1 | 1,350,283 | 24.3 MB | 2026-01-05 .. 2026-12-31 |
+| 2026 | 1 | 1,350,285 | 24.3 MB | 2026-01-05 .. 2026-12-31 |
 
 [Back to all datasets](index.html)
 

@@ -73,8 +73,8 @@
  "files": 16,
  "bytes": 746089,
  "state": {
-  "sealed": 15,
-  "open": 1
+  "sealed": 16,
+  "open": 0
  },
  "update": {
   "zh": "每交易日更新（有除权除息时新增记录）",

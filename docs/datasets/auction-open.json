@@ -5,8 +5,8 @@
   "en": "Opening call auction (2025–2026)"
  },
  "description": {
-  "zh": "沪深北每只股票每天的开盘集合竞价结果：成交价、成交量、成交额。2025-01-16 至 2026-12-31，2,595,503 行，一年一个 Parquet 文件，免费下载，每个交易日更新。",
-  "en": "Opening call-auction price, volume and turnover for every Shanghai, Shenzhen and Beijing stock, 2025-01-16 to 2026-12-31: 2,595,503 rows, one Parquet file per year, free, updated every trading day."
+  "zh": "沪深北每只股票每天的开盘集合竞价结果：成交价、成交量、成交额。2025-01-16 至 2026-12-31，2,595,505 行，一年一个 Parquet 文件，免费下载，每个交易日更新。",
+  "en": "Opening call-auction price, volume and turnover for every Shanghai, Shenzhen and Beijing stock, 2025-01-16 to 2026-12-31: 2,595,505 rows, one Parquet file per year, free, updated every trading day."
  },
  "keywords": {
   "zh": [
@@ -105,12 +105,12 @@
   "start": "2025-01-16",
   "end": "2026-12-31"
  },
- "rows": 2595503,
+ "rows": 2595505,
  "files": 2,
- "bytes": 22321749,
+ "bytes": 22322949,
  "state": {
-  "sealed": 1,
-  "open": 1
+  "sealed": 2,
+  "open": 0
  },
  "update": {
   "zh": "每交易日更新",

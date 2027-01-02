@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/index-1d.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/index-1d.md
-> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
+> Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: v2.20270102.190320
 
 [Home](../index.html) / [Datasets](index.html) / Broad-market index daily bars (9 indices)
 

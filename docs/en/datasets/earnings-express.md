@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/earnings-express.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/earnings-express.md
-> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
+> Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: v2.20270102.190320
 
 [Home](../index.html) / [Datasets](index.html) / Preliminary earnings
 
@@ -18,7 +18,7 @@ Preliminary earnings covers 2005-04-19 to 2026-11-06: 22 files, 28,588 rows, 1.4
 - **Size**: 1.4 MB
 - **Date range**: 2005-04-19 .. 2026-11-06
 - **Updates**: Updated every trading day
-- **File status**: 21 archived / 1 updating
+- **File status**: 22 archived
 
 **Free download**
 

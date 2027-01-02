@@ -1,17 +1,17 @@
 {
  "schema_version": "1.1",
- "generated": "2026-12-31",
- "data_version": "v2.20261231.180040",
+ "generated": "2027-01-02",
+ "data_version": "v2.20270102.190320",
  "site": "https://insogao.github.io/a-stock-quark/",
- "dataset_count": 26,
+ "dataset_count": 27,
  "coverage": {
   "start": "2011-01-04",
   "end": "2026-12-31"
  },
  "totals": {
-  "files": 1498,
-  "rows": 3611160852,
-  "bytes": 42172954579
+  "files": 1734,
+  "rows": 4014899464,
+  "bytes": 44771631648
  },
  "downloads": {
   "main": {
@@ -52,8 +52,8 @@
     "en": "A-share 1-minute bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-31，3,529,345,752 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
-    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-31: 3,529,345,752 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
+    "zh": "A 股全市场（含退市）1 分钟 K 线，2011-01-04 至 2026-12-31，3,529,346,234 行，每天 241 根，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
+    "en": "Free China A-share 1-minute bars for the whole market including delisted names, 2011-01-04 to 2026-12-31: 3,529,346,234 rows, 241 bars a day, in monthly Parquet files, updated every trading day."
    },
    "keywords": {
     "zh": [
@@ -180,12 +180,12 @@
     "start": "2011-01-04",
     "end": "2026-12-31"
    },
-   "rows": 3529345752,
+   "rows": 3529346234,
    "files": 1164,
-   "bytes": 40740576177,
+   "bytes": 40740610459,
    "state": {
-    "sealed": 1153,
-    "open": 11
+    "sealed": 1164,
+    "open": 0
    },
    "update": {
     "zh": "每交易日更新",
@@ -219,8 +219,8 @@
     "en": "A-share daily bars (2011–2026)"
    },
    "description": {
-    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-31，14,455,640 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
-    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-31: 14,455,640 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
+    "zh": "A 股全市场（含退市）日线，2011-01-04 至 2026-12-31，14,455,642 行，一年一个 Parquet 文件，与 1 分钟线同一套 8 列，免费下载，每个交易日更新。",
+    "en": "Free China A-share daily bars for the whole market including delisted names, 2011-01-04 to 2026-12-31: 14,455,642 rows, one Parquet file per year, the same 8 columns as the 1-minute bars, updated every trading day."
    },
    "keywords": {
     "zh": [
@@ -344,12 +344,12 @@
     "start": "2011-01-04",
     "end": "2026-12-31"
    },
-   "rows": 14455640,
+   "rows": 14455642,
    "files": 16,
-   "bytes": 254883902,
+   "bytes": 254883546,
    "state": {
-    "sealed": 15,
-    "open": 1
+    "sealed": 16,
+    "open": 0
    },
    "update": {
     "zh": "每交易日更新",
@@ -451,8 +451,8 @@
    "files": 16,
    "bytes": 746089,
    "state": {
-    "sealed": 15,
-    "open": 1
+    "sealed": 16,
+    "open": 0
    },
    "update": {
     "zh": "每交易日更新（有除权除息时新增记录）",
@@ -486,8 +486,8 @@
     "en": "Opening call auction (2025–2026)"
    },
    "description": {
-    "zh": "沪深北每只股票每天的开盘集合竞价结果：成交价、成交量、成交额。2025-01-16 至 2026-12-31，2,595,503 行，一年一个 Parquet 文件，免费下载，每个交易日更新。",
-    "en": "Opening call-auction price, volume and turnover for every Shanghai, Shenzhen and Beijing stock, 2025-01-16 to 2026-12-31: 2,595,503 rows, one Parquet file per year, free, updated every trading day."
+    "zh": "沪深北每只股票每天的开盘集合竞价结果：成交价、成交量、成交额。2025-01-16 至 2026-12-31，2,595,505 行，一年一个 Parquet 文件，免费下载，每个交易日更新。",
+    "en": "Opening call-auction price, volume and turnover for every Shanghai, Shenzhen and Beijing stock, 2025-01-16 to 2026-12-31: 2,595,505 rows, one Parquet file per year, free, updated every trading day."
    },
    "keywords": {
     "zh": [
@@ -586,12 +586,12 @@
     "start": "2025-01-16",
     "end": "2026-12-31"
    },
-   "rows": 2595503,
+   "rows": 2595505,
    "files": 2,
-   "bytes": 22321749,
+   "bytes": 22322949,
    "state": {
-    "sealed": 1,
-    "open": 1
+    "sealed": 2,
+    "open": 0
    },
    "update": {
     "zh": "每交易日更新",
@@ -610,6 +610,174 @@
     ]
    },
    "read_example": "import polars as pl\n\nauc = pl.read_parquet(\"stock/auction_open/2025.parquet\")\nday = (auc.filter(pl.col(\"date\") == pl.date(2025, 5, 30))\n          .sort(\"amount\", descending=True))\nprint(day.head())",
+   "download": {
+    "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
+    "share_url": "https://pan.quark.cn/s/363de4ac7e04",
+    "passcode": "D7f8"
+   }
+  },
+  {
+   "id": "etf-1m",
+   "name": {
+    "zh": "ETF 1 分钟 K 线（2015–2026）",
+    "en": "ETF 1-minute bars (2015–2026)"
+   },
+   "description": {
+    "zh": "沪深全部 ETF（含已退市）的 1 分钟 K 线，2015-01-05 至 2026-12-31，403,726,698 行，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
+    "en": "1-minute bars for every Shanghai and Shenzhen ETF, delisted ones included, 2015-01-05 to 2026-12-31: 403,726,698 rows in monthly Parquet files, free, updated every trading day."
+   },
+   "keywords": {
+    "zh": [
+     "ETF 1分钟K线",
+     "ETF 分钟数据 下载",
+     "ETF 历史分钟线 免费",
+     "510300 1分钟数据",
+     "ETF 日内 回测 数据",
+     "ETF 分钟线 parquet"
+    ],
+    "en": [
+     "China ETF 1-minute data download",
+     "CSI 300 ETF minute bars",
+     "free China ETF intraday data",
+     "ETF minute bars parquet"
+    ]
+   },
+   "path_pattern": "etf/1m/<YYYY>/<YYYY-MM>.part-NN.parquet",
+   "url": "https://insogao.github.io/a-stock-quark/datasets/etf-1m.html",
+   "markdown": "https://insogao.github.io/a-stock-quark/datasets/etf-1m.md",
+   "markdown_en": "https://insogao.github.io/a-stock-quark/en/datasets/etf-1m.md",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "int64",
+     "unit": {
+      "zh": "毫秒",
+      "en": "milliseconds"
+     },
+     "notes": {
+      "zh": "K 线结束时刻的 Unix 毫秒（UTC 时间轴，北京时间 = UTC+8）",
+      "en": "Bar END time in Unix milliseconds (UTC axis; Beijing = UTC+8)"
+     }
+    },
+    {
+     "name": "symbol",
+     "type": "string",
+     "unit": {
+      "zh": "—",
+      "en": "—"
+     },
+     "notes": {
+      "zh": "6 位代码 + .XSHG（上交所）/ .XSHE（深交所）",
+      "en": "6-digit code + .XSHG (Shanghai) / .XSHE (Shenzhen)"
+     }
+    },
+    {
+     "name": "open",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "不复权原始价",
+      "en": "Raw, unadjusted price"
+     }
+    },
+    {
+     "name": "high",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "不复权原始价",
+      "en": "Raw, unadjusted price"
+     }
+    },
+    {
+     "name": "low",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "不复权原始价",
+      "en": "Raw, unadjusted price"
+     }
+    },
+    {
+     "name": "close",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "不复权原始价",
+      "en": "Raw, unadjusted price"
+     }
+    },
+    {
+     "name": "volume",
+     "type": "double",
+     "unit": {
+      "zh": "份",
+      "en": "units"
+     },
+     "notes": {
+      "zh": "成交量（份）",
+      "en": "Volume in fund units"
+     }
+    },
+    {
+     "name": "amount",
+     "type": "double",
+     "unit": {
+      "zh": "元",
+      "en": "CNY"
+     },
+     "notes": {
+      "zh": "成交额（元）",
+      "en": "Turnover in CNY"
+     }
+    }
+   ],
+   "coverage": {
+    "start": "2015-01-05",
+    "end": "2026-12-31"
+   },
+   "rows": 403726698,
+   "files": 234,
+   "bytes": 2598525079,
+   "state": {
+    "sealed": 234,
+    "open": 0
+   },
+   "update": {
+    "zh": "每交易日更新",
+    "en": "Updated every trading day"
+   },
+   "usage_notes": {
+    "zh": [
+     "ts 是 K 线结束时刻，每天 241 根；开盘后停牌一小时的 ETF，当天是 180 根。",
+     "价格不复权，ETF 分红或份额拆分时会有跳空。",
+     "当天第一笔成交之前的 K 线用昨收填价、成交量为 0。计算日内最高最低价时，请排除成交量为 0 的 K 线。",
+     "2018 年 10 月 25 日及以前，上交所 ETF 15:00 的收盘价和日线收盘价可能略有差别，多数差 0.001 元。",
+     "2019 年至 2021 年 7 月，约 3% 的 ETF 日最高价或最低价与日线略有出入。",
+     "2015-03-05、2015-04-28、2015-07-01、2016-01-22、2020-02-25 这五天，部分 ETF 的成交量和日线对不上。"
+    ],
+    "en": [
+     "ts is the bar END time, 241 bars per day; an ETF halted for the first hour has 180 bars that day.",
+     "Prices are unadjusted, so distributions and share splits show up as gaps.",
+     "Bars before the first trade of the day carry the previous close with zero volume. Exclude zero-volume bars when you compute intraday highs and lows.",
+     "Up to 2018-10-25, the 15:00 close of Shanghai ETFs can differ slightly from the daily close, mostly by CNY 0.001.",
+     "From 2019 to July 2021, about 3% of ETF-days have a high or low that differs slightly from the daily bar.",
+     "On 2015-03-05, 2015-04-28, 2015-07-01, 2016-01-22 and 2020-02-25, volumes of some ETFs do not match the daily bars."
+    ]
+   },
+   "read_example": "import polars as pl\n\n# one month of ETF minute bars, CSI 300 ETF only\nbars = pl.read_parquet(\"etf/1m/2024/2024-03.part-*.parquet\")\none = (bars.filter(pl.col(\"symbol\") == \"510300.XSHG\")\n           .with_columns(pl.from_epoch(\"ts\", time_unit=\"ms\")\n                           .dt.replace_time_zone(\"UTC\")\n                           .dt.convert_time_zone(\"Asia/Shanghai\")\n                           .alias(\"time\")))\nprint(one.select(\"time\", \"open\", \"high\", \"low\", \"close\", \"volume\").head())",
    "download": {
     "url": "https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8",
     "share_url": "https://pan.quark.cn/s/363de4ac7e04",
@@ -900,8 +1068,8 @@
    "files": 82,
    "bytes": 210689812,
    "state": {
-    "sealed": 76,
-    "open": 6
+    "sealed": 82,
+    "open": 0
    },
    "update": {
     "zh": "批量更新",
@@ -935,8 +1103,8 @@
     "en": "Financial statements and ratios (point-in-time)"
    },
    "description": {
-    "zh": "A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,812 行，保留历次修订，每行标明回测可用日。",
-    "en": "China A-share revenue, profit, balance sheet, cash flow, ROE and ROIC: 354,812 rows, revisions kept, each with its first usable day."
+    "zh": "A 股营收、利润、资产负债、现金流、ROE、ROIC 等，354,825 行，保留历次修订，每行标明回测可用日。",
+    "en": "China A-share revenue, profit, balance sheet, cash flow, ROE and ROIC: 354,825 rows, revisions kept, each with its first usable day."
    },
    "keywords": {
     "zh": [
@@ -1165,11 +1333,11 @@
     "start": "1995-07-05",
     "end": "2026-12-16"
    },
-   "rows": 354812,
-   "files": 32,
-   "bytes": 76429831,
+   "rows": 354825,
+   "files": 33,
+   "bytes": 76450809,
    "state": {
-    "sealed": 31,
+    "sealed": 32,
     "open": 1
    },
    "update": {
@@ -1204,8 +1372,8 @@
     "en": "Daily PE / PB / PS (2011–2026)"
    },
    "description": {
-    "zh": "A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-31，14,455,640 行，只用当时已公布的财报计算。",
-    "en": "Daily PE, PB, PS, dividend yield and market cap for China A-shares, 2011-01-04 to 2026-12-31: 14,455,640 rows computed only from reports already published."
+    "zh": "A 股每日 PE、PB、PS、股息率与总市值，2011-01-04 至 2026-12-31，14,455,642 行，只用当时已公布的财报计算。",
+    "en": "Daily PE, PB, PS, dividend yield and market cap for China A-shares, 2011-01-04 to 2026-12-31: 14,455,642 rows computed only from reports already published."
    },
    "keywords": {
     "zh": [
@@ -1314,12 +1482,12 @@
     "start": "2011-01-04",
     "end": "2026-12-31"
    },
-   "rows": 14455640,
+   "rows": 14455642,
    "files": 16,
-   "bytes": 435842592,
+   "bytes": 435842728,
    "state": {
-    "sealed": 15,
-    "open": 1
+    "sealed": 16,
+    "open": 0
    },
    "update": {
     "zh": "每个交易日更新",
@@ -1351,8 +1519,8 @@
     "en": "Earnings pre-announcements"
    },
    "description": {
-    "zh": "A 股业绩预告，125,770 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。",
-    "en": "China A-share earnings pre-announcements: 125,770 rows with type, profit range and stated reason."
+    "zh": "A 股业绩预告，125,775 条：预告类型、利润区间、变动幅度与原因，标明回测可用日。",
+    "en": "China A-share earnings pre-announcements: 125,775 rows with type, profit range and stated reason."
    },
    "keywords": {
     "zh": [
@@ -1517,13 +1685,13 @@
    ],
    "coverage": {
     "start": "2002-04-16",
-    "end": "2026-12-30"
+    "end": "2026-12-31"
    },
-   "rows": 125770,
-   "files": 25,
-   "bytes": 13070277,
+   "rows": 125775,
+   "files": 26,
+   "bytes": 13077845,
    "state": {
-    "sealed": 24,
+    "sealed": 25,
     "open": 1
    },
    "update": {
@@ -1689,8 +1857,8 @@
    "files": 22,
    "bytes": 1397524,
    "state": {
-    "sealed": 21,
-    "open": 1
+    "sealed": 22,
+    "open": 0
    },
    "update": {
     "zh": "每个交易日更新",
@@ -1722,8 +1890,8 @@
     "en": "Dividends and share distributions"
    },
    "description": {
-    "zh": "A 股分红送转，272,194 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。",
-    "en": "China A-share dividends and share distributions: 272,194 rows by stage, with record, ex and pay dates."
+    "zh": "A 股分红送转，272,207 条：预案、股东大会、实施各阶段，含登记日、除权日、派息日。",
+    "en": "China A-share dividends and share distributions: 272,207 rows by stage, with record, ex and pay dates."
    },
    "keywords": {
     "zh": [
@@ -1864,14 +2032,14 @@
    ],
    "coverage": {
     "start": "1991-02-26",
-    "end": "2026-12-31"
+    "end": "2027-01-01"
    },
-   "rows": 272194,
+   "rows": 272207,
    "files": 37,
-   "bytes": 2195173,
+   "bytes": 2195342,
    "state": {
-    "sealed": 35,
-    "open": 2
+    "sealed": 36,
+    "open": 1
    },
    "update": {
     "zh": "每个交易日更新",
@@ -2014,8 +2182,8 @@
     "en": "Securities master (including delisted)"
    },
    "description": {
-    "zh": "A 股证券主表，5,963 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
-    "en": "Master table of 5,963 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
+    "zh": "A 股证券主表，5,965 只（含退市），覆盖 1990 年开市以来的上市与退市记录；列出交易所、板块、上市日、退市日、首末行情日与北交所专用列。",
+    "en": "Master table of 5,965 China A-shares including delisted names, covering listings and delistings since the market opened in 1990, with exchange, board, listing and delisting dates, first/last bar dates and BSE columns."
    },
    "keywords": {
     "zh": [
@@ -2270,9 +2438,9 @@
     "start": "1990-12-10",
     "end": "2026-12-08"
    },
-   "rows": 5963,
+   "rows": 5965,
    "files": 1,
-   "bytes": 150940,
+   "bytes": 150985,
    "state": {
     "sealed": 1,
     "open": 0
@@ -2627,8 +2795,8 @@
     "en": "Daily price limits (2011–2026)"
    },
    "description": {
-    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-31，14,455,640 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
-    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-31: 14,455,640 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
+    "zh": "A 股逐日涨跌停价，2011-01-04 至 2026-12-31，14,455,642 行；含交易所公布价、规则计算价与 limit_basis，可直接判断涨停、跌停与封板。",
+    "en": "Daily limit-up and limit-down prices for China A-shares, 2011-01-04 to 2026-12-31: 14,455,642 rows with official and rule-computed values plus limit_basis, ready for limit-hit analysis."
    },
    "keywords": {
     "zh": [
@@ -2870,12 +3038,12 @@
     "start": "2011-01-04",
     "end": "2026-12-31"
    },
-   "rows": 14455640,
+   "rows": 14455642,
    "files": 16,
-   "bytes": 128992828,
+   "bytes": 128993210,
    "state": {
-    "sealed": 15,
-    "open": 1
+    "sealed": 16,
+    "open": 0
    },
    "update": {
     "zh": "批量更新",
@@ -3107,8 +3275,8 @@
     "en": "Daily share capital and market value"
    },
    "description": {
-    "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-30，14,251,833 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
-    "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-30: 14,251,833 rows with total/float shares, market caps and free-float turnover."
+    "zh": "A 股每日股本与市值，2011-01-04 至 2026-12-31，14,257,413 行；含总股本、流通股本、总市值、流通市值与自由流通换手率。",
+    "en": "Daily share capital and market value for China A-shares, 2011-01-04 to 2026-12-31: 14,257,413 rows with total/float shares, market caps and free-float turnover."
    },
    "keywords": {
     "zh": [
@@ -3240,14 +3408,14 @@
    ],
    "coverage": {
     "start": "2011-01-04",
-    "end": "2026-12-30"
+    "end": "2026-12-31"
    },
-   "rows": 14251833,
+   "rows": 14257413,
    "files": 16,
-   "bytes": 180791596,
+   "bytes": 180850889,
    "state": {
-    "sealed": 15,
-    "open": 1
+    "sealed": 16,
+    "open": 0
    },
    "update": {
     "zh": "批量更新",
@@ -4035,8 +4203,8 @@
     "en": "Chip distribution (2018–2026)"
    },
    "description": {
-    "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-30，9,789,123 行；含成本分位、加权平均成本、历史高低位与获利比例。",
-    "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-30: 9,789,123 rows with cost percentiles, weighted average cost and winner rate."
+    "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-31，9,794,684 行；含成本分位、加权平均成本、历史高低位与获利比例。",
+    "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-31: 9,794,684 rows with cost percentiles, weighted average cost and winner rate."
    },
    "keywords": {
     "zh": [
@@ -4192,14 +4360,14 @@
    ],
    "coverage": {
     "start": "2018-01-02",
-    "end": "2026-12-30"
+    "end": "2026-12-31"
    },
-   "rows": 9789123,
+   "rows": 9794684,
    "files": 9,
-   "bytes": 58786234,
+   "bytes": 58809492,
    "state": {
-    "sealed": 8,
-    "open": 1
+    "sealed": 9,
+    "open": 0
    },
    "update": {
     "zh": "批量更新",
@@ -4377,8 +4545,8 @@
     "en": "Shareholder increases and decreases"
    },
    "description": {
-    "zh": "A 股股东增减持公告明细，2010-01-04 至 2026-12-30，356,183 行；含持有人类型、增减方向、变动股数、比例与均价。",
-    "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2026-12-30: 356,183 rows with holder type, direction, shares, ratios and average price."
+    "zh": "A 股股东增减持公告明细，2010-01-04 至 2027-01-01，356,433 行；含持有人类型、增减方向、变动股数、比例与均价。",
+    "en": "Shareholder increase/decrease filings for China A-shares, 2010-01-04 to 2027-01-01: 356,433 rows with holder type, direction, shares, ratios and average price."
    },
    "keywords": {
     "zh": [
@@ -4534,11 +4702,11 @@
    ],
    "coverage": {
     "start": "2010-01-04",
-    "end": "2026-12-30"
+    "end": "2027-01-01"
    },
-   "rows": 356183,
+   "rows": 356433,
    "files": 1,
-   "bytes": 6331519,
+   "bytes": 6336554,
    "state": {
     "sealed": 1,
     "open": 0

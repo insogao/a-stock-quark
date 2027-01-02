@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/index-1m.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/index-1m.md
-> 数据更新至: 2026-12-31 · 页面生成于: 2026-12-31 · 数据版本: v2.20261231.180040
+> 数据更新至: 2026-12-31 · 页面生成于: 2027-01-02 · 数据版本: v2.20270102.190320
 
 [首页](../index.html) / [数据集](index.html) / 宽基指数 1 分钟线（6 个指数）
 
@@ -18,7 +18,7 @@ index/1m/<code>/<YYYY>.parquet
 - **容量**: 210.7 MB
 - **时间范围**: 2011-01-04 .. 2026-11-30
 - **更新频率**: 批量更新
-- **文件状态**: 76 已归档 / 6 更新中
+- **文件状态**: 82 已归档
 
 **免费下载**
 

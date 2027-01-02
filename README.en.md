@@ -39,7 +39,7 @@
 
 | Resource | Contents | Access |
 |---|---|---|
-| **Main China A-Share Dataset** | Stock 1-minute & daily OHLCV bars, ex-dividend adjustment factors, broad-market indices (SSE Composite, CSI 300, CSI 500, CSI 1000, STAR 50, ChiNext, etc.), plus reference tables (incl. delisted, ST/*ST, suspensions, price limits, market cap/turnover, Shenwan 2014 & 2021, chips, unlocks, shareholder trades, BSE code map) — ready for backtesting | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (passcode `D7f8` auto-filled) |
+| **Main China A-Share Dataset** | Stock 1-minute & daily OHLCV bars, **ETF 1-minute bars since 2015**, ex-dividend adjustment factors, broad-market indices (SSE Composite, CSI 300, CSI 500, CSI 1000, STAR 50, ChiNext, etc.), plus reference tables (incl. delisted, ST/*ST, suspensions, price limits, market cap/turnover, Shenwan 2014 & 2021, chips, unlocks, shareholder trades, BSE code map) — ready for backtesting | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/363de4ac7e04?pwd=D7f8) (passcode `D7f8` auto-filled) |
 | **Live Data Portal** | Live file counts, row counts, column schemas, units, yearly coverage tables, verification benchmarks, and runnable code snippets refreshed automatically after every trading close | 👉 [**insogao.github.io/a-stock-quark/en/**](https://insogao.github.io/a-stock-quark/en/) ([简体中文](https://insogao.github.io/a-stock-quark/)) |
 | **Bonus · Level-2 High-Frequency (10-Level Order Book & Ticks)** | Full-market 10-level order book snapshots, tick-by-tick order submissions, and tick trades for Sep–Nov 2026 (CSV covering stocks, ETFs & convertible bonds, plus Nov stocks Parquet), free offline download | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/fb9b51845360?pwd=dZqV) (passcode `dZqV` auto-filled) |
 | **Chinese Financial News Corpus** | 14.1 million Chinese records since 2021: full-text newswire flashes, A-share filing titles with PDF links, headlines and CCTV news transcripts. Updated daily; for sentiment analysis, news factors and LLM training | 👉 [**Open Quark Drive**](https://pan.quark.cn/s/f7df62152196?pwd=9J1X) (passcode `9J1X` pre-filled) · [Details](https://insogao.github.io/a-stock-quark/en/news-corpus.html) |
@@ -48,16 +48,41 @@
 > 💡 **Can't find the data you need?** [Request it here](https://github.com/insogao/a-stock-quark/issues/new?template=1-data-request.yml) with the instrument, frequency and date range. If someone has already asked, add a 👍; popular requests are considered first.
 
 <!-- DATA_STATUS_START -->
-> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-31](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--31-brightgreen) · Market bars **`2011-01-04` to `2026-12-31`** (broad-market index daily bars since `2005-01-04`) · `1498` files (`42.17 GB`) · Last updated **`2026-12-31 19:14`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
+> **Live Data Range & Status** (auto-refreshed every trading close): ![Coverage 2011-01-04 to 2026-12-31](https://img.shields.io/badge/Coverage-2011--01--04%20to%202026--12--31-brightgreen) · Market bars **`2011-01-04` to `2026-12-31`** (broad-market index daily bars since `2005-01-04`) · `1734` files (`44.77 GB`) · Last updated **`2027-01-02 19:03`** (CST / UTC+8) · Full tables on the [English Data Portal](https://insogao.github.io/a-stock-quark/en/) & [`data_status.json`](data_status.json)
 <!-- DATA_STATUS_END -->
 
-## Bi-monthly Packs (for smaller cloud drives)
+<a id="packs"></a>
 
-The main dataset is large. If your Quark Drive is short on space, save only the packs you need: **one separate pack every two months, each with its own link**. A pack holds only those two months of market and fundamental data, in files under 48 MB; once the two months end it is frozen and the next pack starts. Full history stays in the main dataset at the same link, updated daily.
+## Year and Two-Month Packs (for smaller cloud drives)
 
-| Pack | Link |
-|---|---|
-| Jan–Feb 2027 | Opens after the first trading day of January 2027, then updated every trading day |
+<!-- PACKS_START -->
+The main dataset is about 45 GB, updated daily at the same link. If your drive is short on space or you only need certain years, save these packs instead. Each pack has its own link:
+
+- **Year packs**: 2011 to 2026, one per year, 1.4–5 GB each.
+- **Two-month packs**: from 2027, one every two months with only those months, and the current one is updated every trading day. A full-year 2027 pack will follow once the year ends.
+
+Packs use the same folders and format as the main dataset, so you can put several packs into one folder and use them together (once a full-year pack is out, let it replace that year's two-month packs). Every file is under 50 MB.
+
+| Pack | Size | Link |
+|---|---|---|
+| Jan–Feb 2027 | updated every trading day | Opens after the first trading day of January |
+| 2026 | 5.0 GB | [Open](https://pan.quark.cn/s/72dcb6220e50?pwd=V87K) |
+| 2025 | 4.6 GB | [Open](https://pan.quark.cn/s/add8f24b726d?pwd=ASZk) |
+| 2024 | 4.2 GB | [Open](https://pan.quark.cn/s/9824ce7b623b?pwd=j9Gb) |
+| 2023 | 3.9 GB | [Open](https://pan.quark.cn/s/ff20ff3ab580?pwd=BhRa) |
+| 2022 | 3.8 GB | [Open](https://pan.quark.cn/s/729917c9a5e1?pwd=n4WJ) |
+| 2021 | 3.4 GB | [Open](https://pan.quark.cn/s/8c5879ce2184?pwd=jrZ4) |
+| 2020 | 3.1 GB | [Open](https://pan.quark.cn/s/8fdfa715f603?pwd=frac) |
+| 2019 | 2.6 GB | [Open](https://pan.quark.cn/s/800c2ecbb1ce?pwd=cM35) |
+| 2018 | 2.3 GB | [Open](https://pan.quark.cn/s/e47c90b4b348?pwd=uxVS) |
+| 2017 | 2.2 GB | [Open](https://pan.quark.cn/s/b32eb81d5a5b?pwd=1e2n) |
+| 2016 | 2.1 GB | [Open](https://pan.quark.cn/s/cde09cef52d1?pwd=SbVh) |
+| 2015 | 2.0 GB | [Open](https://pan.quark.cn/s/241ac83be8ba?pwd=cHwX) |
+| 2014 | 1.6 GB | [Open](https://pan.quark.cn/s/c54eb43ea379?pwd=qpad) |
+| 2013 | 1.6 GB | [Open](https://pan.quark.cn/s/e01a028cd430?pwd=yea9) |
+| 2012 | 1.4 GB | [Open](https://pan.quark.cn/s/f3c273a6a091?pwd=5YyU) |
+| 2011 | 1.4 GB | [Open](https://pan.quark.cn/s/0f2a60562aba?pwd=MtTm) |
+<!-- PACKS_END -->
 
 **Save a pack to your own drive**: give the link to an AI agent that has the Quark Drive skill and ask it to save the link to your drive, or run the command below (requires a one-time QR login). You can also open the link and save it by hand.
 
@@ -156,6 +181,8 @@ stock/
   1d/<YYYY>.parquet                         # Daily OHLCV bars, one file per year
   adj_factor/<YYYY>.parquet                 # Ex-rights / ex-dividend adjustment factors, one file per year
   auction_open/<YYYY>.parquet               # Opening call auction: price, volume, turnover (from 2025)
+etf/
+  1m/<YYYY>/<YYYY-MM>.part-NN.parquet       # ETF 1-minute bars (from 2015, incl. delisted), same format as stocks
 index/
   1d/<code>.parquet                         # Broad-market index daily bars, one file per index
   1m/<code>/<YYYY>.parquet                  # Broad-market index 1-minute bars, one file per index per year

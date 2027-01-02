@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/adj-factor.md
-> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
+> Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: v2.20270102.190320
 
 [Home](../index.html) / [Datasets](index.html) / Adjustment factors (ex-date events)
 
@@ -18,7 +18,7 @@ Adjustment factors are recorded per ex-rights / ex-dividend event: when a stock 
 - **Size**: 746.1 KB
 - **Date range**: 1900-01-01 .. 2026-12-31
 - **Updates**: Updated every trading day (new rows on ex-dates)
-- **File status**: 15 archived / 1 updating
+- **File status**: 16 archived
 
 The 1900-01-01 start comes from opening rows: the 2011 file carries each stock's last pre-2011 factor (mostly 1.0), so a factor is available from the first day of 2011.
 

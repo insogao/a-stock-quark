@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/datasets/earnings-express.html -->
 
 > 本页 Markdown 原文: https://insogao.github.io/a-stock-quark/datasets/earnings-express.md
-> 数据更新至: 2026-12-31 · 页面生成于: 2026-12-31 · 数据版本: v2.20261231.180040
+> 数据更新至: 2026-12-31 · 页面生成于: 2027-01-02 · 数据版本: v2.20270102.190320
 
 [首页](../index.html) / [数据集](index.html) / 业绩快报
 
@@ -18,7 +18,7 @@ fundamental/earnings_express/<YYYY>.parquet
 - **容量**: 1.4 MB
 - **时间范围**: 2005-04-19 .. 2026-11-06
 - **更新频率**: 每个交易日更新
-- **文件状态**: 21 已归档 / 1 更新中
+- **文件状态**: 22 已归档
 
 **免费下载**
 

@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/dividends.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/dividends.md
-> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
+> Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: v2.20270102.190320
 
 [Home](../index.html) / [Datasets](index.html) / Dividends and share distributions
 
@@ -9,16 +9,16 @@ fundamental/dividends/<YYYY>.parquet
 
 # Dividends and share distributions
 
-Dividends and share distributions covers 1991-02-26 to 2026-12-31: 37 files, 272,194 rows, 2.2 MB. Updated every trading day; free download, no registration.
+Dividends and share distributions covers 1991-02-26 to 2027-01-01: 37 files, 272,207 rows, 2.2 MB. Updated every trading day; free download, no registration.
 
-`fundamental/dividends/` holds 272,194 rows, one per stage (proposal, approval, implementation), with cash per share, share ratios, record, ex and pay dates.
+`fundamental/dividends/` holds 272,207 rows, one per stage (proposal, approval, implementation), with cash per share, share ratios, record, ex and pay dates.
 
 - **Files**: 37
-- **Rows**: 272,194
+- **Rows**: 272,207
 - **Size**: 2.2 MB
-- **Date range**: 1991-02-26 .. 2026-12-31
+- **Date range**: 1991-02-26 .. 2027-01-01
 - **Updates**: Updated every trading day
-- **File status**: 35 archived / 2 updating
+- **File status**: 36 archived / 1 updating
 
 **Free download**
 
@@ -92,8 +92,8 @@ print(paid.select("report_period", "ex_date", "cash_dividend_pre_tax").tail(3))
 | 2023 | 1 | 24,663 | 148.2 KB | 2023-01-05 .. 2023-12-27 |
 | 2024 | 1 | 26,501 | 179.7 KB | 2023-12-29 .. 2024-12-30 |
 | 2025 | 1 | 26,695 | 191.8 KB | 2024-12-31 .. 2025-12-30 |
-| 2026 | 1 | 27,295 | 197.5 KB | 2025-12-31 .. 2026-12-30 |
-| 2027 | 1 | 1 | 6.2 KB | 2026-12-31 .. 2026-12-31 |
+| 2026 | 1 | 27,296 | 197.4 KB | 2025-12-31 .. 2026-12-30 |
+| 2027 | 1 | 13 | 6.5 KB | 2026-12-31 .. 2027-01-01 |
 
 [Back to all datasets](index.html)
 

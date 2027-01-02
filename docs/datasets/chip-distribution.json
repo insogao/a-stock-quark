@@ -5,8 +5,8 @@
   "en": "Chip distribution (2018–2026)"
  },
  "description": {
-  "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-30，9,789,123 行；含成本分位、加权平均成本、历史高低位与获利比例。",
-  "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-30: 9,789,123 rows with cost percentiles, weighted average cost and winner rate."
+  "zh": "A 股每日筹码分布，2018-01-02 至 2026-12-31，9,794,684 行；含成本分位、加权平均成本、历史高低位与获利比例。",
+  "en": "Daily chip distribution for China A-shares, 2018-01-02 to 2026-12-31: 9,794,684 rows with cost percentiles, weighted average cost and winner rate."
  },
  "keywords": {
   "zh": [
@@ -162,14 +162,14 @@
  ],
  "coverage": {
   "start": "2018-01-02",
-  "end": "2026-12-30"
+  "end": "2026-12-31"
  },
- "rows": 9789123,
+ "rows": 9794684,
  "files": 9,
- "bytes": 58786234,
+ "bytes": 58809492,
  "state": {
-  "sealed": 8,
-  "open": 1
+  "sealed": 9,
+  "open": 0
  },
  "update": {
   "zh": "批量更新",

@@ -255,6 +255,70 @@ day = (auc.filter(pl.col("date") == pl.date(2025, 5, 30))
 print(day.head())""",
     },
     {
+        "id": "etf-1m",
+        "kind": "quote",
+        "prefix": "etf/1m/",
+        "path": "etf/1m/<YYYY>/<YYYY-MM>.part-NN.parquet",
+        "coverage": "years",
+        "update": ("每交易日更新", "Updated every trading day"),
+        "zh": {
+            "name": "ETF 1 分钟 K 线（{ds_y0}–{ds_y1}）",
+            "seo_title": "ETF 1 分钟 K 线历史数据免费下载（{ds_y0}–{ds_y1}，含退市，Parquet）",
+            "desc": "沪深全部 ETF（含已退市）的 1 分钟 K 线，{ds_start} 至 {ds_end}，{ds_rows} 行，按月拆分的 Parquet 文件，免费下载，每个交易日更新。",
+            "intro": "沪深每只 ETF（含已退市）从 {ds_y0} 年起的 1 分钟 K 线，股票、债券、商品、跨境、货币 ETF 都有，新上市的当天收录。列、单位和代码写法与股票 1 分钟线完全一样，同一套代码就能读。按月分文件，单个都小于 48 MB。",
+            "kw": ["ETF 1分钟K线", "ETF 分钟数据 下载", "ETF 历史分钟线 免费", "510300 1分钟数据",
+                   "ETF 日内 回测 数据", "ETF 分钟线 parquet"],
+        },
+        "en": {
+            "name": "ETF 1-minute bars ({ds_y0}–{ds_y1})",
+            "seo_title": "Free China ETF 1-minute bar history ({ds_y0}–{ds_y1}, incl. delisted, Parquet)",
+            "desc": "1-minute bars for every Shanghai and Shenzhen ETF, delisted ones included, {ds_start} to {ds_end}: {ds_rows} rows in monthly Parquet files, free, updated every trading day.",
+            "intro": "1-minute bars for every Shanghai and Shenzhen ETF since {ds_y0}, delisted ones included: equity, bond, commodity, cross-border and money-market funds. New listings are added on their first trading day. Columns, units and symbol format are the same as the stock 1-minute bars, so the same code reads both. Files are split by month, each under 48 MB.",
+            "kw": ["China ETF 1-minute data download", "CSI 300 ETF minute bars", "free China ETF intraday data",
+                   "ETF minute bars parquet"],
+        },
+        "notes": {
+            "zh": [
+                "`ts` 是 K 线结束时刻，每天 241 根；开盘后停牌一小时的 ETF，当天是 180 根。",
+                "价格不复权，ETF 分红或份额拆分时会有跳空。",
+                "当天第一笔成交之前的 K 线用昨收填价、成交量为 0。计算日内最高最低价时，请排除成交量为 0 的 K 线。",
+                "2018 年 10 月 25 日及以前，上交所 ETF `15:00` 的收盘价和日线收盘价可能略有差别，多数差 0.001 元。",
+                "2019 年至 2021 年 7 月，约 3% 的 ETF 日最高价或最低价与日线略有出入。",
+                "2015-03-05、2015-04-28、2015-07-01、2016-01-22、2020-02-25 这五天，部分 ETF 的成交量和日线对不上。",
+            ],
+            "en": [
+                "`ts` is the bar END time, 241 bars per day; an ETF halted for the first hour has 180 bars that day.",
+                "Prices are unadjusted, so distributions and share splits show up as gaps.",
+                "Bars before the first trade of the day carry the previous close with zero volume. Exclude zero-volume bars when you compute intraday highs and lows.",
+                "Up to 2018-10-25, the `15:00` close of Shanghai ETFs can differ slightly from the daily close, mostly by CNY 0.001.",
+                "From 2019 to July 2021, about 3% of ETF-days have a high or low that differs slightly from the daily bar.",
+                "On 2015-03-05, 2015-04-28, 2015-07-01, 2016-01-22 and 2020-02-25, volumes of some ETFs do not match the daily bars.",
+            ],
+        },
+        "schema": [
+            S("ts", "int64", "毫秒", "K 线**结束**时刻的 Unix 毫秒（UTC 时间轴，北京时间 = UTC+8）",
+              "milliseconds", "Bar **END** time in Unix milliseconds (UTC axis; Beijing = UTC+8)"),
+            S("symbol", "string", "—", "6 位代码 + `.XSHG`（上交所）/ `.XSHE`（深交所）",
+              "—", "6-digit code + `.XSHG` (Shanghai) / `.XSHE` (Shenzhen)"),
+            S("open", "double", "元", "不复权原始价", "CNY", "Raw, unadjusted price"),
+            S("high", "double", "元", "不复权原始价", "CNY", "Raw, unadjusted price"),
+            S("low", "double", "元", "不复权原始价", "CNY", "Raw, unadjusted price"),
+            S("close", "double", "元", "不复权原始价", "CNY", "Raw, unadjusted price"),
+            S("volume", "double", "份", "成交量（份）", "units", "Volume in fund units"),
+            S("amount", "double", "元", "成交额（元）", "CNY", "Turnover in CNY"),
+        ],
+        "example": """import polars as pl
+
+# one month of ETF minute bars, CSI 300 ETF only
+bars = pl.read_parquet("etf/1m/2024/2024-03.part-*.parquet")
+one = (bars.filter(pl.col("symbol") == "510300.XSHG")
+           .with_columns(pl.from_epoch("ts", time_unit="ms")
+                           .dt.replace_time_zone("UTC")
+                           .dt.convert_time_zone("Asia/Shanghai")
+                           .alias("time")))
+print(one.select("time", "open", "high", "low", "close", "volume").head())""",
+    },
+    {
         "id": "index-1d",
         "kind": "index",
         "prefix": "index/1d/",

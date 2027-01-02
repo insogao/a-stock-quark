@@ -38,7 +38,7 @@
 <h1>Adjustment factors (ex-date events)</h1>
 <p class="answer">Adjustment factors (ex-date events) covers 1900-01-01 to 2026-12-31: 16 files, 58,558 rows, 746.1 KB. Updated every trading day (new rows on ex-dates); free download, no registration.</p>
 <p class="lede">Adjustment factors are recorded per ex-rights / ex-dividend event: when a stock goes ex, one row with its cumulative factor is added. One file per year, under 1 MB in total. Read every year and match each bar to the latest factor at or before its date (a backward asof join) to get the factor for any day: backward-adjusted = raw x <code>adj_factor</code>; forward-adjusted = raw x f(t) / f(anchor date). Factor files use <code>.SH</code> / <code>.SZ</code> / <code>.BJ</code> (plus a few <code>.NQ</code> rows with no bar counterpart, dropped when mapping), mapped <code>.SH→.XSHG</code>, <code>.SZ→.XSHE</code>, <code>.BJ→.XBSE</code> to the bar suffixes; the example below includes the mapping.</p>
-<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>58,558</b></div><div><span>Size</span><b>746.1 KB</b></div><div><span>Date range</span><b>1900-01-01 .. 2026-12-31</b></div><div><span>Updates</span><b>Updated every trading day (new rows on ex-dates)</b></div><div><span>File status</span><b>15 archived / 1 updating</b></div></div>
+<div class="facts"><div><span>Files</span><b>16</b></div><div><span>Rows</span><b>58,558</b></div><div><span>Size</span><b>746.1 KB</b></div><div><span>Date range</span><b>1900-01-01 .. 2026-12-31</b></div><div><span>Updates</span><b>Updated every trading day (new rows on ex-dates)</b></div><div><span>File status</span><b>16 archived</b></div></div>
 <p class="small">The 1900-01-01 start comes from opening rows: the 2011 file carries each stock's last pre-2011 factor (mostly 1.0), so a factor is available from the first day of 2011.</p>
 <aside class="download-box">
 <p><strong>Free download</strong></p>
@@ -82,7 +82,7 @@ print(px.filter(pl.col(&quot;symbol&quot;) == &quot;600000.XSHG&quot;)
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong>a-stock-quark</strong> — Free, public A-share market and reference data, no registration. Every page is static HTML with no trackers.</p>
-<p class="meta">Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: <code>v2.20261231.180040</code> ·
+<p class="meta">Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: <code>v2.20270102.190320</code> ·
 <a href="../ai-agents.html">For AI agents</a> ·
 <a href="https://github.com/insogao/a-stock-quark" rel="noopener">GitHub repository</a> ·
 <a href="https://github.com/insogao/a-stock-quark/issues" rel="noopener">Report a data issue</a> ·

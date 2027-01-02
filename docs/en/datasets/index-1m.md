@@ -1,7 +1,7 @@
 <!-- markdown twin of https://insogao.github.io/a-stock-quark/en/datasets/index-1m.html -->
 
 > Markdown source of this page: https://insogao.github.io/a-stock-quark/en/datasets/index-1m.md
-> Data through: 2026-12-31 · Page generated: 2026-12-31 · Data version: v2.20261231.180040
+> Data through: 2026-12-31 · Page generated: 2027-01-02 · Data version: v2.20270102.190320
 
 [Home](../index.html) / [Datasets](index.html) / Broad-market index 1-minute bars (6 indices)
 
@@ -18,7 +18,7 @@ Broad-market index 1-minute bars (6 indices) covers 2011-01-04 to 2026-11-30: 82
 - **Size**: 210.7 MB
 - **Date range**: 2011-01-04 .. 2026-11-30
 - **Updates**: Updated in batches
-- **File status**: 76 archived / 6 updating
+- **File status**: 82 archived
 
 **Free download**
 
